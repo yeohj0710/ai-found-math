@@ -17,7 +17,7 @@ In a repetitive text, a few marks are enough for every substring to pass through
 - Novelty: To our knowledge, the first proof that every string can be stored in space proportional to its smallest attractor. This rests on a literature search run with AI. It does not prove priority.
 - Second AI review: Yes. Claude Opus 5.6 re-derived the proof step by step, wrote its own programs and found no gap. It also prepared the published exposition.
 - Lean: Partial. Only Lemmas 2.2, 4.1, 4.2 and 4.4 are fully proved in Lean 4. The main theorem is not. The Lean files are not public yet.
-- Paper: [English](studies/reachability/paper/String-Attractor-Representation-EN-HJ-Yeo.pdf), [Korean](studies/reachability/paper/String-Attractor-Representation-KO-HJ-Yeo.pdf). [Study page](https://hyeongjunyeo.vercel.app/en/math/reachability). Videos: [English](https://www.youtube.com/watch?v=goQWXY2qe6U), Korean in preparation
+- Paper: [English](studies/reachability/paper/String-Attractor-Representation-EN-HJ-Yeo.pdf), [Korean](studies/reachability/paper/String-Attractor-Representation-KO-HJ-Yeo.pdf). [Study page](https://hyeongjunyeo.vercel.app/en/math/reachability). Videos: [Korean](https://www.youtube.com/watch?v=a3gPUAalTQo), [English](https://www.youtube.com/watch?v=goQWXY2qe6U)
 
 ### 2. [A sublogarithmic approximation for the smallest grammar](studies/smallest-grammar/README.md)
 
@@ -25,7 +25,7 @@ The task is to rewrite a long string as a few short rules. Let g be the size of 
 
 - Novelty: To our knowledge, the first improvement on the general approximation ratio O(log(n/g)). This rests on a literature search run with AI. It does not prove priority.
 - Second AI review: Yes. Claude Opus 5.6 re-derived the size proofs, wrote its own implementation and found no gap. It read the running time sections without implementing them. It also prepared the published exposition.
-- Paper: [English](studies/smallest-grammar/paper/Smallest-Grammar-EN-HJ-Yeo.pdf), [Korean](studies/smallest-grammar/paper/Smallest-Grammar-KO-HJ-Yeo.pdf). [Study page](https://hyeongjunyeo.vercel.app/en/math/smallest-grammar). Videos: [English](https://www.youtube.com/watch?v=yMMZvL2wlcE), Korean in preparation
+- Paper: [English](studies/smallest-grammar/paper/Smallest-Grammar-EN-HJ-Yeo.pdf), [Korean](studies/smallest-grammar/paper/Smallest-Grammar-KO-HJ-Yeo.pdf). [Study page](https://hyeongjunyeo.vercel.app/en/math/smallest-grammar). Videos: [Korean](https://www.youtube.com/watch?v=5hV4oWWqlw4), [English](https://www.youtube.com/watch?v=yMMZvL2wlcE)
 
 ### 3. [Tight doubly logarithmic bounds for weighted string attractors](studies/string-attractor/README.md)
 

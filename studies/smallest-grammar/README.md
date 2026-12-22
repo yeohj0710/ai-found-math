@@ -46,7 +46,7 @@ The task is to rewrite a long string as a few short rules. Let g be the size of 
 | Source / 원본 | `paper/paper-en.typ`, `paper/paper-ko.typ` |
 | Code and data / 코드와 자료 | [code](code/) |
 | Study page / 해설 | [English](https://hyeongjunyeo.vercel.app/en/math/smallest-grammar), [Korean](https://hyeongjunyeo.vercel.app/math/smallest-grammar) |
-| Videos / 영상 | [English](https://www.youtube.com/watch?v=yMMZvL2wlcE). Korean in preparation. |
+| Videos / 영상 | [Korean](https://www.youtube.com/watch?v=5hV4oWWqlw4), [English](https://www.youtube.com/watch?v=yMMZvL2wlcE) |
 
 ## Run the checks / 검산
 
