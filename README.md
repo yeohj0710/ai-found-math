@@ -100,7 +100,7 @@ On 22 December 2026 all checks, including the slow ones, passed on a clean copy 
 
 ## What is in each folder
 
-`studies/<name>/` contains a README with the status, `paper/` with the English and Korean PDFs and their TeX or Typst source, `code/` with programs and certificates, and `figure.svg`. Eleven early studies have a plain proof note (`code/proof.md`) or an older note format instead of a typeset paper. Videos stay on YouTube and are linked.
+`studies/<name>/` contains a README with the status, `paper/` with the English and Korean PDFs and their TeX or Typst source, `code/` with programs and certificates, and `figure.svg`. Eleven early studies have a plain proof note (`code/proof.md`) or an older note format instead of a typeset paper. Videos stay on YouTube and are linked. Playlists: [Korean](https://www.youtube.com/playlist?list=PLS1S0xOo9-oE), [English](https://www.youtube.com/playlist?list=PLeaQWW7UsNqo).
 
 The square, disk and triangle packing results first appeared in [packing-products](https://github.com/yeohj0710/packing-products), which keeps the original archives byte for byte with a timestamp.
 
