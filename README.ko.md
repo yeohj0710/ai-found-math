@@ -14,7 +14,7 @@
 
 반복이 많은 글은 몇 군데만 표시해도, 그 안의 모든 낱말이 적어도 한 번은 표시를 지납니다. 필요한 표시가 가장 적을 때의 개수를 γ라고 합니다. 길이가 n인 모든 문자열을 O(γ log n)비트로 저장하고 그대로 되돌릴 수 있음을 증명한 심사 전 초안입니다.
 
-- 최초 여부: 최초라고 주장하지 않습니다.
+- 최초 여부: 최초라고 주장하지 않습니다. 이 초안을 공개한 뒤, 같은 결과를 먼저 얻은 연구자가 있다는 것을 알게 되어 ‘최초’라는 표현을 모두 뺐습니다. 그 연구는 아직 발표되지 않아 누구의 연구인지는 적지 않습니다. 이 증명은 그 연구를 모르는 상태에서 AI로 찾은 것입니다.
 - 다른 AI의 검토: 있음. Claude Opus 5.6이 증명을 단계마다 다시 유도하고 프로그램을 따로 짰으며, 빈틈을 찾지 못했습니다. 공개한 원고의 설명도 이 AI가 다시 썼습니다.
 - Lean 증명: 크기 증명만 완료. 크기 증명(정리 4.12)을 Lean 4로 끝까지 증명했습니다. 그래서 저장 공간의 상한과 γ의 도달 가능성은 컴퓨터가 확인했습니다. 알고리즘의 속도(5절)와 문자열 개수 정리(정리 1.2, 6절)는 Lean으로 옮기지 않았습니다. Lean에 적은 문장이 논문과 같은 뜻인지는 사람이 읽어 봐야 합니다.
 - 논문: [한국어](studies/reachability/paper/String-Attractor-Representation-KO-HJ-Yeo.pdf), [영어](studies/reachability/paper/String-Attractor-Representation-EN-HJ-Yeo.pdf). [해설](https://hyeongjunyeo.vercel.app/math/reachability). 영상: [한국어](https://www.youtube.com/watch?v=a3gPUAalTQo), [영어](https://www.youtube.com/watch?v=goQWXY2qe6U)

@@ -16,7 +16,7 @@
    "second_ai_review": "Yes. Claude Opus 5.6 re-derived the proof step by step, wrote its own programs and found no gap. It also prepared the published exposition.",
    "lean": "Size bound only. The size bound (Theorem 4.12) is fully proved in Lean 4, so the space bound and the reachability of γ are machine-checked. The running time of the algorithms (Section 5) and the counting theorem (Theorem 1.2, Section 6) are not formalized. Whether the Lean statement matches the paper still has to be read by a person.",
    "human_expert_review": "None yet.",
-   "novelty": "No claim of being first."
+   "novelty": "No claim of being first. After posting this draft, we learned that another researcher had already obtained the same result, so we removed the word “first”. That work is not published yet, so we do not say whose it is. This proof was found with AI, without knowledge of that work."
   },
   "status_ko": {
    "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
@@ -25,7 +25,7 @@
    "second_ai_review": "있음. Claude Opus 5.6이 증명을 단계마다 다시 유도하고 프로그램을 따로 짰으며, 빈틈을 찾지 못했습니다. 공개한 원고의 설명도 이 AI가 다시 썼습니다.",
    "lean": "크기 증명만 완료. 크기 증명(정리 4.12)을 Lean 4로 끝까지 증명했습니다. 그래서 저장 공간의 상한과 γ의 도달 가능성은 컴퓨터가 확인했습니다. 알고리즘의 속도(5절)와 문자열 개수 정리(정리 1.2, 6절)는 Lean으로 옮기지 않았습니다. Lean에 적은 문장이 논문과 같은 뜻인지는 사람이 읽어 봐야 합니다.",
    "human_expert_review": "아직 없습니다.",
-   "novelty": "최초라고 주장하지 않습니다."
+   "novelty": "최초라고 주장하지 않습니다. 이 초안을 공개한 뒤, 같은 결과를 먼저 얻은 연구자가 있다는 것을 알게 되어 ‘최초’라는 표현을 모두 뺐습니다. 그 연구는 아직 발표되지 않아 누구의 연구인지는 적지 않습니다. 이 증명은 그 연구를 모르는 상태에서 AI로 찾은 것입니다."
   },
   "page": "https://hyeongjunyeo.vercel.app/en/math/reachability",
   "page_ko": "https://hyeongjunyeo.vercel.app/math/reachability",
