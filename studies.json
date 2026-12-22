@@ -29,7 +29,9 @@
   },
   "page": "https://hyeongjunyeo.vercel.app/en/math/reachability",
   "page_ko": "https://hyeongjunyeo.vercel.app/math/reachability",
-  "videos": {},
+  "videos": {
+   "en": "https://www.youtube.com/watch?v=goQWXY2qe6U"
+  },
   "checks": [
    [
     "code/checks-1",
@@ -100,7 +102,9 @@
   },
   "page": "https://hyeongjunyeo.vercel.app/en/math/smallest-grammar",
   "page_ko": "https://hyeongjunyeo.vercel.app/math/smallest-grammar",
-  "videos": {},
+  "videos": {
+   "en": "https://www.youtube.com/watch?v=yMMZvL2wlcE"
+  },
   "checks": [
    [
     "code/checks-1",

@@ -46,7 +46,7 @@ In a repetitive text, a few marks are enough for every substring to pass through
 | Source / 원본 | `paper/paper-en.typ`, `paper/paper-ko.typ` |
 | Code and data / 코드와 자료 | [code](code/) |
 | Study page / 해설 | [English](https://hyeongjunyeo.vercel.app/en/math/reachability), [Korean](https://hyeongjunyeo.vercel.app/math/reachability) |
-| Videos / 영상 | In preparation. |
+| Videos / 영상 | [English](https://www.youtube.com/watch?v=goQWXY2qe6U). Korean in preparation. |
 
 ## Run the checks / 검산
 
