@@ -16,7 +16,7 @@ The task is to rewrite a long string as a few short rules. Let g be the size of 
 | Found by | GPT-6.3 Astra (OpenAI), run in Codex |
 | Human role | H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems. |
 | Computer checks | Tests only. The proof does not depend on them. Two separately written implementations compress and restore finite strings and test conditions used in the proof. |
-| Second AI review | Yes. Claude Opus 5.6 re-derived the size proofs, wrote its own implementation and found no gap. It read the running time sections without implementing them. A later AI check (GPT-6.3 Astra, 22 December 2026) found one missing case in Section 5.1, on choosing the orders. It is corrected here. The theorems and bounds did not change. It also prepared the published exposition. |
+| Second AI review | Yes. Claude Opus 5.6 re-derived the size proofs, wrote its own implementation and found no gap. It read the running time sections without implementing them. A later AI check (GPT-6.3 Astra, 22 December 2026) found one missing case in Section 5.1, on choosing the orders. It is corrected here. The theorems and bounds did not change. Claude Opus 5.6 also prepared the published exposition. |
 | Lean proof | None. |
 | Human expert review | None yet. |
 | Novelty | To our knowledge, the first improvement on the general approximation ratio O(log(n/g)). This rests on a literature search run with AI. It does not prove priority. |
@@ -31,7 +31,7 @@ The task is to rewrite a long string as a few short rules. Let g be the size of 
 | 증명을 찾은 AI | GPT-6.3 Astra (OpenAI), Codex에서 실행 |
 | 사람이 한 일 | 여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다. |
 | 컴퓨터 검산 | 보조 시험입니다. 증명은 이 계산에 기대지 않습니다. 따로 짠 두 프로그램이 유한한 문자열을 압축했다가 되돌리고, 증명에 쓴 조건을 확인합니다. |
-| 다른 AI의 검토 | 있음. Claude Opus 5.6이 크기 증명을 다시 유도하고 프로그램을 따로 짰으며, 빈틈을 찾지 못했습니다. 실행 시간 부분은 읽어서 확인했고 구현하지는 않았습니다. 그 뒤 다른 AI 점검(GPT-6.3 Astra, 2026년 12월 22일)에서 순서를 고르는 5.1절에 빠진 경우 하나를 찾아 고쳤습니다. 정리와 상한은 바뀌지 않았습니다. 공개한 원고의 설명도 이 AI가 다시 썼습니다. |
+| 다른 AI의 검토 | 있음. Claude Opus 5.6이 크기 증명을 다시 유도하고 프로그램을 따로 짰으며, 빈틈을 찾지 못했습니다. 실행 시간 부분은 읽어서 확인했고 구현하지는 않았습니다. 그 뒤 다른 AI 점검(GPT-6.3 Astra, 2026년 12월 22일)에서 순서를 고르는 5.1절에 빠진 경우 하나를 찾아 고쳤습니다. 정리와 상한은 바뀌지 않았습니다. 공개한 원고의 설명은 Claude Opus 5.6이 다시 썼습니다. |
 | Lean 증명 | 없음. |
 | 사람 전문가의 검토 | 아직 없습니다. |
 | 최초 여부 | 알려진 바로는 최초로, 일반 근사비 O(log(n/g))를 더 낮췄습니다. AI로 한 문헌 조사에 근거한 말이며, 최초임을 확정하는 근거는 아닙니다. |

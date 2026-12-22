@@ -24,7 +24,7 @@
 긴 문자열을 짧은 규칙 몇 개로 바꿔 쓰는 문제입니다. 가장 작은 규칙 묶음의 크기를 g라고 할 때, 새 알고리즘은 길이가 n인 문자열에서 크기가 g의 O(log(n/g) / log log(n/g))배 안에 드는 규칙 묶음을 빠르게 만듭니다. 알려진 바로는 최초로 일반 근사비 O(log(n/g))를 더 낮춘 심사 전 초안입니다.
 
 - 최초 여부: 알려진 바로는 최초로, 일반 근사비 O(log(n/g))를 더 낮췄습니다. AI로 한 문헌 조사에 근거한 말이며, 최초임을 확정하는 근거는 아닙니다.
-- 다른 AI의 검토: 있음. Claude Opus 5.6이 크기 증명을 다시 유도하고 프로그램을 따로 짰으며, 빈틈을 찾지 못했습니다. 실행 시간 부분은 읽어서 확인했고 구현하지는 않았습니다. 그 뒤 다른 AI 점검(GPT-6.3 Astra, 2026년 12월 22일)에서 순서를 고르는 5.1절에 빠진 경우 하나를 찾아 고쳤습니다. 정리와 상한은 바뀌지 않았습니다. 공개한 원고의 설명도 이 AI가 다시 썼습니다.
+- 다른 AI의 검토: 있음. Claude Opus 5.6이 크기 증명을 다시 유도하고 프로그램을 따로 짰으며, 빈틈을 찾지 못했습니다. 실행 시간 부분은 읽어서 확인했고 구현하지는 않았습니다. 그 뒤 다른 AI 점검(GPT-6.3 Astra, 2026년 12월 22일)에서 순서를 고르는 5.1절에 빠진 경우 하나를 찾아 고쳤습니다. 정리와 상한은 바뀌지 않았습니다. 공개한 원고의 설명은 Claude Opus 5.6이 다시 썼습니다.
 - 논문: [한국어](studies/smallest-grammar/paper/Smallest-Grammar-KO-HJ-Yeo.pdf), [영어](studies/smallest-grammar/paper/Smallest-Grammar-EN-HJ-Yeo.pdf). [해설](https://hyeongjunyeo.vercel.app/math/smallest-grammar). 영상: [한국어](https://www.youtube.com/watch?v=5hV4oWWqlw4), [영어](https://www.youtube.com/watch?v=yMMZvL2wlcE)
 
 ### 3. [가중 문자열 어트랙터의 이중 로그 근사 상한과 하한](studies/string-attractor/README.md)
