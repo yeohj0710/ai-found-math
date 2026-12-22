@@ -16,7 +16,7 @@ In a repetitive text, a few marks are enough for every substring to pass through
 
 - Novelty: To our knowledge, the first proof that every string can be stored in space proportional to its smallest attractor. This rests on a literature search run with AI. It does not prove priority.
 - Second AI review: Yes. Claude Opus 5.6 re-derived the proof step by step, wrote its own programs and found no gap. It also prepared the published exposition.
-- Lean: Partial. Only Lemmas 2.2, 4.1, 4.2 and 4.4 are fully proved in Lean 4. The main theorem is not. The Lean files are not public yet.
+- Lean: Size bound only. The size bound (Theorem 4.12) is fully proved in Lean 4, so the space bound and the reachability of γ are machine-checked. The running time of the algorithms (Section 5) and the counting theorem (Theorem 1.2, Section 6) are not formalized. Whether the Lean statement matches the paper still has to be read by a person.
 - Paper: [English](studies/reachability/paper/String-Attractor-Representation-EN-HJ-Yeo.pdf), [Korean](studies/reachability/paper/String-Attractor-Representation-KO-HJ-Yeo.pdf). [Study page](https://hyeongjunyeo.vercel.app/en/math/reachability). Videos: [Korean](https://www.youtube.com/watch?v=a3gPUAalTQo), [English](https://www.youtube.com/watch?v=goQWXY2qe6U)
 
 ### 2. [A sublogarithmic approximation for the smallest grammar](studies/smallest-grammar/README.md)

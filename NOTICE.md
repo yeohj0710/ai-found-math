@@ -3,7 +3,7 @@
 | Material | License |
 |---|---|
 | Papers (PDF, TeX, Typst), READMEs, proof notes, figures | [CC BY 4.0](LICENSE) |
-| Programs (Python, C++, Rust, JavaScript, HTML) and the certificates they read | [MIT](LICENSE-CODE) |
+| Programs (Python, C++, Rust, JavaScript, HTML, Lean) and the certificates they read | [MIT](LICENSE-CODE) |
 
 Most of this material was written by AI. Where the law gives no copyright in it, there is nothing to license and you may use it freely. Mathematical facts and the ideas in proofs are not covered by copyright in any case.
 
