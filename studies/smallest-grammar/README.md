@@ -17,7 +17,7 @@ The task is to rewrite a long string as a few short rules. Let g be the size of 
 | Human role | HyeongJun Yeo, College of Pharmacy, Yonsei University, set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems. |
 | Computer checks | Tests only. The proof does not depend on them. Two separately written implementations compress and restore finite strings and test conditions used in the proof. |
 | Second AI review | Yes. Claude Opus 5.6 re-derived the size proofs, wrote its own implementation and found no gap. It read the running time sections without implementing them. A later AI check (GPT-6.3 Astra, 22 December 2026) found one missing case in Section 5.1, on choosing the orders. It is corrected here. The theorems and bounds did not change. Claude Opus 5.6 also prepared the published exposition. |
-| Lean proof | None. |
+| Lean proof | Size bounds only. For the smallest grammar, both upper bounds of Theorem 1.2 and the matching lower bound are fully proved in Lean 4. Not formalized: the approximation algorithm, its ratio and running time (Theorem 1.1), the fact that the grammar it builds also meets the bounds of Theorem 1.2, and the version for compressed input. Whether the Lean statement matches the paper still has to be read by a person. |
 | Human expert review | None yet. |
 | Novelty | To our knowledge, the first improvement on the general approximation ratio O(log(n/g)). This rests on a literature search run with AI. It does not prove priority. |
 
@@ -32,7 +32,7 @@ The task is to rewrite a long string as a few short rules. Let g be the size of 
 | 사람이 한 일 | 여형준(연세대학교 약학대학)은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다. |
 | 컴퓨터 검산 | 보조 시험입니다. 증명은 이 계산에 기대지 않습니다. 따로 짠 두 프로그램이 유한한 문자열을 압축했다가 되돌리고, 증명에 쓴 조건을 확인합니다. |
 | 다른 AI의 검토 | 있음. Claude Opus 5.6이 크기 증명을 다시 유도하고 프로그램을 따로 짰으며, 빈틈을 찾지 못했습니다. 실행 시간 부분은 읽어서 확인했고 구현하지는 않았습니다. 그 뒤 다른 AI 점검(GPT-6.3 Astra, 2026년 12월 22일)에서 순서를 고르는 5.1절에 빠진 경우 하나를 찾아 고쳤습니다. 정리와 상한은 바뀌지 않았습니다. 공개한 원고의 설명은 Claude Opus 5.6이 다시 썼습니다. |
-| Lean 증명 | 없음. |
+| Lean 증명 | 크기 증명만 완료. 가장 작은 문법의 크기에 대한 정리 1.2의 상한 두 개와 이에 맞는 하한을 Lean 4로 끝까지 증명했습니다. 근사 알고리즘과 그 근사비, 실행 시간(정리 1.1), 알고리즘이 만든 문법도 정리 1.2의 상한을 지킨다는 점, 압축된 입력을 다루는 부분은 Lean으로 옮기지 않았습니다. Lean에 적은 문장이 논문과 같은 뜻인지는 사람이 읽어 봐야 합니다. |
 | 사람 전문가의 검토 | 아직 없습니다. |
 | 최초 여부 | 알려진 바로는 최초로, 일반 근사비 O(log(n/g))를 더 낮췄습니다. AI로 한 문헌 조사에 근거한 말이며, 최초임을 확정하는 근거는 아닙니다. |
 
@@ -71,6 +71,10 @@ python -B run2.py cover 1
 ```
 
 The programs in `checks-2` need NumPy and, for `lp.py`, SciPy.
+
+The Lean 4 proof of the size bounds is in [lean](lean/README.md). `lake exe cache get && lake build --log-level=error` checks it. The statements to compare with the paper are `JointUpper` and `Tight` in [Statement.lean](lean/Grammar/Statement.lean). `MainPoly` in the same file is only a statement and is not proved.
+
+크기 증명의 Lean 4 원본은 [lean](lean/README.md)에 있습니다. 논문과 견주어 볼 문장은 [Statement.lean](lean/Grammar/Statement.lean)의 `JointUpper`와 `Tight`입니다. 같은 파일의 `MainPoly`는 문장만 적어 둔 것이고 증명하지 않았습니다.
 
 Do not use `python -O`. Some programs rely on assertions.
 

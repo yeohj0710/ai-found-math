@@ -25,6 +25,7 @@ The task is to rewrite a long string as a few short rules. Let g be the size of 
 
 - Novelty: To our knowledge, the first improvement on the general approximation ratio O(log(n/g)). This rests on a literature search run with AI. It does not prove priority.
 - Second AI review: Yes. Claude Opus 5.6 re-derived the size proofs, wrote its own implementation and found no gap. It read the running time sections without implementing them. A later AI check (GPT-6.3 Astra, 22 December 2026) found one missing case in Section 5.1, on choosing the orders. It is corrected here. The theorems and bounds did not change. Claude Opus 5.6 also prepared the published exposition.
+- Lean: Size bounds only. For the smallest grammar, both upper bounds of Theorem 1.2 and the matching lower bound are fully proved in Lean 4. Not formalized: the approximation algorithm, its ratio and running time (Theorem 1.1), the fact that the grammar it builds also meets the bounds of Theorem 1.2, and the version for compressed input. Whether the Lean statement matches the paper still has to be read by a person.
 - Paper: [English](studies/smallest-grammar/paper/Smallest-Grammar-EN-HJ-Yeo.pdf), [Korean](studies/smallest-grammar/paper/Smallest-Grammar-KO-HJ-Yeo.pdf). [Study page](https://hyeongjunyeo.vercel.app/en/math/smallest-grammar). Videos: [Korean](https://www.youtube.com/watch?v=5hV4oWWqlw4), [English](https://www.youtube.com/watch?v=yMMZvL2wlcE)
 
 ### 3. [Tight doubly logarithmic bounds for weighted string attractors](studies/string-attractor/README.md)

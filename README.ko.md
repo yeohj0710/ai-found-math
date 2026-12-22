@@ -25,6 +25,7 @@
 
 - 최초 여부: 알려진 바로는 최초로, 일반 근사비 O(log(n/g))를 더 낮췄습니다. AI로 한 문헌 조사에 근거한 말이며, 최초임을 확정하는 근거는 아닙니다.
 - 다른 AI의 검토: 있음. Claude Opus 5.6이 크기 증명을 다시 유도하고 프로그램을 따로 짰으며, 빈틈을 찾지 못했습니다. 실행 시간 부분은 읽어서 확인했고 구현하지는 않았습니다. 그 뒤 다른 AI 점검(GPT-6.3 Astra, 2026년 12월 22일)에서 순서를 고르는 5.1절에 빠진 경우 하나를 찾아 고쳤습니다. 정리와 상한은 바뀌지 않았습니다. 공개한 원고의 설명은 Claude Opus 5.6이 다시 썼습니다.
+- Lean 증명: 크기 증명만 완료. 가장 작은 문법의 크기에 대한 정리 1.2의 상한 두 개와 이에 맞는 하한을 Lean 4로 끝까지 증명했습니다. 근사 알고리즘과 그 근사비, 실행 시간(정리 1.1), 알고리즘이 만든 문법도 정리 1.2의 상한을 지킨다는 점, 압축된 입력을 다루는 부분은 Lean으로 옮기지 않았습니다. Lean에 적은 문장이 논문과 같은 뜻인지는 사람이 읽어 봐야 합니다.
 - 논문: [한국어](studies/smallest-grammar/paper/Smallest-Grammar-KO-HJ-Yeo.pdf), [영어](studies/smallest-grammar/paper/Smallest-Grammar-EN-HJ-Yeo.pdf). [해설](https://hyeongjunyeo.vercel.app/math/smallest-grammar). 영상: [한국어](https://www.youtube.com/watch?v=5hV4oWWqlw4), [영어](https://www.youtube.com/watch?v=yMMZvL2wlcE)
 
 ### 3. [가중 문자열 어트랙터의 이중 로그 근사 상한과 하한](studies/string-attractor/README.md)

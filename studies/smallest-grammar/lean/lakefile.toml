@@ -1,0 +1,11 @@
+name = "Grammar"
+version = "0.1.0"
+defaultTargets = ["Grammar"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "Grammar"
