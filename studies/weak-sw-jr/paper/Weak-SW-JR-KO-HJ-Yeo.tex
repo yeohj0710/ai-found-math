@@ -1,0 +1,170 @@
+\RequirePackage{fix-cm}
+\documentclass[11pt]{article}
+\usepackage[paperwidth=182mm,paperheight=257mm,left=19mm,right=19mm,top=23mm,bottom=21mm,headheight=15pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,tikz,booktabs,hyperref}
+\usepackage[no-math]{fontspec}
+\setmainfont{Pretendard}[ItalicFont={Pretendard},BoldFont={Pretendard Bold}]
+\setsansfont{Pretendard}[BoldFont={Pretendard Bold}]
+\XeTeXlinebreaklocale "ko"
+\XeTeXlinebreakskip=0pt plus 0.08em
+
+\hypersetup{hidelinks,pdftitle={약한 부문별 정당 대표성의 검증},pdfauthor={H. J. Yeo}}
+\raggedbottom
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+
+\newcommand{\fin}{\hfill$\square$}
+
+\usepackage{fancyhdr}
+
+% Manuscript typography
+\definecolor{printink}{HTML}{000000}
+\definecolor{ruleink}{HTML}{8A8A8A}
+
+\newfontfamily\paperDisplay{Pretendard}[BoldFont={Pretendard Bold}]
+\newfontfamily\paperMedium{Pretendard SemiBold}
+\newfontfamily\paperRoman{Cambria}
+\makeatletter
+{\paperRoman\xdef\paperFamily{\f@family}}
+\DeclareSymbolFont{paperdigits}{TU}{\paperFamily}{m}{n}
+\DeclareSymbolFont{paperletters}{TU}{\paperFamily}{m}{it}
+\newcommand{\paperRange}[3]{%
+  \@tempcnta=#1\relax
+  \loop\ifnum\@tempcnta<#2\relax
+    \global\Umathcode\@tempcnta=7 #3 \@tempcnta
+    \advance\@tempcnta by 1
+  \repeat}
+\AtBeginDocument{%
+  \paperRange{48}{58}{\sympaperdigits}%
+  \paperRange{65}{91}{\sympaperletters}%
+  \paperRange{97}{123}{\sympaperletters}}
+\makeatother
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-13pt plus -2pt minus -2pt}{5pt}{\normalfont\displayFace\fontsize{14.8}{18.5}\selectfont\color{editorial}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt}{4pt}{\normalfont\paperMedium\fontsize{12}{16}\selectfont\color{editorial}}}
+\makeatother
+\newcommand{\head}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\hd}[1]{\head{#1}}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{{\color{ruleink}\hrule height\headrulewidth width\headwidth}}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=8000 \clubpenalty=8000
+\renewcommand{\arraystretch}{1.13}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}H. J. Yeo}
+\fancyhead[C]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}약한 부문별 정당 대표성의 검증}
+\fancyhead[R]{\paperMedium\fontsize{9}{11}\selectfont\color{editorial}\thepage}
+
+\AtBeginDocument{\fontsize{11.4}{16.9}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}}
+
+% Print hierarchy for standalone research manuscripts
+\definecolor{editorial}{HTML}{000000}
+\definecolor{editorialGray}{HTML}{333333}
+\definecolor{editorialLine}{HTML}{8A8A8A}
+\newfontfamily\displayFace{Pretendard Bold}[LetterSpace=-1.6]
+\newcommand{\leadtitle}[1]{\par\begingroup\raggedright\setlength{\parskip}{0pt}%
+\color{editorial}\displayFace\fontsize{24.5}{29.4}\selectfont #1\par\endgroup}
+\newcommand{\creditline}[2]{\vspace{10pt}\par\begingroup\paperDisplay\setlength{\parskip}{0pt}%
+\color{editorialGray}\fontsize{9.6}{13.5}\selectfont
+\noindent{\paperMedium\fontsize{11.5}{14}\selectfont\color{black}H. J. Yeo}\hspace{11pt}#1\par
+\vskip 2pt\noindent #2\par\endgroup}
+\newcommand{\titleline}{\par\vskip 11pt{\color{editorial}\hrule height 1.05pt}\vskip 10pt}
+\newcommand{\abstractlabel}[1]{{\paperMedium\fontsize{11.5}{14}\selectfont\color{editorial}#1}\hspace{3pt}}
+\begin{document}
+\thispagestyle{plain}
+\leadtitle{약한 부문별 정당 대표성의 검증}
+\creditline{연세대학교 약학대학}{2026년 12월 21일 \hfill 연구 초고}\titleline
+\textbf{결과.} 주어진 위원회가 약한 부문별 정당 대표성(weak span-wise justified representation, weak-SW-JR)을 만족하는지 확인하는 문제는 coNP-완전이다. 이로써 Aziz와 Lee가 [1, 11쪽]에서 제시한 추측을 증명한다. 이 증명은 대표되지 않은 유권자마다 선택이 제한된 부문이 하나일 때와 두 개일 때의 복잡도 차이도 보여 준다.
+
+\head{1. 검증 문제}
+유권자 $n$명이 있고, 유권자 $i$가 지지하는 후보의 집합을 $A_i$라 한다. 후보는 부문 $C_j$로 나뉘며, 부문별 의석 수는 고정되어 있고 합은 $k$이다. 의석 조건을 만족하는 위원회 $W$가 주어졌다고 하고 $q=\lceil n/k\rceil$로 놓자. [1]의 정의 4에 따르면 위반을 보이는 유권자 집합 $X$는 $q$명 이상으로 이루어지며 다음 조건을 만족한다.
+\[
+ \forall i\in X:\ A_i\cap W=\varnothing,\qquad
+ \forall j:\ C_j\cap\bigcap_{i\in X}A_i\ne\varnothing .
+\]
+즉 각 부문에 이들이 공통으로 지지하는 후보가 있고, 이들 중 누구도 당선자를 지지하지 않는다. $X$에서 임의로 고른 $q$명만으로도 위반을 확인할 수 있다. 이 조건들을 다항 시간에 검사할 수 있으므로 검증 문제는 coNP에 속한다.
+
+\textbf{정리 1.} 다음 제약을 모두 두어도 검증 문제는 coNP-난해하다.
+\begin{itemize}\setlength\itemsep{1pt}\setlength\parskip{0pt}
+\item 부문마다 후보가 세 명이고 의석은 하나다. 각 당선자는 전체 유권자의 3분의 2를 넘는 지지를 받으며 해당 부문에서 단독 최다 득표자다.
+\item 당선자, 첫째 낙선자, 둘째 낙선자 순으로 득표수를 나열하면 모든 부문에서 같다. 두 낙선자의 득표수는 같다.
+\item 투표용지는 모두 다르다. 유권자마다 정확히 두 부문에서 후보를 한 명씩, 나머지 모든 부문에서 두 명씩 지지한다.
+\end{itemize}
+조건을 만족하는 결과를 찾는 문제와 주어진 결과를 검증하는 문제를 구분해야 한다. Aziz와 Lee는 조건을 만족하는 결과를 효율적으로 만드는 방법을 제시했다. 이 연구의 검증 문제에서는 검사할 결과가 입력으로 주어진다.
+\newpage
+\head{2. 절단을 대표되지 않은 집단으로 변환}
+가중치 없는 단순 그래프의 최대 절단 문제 [2]에서 환원한다. 꼭짓점 $v$개와 변 $m\ge1$개를 가진 단순 그래프 $G$가 주어진다. 두 꼭짓점 집합 사이를 가로지르는 변이 $t$개 이상인 절단이 있는지 묻는다. 여기서 $1\le t\le m$이다. 다음과 같이 둔다.
+\[
+ q=\max(t,\Delta(G)),\qquad
+ k=\max(2\lceil v/2\rceil,6m+4),\qquad n=kq.
+\]
+최대 차수를 가진 꼭짓점 하나를 따로 분리하면 절단을 가로지르는 변이 $\Delta(G)$개다. 따라서 목표값을 $q$로 올려도 답은 달라지지 않는다.
+
+꼭짓점마다 부문을 하나 두고 전체가 $k$개가 될 때까지 부문을 추가한다. 각 부문에는 그 부문에 속한 후보 $0,1,w$가 있다. 모든 부문에서 $w$를 당선자로 정한다. 변 $uv$마다 아래와 같이 대표되지 않은 유권자 두 명을 둔다.
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+유권자 & $u$ 부문 & $v$ 부문 & 나머지 모든 부문\\
+\midrule
+$u\to v$ & $\{0\}$ & $\{1\}$ & $\{0,1\}$\\
+$v\to u$ & $\{1\}$ & $\{0\}$ & $\{0,1\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+이후 추가하는 유권자는 모두 모든 당선자를 지지한다. 이들은 위반 집단에 들어가지 않으면서 기준 인원 $q$가 정확히 나오도록 전체 유권자 수와 후보별 득표수를 맞춘다.
+
+길이가 $k$인 이진 문자열은 부문마다 낙선자 한 명을 고른다. 문자열이 고른 후보를 모두 지지하는 유권자를 그 문자열과 양립한다고 하자. $uv$에 해당하는 두 유권자 중 $u,v$의 비트가 다르면 정확히 한 명이 문자열과 양립한다. 두 비트가 같으면 둘 다 양립하지 않는다. 따라서 문자열과 양립하는 변 유권자의 수는 절단을 가로지르는 변의 수와 같다.
+
+거꾸로 대표되지 않은 유권자 집단이 부문마다 공통으로 지지하는 후보가 있다고 하자. 부문마다 공통 지지 후보를 한 명씩 고르면 집단 전체와 양립하는 문자열을 얻는다. 그러므로 이런 집단의 최대 크기는 최대 절단의 크기와 같다.
+
+따라서 $W$가 weak-SW-JR을 위반할 필요충분조건은 주어진 최대 절단 문제의 답이 ‘예’인 것이다. 추가 제약이 없다면 $W$의 구성원만을 지지하는 유권자 $n-2m$명을 더해 환원을 끝낼 수 있다. 3절에서는 유권자 수를 늘리지 않고 추가 제약을 만족시킨다.
+\newpage
+\head{3. 부문별 동일 득표수와 서로 다른 투표용지}
+$d_i$를 부문 $i$의 꼭짓점 차수라 하고, 추가한 부문에서는 0으로 둔다. 대표되는 유권자가 $2h=kq-2m$명 필요하다. 부문 $i$의 번호를 $q-d_i$번씩 적은 정렬된 목록을 만든다. 길이는 $2h$이다. 앞 절반의 각 항목을 $h$칸 뒤 항목과 짝짓는다. 각 부문은 최대 $q$번 나오고 $q\le h$이므로 한 쌍의 두 부문은 서로 다르다.
+
+부문 쌍마다 모든 당선자를 지지하는 유권자 두 명을 만든다. 이들은 짝지은 두 부문에서 각각 당선자만 지지한다. 나머지 각 부문에서는 두 사람이 당선자에 더해 서로 다른 낙선자를 한 명씩 지지한다. 따라서 각 부문에서 후보를 한 명만 지지하는 유권자는 $2d_i+2(q-d_i)=2q$명이다.
+
+부문 쌍 번호를 0부터 매기고, 번호 $s$를 길이 $k-3$인 이진 코드로 나타낸다. 끝에 0을 붙인다. 첫 유권자는 이렇게 얻은 $k-2$개 비트에 따라, 짝지은 부문을 제외한 부문에서 번호순으로 추가 지지 후보를 고른다. 둘째 유권자는 각 비트를 뒤집은 값에 따라 고른다. 필요한 코드 수는 다음 부등식 덕분에 충분하다.
+\[
+ h<k^2\le 2^{k-3}\qquad(k\ge10).
+\]
+짝지은 부문이 다르면 한 후보만 지지하는 위치가 다르다. 그 위치가 같아도 코드와 마지막 비트로 유권자를 구분할 수 있다. $G$가 단순 그래프이므로 원래 변 유권자끼리도 투표용지가 다르며 이들은 당선자를 지지하지 않는다.
+
+모든 부문에서 당선자는 $2h=n-2m>2n/3$표를 얻는다. 각 낙선자의 득표수는
+\[
+ (2m-d_i)+h-(q-d_i)=2m+h-q
+ = n/2+m-q < 2n/3.
+\]
+따라서 부문마다 득표수가 같고 각 당선자가 단독 최다 득표자다. $q\le m$이고 $k=O(v+m)$이므로 구성은 명시적으로 주어진 그래프의 크기에 대해 다항 시간에 끝난다. 이로써 정리 1을 증명했다. \fin
+
+\textbf{더 높은 지지율.} 고정된 임의의 $\varepsilon>0$에 대해 짝수 $k$를 $2m/\varepsilon$보다 크게 잡으면 모든 당선자의 전체 유권자 대비 지지율이 $1-\varepsilon$을 넘는다. 모든 추가 제약과 기준 인원은 그대로 성립한다.
+
+\textbf{부문마다 후보가 두 명인 경우.} 부문마다 의석이 하나이고 후보가 둘이면 낙선자들로 만들 수 있는 문자열은 하나뿐이다. 대표되는 유권자를 제외한 뒤 그 문자열과 양립하는 유권자를 세면 다항 시간에 답을 얻는다.
+\newpage
+\head{4. 추가 복잡도 경계}
+부문마다 후보 세 명과 의석 하나를 유지한다. 당선자를 지지하거나 한 부문이라도 지지 후보가 없는 유권자는 제외한다. 남은 투표용지는 $\{0,1,*\}^k$의 문자열이며, $*$는 두 낙선자 모두를 지지한다는 뜻이다. 한 비트로 고정된 자리를 제약이라 한다. 남은 유권자 수는 $M$, 유권자당 제약 수의 최댓값은 $d$이다. 유권자가 남지 않으면 $d=0$이다.
+
+\textbf{제약이 하나 이하인 경우.} $d\le1$이면 양립하는 집단의 최대 크기는
+\[
+ M_*+\sum_{i=1}^k\max(M_{i,0},M_{i,1}),
+\]
+이다. $M_*$는 제약이 없는 투표용지의 수, $M_{i,b}$는 $i$번째 비트만 $b$로 고정한 투표용지의 수다. 각 비트는 독립적으로 최적화할 수 있다. $d=2$이면 정리 1에 따라 검증 문제는 coNP-완전이다.
+
+\textbf{기준 인원과 제약 수를 함께 매개변수로 삼는 경우.} 이진 문자열을 균등하게 뽑으면 각 투표용지와 양립할 확률은 적어도 $2^{-d}$이다. 따라서 $M>2^d(q-1)$이면 평균으로부터 위반이 존재한다. 그 외에는 남은 유권자의 부분집합을 모두 검사해 부문마다 공통 지지 후보가 있는지 확인한다. 실행 시간은 $2^{2^d(q-1)}$에 입력 크기의 다항식을 곱한 값이다. 따라서 $(q,d)$에 대해 고정 매개변수 계산이 가능하다(FPT).
+
+\textbf{기준 인원만 매개변수로 삼는 경우.} 위반 탐지와 크기 $q$의 클리크 찾기는 $q$를 유지하면서 서로 환원된다. 두 유권자가 같은 위치에서 서로 반대인 비트를 고정하는 일이 없으면 둘을 변으로 연결한다. 클리크에서는 각 자리에 고정되는 값이 최대 하나이므로 소속 유권자 전체가 하나의 문자열과 양립한다.
+
+거꾸로 꼭짓점이 $v$개인 그래프와 $1\le q\le v$가 주어졌다고 하자. 변으로 연결되지 않은 쌍의 수와 $v$ 중 큰 값을 $k$로 둔다. 꼭짓점마다 대표되지 않은 유권자를 한 명씩 만든다. 연결되지 않은 쌍마다 별도 부문을 두고 두 끝점의 비트를 반대로 고정한다. 나머지 자리에는 제약을 두지 않는다. 당선자만 지지하는 유권자 $kq-v$명을 추가한다. 대표되지 않은 유권자 $q$명이 같은 문자열과 양립할 필요충분조건은 이들의 꼭짓점이 클리크를 이루는 것이다. \fin
+
+\small
+[1] H. Aziz, B. E. Lee. \href{https://arxiv.org/pdf/1711.06030}{\emph{Sub-committee Approval Voting and Generalised Justified Representation Axioms}}, 정의 4 및 11쪽.
+
+[2] M. R. Garey, D. S. Johnson, L. Stockmeyer. \href{https://doi.org/10.1016/0304-3975(76)90059-1}{\emph{Some simplified NP-complete graph problems}}, Theoretical Computer Science 1 (1976), 237--267.
+
+\textit{OpenAI Codex와 함께 작성했다. 우선권 주장과 외부 동료 심사는 없다.}
+\end{document}

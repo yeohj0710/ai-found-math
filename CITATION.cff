@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite this repository as the source and name the study you used."
+type: dataset
+title: "AI-found results in mathematics and computer science"
+abstract: "Papers, code and certificates for 31 studies whose proofs or constructions were found by the AI system GPT-6.3 Astra. H. J. Yeo set the goals, ran the AI and publishes the results. No human expert has reviewed them yet."
+authors:
+  - family-names: "Yeo"
+    given-names: "H. J."
+version: "1.0.0"
+date-released: 2026-12-22
+repository-code: "https://github.com/yeohj0710/ai-found-math"
+url: "https://hyeongjunyeo.vercel.app/en/math"
+license:
+  - CC-BY-4.0
+  - MIT
+keywords:
+  - "AI-generated proof"
+  - "string attractor"
+  - "smallest grammar"
+  - "byte-pair encoding"
+  - "approximation algorithms"
+  - "packing"

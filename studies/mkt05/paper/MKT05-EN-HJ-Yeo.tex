@@ -1,0 +1,149 @@
+\RequirePackage{fix-cm}
+\documentclass[11pt]{article}
+\usepackage[paperwidth=182mm,paperheight=257mm,left=19mm,right=19mm,top=23mm,bottom=21mm,headheight=15pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,tikz,booktabs,fontspec,hyperref}
+\setmainfont{Cambria}[RawFeature={-liga,-clig,-calt}]
+\hypersetup{hidelinks,pdftitle={An optimal two-vehicle schedule for MKT05},pdfauthor={H. J. Yeo}}
+\raggedbottom
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+
+\newcommand{\fin}{\hfill$\square$}
+\newcommand{\repo}{https://github.com/andrealbrechtl/agent-heuristics-jobshop-supplement}
+
+\usepackage{fancyhdr}
+
+% Manuscript typography
+\definecolor{printink}{HTML}{000000}
+\definecolor{ruleink}{HTML}{8A8A8A}
+
+\newfontfamily\paperDisplay{Pretendard}[BoldFont={Pretendard Bold}]
+\newfontfamily\paperMedium{Pretendard SemiBold}
+\newfontfamily\paperRoman{Cambria}
+\makeatletter
+{\paperRoman\xdef\paperFamily{\f@family}}
+\DeclareSymbolFont{paperdigits}{TU}{\paperFamily}{m}{n}
+\DeclareSymbolFont{paperletters}{TU}{\paperFamily}{m}{it}
+\newcommand{\paperRange}[3]{%
+  \@tempcnta=#1\relax
+  \loop\ifnum\@tempcnta<#2\relax
+    \global\Umathcode\@tempcnta=7 #3 \@tempcnta
+    \advance\@tempcnta by 1
+  \repeat}
+\AtBeginDocument{%
+  \paperRange{48}{58}{\sympaperdigits}%
+  \paperRange{65}{91}{\sympaperletters}%
+  \paperRange{97}{123}{\sympaperletters}}
+\makeatother
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-13pt plus -2pt minus -2pt}{5pt}{\normalfont\displayFace\fontsize{14.8}{18.5}\selectfont\color{editorial}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt}{4pt}{\normalfont\paperMedium\fontsize{12}{16}\selectfont\color{editorial}}}
+\makeatother
+\newcommand{\head}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\hd}[1]{\head{#1}}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{{\color{ruleink}\hrule height\headrulewidth width\headwidth}}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=8000 \clubpenalty=8000
+\renewcommand{\arraystretch}{1.13}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}H. J. Yeo}
+\fancyhead[C]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}An optimal two-vehicle schedule for MKT05}
+\fancyhead[R]{\paperMedium\fontsize{9}{11}\selectfont\color{editorial}\thepage}
+
+\AtBeginDocument{\fontsize{11.5}{15.8}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}}
+
+% Print hierarchy for standalone research manuscripts
+\definecolor{editorial}{HTML}{000000}
+\definecolor{editorialGray}{HTML}{333333}
+\definecolor{editorialLine}{HTML}{8A8A8A}
+\newfontfamily\displayFace{Pretendard Bold}[LetterSpace=-1.6]
+\newcommand{\leadtitle}[1]{\par\begingroup\raggedright\setlength{\parskip}{0pt}%
+\color{editorial}\displayFace\fontsize{25}{30.0}\selectfont #1\par\endgroup}
+\newcommand{\creditline}[2]{\vspace{10pt}\par\begingroup\paperDisplay\setlength{\parskip}{0pt}%
+\color{editorialGray}\fontsize{9.6}{13.5}\selectfont
+\noindent{\paperMedium\fontsize{11.5}{14}\selectfont\color{black}H. J. Yeo}\hspace{11pt}#1\par
+\vskip 2pt\noindent #2\par\endgroup}
+\newcommand{\titleline}{\par\vskip 11pt{\color{editorial}\hrule height 1.05pt}\vskip 10pt}
+\newcommand{\abstractlabel}[1]{{\paperMedium\fontsize{11.5}{14}\selectfont\color{editorial}#1}\hspace{3pt}}
+\begin{document}
+\thispagestyle{plain}
+\leadtitle{An optimal two-vehicle\\ schedule for MKT05}
+\creditline{College of Pharmacy, Yonsei University}{21 December 2026 \hfill Research draft}\titleline
+\textbf{Result.} The minimum makespan for the distributed MKT05 instance of [1] is \textbf{285}. Table 8 of [1] reports a lower bound of 285 and a feasible schedule of 286. We give a schedule meeting that bound and a separate elementary proof of the lower bound. Both certificates can be checked without an optimization solver.
+
+\head{1. Instance and witness}
+Fifteen jobs require 106 operations on four machines. Two identical single-load vehicles and all jobs start at station 0. Each operation uses one eligible machine for its stated duration. A job moves by vehicle whenever it changes locations, including the first delivery. No trip occurs between consecutive operations on the same machine. Processing and loaded trips follow job order. Each vehicle must reach its next pickup, including empty travel. Buffers are unlimited. Jobs finish at their final machines. There is no return requirement.
+
+The file \texttt{MKT05.sol} lists every operation and loaded trip. Both vehicles arrive at time 280. Vehicle 1 delivers job 8 to machine 2, and vehicle 2 delivers job 13 to machine 1. The last operations run in parallel from 280 to 285.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Vehicle & Trips & Loaded time & Empty time & Idle time\\
+\midrule
+1 & 28 & 210 & 70 & 0\\
+2 & 33 & 246 & 34 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We used the machine choices and parts of the route order of the published 286 schedule as a starting point. We changed the last machine of job 8 and the penultimate machine of job 13, searched backwards from the required final deliveries, and reconstructed the transport and processing times with a time-indexed flow model and CP-SAT. Only the explicit witness is needed to prove feasibility.
+\newpage
+\head{2. A lower bound from final deliveries}
+Write $C$ for the completion time and $t_{ab}$ for travel time. Following the potential argument of [1, \S3.2], assign the return time $\pi_a=t_{a0}$ to location $a$. Here $\pi=(0,12,10,8,6)$ and all 25 entries satisfy $t_{ab}\ge\pi_a-\pi_b$.
+
+For a particular choice of machines for job $j$, let $L_j$ be its loaded travel time plus $\pi$ of its final machine. Let $A_j$ be the minimum $L_j$ over this job's choices. A loaded trip $a\to b$ has adjusted cost $t_{ab}+\pi_b-\pi_a$. These costs sum to $L_j$ along job $j$. Empty trips have nonnegative adjusted cost. Along each used vehicle's route, the potential differences sum to the potential of its last delivery location $e_v$. If $d_v$ is its last delivery time, summing over vehicles gives
+\[
+ \sum_v(d_v+\pi_{e_v})\ \ge\ \sum_j L_j .
+\]
+For two used vehicles put $s_v=C-d_v$. Thus
+\[
+ 2C\ \ge\ \sum_j A_j+\sum_j(L_j-A_j)
+             +\sum_{v=1}^2(s_v-\pi_{e_v}).\tag{1}
+\]
+For just one used vehicle the same right side with one terminal term bounds $C$.
+
+\textbf{Small enumeration.} Each route is a choice of one machine for each operation of a single job. Enumerating the routes separately takes 648 evaluations in total. In job order the minima are
+\[
+ (34,42,50,34,34,46,30,46,54,38,34,42,34,22,38)
+\]
+with sum 578. For a route ending at machine $m$, let $p$ be the total duration of its final consecutive run on $m$. Minimize $L_j-A_j+p-\pi_m$ over all jobs and routes ending there.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Final machine $m$ & 1 & 2 & 3 & 4\\
+\midrule
+Minimum & $-3$ & $-5$ & $-2$ & $0$\\
+A minimizing job & 13 & 8 & 3 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+\newpage
+\head{3. Why 285 is necessary}
+Each last delivery leaves at least five time units of processing. A single used vehicle therefore gives $C\ge578+5-12=571$. Suppose both vehicles are used.
+
+\textbf{A job moves again.} If either vehicle's last delivery is followed by another delivery of that job, the first delivery leaves at least $5+6+5=16$ units, counting the next trip. The other leaves at least five. Since every $\pi_m\le12$, (1) gives $2C\ge578+16+5-24=575$. This case includes the possibility of both vehicles ending with the same job.
+
+\textbf{Both jobs finish where delivered.} These are distinct jobs, so the two route excesses $L_j-A_j$ can be charged separately. Each $s_v$ is at least its job's final run duration $p$. If the machines differ, the two smallest distinct column minima on page 2 give
+\[
+ 2C\ge578-5-3=570.
+\]
+If the machines coincide, both final runs must fit after the earlier delivery on a single machine. The earlier delivery therefore leaves at least its own run plus five. Even using the smallest score twice yields $2C\ge578-5-5+5=573$.
+
+Thus $C\ge285$ even for real start times. Equality requires the minimizing jobs for machines 1 and 2, uniquely 13 and 8 in the enumeration. The witness attains equality. \fin
+
+\head{4. Reproduction}
+Extract the archive and run \texttt{python verify\_mkt05.py} with Python 3.9 or later. The program checks the published instance checksum, recomputes the lower bound, and verifies all operations, loaded trips, machine conflicts and empty repositioning times. It reports \texttt{VERIFIED OPTIMUM 285}. The separate checker supplied with [1] also accepts the schedule.
+
+\small
+[1] A. Albrecht, E. M. Frazzon, L. C. Coelho and B. Vieira, \emph{Agent-written heuristics versus commercial solvers on unsolved job-shop benchmark instances}.\\
+\href{https://arxiv.org/abs/2611.17682}{arXiv:2611.17682} (2026), \S3 and Table 8. The \href{\repo/tree/main/3_fjspt}{supplement} provides the MKT05 input and the schedule of length 286.
+\par\medskip
+\textit{Scope.} This result concerns that exact input and model. Developed with OpenAI Codex. No external peer review or claim of priority.
+\end{document}

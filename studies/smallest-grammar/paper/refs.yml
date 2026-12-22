@@ -1,0 +1,78 @@
+KP:
+  type: article
+  title: "At the Roots of Dictionary Compression: String Attractors"
+  author: ["Kempa, Dominik", "Prezza, Nicola"]
+  date: 2018
+  page-range: 827-840
+  url: https://arxiv.org/abs/1710.10964
+  parent: {type: proceedings, title: "Proc. 50th ACM Symposium on Theory of Computing (STOC)"}
+KNP:
+  type: article
+  title: "Toward a Definitive Compressibility Measure for Repetitive Sequences"
+  author: ["Kociumaka, Tomasz", "Navarro, Gonzalo", "Prezza, Nicola"]
+  date: 2023
+  url: https://arxiv.org/abs/1910.02151
+  parent: {type: periodical, title: "IEEE Transactions on Information Theory", volume: 69}
+Ryt:
+  type: article
+  title: "Application of Lempel-Ziv Factorization to the Approximation of Grammar-Based Compression"
+  author: "Rytter, Wojciech"
+  date: 2003
+  page-range: 211-222
+  parent: {type: periodical, title: "Theoretical Computer Science", volume: 302}
+CLL:
+  type: article
+  title: "The Smallest Grammar Problem"
+  author: ["Charikar, Moses", "Lehman, Eric", "Liu, Ding", "Panigrahy, Rina", "Prabhakaran, Manoj", "Sahai, Amit", "Shelat, Abhi"]
+  date: 2005
+  page-range: 2554-2576
+  parent: {type: periodical, title: "IEEE Transactions on Information Theory", volume: 51, issue: 7}
+Jez:
+  type: article
+  title: "A Really Simple Approximation of Smallest Grammar"
+  author: "Jeż, Artur"
+  date: 2014
+  url: https://arxiv.org/abs/1403.4445
+  parent: {type: repository, title: "arXiv:1403.4445"}
+JezR:
+  type: article
+  title: "Faster Fully Compressed Pattern Matching by Recompression"
+  author: "Jeż, Artur"
+  date: 2013
+  url: https://arxiv.org/abs/1111.3244
+  parent: {type: repository, title: "arXiv:1111.3244v4"}
+KNO:
+  type: article
+  title: "Near-Optimal Search Time in δ-Optimal Space, and Vice Versa"
+  author: ["Kociumaka, Tomasz", "Navarro, Gonzalo", "Olivares, Francisco"]
+  date: 2023
+  url: https://arxiv.org/abs/2206.00781
+  parent: {type: repository, title: "arXiv:2206.00781v4"}
+KSB:
+  type: article
+  title: "Linear Work Suffix Array Construction"
+  author: ["Kärkkäinen, Juha", "Sanders, Peter", "Burkhardt, Stefan"]
+  date: 2006
+  page-range: 918-936
+  parent: {type: periodical, title: "Journal of the ACM", volume: 53, issue: 6}
+Yao:
+  type: article
+  title: "On the Evaluation of Powers"
+  author: "Yao, Andrew Chi-Chih"
+  date: 1976
+  page-range: 100-103
+  parent: {type: periodical, title: "SIAM Journal on Computing", volume: 5, issue: 1}
+Hucke:
+  type: article
+  title: "A Non-constant Lower Bound for Grammar-Based Compression with Greedy"
+  author: "Hucke, Danny"
+  date: 2026
+  url: https://arxiv.org/abs/2609.12106
+  parent: {type: repository, title: "arXiv:2609.12106"}
+Bien:
+  type: article
+  title: "Assembly Theory and the Smallest Grammar Problem"
+  author: "Bieniawski, Wawrzyniec"
+  date: 2026
+  url: https://arxiv.org/abs/2608.19228
+  parent: {type: repository, title: "arXiv:2608.19228"}

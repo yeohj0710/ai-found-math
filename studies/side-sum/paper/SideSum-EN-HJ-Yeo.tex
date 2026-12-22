@@ -1,0 +1,315 @@
+\RequirePackage{fix-cm}
+\documentclass[11pt]{article}
+\usepackage[paperwidth=182mm,paperheight=257mm,left=19mm,right=19mm,top=23mm,bottom=21mm,headheight=15pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,tikz,booktabs,fontspec,hyperref}
+\setmainfont{Cambria}[RawFeature={-liga,-clig,-calt}]
+\widowpenalty=10000\clubpenalty=10000
+\hypersetup{hidelinks}
+\definecolor{ink}{gray}{0}
+\definecolor{sea}{gray}{0}
+\definecolor{largefill}{gray}{.91}
+\definecolor{smallfill}{gray}{.64}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{1em}
+
+\newfontfamily\paperDisplay{Pretendard}[BoldFont={Pretendard Bold}]
+\newfontfamily\paperMedium{Pretendard SemiBold}
+\newfontfamily\paperRoman{Cambria}
+\makeatletter
+{\paperRoman\xdef\paperFamily{\f@family}}
+\DeclareSymbolFont{paperdigits}{TU}{\paperFamily}{m}{n}
+\DeclareSymbolFont{paperletters}{TU}{\paperFamily}{m}{it}
+\newcommand{\paperRange}[3]{%
+  \@tempcnta=#1\relax
+  \loop\ifnum\@tempcnta<#2\relax
+    \global\Umathcode\@tempcnta=7 #3 \@tempcnta
+    \advance\@tempcnta by 1
+  \repeat}
+\AtBeginDocument{%
+  \paperRange{48}{58}{\sympaperdigits}%
+  \paperRange{65}{91}{\sympaperletters}%
+  \paperRange{97}{123}{\sympaperletters}}
+\makeatother
+\makeatletter
+
+\makeatother
+\setlength{\tabcolsep}{4pt}
+
+\raggedbottom
+
+\usepackage{fancyhdr}
+
+% Manuscript typography
+\definecolor{printink}{HTML}{000000}
+\definecolor{ruleink}{HTML}{8A8A8A}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-13pt plus -2pt minus -2pt}{5pt}{\normalfont\displayFace\fontsize{14.8}{18.5}\selectfont\color{editorial}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt}{4pt}{\normalfont\paperMedium\fontsize{12}{16}\selectfont\color{editorial}}}
+\makeatother
+\newcommand{\head}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\hd}[1]{\head{#1}}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{{\color{ruleink}\hrule height\headrulewidth width\headwidth}}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=8000 \clubpenalty=8000
+\renewcommand{\arraystretch}{1.13}
+\hypersetup{pdftitle={One tilted square and the sum of side lengths},pdfauthor={H. J. Yeo}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}H. J. Yeo}
+\fancyhead[C]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}One tilted square and the sum of side lengths}
+\fancyhead[R]{\paperMedium\fontsize{9}{11}\selectfont\color{editorial}\thepage}
+
+
+\AtBeginDocument{\fontsize{11.1}{14.8}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}}
+
+% Print hierarchy for standalone research manuscripts
+\definecolor{editorial}{HTML}{000000}
+\definecolor{editorialGray}{HTML}{333333}
+\definecolor{editorialLine}{HTML}{8A8A8A}
+\newfontfamily\displayFace{Pretendard Bold}[LetterSpace=-1.6]
+\newcommand{\leadtitle}[1]{\par\begingroup\raggedright\setlength{\parskip}{0pt}%
+\color{editorial}\displayFace\fontsize{25}{30.0}\selectfont #1\par\endgroup}
+\newcommand{\creditline}[2]{\vspace{10pt}\par\begingroup\paperDisplay\setlength{\parskip}{0pt}%
+\color{editorialGray}\fontsize{9.6}{13.5}\selectfont
+\noindent{\paperMedium\fontsize{11.5}{14}\selectfont\color{black}H. J. Yeo}\hspace{11pt}#1\par
+\vskip 2pt\noindent #2\par\endgroup}
+\newcommand{\titleline}{\par\vskip 11pt{\color{editorial}\hrule height 1.05pt}\vskip 10pt}
+\newcommand{\abstractlabel}[1]{{\paperMedium\fontsize{11.5}{14}\selectfont\color{editorial}#1}\hspace{3pt}}
+\begin{document}
+\thispagestyle{plain}
+\leadtitle{One tilted square and the sum\\of side lengths}
+\creditline{College of Pharmacy, Yonsei University\quad Incheon, Republic of Korea}{21 December 2026 \hfill Preprint}\titleline
+\textbf{How much rotation is enough?} Draw \(k^2+1\) squares with disjoint interiors in a unit square. Add one side length from each. If their sides stay parallel to the box, the largest sum is \(k\) [1]. For example, divide the box into a \(k\)-by-\(k\) grid and replace one cell by two squares of half its side.
+
+With free orientations the question goes back to Erd\H{o}s and Graham [2] and Erd\H{o}s and Soifer [3]. Conner Silverstein [4] reported a sum above four for seventeen squares. Seamons [5] gave a different example with twenty-six. We vary the angles in [4] and in a two-row example of Bašić [6].
+
+\begin{center}
+\begin{tikzpicture}
+\begin{scope}[xshift=0cm]
+\draw[fill=white,line width=.45pt] (0.000000,0.000000)--(1.162500,0.000000)--(1.162500,1.162500)--(0.000000,1.162500)--cycle;
+\draw[fill=white,line width=.45pt] (0.000000,1.162500)--(1.162500,1.162500)--(1.162500,2.325000)--(0.000000,2.325000)--cycle;
+\draw[fill=white,line width=.45pt] (0.000000,2.325000)--(1.162500,2.325000)--(1.162500,3.487500)--(0.000000,3.487500)--cycle;
+\draw[fill=white,line width=.45pt] (0.000000,3.487500)--(1.162500,3.487500)--(1.162500,4.650000)--(0.000000,4.650000)--cycle;
+\draw[fill=black!13,line width=.45pt] (1.162500,0.000000)--(2.034375,0.000000)--(2.034375,0.871875)--(1.162500,0.871875)--cycle;
+\draw[fill=black!13,line width=.45pt] (1.162500,0.871875)--(2.034375,0.871875)--(2.034375,1.743750)--(1.162500,1.743750)--cycle;
+\draw[fill=black!13,line width=.45pt] (1.162500,1.743750)--(2.034375,1.743750)--(2.034375,2.615625)--(1.162500,2.615625)--cycle;
+\draw[fill=white,line width=.45pt] (2.034375,0.000000)--(3.342188,0.000000)--(3.342188,1.307813)--(2.034375,1.307813)--cycle;
+\draw[fill=white,line width=.45pt] (2.034375,1.307813)--(3.342188,1.307813)--(3.342188,2.615625)--(2.034375,2.615625)--cycle;
+\draw[fill=white,line width=.45pt] (3.342188,0.000000)--(4.650000,0.000000)--(4.650000,1.307813)--(3.342188,1.307813)--cycle;
+\draw[fill=white,line width=.45pt] (3.342188,1.307813)--(4.650000,1.307813)--(4.650000,2.615625)--(3.342188,2.615625)--cycle;
+\draw[fill=black!13,line width=.45pt] (1.162500,3.487500)--(2.325000,3.487500)--(2.325000,4.650000)--(1.162500,4.650000)--cycle;
+\draw[fill=white,line width=.45pt] (2.325000,3.487500)--(3.487500,3.487500)--(3.487500,4.650000)--(2.325000,4.650000)--cycle;
+\draw[fill=white,line width=.45pt] (3.487500,3.487500)--(4.650000,3.487500)--(4.650000,4.650000)--(3.487500,4.650000)--cycle;
+\draw[fill=white,line width=.45pt] (3.778125,2.615625)--(4.650000,2.615625)--(4.650000,3.487500)--(3.778125,3.487500)--cycle;
+\draw[fill=white,line width=.45pt] (2.906250,2.615625)--(3.778125,2.615625)--(3.778125,3.487500)--(2.906250,3.487500)--cycle;
+\draw[fill=black!55,line width=.45pt] (2.034375,2.615625)--(2.906250,2.615625)--(2.906250,3.487500)--(2.034375,3.487500)--cycle;
+\draw[line width=.75pt] (0,0) rectangle (4.65,4.65);\end{scope}
+\begin{scope}[xshift=5.45cm]
+\draw[fill=white,line width=.45pt] (0.000000,0.000000)--(1.162500,0.000000)--(1.162500,1.162500)--(0.000000,1.162500)--cycle;
+\draw[fill=white,line width=.45pt] (0.000000,1.162500)--(1.162500,1.162500)--(1.162500,2.325000)--(0.000000,2.325000)--cycle;
+\draw[fill=white,line width=.45pt] (0.000000,2.325000)--(1.162500,2.325000)--(1.162500,3.487500)--(0.000000,3.487500)--cycle;
+\draw[fill=white,line width=.45pt] (0.000000,3.487500)--(1.162500,3.487500)--(1.162500,4.650000)--(0.000000,4.650000)--cycle;
+\draw[fill=black!13,line width=.45pt] (1.162500,0.000000)--(2.045713,0.000000)--(2.045713,0.883213)--(1.162500,0.883213)--cycle;
+\draw[fill=black!13,line width=.45pt] (1.162500,0.883213)--(2.045713,0.883213)--(2.045713,1.766426)--(1.162500,1.766426)--cycle;
+\draw[fill=black!13,line width=.45pt] (1.162500,1.766426)--(2.045713,1.766426)--(2.045713,2.649639)--(1.162500,2.649639)--cycle;
+\draw[fill=white,line width=.45pt] (2.045713,0.000000)--(3.347856,0.000000)--(3.347856,1.302144)--(2.045713,1.302144)--cycle;
+\draw[fill=white,line width=.45pt] (2.045713,1.302144)--(3.347856,1.302144)--(3.347856,2.604287)--(2.045713,2.604287)--cycle;
+\draw[fill=white,line width=.45pt] (3.347856,0.000000)--(4.650000,0.000000)--(4.650000,1.302144)--(3.347856,1.302144)--cycle;
+\draw[fill=white,line width=.45pt] (3.347856,1.302144)--(4.650000,1.302144)--(4.650000,2.604287)--(3.347856,2.604287)--cycle;
+\draw[fill=black!13,line width=.45pt] (1.162500,3.454657)--(2.357843,3.454657)--(2.357843,4.650000)--(1.162500,4.650000)--cycle;
+\draw[fill=white,line width=.45pt] (2.357843,3.503922)--(3.503922,3.503922)--(3.503922,4.650000)--(2.357843,4.650000)--cycle;
+\draw[fill=white,line width=.45pt] (3.503922,3.503922)--(4.650000,3.503922)--(4.650000,4.650000)--(3.503922,4.650000)--cycle;
+\draw[fill=white,line width=.45pt] (3.750365,2.604287)--(4.650000,2.604287)--(4.650000,3.503922)--(3.750365,3.503922)--cycle;
+\draw[fill=white,line width=.45pt] (2.850731,2.604287)--(3.750365,2.604287)--(3.750365,3.503922)--(2.850731,3.503922)--cycle;
+\draw[fill=black!55,line width=.45pt] (2.051404,2.604287)--(2.850731,2.704595)--(2.750423,3.503922)--(1.951096,3.403614)--cycle;
+\draw[line width=.75pt] (0,0) rectangle (4.65,4.65);\end{scope}
+\node at (2.325,-.38){Sum \(=4\)};
+\node at (7.775,-.38){Sum \(>4\)};
+\end{tikzpicture}
+\end{center}
+\textbf{Figure 1.} The dark square turns. Its neighbours also change size and position. The right drawing reproduces [4]. At this scale the gain of about \(0.0001243\) is almost invisible.
+
+\textbf{Theorem.} For every \(k\ge4\), one square at any sufficiently small prescribed angle \(\theta>0\), with all others parallel, suffices to exceed \(k\). For \(k\ge16\) the construction works at \emph{every} angle \(0<\theta\le\pi/4\).
+For fixed \(k\ge4\) the constructed sum, in radians, is
+\[
+ k+\frac{k-3}{2k^2}\theta^2+O_k(\theta^3).
+\]
+These are lower bounds. The exact maximum and the unrestricted ten-square case remain undecided here.
+\newpage
+\section{A square with two neighbours}
+Use \(z=\tan\theta\), \(W=\sqrt{1+z^2}\) and \(U=1+z\). Work before rescaling. The tilted square has side \(W\) and fits tightly in a square of side \(U\). Relative to the lower left of that box its vertices are
+\[
+ (z,0),\quad (U,z),\quad (1,U),\quad (0,1).
+\]
+The two left edges lie on lines \(\xi+z\nu=z\) and \(\nu-z\xi=1\), in local coordinates \((\xi,\nu)\). We let two neighbours enter the bounding box from the left. Their nearest corners are \(A=(p,Y)\) from below and \(B=(X,U-D)\) from above.
+
+\begin{center}
+\begin{tikzpicture}[x=3.35cm,y=3.35cm]
+\draw[dashed] (0,0) rectangle (1.6,1.6);
+\draw[fill=black!12] (-.51,-.12) rectangle (.42,.30);
+\draw[fill=black!12] (-.51,1.48) rectangle (.8,1.78);
+\draw[line width=.9pt,fill=black!29] (.6,0)--(1.6,.6)--(1,1.6)--(0,1)--cycle;
+\fill (.42,.3) circle (1.55pt) node[below left] {\(A\)};
+\fill (.8,1.48) circle (1.55pt) node[above left] {\(B\)};
+\node at (.8,.8) {Side \(W\)};
+\draw[<->] (0,-.23)--node[below]{\(U\)}(1.6,-.23);
+\node[anchor=west] at (1.67,1.29){\(D+zX=z\)};
+\node[anchor=west] at (1.67,.32){\(p+zY=z\)};
+\end{tikzpicture}
+\end{center}
+\textbf{Figure 2.} Local contact geometry. The grey neighbours extend beyond the drawing. Only their corners need to be checked.
+
+For any neighbour lying left of and below \(A\), the first linear form is largest at \(A\). For one left of and above \(B\), the second is smallest at \(B\). The two equations in Figure 2 therefore prevent any interior overlap. We will also have \(D=p-Y\). Putting \(Y=rz\) gives
+\[
+ p=z(1-rz),\qquad D=z(1-rU),\qquad X=rU .
+\]
+The next step is to choose \(r\) so that both contacts occur in a packing of the required size.
+\newpage
+\section{Building the surrounding rows}
+Put \(l=k-1\), with \(l\ge2\). Define
+\[
+ A_l=l^2+(2l^2-1)z+(2l^2-l-1)z^2,\quad
+ B_l=l+(2l^2-1)z .
+\]
+Take \(r=B_l/A_l\). We use the layout only when \(r<1/(1+W)\), so \(0<r<1/2\) and \(0<D<p<z\). Set
+\[
+ x=U-D/l,\quad L=x+lU-p,\quad h=L/l,\quad H=kh,
+\]
+\[
+ b=h+x-U,\qquad y=L-(l-1)b .
+\]
+Thus \(x>1,\ h>U,\ b>0,\ y=b+D\). In a box of side \(H\), stack \(k\) squares of side \(h\) along the left wall. The remaining rectangle has width \(L\) and height \(H\). Use its lower left as the origin.
+
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item At the left stack \(l\) squares of side \(x\) from the floor. At bottom right fill the square of side \(L-x\) with an \((l-1)\)-by-\((l-1)\) grid.
+\item Along the ceiling place one square of side \(y\) on the left and \(l-1\) squares of side \(b\) to its right.
+\item On top of the bottom grid, place \(l-1\) squares of side \(U\) from the right wall leftwards. Next place the tilted square with bounding box starting at \((x-p,L-x)\).
+\end{itemize}
+The middle band has height \(H-b-(L-x)=U\). The tilted box starts to the right of the rectangle's left wall since \(x-p>0\). The column rises \(lx-(L-x)=Y\) above the top of the grid, while the large ceiling piece descends \(D\) into the band. They are separated since \(Y+D=p<U\). Relative to the tilted box their right edges are at \(p\) and
+\[
+ X=y-x+p=p+(U-p)/l+(1-1/l^2)D .
+\]
+Substituting \(p,D\) gives \(X-rU=(B_l-rA_l)/l^2=0\). Both intrusions stop before the other middle pieces since \(p,X<U\). Figure 2 now verifies the only two possible conflicts. The count is
+\(k+l+(l-1)^2+l+l=k^2+1\).
+
+At \(z=0\) the same formulas give \(x=U=1,\ h=k/l\) and \(p=D=Y=0\). The two neighbours touch the untilted square without entering its interior. Thus the left drawing in Figure 1 is a limit of the right-hand construction as the angle tends to zero.
+\newpage
+\section{When the gain is positive}
+The side sum before rescaling is
+\[
+ kh+lx+(l-1)(L-x)+L+(l-1)U+W.
+\]
+Subtracting \(kH\) leaves \(p-U+W=W-1-rz^2\). Thus the excess over \(k\) in a unit box is exactly
+\[
+ \boxed{\displaystyle E_k(z)=\frac{z^2}{kh}\left(\frac{1}{1+W}-\frac{B_l}{A_l}\right).}
+\]
+The sign test is precisely the condition used in Section 2. At zero, \(r=1/l\) and \(h=k/l\). Since \(\tan\theta=\theta+O(\theta^3)\), expansion yields the stated coefficient. In particular the improvement persists at arbitrarily small positive angles when \(l\ge3\).
+
+\textbf{Small slopes.} The sign is that of
+\[
+ A_l-(1+W)B_l=l^2(W-z)^2-lW(W+1)+z(W-z).
+\]
+For \(0<z\le1/2\), \(W-z=1/(W+z)>1/2\) and \(W(W+1)<3\). Thus the sign is positive for \(l\ge15\). Section 4 covers the remaining slopes.
+
+\textbf{The limit of this construction.} For fixed \(z>0\), \(h\to U\) and \(r\to 2z/(1+2z+2z^2)\). Write \(f(n)\) for the greatest sum with arbitrary orientations. Take \(z=36/77\), so \(W=85/77\). We obtain
+\[
+ \liminf_{k\to\infty} k\bigl(f(k^2+1)-k\bigr)
+ \ge\frac{W-1-2z^3/(1+2z+2z^2)}{1+z}
+ =\frac{19208}{1589345}.
+\]
+This lower bound exceeds \(0.012\). The area bound \(\sum s_i^2\le1\) and Cauchy--Schwarz give \(f(k^2+1)\le\sqrt{k^2+1}\), hence a limsup at most \(1/2\).
+
+\textbf{Two kinds of parallel winners.} For \(k\ge4\) the layout at zero angle attains \(k\) but can be improved arbitrarily nearby. In contrast, stack \(k-1\) full rows of \(k\) squares of side \(1/k\) and one full row of \(k+1\) of side \(1/(k+1)\). These fit and also sum to \(k\). Each original row midline still crosses opposite edges of all its pieces after any sufficiently small changes of positions, sizes and angles. The resulting chords have lengths \(s_i/\cos\alpha_i\ge s_i\) for new sides \(s_i\) and angles \(\alpha_i\). Each row therefore contributes at most one, even when every piece may turn.
+\newpage
+\section{Larger slopes with two adjustable rows}
+Take \(1/2\le z\le1\). We deform the \(45^\circ\) example of Ba\v{s}i\'c [6]. Work in a square of side 16. Fill its bottom fourteen rows with 224 unit squares. Set
+\[
+ w=\frac{1+8z/7}{1+z+z^2},\quad B=w(1+z),\quad
+ d=\frac{1}{14B+13},\quad g=14d .
+\]
+Write \(a=1+d,\ c=1-d,\ b=1-13d=Bg\). Place fourteen squares of side \(a\), one of side \(b\) and one of side \(c\), from left to right along the bottom of the remaining strip. They fill the width. Flush with the ceiling put fifteen squares of side \(c\) from the left and one of side \(a\) from the right, leaving a gap \(g\). The sum so far is \(256-g\).
+
+\begin{center}\begin{tikzpicture}[x=1.52cm,y=1.52cm]
+\begin{scope}[xshift=0cm]
+\clip (0,-.51) rectangle (3.7,2.02);
+\draw[fill=black!9] (-0.974709,0.0)--(0.056682,0.0)--(0.056682,1.03139)--(-0.974709,1.03139)--cycle;
+\draw[fill=black!9] (0.056682,0.0)--(1.088072,0.0)--(1.088072,1.03139)--(0.056682,1.03139)--cycle;
+\draw[fill=black!9] (1.088072,0.0)--(2.119462,0.0)--(2.119462,1.03139)--(1.088072,1.03139)--cycle;
+\draw[fill=black!9] (2.119462,0.0)--(2.71139,0.0)--(2.71139,0.591928)--(2.119462,0.591928)--cycle;
+\draw[fill=black!9] (2.71139,0.0)--(3.68,0.0)--(3.68,0.96861)--(2.71139,0.96861)--cycle;
+\draw[fill=black!9] (-0.696682,1.03139)--(0.271928,1.03139)--(0.271928,2.0)--(-0.696682,2.0)--cycle;
+\draw[fill=black!9] (0.271928,1.03139)--(1.240538,1.03139)--(1.240538,2.0)--(0.271928,2.0)--cycle;
+\draw[fill=black!9] (1.240538,1.03139)--(2.209148,1.03139)--(2.209148,2.0)--(1.240538,2.0)--cycle;
+\draw[fill=black!9] (2.64861,0.96861)--(3.68,0.96861)--(3.68,2.0)--(2.64861,2.0)--cycle;
+\draw[fill=black!52] (2.316771,0.591928)--(2.71139,0.789238)--(2.514081,1.183857)--(2.119462,0.986547)--cycle;
+\node at (1.85,-.26){\(z=1/2\)};
+\end{scope}
+\begin{scope}[xshift=6cm]
+\clip (0,-.51) rectangle (3.7,2.02);
+\draw[fill=black!9] (-0.986667,0.0)--(0.043636,0.0)--(0.043636,1.030303)--(-0.986667,1.030303)--cycle;
+\draw[fill=black!9] (0.043636,0.0)--(1.073939,0.0)--(1.073939,1.030303)--(0.043636,1.030303)--cycle;
+\draw[fill=black!9] (1.073939,0.0)--(2.104242,0.0)--(2.104242,1.030303)--(1.073939,1.030303)--cycle;
+\draw[fill=black!9] (2.104242,0.0)--(2.710303,0.0)--(2.710303,0.606061)--(2.104242,0.606061)--cycle;
+\draw[fill=black!9] (2.710303,0.0)--(3.68,0.0)--(3.68,0.969697)--(2.710303,0.969697)--cycle;
+\draw[fill=black!9] (-0.683636,1.030303)--(0.286061,1.030303)--(0.286061,2.0)--(-0.683636,2.0)--cycle;
+\draw[fill=black!9] (0.286061,1.030303)--(1.255758,1.030303)--(1.255758,2.0)--(0.286061,2.0)--cycle;
+\draw[fill=black!9] (1.255758,1.030303)--(2.225455,1.030303)--(2.225455,2.0)--(1.255758,2.0)--cycle;
+\draw[fill=black!9] (2.649697,0.969697)--(3.68,0.969697)--(3.68,2.0)--(2.649697,2.0)--cycle;
+\draw[fill=black!52] (2.407273,0.606061)--(2.710303,0.909091)--(2.407273,1.212121)--(2.104242,0.909091)--cycle;
+\node at (1.85,-.26){\(z=1\)};
+\end{scope}
+\end{tikzpicture}\end{center}
+\textbf{Figure 3.} The right ends of the two rows at the endpoint slopes.
+
+\textbf{The opening.} Take the top left of the \(b\)-square as origin and measure in units of \(g\), upwards and to the right. The two lower corners of the ceiling pieces facing the gap are
+\[
+ (B-1-1/7,1),\qquad (B-1/7,1-1/7).
+\]
+Indeed \(a-b=g\) and \(a-c=g/7\). Insert the Section 1 square multiplied by \(w\), with bounding box \([0,B]^2\). It rests on the \(b\)-square, and \(2b<2\) keeps it below the ceiling. For the upper neighbours to stay outside, it suffices that
+\[
+ 1-z(B-1-1/7)\ge w,\qquad
+ B-1/7+z(1-1/7)\ge w(1+z+z^2).
+\]
+These are support lines of the upper left and upper right edges. The first is tight. The slack in the second is
+\((1-z)(2z^2+4z-1)/(7(1+z+z^2))\ge0\).
+
+\textbf{Gain.} We added \(gwW\). To see \(wW>1\), multiply \(w^2W^2-1\) by \(49(1+z+z^2)^2\). This gives \(z(15z^3+14z^2-34z+14)\). With \(v=z-3/5\), the cubic becomes \(15v^3+41v^2-v+47/25>0\), since \(v\ge-1/10\) and \(39v^2-v+47/25>0\).
+
+At \(z=1\) we recover \(d=1/33\) from [6]. For \(k>16\), put this box of side 16 in a corner of a square of side \(k\), fill the rest with \(k^2-256\) unit squares and scale by \(1/k\). The sum exceeds \(k\), at the chosen angle. \hfill\(\square\)
+\newpage
+\section{What fails with ten squares?}
+Consider the same rows and bounding box, keeping their alignments but allowing the two corner contacts to be slack. Require separation by the same two lines. Now \(p,D\) are variables with \(Y=p-D\), and the expression for \(X\) in Section 2 still holds. The line conditions give
+\[
+ (1+z)p-zD\le z,\qquad
+ [1+z(1-1/l^2)]D\le z[1-U/l-(1-1/l)p].
+\]
+The lower bound for \(D\) increases with \(p\), and the upper bound decreases. Thus \(p\) is at most its value where both are tight. For \(l=2\), \(2B_l-A_l=z(7-5z)>0\). Even that value of \(p\) gives \(p-U+W<0\). A different arrangement or separation pattern would be needed to beat three.
+
+\textbf{Exact checks.} With \(t=\tan(\theta/2)\) rational, both \(z=2t/(1-t^2)\) and \(W=(1+t^2)/(1-t^2)\) are rational. The companion script checks every pair by directed edges. For \(k=4,\ t=1/16\) it recovers [4]. With \(t=10/161\) it gives the slightly larger sum
+\[
+  \frac{567440890532279}{141855813585676}
+  > \frac{2190452873}{547596200}>4.
+\]
+\textbf{Prior work and scope.} A fixed example with seventeen squares already implies an improvement for every \(k\ge4\) by the same corner embedding [4,7]. The extra question here is whether a specified angle works. The threshold 16 is sufficient. We have no proof of its necessity. The limit calculation concerns our construction and gives no upper bound on what other arrangements can achieve.
+
+\textbf{Research disclosure.} H. J. Yeo directed the project. OpenAI Codex developed the extension from [4] and [6], the proof, checks and text. This working draft has not undergone peer review. No priority claim is made.
+\newpage\begingroup\raggedright
+\begin{thebibliography}{9}\setlength\itemsep{1pt}
+\bibitem{bku} J. Baek, J. Koizumi and T. Ueoro. \emph{A note on the Erd\H{o}s conjecture about square packing}. \href{https://arxiv.org/abs/2411.07274}{arXiv:2411.07274} (2024).
+\bibitem{eg} P. Erd\H{o}s and R. L. Graham. \emph{On packing squares with equal squares}. J. Combin. Theory A 19 (1975), 119--123.
+\bibitem{es} P. Erd\H{o}s and A. Soifer. \emph{Squares in a square}. Geombinatorics 4 (1995), 110--114.
+\bibitem{spr} C. Silverstein (Sprite143), with Claude Opus 5. \href{https://github.com/Sprite143/erdos-106-counterexample/blob/main/CONSTRUCTION.md}{\emph{How to build the Erd\H{o}s \#106 counterexample from scratch}}. GitHub, 2026.
+\bibitem{seam} J. W. G. Seamons. \emph{An exact rational counterexample to Erd\H{o}s's square-packing conjecture}. \href{https://doi.org/10.5281/zenodo.21938978}{Zenodo 21938978} (2026).
+\bibitem{basic} B. Ba\v{s}i\'c. Packing with a \(45^\circ\) square for \(k=16\), posted by S. Cambie on 12 August 2026 in \href{https://www.erdosproblems.com/forum/thread/106\#post-8433}{the discussion of Erd\H{o}s Problem 106}.
+\bibitem{singh} A. Raj Singh. \emph{On a square packing conjecture of Erd\H{o}s}. \href{https://arxiv.org/abs/2601.22163}{arXiv:2601.22163} (2026).
+\bibitem{bloom} T. F. Bloom. \href{https://www.erdosproblems.com/106}{Erd\H{o}s Problem 106}. Accessed 21 December 2026.
+\end{thebibliography}
+\textbf{Reproduction.} Run \texttt{python check\_sum.py} with Python 3. The examples use rational coordinates. For rational slope \(z\), the last side has a rational multiple of \(\sqrt{1+z^2}\) as its length. Squaring positive quantities makes the comparison exact, even for the \(45^\circ\) case. The finite checks illustrate the constructions. The arguments in Sections 1 to 4 apply throughout the stated intervals.
+
+\endgroup
+\end{document}

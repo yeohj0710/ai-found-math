@@ -1,0 +1,246 @@
+\RequirePackage{fix-cm}
+\documentclass[11pt]{article}
+\usepackage[paperwidth=182mm,paperheight=257mm,left=19mm,right=19mm,top=23mm,bottom=21mm,headheight=15pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,tikz,booktabs,hyperref}
+\usepackage[no-math]{fontspec}
+\setmainfont{Pretendard}[ItalicFont={Pretendard},BoldFont={Pretendard Bold}]
+\setsansfont{Pretendard}[BoldFont={Pretendard Bold}]
+\XeTeXlinebreaklocale "ko"
+\XeTeXlinebreakskip=0pt plus 0.08em
+
+\hypersetup{hidelinks,pdftitle={자유롭게 회전하는 정사각형 다섯 개의 변 길이 곱의 최댓값},pdfauthor={H. J. Yeo}}
+\raggedbottom
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+
+\newcommand{\fin}{\hfill$\square$}
+
+\usepackage{fancyhdr}
+
+% Manuscript typography
+\definecolor{printink}{HTML}{000000}
+\definecolor{ruleink}{HTML}{8A8A8A}
+
+\newfontfamily\paperDisplay{Pretendard}[BoldFont={Pretendard Bold}]
+\newfontfamily\paperMedium{Pretendard SemiBold}
+\newfontfamily\paperRoman{Cambria}
+\makeatletter
+{\paperRoman\xdef\paperFamily{\f@family}}
+\DeclareSymbolFont{paperdigits}{TU}{\paperFamily}{m}{n}
+\DeclareSymbolFont{paperletters}{TU}{\paperFamily}{m}{it}
+\newcommand{\paperRange}[3]{%
+  \@tempcnta=#1\relax
+  \loop\ifnum\@tempcnta<#2\relax
+    \global\Umathcode\@tempcnta=7 #3 \@tempcnta
+    \advance\@tempcnta by 1
+  \repeat}
+\AtBeginDocument{%
+  \paperRange{48}{58}{\sympaperdigits}%
+  \paperRange{65}{91}{\sympaperletters}%
+  \paperRange{97}{123}{\sympaperletters}}
+\makeatother
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-13pt plus -2pt minus -2pt}{5pt}{\normalfont\displayFace\fontsize{14.8}{18.5}\selectfont\color{editorial}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt}{4pt}{\normalfont\paperMedium\fontsize{12}{16}\selectfont\color{editorial}}}
+\makeatother
+\newcommand{\head}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\hd}[1]{\head{#1}}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{{\color{ruleink}\hrule height\headrulewidth width\headwidth}}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=8000 \clubpenalty=8000
+\renewcommand{\arraystretch}{1.13}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}H. J. Yeo}
+\fancyhead[C]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}자유롭게 회전하는 정사각형 다섯 개의 변 길이 곱의 최댓값}
+\fancyhead[R]{\paperMedium\fontsize{9}{11}\selectfont\color{editorial}\thepage}
+
+\AtBeginDocument{\fontsize{11.4}{16.9}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}}
+
+% Print hierarchy for standalone research manuscripts
+\definecolor{editorial}{HTML}{000000}
+\definecolor{editorialGray}{HTML}{333333}
+\definecolor{editorialLine}{HTML}{8A8A8A}
+\newfontfamily\displayFace{Pretendard Bold}[LetterSpace=-1.6]
+\newcommand{\leadtitle}[1]{\par\begingroup\raggedright\setlength{\parskip}{0pt}%
+\color{editorial}\displayFace\fontsize{24.5}{29.4}\selectfont #1\par\endgroup}
+\newcommand{\creditline}[2]{\vspace{10pt}\par\begingroup\paperDisplay\setlength{\parskip}{0pt}%
+\color{editorialGray}\fontsize{9.6}{13.5}\selectfont
+\noindent{\paperMedium\fontsize{11.5}{14}\selectfont\color{black}H. J. Yeo}\hspace{11pt}#1\par
+\vskip 2pt\noindent #2\par\endgroup}
+\newcommand{\titleline}{\par\vskip 11pt{\color{editorial}\hrule height 1.05pt}\vskip 10pt}
+\newcommand{\abstractlabel}[1]{{\paperMedium\fontsize{11.5}{14}\selectfont\color{editorial}#1}\hspace{3pt}}
+\begin{document}
+\thispagestyle{plain}
+\leadtitle{자유롭게 회전하는 정사각형 다섯 개의\\변 길이 곱의 최댓값}
+\creditline{연세대학교 약학대학}{2026년 12월 21일 \hfill 연구 초고}\titleline
+
+\textbf{정리.} 한 변의 길이가 $s_i>0$인 정사각형 다섯 개를 내부가 서로 겹치지 않게 닫힌 단위 정사각형 안에 놓는다. 각 조각은 독립적으로 회전할 수 있다. 그러면
+\[
+                 \boxed{\displaystyle\prod_{i=1}^5s_i\leq\frac1{108}.}
+\]
+최댓값을 달성하는 배치의 조각은 모두 상자와 나란하다. 두 조각의 변 길이는 $1/2$이고 세 조각은 $1/3$이다. 각 조각을 움직일 수 있는 범위는 4절에 제시한다.
+
+\begin{center}
+\begin{tikzpicture}[x=3.9cm,y=3.9cm]
+\foreach \d/\a/\b/\c/\e/\f in {0/0/0/0/0/0,1.28/.035/.096/.076/.115/.155}{
+\begin{scope}[shift={(\d,0)}]
+\draw[fill=black!13] (0,\a) rectangle ++(.5,.5);
+\draw[fill=black!13] (.5,\b) rectangle ++(.5,.5);
+\draw[fill=black!32] (0,.5+\c) rectangle ++(1/3,1/3);
+\draw[fill=black!32] (1/3,.5+\e) rectangle ++(1/3,1/3);
+\draw[fill=black!32] (2/3,.5+\f) rectangle ++(1/3,1/3);
+\draw[thick] (0,0) rectangle (1,1);
+\end{scope}}
+\draw[dashed] (1.22, .78)--(2.34,.78);
+\end{tikzpicture}
+\end{center}
+\textbf{그림 1.} 두 배치 모두 상계에 도달한다. 점선은 작은 정사각형 세 개를 각각 가로지르며, 각 선분의 길이는 해당 조각의 변 길이와 같다.
+
+Friedman의 \emph{Math Magic} [1]에 이 곱이 실려 있다. 상자와 나란한 조각을 다루는 앞선 정리 [2]는 정사각형이 다섯 개인 경우도 포함한다. 여기서는 조각마다 회전이 자유로워도 같은 상계가 성립하고, 등호가 성립하려면 모든 조각이 상자와 나란해야 함을 증명한다.
+
+\textbf{증명 개요.} 임의의 두 조각의 변 길이 합은 1 이하이다. 나머지 세 조각을 한 직선이 충분히 긴 현으로 가르면 산술평균과 기하평균 사이의 부등식(AM--GM)으로 증명을 마칠 수 있다. 곱이 $1/108$ 이상일 때 이 직선이 존재함을 보인다. 이 단계에서는 유한한 정수 증명서를 사용한다. 정사각형 다섯 개의 변 길이 합에 관한 정리는 가정하지 않는다.
+\newpage
+\head{1. 현과 분리 직선}
+한 조각의 중심 좌표에 각각 2를 곱한 값을 $x,y$라 한다. 조각이 가장 가까운 상자 축과 이루는 각을 $\theta\in[0,\pi/4]$라 하고
+\[
+ c=\cos\theta,\quad d=\sin\theta,\quad
+ w=s(c+d),\quad r=s(c-d),\quad v=w/s
+\]
+로 놓는다. 조각을 둘러싼 축 평행 상자로부터 $w\le x,y\le2-w$를 얻는다. 또 $s\le w$, $0\le r\le s$이고
+\[
+ r\ge 3.415s-2.415w.
+\]
+실제로 $\sqrt{2-v^2}$는 $[1,\sqrt2]$에서 오목하고, 구간의 양 끝을 잇는 직선의 기울기는 $-(1+\sqrt2)$이다. 본문의 모든 유한소수는 정확한 값이다.
+
+\textbf{현의 길이를 보장하는 구간.} $Q=2.415s-1.415w>0$이라 하자. 수직선의 가로 좌표에 2를 곱한 값을 $u$라 할 때, $|u-x|<Q$이면 조각 안의 현 길이는 $s$ 이상이다. 기울어진 조각에서는 그 길이가 $s$보다 크다. 대칭에 따라 수평선에도 같은 명제가 성립한다.
+
+이를 보이기 위해 $a=|u-x|$로 둔다. $d>0$이면 현의 길이는 $a=r$까지 $s/c$이다. $a=r$부터 $a=w$까지는 0으로 선형 감소하므로 $(w-a)/(2cd)$이다. 처음에는 직선이 마주 보는 두 변과 만나고, 이후에는 이웃한 두 변과 만난다. 따라서 현의 길이가 $s$인 경계는
+\[
+ w-2cds=s(1+v-v^2)=s[1-v(v-1)]\ge Q
+\]
+이다. $d=0$일 때는 구간 조건에서 바로 결론을 얻는다.
+
+\textbf{두 조각.} 2를 곱한 두 중심 좌표의 차이 두 개에 절댓값을 취하고 내림차순으로 $A\ge B\ge0$이라 하자. 어떤 $0\le t\le1$에 대해
+\[
+ A+tB\ \ge\ H_i(t)+H_j(t),\qquad
+ H(t)=\max\{w-tr,\ r+tw,\ s\sqrt{1+t^2}\}. \tag{1}
+\]
+실제로 분리 직선의 법선을 큰 성분의 절댓값이 1이 되게 정하고, 다른 성분의 절댓값을 $t$라 한다. 두 중심의 차이를 법선에 정사영한 값에 2를 곱하면 절댓값은 최대 $A+tB$이다. 이 단위에서 각 정사각형은 정사영한 폭 전체를 차지한다. 좌표를 바꾸고 부호를 골라 법선을 $(1,t)$로 놓으면 그 폭은
+\[
+ s\bigl(|c+td|+|tc-d|\bigr)=\max(w-tr,r+tw)
+\]
+이다. 반대 방향으로 기울었다면 폭은 $w+tr$이며, 두 항보다 크거나 같다. 내접원에서 마지막 항을 얻는다. 이 논증에서는 두 조각이 맞닿아도 된다.
+\newpage
+\head{2. 유한한 증명서로의 환원}
+$(w-tr)/(1+t)$는 감소하고 $(r+tw)/(1+t)$는 증가한다. 두 식은 $t=d/c$에서 만나며 값은 $s^2/w$이다. 따라서
+\[
+ A\ge\frac{A+tB}{1+t}\ge\frac{s_i^2}{w_i}+\frac{s_j^2}{w_j}.
+\]
+$A\le2-w_i-w_j$이므로
+\[
+ 2\ge\sum_{m=i,j}\left(w_m+\frac{s_m^2}{w_m}\right)
+ =2(s_i+s_j)+\sum_{m=i,j}\frac{(w_m-s_m)^2}{w_m}.
+\]
+따라서 $s_i+s_j\le1$이고, 등호가 성립하려면 두 조각 모두 상자와 나란해야 한다.
+
+$\prod s_i\ge1/108$이라고 하자. 어느 세 조각을 골라도 나머지 두 조각의 변 길이 곱은 최대 $1/4$이다. 그러므로 세 조각에 AM--GM을 적용하면 변 길이 합은 1 이상이다. 어떤 세 조각의 열린구간 $(x_i-Q_i,x_i+Q_i)$에 공통점이 있으면 직선 하나가 세 현을 만들고, 현 길이의 합은 1 이하이다. 각 현에서 양 끝점을 뺀 부분은 해당 조각의 내부에 놓인다. 따라서 등호가 성립하고 세 조각 모두 상자와 나란하며 변 길이는 $1/3$이다. 나머지 두 조각의 변 길이 곱은 $1/4$이므로 두 조각도 나란하고 각 변 길이는 $1/2$이다. $y$에 대해서도 같은 논증이 성립한다.
+
+\textbf{증명서가 확인하는 명제.} 어느 세 조각도 두 축 중 어느 쪽에서든 열린구간의 공통점을 갖지 않는다고 가정하자. 아래의 초기 부등식과 3절의 규칙으로 모순을 얻는다.
+
+다섯 중심을 $x+y$의 오름차순으로 나열하고, $x-y$의 오름차순에서 각 중심이 몇 번째인지 기록한다. 두 순서에서 동률은 임의로 정한다. $i<j$인 쌍에서 순위가 증가하면 $A=x_j-x_i$, $B=|y_j-y_i|$이다. 순위가 감소하면 $x,y$의 역할을 바꾼다. 동률이 있어도 성립한다. 대각선 좌표의 순서를 바꾸거나 부호를 바꾸는 연산은 상자 중심을 기준으로 한 대칭이다. 그 결과 나열 순서 뒤집기, 순위 뒤집기, 역순열을 얻는다. 검증기는 대표 순열 23개로 가능한 120개 순서를 모두 다룬다.
+
+초기 부등식은 1절의 상자 및 $r,w$에 관한 조건, 두 조각과 세 조각의 변 길이 합, $A\ge B$, 그리고 다음 부등식이다.
+\[
+ A\ge\sum_{m=i,j} (2a_ms_m-a_m^2w_m),\qquad
+ a_m\in\{1,0.8,0.7\}.
+\]
+마지막 식은 $s_m^2/w_m$에서 완전제곱을 만들어 얻는다. $\sum s_i\ge1.959$도 사용하며, 3절의 AM--GM 검사가 이를 확인한다.
+\newpage
+\head{3. 증명 트리의 규칙}
+모든 노드는 같은 25개 변수 $s_i,w_i,r_i,x_i,y_i$의 일차부등식을 사용한다. 각 자식 노드는 자신에게 이르는 경로의 모든 부등식을 물려받는다.
+
+\textbf{평균.} 양의 정수 $d_i,b,k$에 대해 아래 식을 확인한 뒤 $\sum d_i s_i\ge b/k$를 추가한다.
+\[
+ 108 b^5\le(5k)^5\prod_i d_i .
+\]
+$d_i s_i$에 AM--GM을 적용하면 따른다. 초기 부등식에서는 $k=1000$이고 모든 $d_i=1$이다. 이후에는 $k=10000$이다.
+
+\textbf{직선.} 세 조각과 좌표 $z=x$ 또는 $y$를 고른다. 열린구간의 공통점이 없으므로 서로 다른 두 조각의 순서쌍 중 하나에서
+\[
+ z_i-z_j\ge Q_i+Q_j
+\]
+가 성립한다. 왼쪽 끝점 중 가장 큰 값이 오른쪽 끝점 중 가장 작은 값 이상이기 때문이다. 가능한 여섯 순서쌍을 모두 사용한다.
+
+\textbf{분리 방향.} 한 쌍을 골라 (1)을 만족하는 $t$를 고정한다. 가로지르는 방향의 좌표 차이를 부호에 따라 나누면 $B$를 일차식으로 쓸 수 있다. 부호마다 $[0,1/4],[1/4,1/2],[1/2,1]$을 사용한다. 같은 쌍을 다시 분기할 때는 현재 구간을 반으로 나누고 부호는 유지한다. $l\le t\le u$인 자식 노드에서는 각 조각에 대해 다음 중 하나씩 고른 값의 합이 $A+uB$ 이하라는 부등식을 모두 추가한다.
+\[
+ w-ur,\quad r+lw,\quad s\sqrt{1+l^2},\quad
+ (1+l)(2as-a^2w)\quad (a=1,0.8).
+\]
+각 항은 $H(t)$의 하계다. 다음으로 $(A+tB)/(1+t)$는 단조감소하거나 일정하다. 아래에서 같은 방식으로 고른 값의 합이 $A+lB$ 이하라는 부등식도 모두 추가한다.
+\[
+ \frac{1+l}{1+u}(w-ur),\quad r+lw,\quad
+ \frac{1+l}{1+u}s\sqrt{1+u^2}.
+\]
+(1)을 $1+t$로 나눈 뒤 $[0,1]$에서 각 항의 단조성을 사용하면 얻는다. 특히 $\sqrt{1+t^2}/(1+t)$는 감소한다. $z=N/D$일 때 $\sqrt{1+z^2}$를 다음 값으로 바꾸고 양의 분모를 없앤다.
+\[
+ \lfloor\sqrt{10^8(D^2+N^2)}\rfloor/(10000D).
+\]
+
+\textbf{종료.} 지정한 부등식에 각각 양의 정수 가중치를 곱한 뒤 더한다. 결과가 $C\cdot V\le b$일 때 $b<2\sum_j\min(C_j,0)$인지 확인한다. 25개 변수 모두 $0\le V_j\le2$이므로 이 두 부등식은 동시에 성립할 수 없다.
+\newpage
+\head{4. 검증과 등호 조건}
+함께 제공하는 데이터의 연산 횟수는 다음과 같다. 검증기는 부등식을 재구성하고 모든 분기에 자식 노드가 빠짐없이 있는지 확인한다.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+연산 & 횟수\\ \midrule
+AM--GM 부등식 추가 & 9,233\\
+분리 방향 분기 & 2,554\\
+세 구간에 대한 분기 & 467\\
+정수의 엄격한 부등식으로 확인한 모순 & 8,792\\
+\bottomrule
+\end{tabular}
+\end{center}
+가정한 배치를 따라 트리를 내려가면 매번 조건에 맞는 자식 노드가 하나 이상 있다. 모든 경로의 끝에서는 모순이 생긴다. 따라서 곱이 $1/108$ 이상인 배치에는 세 현을 만드는 공통 직선이 있다. 이제 2절의 논증으로 정리가 성립하고, 그림 1이 상계에 도달한다. \fin
+
+\textbf{최댓값을 달성하는 모든 배치.} 대칭을 적용해 작은 조각 세 개를 지나는 직선이 수평이라고 하자. 세 현은 상자의 폭을 채우므로 왼쪽 끝점의 가로 좌표는 $0,1/3,2/3$이다. 따라서 거의 모든 수직선은 작은 조각 하나와 만나고 큰 조각과는 최대 하나만 만난다. 두 큰 조각의 가로 폭을 더하면 1이므로 왼쪽 끝점은 $0,1/2$이다.
+
+가운데 작은 조각을 수평축에 정사영하면 두 큰 조각의 정사영 모두와 겹친다. $1/2+1/3+1/2>1$이므로 큰 조각 둘은 모두 가운데 작은 조각 아래나 위에 있어야 한다. 세 작은 조각 모두 공통 직선과 내부에서 만나므로 양 끝의 작은 조각도 각각 이웃한 큰 조각을 기준으로 가운데 작은 조각과 같은 쪽에 놓인다.
+
+필요하면 반사한 후, 두 큰 조각의 아래쪽 세로 좌표를 왼쪽부터 $a,b$로 쓴다. 작은 조각의 아래쪽 세로 좌표는 왼쪽부터 $1/2+u,1/2+v,1/2+z$로 쓴다. 가능한 매개변수 전체는 다음과 같다.
+\[
+ 0\le a,b,u,v,z\le1/6,\quad
+ a\le\min(u,v),\quad b\le\min(v,z).
+\]
+거꾸로 이 부등식들을 만족하면 모든 조각이 상자 안에 들어가고 내부가 겹치지 않는다. 다섯 위치 변수의 범위는 5차원 볼록 다면체다. 조각을 구별하지 않고 상자를 고정하면 두 큰 조각을 놓는 쪽에 따라 서로 겹치지 않는 네 배치 집합을 얻는다. 특히 조각이 상자와 나란한 문제의 모든 최적 배치가 그대로 최적이다.
+\newpage
+\head{5. 재현 방법과 적용 범위}
+\texttt{FiveSquares-checks.zip}을 풀어 \texttt{verify.py}와 \texttt{five.json.gz}를 같은 폴더에 둔다. Python 3.10 이상에서 다음 명령을 실행한다.
+
+{\centering\texttt{python -B verify.py}\par}
+
+단언문(\texttt{assert})은 기본 설정대로 활성화한다. 외부 패키지, 네트워크 연결, 최적화 프로그램은 필요 없다. 검증기는 2절과 3절의 부등식에서 유한한 단계로 모순을 얻는지 확인한다. 기하 문제의 환원과 최적 배치의 분류는 위에서 수학적으로 증명했다.
+
+\textbf{데이터 형식.} 압축 JSON에는 각 동치류에서 사전순으로 가장 앞선 대표마다 트리 하나가 순서대로 들어 있다. 번호와 부등식 인덱스는 0에서 시작한다. 각 노드는 다음 네 태그 중 하나를 가진 배열이다.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \texttt{mean}은 곱하는 수 다섯 개, $b$, 자식 노드 하나를 저장한다.
+\item \texttt{line}은 세 조각 조합의 사전순 인덱스에 2를 곱한 뒤 $x$이면 0, $y$이면 1을 더한 값을 저장한다. 뒤에는 여섯 자식 노드가 순열 순서대로 이어진다.
+\item \texttt{axis}는 두 조각 조합의 사전순 인덱스와 자식 노드들을 저장한다. 처음에는 양의 부호를 먼저, 음의 부호를 나중에 둔다. 각 부호에서는 구간의 왼쪽부터 나열한다. 구간을 이등분할 때도 왼쪽 절반이 먼저다.
+\item \texttt{end}는 부등식 인덱스와 양의 가중치를 번갈아 저장한다. 각 경로에서 부등식의 순서는 \texttt{verify.py}를 따른다.
+\end{itemize}
+부동소수점 선형계획법으로 분기와 가중치의 후보를 찾았다. 말단 노드의 검사는 모두 정수로 한다. 제곱근을 지정한 자리에서 내림하면 부등식은 허용되는 방향으로만 약해진다.
+
+\textbf{적용 범위와 기여.} 여기서 극대화한 값은 다섯 변 길이의 곱이다. 열 조각의 변 길이 합의 최댓값은 이 결과의 범위 밖이다. 출판 우선권을 주장하거나 외부 동료 심사를 받았다고 밝히는 글은 아니다. H. J. Yeo가 프로젝트를 총괄했다. OpenAI Codex가 논증, 소프트웨어, 초고를 작성했다.
+
+\textbf{참고문헌}
+
+[1] E. Friedman, \href{https://erich-friedman.github.io/mathmagic/1219.html}{\emph{Math Magic}, 2019년 12월}, Squares in Squares, 다섯 조각 항목. 그곳의 배치에서 비교 기준이 되는 값을 얻는다.
+
+[2] H. J. Yeo, \href{https://github.com/yeohj0710/packing-products}{\emph{From sliding squares to rigid tilings}}, 프로젝트 사전 공개 원고, 2026. 상자와 나란한 배치의 분류는 \texttt{plus/proof.md} 3절에도 있다.
+\end{document}

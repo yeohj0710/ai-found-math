@@ -1,0 +1,193 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>정사각형 안에서 반지름의 곱이 가장 큰 원 배치</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f7f1;color:#163435;font:17px/1.72 Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}main{max-width:1060px;margin:auto;padding:30px 42px 80px}header{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#386059;padding-bottom:12px;border-bottom:1px solid #b2c5bd}a{color:#14604f}h1{font-size:clamp(32px,5vw,54px);letter-spacing:-.052em;line-height:1.2;margin:.8em 0 .35em}h2{letter-spacing:-.03em;line-height:1.36;font-size:27px}p{margin:.65em 0}.hint,small{font-size:14px;color:#42615b}.hero{margin:32px 0 20px;display:grid;grid-template-columns:1fr 1fr;background:#102f31;color:white;border-radius:18px;align-items:center;padding:32px;gap:40px}.hero aside{padding-right:18px}.hero .hint{color:#bfded0}svg{width:100%;display:block}button{font:inherit;font-weight:650;cursor:pointer;padding:10px 21px;border-radius:9px;border:1px solid #769691;background:none;color:inherit}button[aria-pressed=true],#check{background:#c9f398;color:#15362f;border-color:#c9f398}#check{background:#144b42;color:white;border:0}button:focus-visible{outline:3px solid #e39851}nav{display:flex;gap:8px}.value{font:clamp(29px,3.4vw,43px)/1.3 Georgia,serif;color:#cbf8a5;display:block;margin:4px 0;font-variant-numeric:tabular-nums}.formula{display:block;background:#e8eee3;padding:13px 18px;border-radius:8px;margin:12px 0;font:20px/1.6 Georgia,serif}.hero .formula{background:#204548;color:white}.hero h2{margin:24px 0 12px}input{width:100%;accent-color:#ccf79a}article{max-width:760px;margin:42px auto}section{border-top:1px solid #b2c5bd;padding:20px 0}section h2{margin:.5em 0}b{color:#12634d}summary{cursor:pointer;font-weight:bold}details{margin:20px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;font:15px/1.7 Consolas,monospace}#result{display:block;margin-top:12px;font-size:15px}#meters{display:flex;border-radius:5px;overflow:hidden;height:12px;margin-top:14px}.labels{display:flex;gap:6px;flex-wrap:wrap;font-size:14px}.labels span{padding-right:10px}.labels i{display:inline-block;height:9px;width:9px;border-radius:50%;margin-right:5px}footer{font-size:14px;border-top:1px solid #b2c5bd;padding-top:16px}@media(max-width:760px){main{padding:20px 17px 50px}.hero{grid-template-columns:1fr;padding:20px;gap:22px}.hero aside{padding:0}.hero svg{max-width:345px;margin:auto}.hero h2{margin-top:16px}p{font-size:16px}button{padding:8px 17px}article{margin-top:20px}header{font-size:12px}}
+</style><main>
+<header><strong>수학 연구 노트　03</strong><span>2026. 12. 20.　계산을 이용한 증명</span></header>
+<h1>작은 원 하나가 이기는 이유</h1>
+<p>한 변이 1인 정사각형에 원을 넣는다. 원끼리 닿아도 되지만 겹치면 안 된다. 반지름을 모두 곱한 값은 어디까지 커질까?</p>
+<div class="hero">
+<svg id="plot" viewBox="-12 -12 424 424" role="img" aria-label="반지름에 따라 변하는 원 배치"></svg>
+<aside><nav><button id="three" aria-pressed="true">원 3개</button><button id="four" aria-pressed="false">원 4개</button></nav>
+<h2 id="title"></h2><div class="hint">현재 반지름의 곱</div><output id="value" class="value"></output><div id="diff" class="hint"></div>
+<p id="how"></p><label id="label" for="vary"></label><input id="vary" type="range" min="0" max="1000" value="1000">
+<div class="hint" style="display:flex;justify-content:space-between"><span id="start"></span><span>최댓값</span></div>
+</aside></div>
+<p class="hint">슬라이더는 가능한 배치 중 한 가지 경로를 보여준다. 아래 증명은 중심과 반지름을 자유롭게 바꾸는 모든 경우를 다룬다.</p>
+<article>
+<section><b>01　원 3개</b><h2>가장 큰 두 원을 대각선에 둔다</h2>
+<p>두 반지름의 합을 s라 하자. 두 중심의 거리는 s 이상이고 가로와 세로 차이는 각각 1−s 이하다. 따라서 s ≤ √2(1−s)다. 이 한계를 꽉 채우는 똑같은 원 두 개를 대각선에 놓고 왼쪽 아래에 두 원과 맞닿는 원을 넣는다.</p>
+<div class="formula">r = 1 − 1/√2 ≈ 0.292893219<br>t = (1 − √r)² ≈ 0.210501019<br>M = tr² ≈ 0.01805813249575676</div>
+<p>이제 다른 어떤 배치도 이 곱을 넘지 못함을 보인다. 세 중심을 가로 순서와 세로 순서로 각각 정렬한다. 두 순서에서 가운데 원이 같으면 양 끝 원의 반지름 a, c와 가운데 반지름 b는 3a+2b+3c ≤ 2를 만족한다. 중심을 차례로 이은 길이가 a+2b+c 이상이고, 두 축에서 이동한 거리의 합은 2(1−a−c) 이하기 때문이다. 산술평균과 기하평균의 관계로 abc ≤ 4/243 &lt; M이다.</p>
+<p>가운데 원이 다르면 두 순서에서 모두 끝에 있는 원 A가 있다. 좌우와 상하를 뒤집고 두 축을 바꿔 A가 왼쪽 아래, B가 맨 위, C가 맨 오른쪽에 오게 한다. B의 반지름 b가 C의 반지름 c 이상이 되게 잡을 수 있다.</p>
+<details><summary>두 원이 떨어질 수 있는 최대 거리</summary>
+<p>A와 B의 세로 차이가 1−a−b 이하여서 가로 차이는 √max(0, 2(a+b)−1) 이상이다. A와 C에는 두 축을 바꿔 적용한다. 그러면 B와 C의 가로 차이와 세로 차이는 각각 다음 값을 넘지 못한다.</p>
+<div class="formula">X = 1−c−max(b, a+√max(0, 2(a+b)−1))<br>Y = 1−b−max(c, a+√max(0, 2(a+c)−1))</div>
+<p>X, Y가 음수이거나 X²+Y² &lt; (b+c)²이면 불가능하다. 세 반지름이 클수록 X, Y는 작아지거나 그대로다. 각 구간의 왼쪽 끝에서 제곱근을 내림하면 안전한 상한을 얻는다.</p></details>
+<h2>무한히 많은 배치를 1,012구간으로 나누기</h2>
+<p>반지름 세 개의 범위를 각각 0부터 ½까지 잡고 한 축씩 번갈아 쪼갠다. 구간 양 끝을 포함해 그 사이의 모든 실수를 검사한다. 곱이 너무 작거나 원끼리 겹치거나 앞서 정한 순서를 어기는 경우를 제외한다. 남는 22구간은 모두 b+c ≥ 0.583이다.</p>
+<button id="check">정수 연산으로 직접 검증</button><output id="result" role="status">이 파일 안에서 실행한다. 인터넷 연결은 필요 없다.</output><div id="meters"></div><div class="labels" id="labels"></div>
+<details><summary>남은 22구간에서 등호가 성립하는 조건</summary>
+<p>δ = 2r−(b+c)라 두면 0 ≤ δ &lt; 0.003이다. abc ≥ M이라 가정하면 a ≥ 4M/(b+c)²이다. 이 식에 접선의 하한을 쓰면 a ≥ t+0.718δ = A₀이고 b ≥ r−δ/2 = B₀이다.</p>
+<p>원 B의 왼쪽 여백을 u라 쓰자. B와 C 사이의 세로 차이는 1−b−c 이하다. 가로 차이를 이용하면 0 ≤ u ≤ 1−s−√(2s−1) ≤ 3.46δ이다. 여기서 s=b+c이고 마지막 부등식은 미분으로 얻는다.</p>
+<p>g(a,b)=4ab−(1−a−b)²로 두자. A와 B가 겹치지 않으려면 g(a,b)−2(b−a)u ≤ u²이어야 한다. 왼쪽 식은 a, b가 각각 커지면 증가한다. 따라서 아래 상한을 얻는다.</p>
+<div class="formula">g(A₀,B₀) ≤ [2(B₀−A₀)+u]u ≤ 0.610344δ</div>
+<p>그런데 g(t,r)=0이고 δ에 대한 g(A₀,B₀)의 미분값은 0.718×2(1+B₀−A₀)−(1+A₀−B₀) ≥ 0.626726이다. 두 부등식을 동시에 만족하려면 δ=0이어야 한다. 결국 a=t, b=c=r이다.</p></details></section>
+<section><b>02　원 4개</b><h2>네 각도의 합은 360도를 넘을 수 없다</h2>
+<p>원의 반지름을 모두 ¼로 하면 곱은 1/256이다. 더 나은 배치가 있다면 원을 하나씩 빼고 남은 세 원의 곱은 언제나 M 이하다. 따라서 각 반지름은 1/(256M) 이상이다. 두 원의 반지름 합에 대한 상한까지 적용하면 네 반지름 모두 0.216과 0.370 사이에 있다.</p>
+<p>정사각형 중심에서 각 원의 중심으로 선을 긋고 시계 방향으로 원의 번호를 매긴다. 이웃한 두 원의 반지름 곱이 커질수록 두 선 사이에 더 큰 각도가 필요하다. 코사인 법칙으로 다음 하한을 얻는다. 각도의 단위는 라디안이다.</p>
+<div class="formula">θᵢ ≥ π/2 + 2(16rᵢrᵢ₊₁ − 1)</div>
+<p>네 각도의 합은 2π다. 따라서 이웃한 반지름 곱 네 개의 평균은 1/16 이하다. 기하평균도 이 값을 넘지 못한다. 각 반지름은 정확히 두 번씩 들어가므로 네 반지름의 곱은 <b>1/256 이하</b>다. 네 원이 모두 같을 때만 등호가 성립한다.</p>
+<details><summary>각도 하한의 유도와 전체 증명 원문 보기</summary><pre lang="en" id="proof"># Maximizing the product of three or four disk radii in a square
+
+Research note, 20 December 2026 KST. Computer-assisted proof, not peer reviewed.
+[Problem and numerical table, Erich Friedman, Math Magic, December 2019](https://erich-friedman.github.io/mathmagic/1219.html).
+The configurations are consistent with the displayed values. No record or priority claim is made.
+
+## Theorem
+
+For disks in the closed unit square with pairwise disjoint interiors, put
+
+    r = 1 − 1/√2,   S = 2r,   t = (1 − √r)²,   M = t r².
+
+With arbitrary radii and centers the maximum product equals M for three disks and 1/256 for four. Any maximizing triple has radii t,r,r. The four equal radii 1/4 are necessary at a maximum for four.
+
+The triple is realized at (t,t), (r,1−r), (1−r,r). The two large disks touch by √2(1−2r)=2r. Each touches the small one since (1−t−r)²=4tr. The four-disk construction uses the four quadrant centers. In any configuration, a pair of radius sum s has center separation at least s and at most √2(1−s). Hence s≤S.
+
+## Three disks
+
+Consider only products abc≥M. Sort the centers by each coordinate, breaking ties arbitrarily. If the two median indices coincide, reflections give a common monotone order A,B,C. Then a+2b+c is bounded above by the sum of two consecutive Euclidean distances and thus by their total Manhattan distance, at most 2(1−a−c). AM–GM on 3a,2b,3c gives abc≤4/243&lt;M.
+
+Otherwise the third index A is extreme in both orders. Reflect to place it first in each order. With a possible exchange of axes and corresponding relabeling we have
+
+    x_A ≤ x_B ≤ x_C,   y_A ≤ y_C ≤ y_B,   b ≥ c.
+
+Write s=b+c. We first dispose of s&lt;583/1000 by exact rational subdivision, then prove an analytic bound reaching the extremum.
+
+### Continuous boxes for s&lt;583/1000
+
+Since Δy_AB≤1−a−b, Δx_AB≥√max(0,2(a+b)−1). An analogous bound holds for Δy_AC. Thus
+
+    X = 1−c−max(b,a+√max(0,2(a+b)−1)) ≥ Δx_BC ≥ 0,
+    Y = 1−b−max(c,a+√max(0,2(a+c)−1)) ≥ Δy_CB ≥ 0,
+    X²+Y² ≥ s².
+
+Here each Δ denotes the nonnegative coordinate difference. Both X and Y decrease weakly in all three radii. In a closed box of radii, evaluate them at the lower endpoints with square roots rounded DOWN to get upper bounds. If either is negative or their squared sum is smaller than the squared lower bound on s, the box is impossible.
+
+For reproducibility, check3.py starts with [0,1/2]³, using integer coordinates in units of 10⁻⁹. Terminate a box at the first applicable test:
+
+1. Product of upper endpoints ≤ 0.018058132 &lt; M.
+2. Upper b &lt; lower c.
+3. A lower pair sum exceeds 0.585786438 > S.
+4. Lower b+c ≥ 0.583 (the next lemma covers these points).
+5. The preceding separation test excludes it.
+
+Otherwise bisect the next coordinate in cyclic order a,b,c at the integer midpoint rounded down, including the cut in both children. These are bounds on closed real intervals. Every point is covered, even with irrational radii. Exhaustion gives 465,82,56,22,387 leaves respectively and maximum depth 34. The code raises if a subdivision stalls. Run python -B constants.py with Python 3.9 or later. It checks the rational estimates using fractions and integer square roots and runs the subdivision. The HTML uses a separately written BigInt traversal. Neither program formalizes the analytic reasoning.
+
+### Near the largest pair sum
+
+Now 0.583≤s≤S. Put δ=S−s, so 0≤δ&lt;0.003. By AM–GM and the tangent line to 4M/s² at S,
+
+    a ≥ 4M/s² ≥ t+(t/r)δ ≥ t+0.718δ = A,
+    b ≥ s/2 = r−δ/2 = B.
+
+Here A and B denote scalar lower bounds. The BC separation and Δy_CB≤1−s imply Δx_BC≥√(2s−1). Write u=x_B−b. Since x_C≤1−c,
+
+    0≤u≤1−s−√(2s−1)≤3.46δ&lt;0.0104.
+
+The last function vanishes at S and its derivative has magnitude at most 1+1/√0.166&lt;3.46. Now Δx_AB≤b+u−a and Δy_AB≤1−a−b. Squaring the AB separation bound gives
+
+    g(a,b)−2(b−a)u ≤ u²,     g(a,b)=4ab−(1−a−b)².
+
+At fixed u the left side increases strictly in both radii on [0,1/2]². Its partial derivatives are 2(1+b−a)+2u and 2(1+a−b)−2u. Consequently
+
+    g(A,B)≤[2(B−A)+u]u≤(0.166+0.0104)3.46δ = 0.610344δ.
+
+But g(t,r)=0 and along the segment 0 to δ, A&lt;0.213, B≥0.2915. Hence
+
+    dg(A,B)/dδ = 0.718·2(1+B−A)−(1+A−B)
+               ≥ 0.718·2.157−0.922 = 0.626726.
+
+This forces δ=0. Then u=0 and strict monotonicity forces a=t, b=r, c=r. This proves the first assertion.
+
+## Four disks
+
+Suppose P=∏r_i≥1/256. Deleting any disk leaves product at most M, so r_i≥1/(256M)>0.216. The pair bound gives r_i&lt;0.370. The distance of each center to the square center O is at most √2(1/2−r_i)&lt;0.402, less than every pair separation (>0.432). No center can coincide with O.
+
+For any pair i,j define
+
+    x=4r_i−1, y=4r_j−1, d=x+y, h=xy, T=d+h=16r_i r_j−1.
+
+We have −0.136&lt;x,y&lt;0.48, −0.272&lt;d&lt;0.344, h>−0.066, −0.254&lt;T&lt;0.38. For the last upper bound use r_i r_j≤(S/2)². Let θ be the smaller angle at O. Its cosine is (u²+v²−D²)/(2uv), where u,v are the radial lengths and D the separation. Replacing D by the smaller radius sum and then u,v by their upper bounds increases the expression, since the radius sum exceeds both upper bounds. Substitution gives
+
+    cos θ ≤ −z,     z = [8d−(x−y)²]/[4(1−d+h)].
+
+The denominator is positive and below 5.2. Direct expansion gives
+
+    z−2T = [7d²−4h−8h²]/[4(1−d+h)].
+
+The numerator is at least (7/2)T². Indeed for h&lt;0, −4h−8h²≥7h², and 7(d²+h²)≥(7/2)(d+h)². For h≥0, h≤d²/4, so the numerator is at least (6−d²/2)d²≥5.9d², while |T|≤1.1|d|. Thus
+
+    z ≥ 2T+0.67T² ≥ sin(2T).
+
+For T≥0 use sin v≤v for v≥0. For T&lt;0 use sin v≥v−v³/6 at v=−2T and (4/3)|T|&lt;0.67. The bound is strict if T≠0. Because π/2+2T lies in (0,π), cosine monotonicity gives θ≥π/2+2T.
+
+Order the centers by polar angle around O. Each consecutive cyclic gap is at least the smaller angle of that pair, including any gap over π. The gaps sum to 2π. Summation gives ∑16r_i r_{i+1}≤4, with cyclic indexing. AM–GM yields 16⁴P²≤1. The four quadrant disks attain equality. Equality requires every adjacent T=0 and equality in the numerator bound, hence d=h=0 for each adjacent pair (the numerator is strictly positive when T=0 and d or h is nonzero). Thus every radius is 1/4.
+
+</pre></details>
+</section><footer><a href="https://erich-friedman.github.io/mathmagic/1219.html">Erich Friedman, Math Magic 2019년 12월 문제</a>의 원 배치를 연구했다. 공개 표에 실린 값과 양립한다. 이 노트의 기여는 상한 증명이다. 동료 심사를 거치지 않았으며 최초성은 확인하지 않았다. 정수 검증은 구간 분할을 다루며 해석적 부등식은 원문에 따로 제시한다.</footer></article></main>
+<script>
+const el=id=>document.getElementById(id), R=1-1/Math.sqrt(2), t=(1-Math.sqrt(R))**2;
+let n=3;
+function draw(){
+ const k=+el('vary').value/1000,v=n==3;
+ const q=v?.25+(R-.25)*k:.19+.06*k,w=v?(1-Math.sqrt(q))**2:q;
+ const data=v?[[w,w,w],[q,1-q,q],[1-q,q,q]]:[[q,q,q],[q,1-q,q],[1-q,1-q,q],[1-q,q,q]];
+ const points=data.map(([x,y,r])=>[400*x,400*(1-y),400*r]);
+ const m=v?t*R*R:1/256,prod=data.reduce((a,b)=>a*b[2],1);
+ el('title').textContent=v?'큰 원 둘과 작은 원 하나':'같은 크기의 원 네 개';
+ el('value').textContent=prod.toFixed(12);
+ el('diff').textContent=k===1?'최댓값에 도달했다.':'최댓값까지 '+((1-prod/m)*100).toFixed(3)+'% 남았다.';
+ el('how').textContent=v?'대각선의 두 원을 키우면 왼쪽 아래 원이 작아진다. 세 반지름의 곱이 어떻게 변하는지 보자.':'네 원이 네 모서리에서 자란다. 각 원이 두 이웃과 맞닿으면 반지름이 ¼이 된다.';
+ el('start').textContent=v?'같은 크기':'반지름 0.19';
+ el('label').textContent='반지름 '+q.toFixed(6);
+ el('plot').innerHTML='<rect width="400" height="400" fill="#173d40" stroke="#c0ddd0" stroke-width="2"/>'+points.map(([x,y,r],i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+(i==0&&v?'#f6b67a':'#a9dcc6')+'" stroke="#153738" stroke-width="1.3"/>').join('')+(v?'<polygon points="'+points.map(p=>p[0]+','+p[1]).join(' ')+'" fill="none" stroke="#246359" stroke-dasharray="5 5" stroke-width="2"/>':points.map(([x,y])=>'<path d="M200,200 L'+x+','+y+'" stroke="#246359" stroke-width="2"/>').join('')+'<circle cx="200" cy="200" r="5" fill="#f6b67a"/>')+points.map(([x,y,r],i)=>'<g transform="translate('+x+','+y+')" fill="#153738"><circle r="4"/><text text-anchor="middle" y="27" stroke="'+(i===0&&v?'#f6b67a':'#a9dcc6')+'" stroke-width="7" paint-order="stroke" font-size="19" font-weight="700">'+(r/400).toFixed(5)+'</text></g>').join('');
+}
+for(const [id,j] of [['three',3],['four',4]])el(id).onclick=()=>{n=j;for(const z of ['three','four'])el(z).setAttribute('aria-pressed',z===id);el('vary').value=1000;draw()};
+el('vary').oninput=draw;draw();
+function floorRoot(v){
+ if(v<=0n)return 0n;
+ let x=v,y=(x+1n)/2n;
+ while(y<x){x=y;y=(y+v/y)/2n}
+ return x;
+}
+function verify(){
+ const u=1000000000n,cut=18058132n*u*u, cap=585786438n;
+ const stats=[0,0,0,0,0];let depth=0;
+ function visit(lo,hi,k){
+  const [a,b,c]=lo,[A,B,C]=hi;
+  const gap=(z,d)=>{const h=a+floorRoot((2n*(a+z)-u)*u);return u-d-(h>z?h:z)};
+  let kind;
+  if(A*B*C<=cut)kind=0;
+  else if(B<c)kind=1;
+  else if(a+b>cap||a+c>cap||b+c>cap)kind=2;
+  else if(b+c>=583000000n)kind=3;
+  else{
+   const X=gap(b,c),Y=gap(c,b);
+   if(X<0n||Y<0n||X*X+Y*Y<(b+c)**2n)kind=4;
+   else{
+    const i=k%3,L=lo.slice(),H=hi.slice();if(hi[i]-lo[i]<2n)throw Error('미확인 구간');
+    L[i]=H[i]=(hi[i]+lo[i])/2n;
+    visit(lo,H,k+1);visit(L,hi,k+1);return;
+   }
+  }
+  stats[kind]++;depth=Math.max(depth,k);
+ }
+ visit([0n,0n,0n],[u/2n,u/2n,u/2n],0);
+ if(String(stats)!=='465,82,56,22,387'||depth!==34)throw Error('검증 수치 불일치');
+ const colors=['#194e48','#d88c45','#91ac67','#b14442','#49878a'],keys=['곱','순서','두 원의 합','부등식 증명','거리'];
+ el('meters').innerHTML=stats.map((v,i)=>'<div style="flex:'+v+';background:'+colors[i]+'"></div>').join('');
+ el('labels').innerHTML=stats.map((v,i)=>'<span><i style="background:'+colors[i]+'"></i>'+keys[i]+' '+v+'</span>').join('');
+ el('result').textContent='검증 완료. 총 '+stats.reduce((a,b)=>a+b)+'구간, 최대 깊이 '+depth+'단계. 분류하지 못한 구간은 없다.';
+}
+el('check').onclick=()=>{try{verify()}catch(e){el('result').textContent='검증 중단. '+e.message;throw e}};
+</script></html>

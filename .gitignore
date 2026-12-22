@@ -1,0 +1,10 @@
+__pycache__/
+*.exe
+*.obj
+*.pdb
+/studies/nine/code/forest.txt
+/studies/mkt/code/MKT0[124].json
+/studies/mkt/code/MKT01.sol
+/studies/mkt/code/MKT02.sol
+/studies/mkt05/code/MKT05.json
+/studies/strategies/code/badger-table-5-2.txt

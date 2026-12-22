@@ -1,0 +1,264 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>열두 정사각형의 최적 배치</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#16243f;font:17px/1.64 Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}main{max-width:1100px;margin:auto;padding:28px 36px 72px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{padding:4px 0 15px;border-bottom:1px solid #c7cbd2;font-size:14px;font-weight:650}h1,h2,h3{line-height:1.26;letter-spacing:-.04em;margin:0}h1{font-size:clamp(31px,4.5vw,52px);margin:32px 0 10px}h2{font-size:clamp(24px,3vw,32px);margin:10px 0 16px}h3{font-size:22px}p{margin:8px 0 16px}a{color:#2b52a9}small,.note,footer{font-size:14px;color:#4b5870}button{font:inherit;background:#fff;color:inherit;border:1px solid #d4d9e2;border-radius:10px;padding:10px 15px;cursor:pointer;font-size:15px;font-weight:650}button:hover{border-color:#2855b4}button:focus-visible{outline:3px solid #da672a}button[aria-pressed=true],.main{background:#1d3d89;color:white;border-color:#1d3d89}input[type=range]{width:100%;accent-color:#21449a;cursor:pointer;margin:13px 0}
+.lab{display:grid;grid-template-columns:1.06fr 1fr;align-items:center;gap:clamp(24px,4vw,58px);margin:30px 0 16px;padding:32px 40px;border-radius:22px;background:white;box-shadow:0 14px 46px #2738590a}.board{width:100%;display:block;touch-action:pan-y}.num{line-height:1.1;font-size:clamp(45px,5.3vw,66px);color:#2257c8;letter-spacing:-.052em;font-weight:800;font-variant-numeric:tabular-nums}.formula{font-family:Georgia,serif;font-size:21px}.metrics{margin:22px 0}.key{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:17px 0 20px}.key div{padding:10px 9px;background:#f4f6fa;border-radius:9px;font-size:14px;font-weight:600}.key b{font-size:17px;display:block;font-variant-numeric:tabular-nums}.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px}.row span{color:#50607b;font-size:14px}.lab nav button{flex:1}
+.sub{font-weight:750;color:#2752b3;letter-spacing:.03em;font-size:14px}.essay{max-width:800px;margin:52px auto}section{border-top:1px solid #c7cbd2;padding:30px 0}.math{padding:17px 21px;border-radius:12px;background:#e8eef8;font:20px/1.6 Georgia,serif;margin:17px 0}table{border-collapse:collapse;width:100%;margin:20px 0;font-size:16px;font-variant-numeric:tabular-nums}td,th{text-align:right;border-bottom:1px solid #c7cbd2;padding:10px 8px}td:first-child,th:first-child{text-align:left}tfoot{font-weight:800;color:#1748b8}
+#buttons,.actions{display:flex;gap:6px;flex-wrap:wrap}#buttons button{padding:6px 10px}.panel{background:#fff;border-radius:16px;padding:22px;margin:20px 0}.slot{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin:16px 0 8px}.slot button{padding:14px 0;font-size:17px;font-variant-numeric:tabular-nums;background:#eaf0fc;color:#1d4187;border:0}.slot button[aria-pressed=true]{background:#214595;color:white}.slot button.on{box-shadow:inset 0 -5px #e77a32}.slot button.on2{box-shadow:inset 0 -5px #348873}.slot button:focus-visible{outline-offset:0}#msg{min-height:25px}.panel h3{margin:20px 0 10px}#reason{font-size:16px;min-height:52px}#lines{font-size:14px;max-height:220px;overflow:auto}summary{cursor:pointer;font-weight:650;padding:8px 0}pre{white-space:pre-wrap;word-break:normal;font:15px/1.72 Consolas,monospace}footer{border-top:1px solid #c7cbd2;padding-top:18px}
+@media(max-width:800px){main{padding:16px}.lab{grid-template-columns:1fr;padding:20px;gap:20px}.board{max-width:400px;margin:auto}header{font-size:12px}h1{margin-top:24px}p{font-size:16px}.key{gap:3px}.key div{font-size:13px;padding:7px}.key b{font-size:15px}.num{font-size:48px}.metrics{margin:10px 0}.lab nav button{padding:9px 6px}.essay{margin:26px 0}.slot{gap:2px}.slot button{font-size:14px;border-radius:5px}.panel{padding:13px}.actions button{padding:7px 10px;font-size:14px}td,th{font-size:13px;padding:10px 3px}.math{font-size:18px;padding:14px}.note{font-size:13px}}
+</style>
+<main><header><span>수학 연구 노트　04</span><span>2026. 12. 20.　정사각형 배치</span></header>
+<h1>첫 칼집을 포기하니 9.16% 커졌다</h1>
+<p>한 변이 1인 정사각형에 정사각형 12개를 넣는다. 각 변을 바깥 테두리와 평행하게 놓으면, 열두 변의 길이를 곱한 값은 어디까지 커질까?</p>
+<div class="lab">
+<svg class="board" id="board" viewBox="-3 -3 506 506" role="img" aria-label="세 종류의 정사각형 열두 개를 빈틈이 맞물리게 놓은 그림"></svg>
+<div>
+<div class="sub">공개 표의 값과 비교</div><output id="gain" class="num"></output>
+<div class="formula" id="product"></div>
+<div class="key"><div><i class="dot" style="background:#345fd3"></i>A　6개<b id="av"></b></div><div><i class="dot" style="background:#f8a460"></i>B　4개<b id="bv"></b></div><div><i class="dot" style="background:#91d6c1"></i>C　2개<b id="cv"></b></div></div>
+<div class="row"><label for="size"><strong>A의 한 변</strong></label><span id="fit"></span></div>
+<input id="size" type="range" min="0" max="2000" value="1000"><nav><button id="ref">표와 같은 값</button><button id="best" class="main">최댓값</button><button id="edge">끝까지 키우기</button></nav>
+<p class="note" id="caption"></p>
+</div></div>
+<div id="buttons" aria-label="변 길이 합이 1인 묶음 선택"></div>
+<p class="note" id="rowtext"></p>
+<article class="essay">
+<section><div class="sub">01　배치의 비밀</div>
+<h2>맨 오른쪽 두 칸이 첫 절단을 막는다</h2>
+<p>위아래 줄에 A 두 개와 B 두 개를 나란히 놓는다. 오른쪽에 A 두 개를 쌓고, 왼쪽 가운데에 C 두 개를 넣는다. 정사각형 사이로 가로나 세로 직선을 그어 한 번에 두 부분으로 자르려 해도 반드시 한 조각의 내부를 지나게 된다.</p>
+<p>이전 연구에서는 직선으로 계속 잘라 나눌 수 있는 배치만 다뤘다. 그때의 최댓값은 약 1.351203919214 × 10⁻⁷이었다. 이 배치는 그 상한을 약 8.35% 넘는다. 세 종류의 변 길이는 아래 관계를 따른다.</p>
+<div class="math">a = (7 − √13) / 12<br>b = ½ − a　　 c = (1 − a) / 2<br>P = a⁶ b⁴ c² ≈ 1.463984446283 × 10⁻⁷</div>
+<p>위아래 줄의 길이는 2a+2b다. 가운데 줄의 길이는 2c+a다. 둘 다 1이므로 a만 정하면 b와 c도 정해진다. a를 ¼에서 ⅓까지 늘리면 곱이 커지다가 다시 작아진다. 그래프의 꼭대기는 12a²−14a+3=0의 작은 근이다.</p>
+<svg class="board" id="graph" viewBox="0 0 620 190" role="img" aria-label="A의 변 길이에 따른 열두 변의 곱과 표의 값 비교"></svg>
+<p>여기까지는 한 가지 모양의 최댓값이다. 전혀 다르게 놓아도 이보다 클 수 없다는 결론을 얻으려면 모든 배치를 다뤄야 한다.</p></section>
+<section><div class="sub">02　모든 배치의 상한</div>
+<h2>무한히 많은 좌표를 순열로 바꿨다</h2>
+<p>각 중심의 좌표를 (x, y)라고 하자. x+y가 작은 순서대로 늘어놓고, 각 중심의 x−y 순위를 적으면 1부터 12까지가 한 번씩 등장한다. 이 숫자 중 점점 커지는 것들만 고르면 해당 정사각형들의 가로 구간은 서로 겹치지 않는다. 점점 작아지면 세로 구간이 겹치지 않는다. 어느 쪽이든 선택한 변 길이의 합은 1 이하다.</p>
+<p>각 순열에서 이런 묶음을 찾아 길이의 합에 대한 부등식을 만든다. 같은 부등식을 여러 번 더할 수 있다. 열두 길이 앞에 붙은 계수가 모두 양수라면 산술평균과 기하평균의 관계로 곱의 상한을 구할 수 있다.</p>
+<div class="panel"><strong>원하는 순열을 직접 검사하기</strong>
+<p class="note">숫자 두 개를 차례로 눌러 서로 바꿔 보자. 주황색 밑줄은 첫 번째 묶음이다. 초록색은 두 번째 묶음에서 새로 등장한 숫자다.</p>
+<div class="slot" id="slots"></div><div id="msg" class="note" aria-live="polite"></div>
+<div class="actions"><button id="swap">무작위 순열</button><button id="hard">다른 최적 배치</button><button id="sorted">오름차순</button></div>
+<h3 id="verdict"></h3><div id="reason"></div><div id="layout" hidden><svg viewBox="0 0 500 500" id="smallBoard" style="width:100%;max-width:310px;margin:16px auto;background:#eaf0f8;border:1px solid #16243f" role="img" aria-label="선택한 순열에 맞춰 다시 만든 최적 배치"></svg><p id="caseStatus" class="note"></p></div><details><summary>검사에 사용한 묶음</summary><div id="lines"></div></details></div>
+<p class="note">화면에서 선택한 순열 하나를 즉시 검사한다. 순열이 대칭이면 같은 부등식을 쓸 수 있다. 아래 전체 집계는 별도 C++ 검증기를 실행한 결과다.</p>
+<table><thead><tr><th>상한을 확인한 방법</th><th>대칭을 묶은 수</th><th>전체 순열</th></tr></thead><tbody>
+<tr><td>6개 한 묶음</td><td>26,535,014</td><td>212,102,946</td></tr>
+<tr><td>5개와 4개 두 묶음</td><td>21,599,157</td><td>172,711,014</td></tr>
+<tr><td>정수 가중치</td><td>11,768,331</td><td>94,080,094</td></tr>
+<tr><td>정확한 상한을 주는 여섯 식</td><td>13,526</td><td>107,546</td></tr>
+</tbody><tfoot><tr><td>합계</td><td>59,916,028</td><td>479,001,600</td></tr></tfoot></table></section>
+<section><div class="sub">03　마지막 107,546개</div><h2>여섯 식에 맞는 가중치</h2>
+<p>겹치지 않는 네 개짜리 묶음 두 개를 먼저 잡는다. 남은 네 개를 두 쌍으로 나눈다. 첫째 쌍의 각 원소를 둘째 쌍과 합쳐 세 개짜리 묶음 두 개를 만든다. 마지막 두 묶음에는 첫째 쌍을 모두 넣고 앞서 고른 여덟 개 가운데 서로 다른 두 개씩을 넣는다. 모든 묶음에서 숫자는 한 방향으로만 변해야 한다.</p>
+<p>세 단계마다 아래 가중치를 곱해 여섯 식을 더한다. 맨 위의 그림에서 묶음 여섯 개를 하나씩 눌러 볼 수 있다.</p>
+<div class="math">L = 1/a　　 M = 1/(2c)　　 D = 1/b − 1/a<br>2(L + M + D) = 12　　 M + 2D = L</div>
+<p>여섯 변은 1/a, 네 변은 1/b, 두 변은 1/c를 계수로 갖는다. 가중치를 곱한 열두 길이의 합이 12 이하여서 그 곱은 1 이하다. 원래 길이의 곱은 a⁶b⁴c² 이하다. 등호가 성립하려면 길이 열두 개가 이 조합과 일치해야 한다.</p>
+<h3>등호가 가능한 순열 102,258개</h3><p>마지막 107,546개에서 열두 길이를 고정한 뒤 가로와 세로의 모든 길이 합을 검사했다. 5,288개는 테두리를 넘었다. 나머지 102,258개는 최댓값을 낼 수 있다. 대칭을 묶으면 12,865개다. 서로 다른 순열이 같은 배치를 만들 수도 있으므로 도형의 개수와는 구별한다.</p><details><summary>증명 원문과 재현 방법</summary><pre lang="en"># The maximum product of twelve axis-parallel square sides in a unit square
+
+20 December 2026, KST. Computer-assisted proof, not peer reviewed.
+
+**Problem.** Erich Friedman, [Math Magic, December 2019](https://erich-friedman.github.io/mathmagic/1219.html), squares in squares, n = 12. The entry credited to MM is 9/2²⁶. The page reports an update on December 14, 2026. We compare against that entry only. No priority or publication claim is made.
+
+**Theorem.** Place twelve closed squares with positive sides and pairwise disjoint interiors inside the closed unit square. If their sides are parallel to the boundary, the maximum product of side lengths is
+
+    P = a⁶ b⁴ c² = (305203 − 83941√13) / 17414258688,
+    a = (7−√13)/12,  b = 1/2−a,  c = (1−a)/2.
+
+Every maximizing multiset contains exactly six copies of a, four of b, and two of c. Zero sides, if allowed, do not help. This proves a lower bound for the unrestricted problem, exceeding the displayed reference by 9.1625923 percent. The upper bound does not cover tilted squares.
+
+## 1. Construction
+
+Along each of the top and bottom edges, place a row of four squares in order a,a,b,b from the left. Anchor each to its edge. Stack two a-squares at the right between the two rightmost b-squares. Center two c-squares vertically and place them side by side from the left. Indeed 2a+2b = 2c+a = 1, and 2a+c ≤ 1 since a ≤ 1/3. Also b ≤ a. This works for any a in [1/4,1/3]. At 1/4 the product is exactly the reference. In the interior the logarithmic derivative is
+
+    6/a − 4/b − 1/c = (12a²−14a+3)/(2abc).
+
+The smaller root gives the displayed construction. No complete horizontal or vertical cut through its interior avoids all square interiors. The obstruction to a first cut can also be checked at square endpoints (exact.py).
+
+## 2. Reduction to permutations
+
+Order centers by x+y. In that order, write their ranks in the x−y order. Break ties arbitrarily, consistently within each ordering. For a pair in the same order, Δx ≥ |Δy|, so their horizontal projections have disjoint interiors. A reversed pair has Δy ≥ |Δx| and the vertical projections have disjoint interiors. Here we used the fact that in at least one coordinate the center separation is at least half the sum of the two sides. It follows that the sum of the side lengths of every increasing or decreasing subsequence is at most 1. Call any such subsequence a chain.
+
+Only necessity is needed. The eight symmetries of a permutation plot permute the points and preserve the collection of chain subsets up to relabeling. In particular a diagonal reflection exchanges positions with values, and a horizontal or vertical reflection changes the direction of monotonicity. Accordingly it suffices to check the lexicographically least permutation in each orbit. This is a direct geometric reduction related to [the sequence-pair representation](https://limsk.ece.gatech.edu/book/papers/sequence-pair.pdf).
+
+## 3. Four sufficient certificates
+
+Let s_i be the actual side lengths. In addition to the chain bounds we always have ∑s_i² ≤ 1. All numerical comparisons to P below are verified in the ordered field Q(√13) by exact.py.
+
+**Case 0. A chain of six.** Its product is at most 6⁻⁶. The other six have total area at most 1 and hence product at most 6⁻³. Even this relaxed bound 6⁻⁹ is strictly smaller than P.
+
+**Case 1. Disjoint chains of five and four.** Give the five indices targets t=1/5, the four t=1/4, and the other three t=√(11/60). Then ∑t_i²=1. By Cauchy–Schwarz, ∑t_i(s_i−t_i)≤0. Multiply this by 60/11. For each chain add its inequality ∑(s_i−t_i)≤0 multiplied by 1/t−60t/11, which is positive. This yields ∑s_i/t_i≤12. AM–GM now gives a product at most 5⁻⁵ 4⁻⁴ (11/60)^(3/2), strictly less than P.
+
+**Case 2. Integer weights.** Choose k chains with repetition, and let v_i count occurrences. The combined inequality ∑v_i s_i ≤ k gives
+
+    ∏s_i ≤ (k/12)¹² / ∏v_i
+
+whenever every count is positive. Stop if the integer product of counts is at least ceil(6830674 (k/12)¹²). This is a strict bound since 1/6830674 &lt; P. No optimality of the chosen weights is required.
+
+**Case 3. A six-chain certificate.** Choose disjoint length-four chains F,G. Of the remaining four indices, call two T and the other two U. Require each member of T together with U to form a triple. Require two more chains H,J of length four, each consisting of T and two members of F ∪ G, meeting precisely in T. Put
+
+    L = 1/a,   M = 1/(2c),   D = 1/b − 1/a.
+
+Assign L to each of F,G, M to each triple and D to each of H,J. All multipliers are positive. The quadratic equation for a gives M+2D=L and 2(L+M+D)=12. The coefficients on the four indices of F ∪ G in H or J are L+D=1/b. The other four indices in F ∪ G get L=1/a. Both in T get M+2D=1/a, and both in U get 2M=1/c. Therefore the twelve scaled sides have sum ≤12. AM–GM gives ∏s_i ≤ P, and equality forces the claimed multiset. The certificate is sufficient even if the geometry of some such permutations does not attain equality.
+
+## 4. Exhaustion
+
+The final checker visits every permutation in lexicographic order using std::next_permutation. It separately counts the full orbit of each minimum using the number of symmetries fixing it. It stops with an error on the first unresolved representative. A failed search for an early certificate only passes the representative to the next case.
+
+| Case | Orbit representatives | All permutations |
+| --- | ---: | ---: |
+| 0 | 26,535,014 | 212,102,946 |
+| 1 | 21,599,157 | 172,711,014 |
+| 2 | 11,768,331 | 94,080,094 |
+| 3 | 13,526 | 107,546 |
+| All | 59,916,028 | 479,001,600 |
+
+The chain search uses the longest increasing and decreasing subsequences ending at each position. For case 2 a dynamic program uses a decreasing integer score per occurrence count and packs a membership mask in the low 12 bits. Each selected chain is checked separately for monotonicity. For case 3 all four-element subsets are tested, followed by pairs and submasks. A point belongs to a set precisely when its bit is set.
+
+The C++ checker uses only integers. At most 60 chains of length at most five are selected in case 2. Thus at most 300 total occurrences can enter a product. Any partial product with j positive factors is at most (300/j)^j ≤ 25¹² for 1≤j≤12. Zero factors are harmless. The threshold recurrence keeps the quotient and remainder of 6830674 k^j divided by 12¹². The largest quotient is below 1.7×10¹⁵ and the product of a remainder and k is below 5.36×10¹⁴. Both fit uint64_t. The packed score is below 12×30001×4096, fitting a signed 32-bit integer. The 495-entry list accommodates all twelve-choose-four subsets.
+
+## 5. Reproduction
+
+Run both checks. No network or external packages are needed.
+
+    python -B exact.py
+    c++ -std=c++17 -O3 verify.cpp -o verify
+    ./verify
+
+On Windows from a Visual Studio x64 developer command prompt:
+
+    python -B exact.py
+    cl /std:c++17 /O2 /EHsc verify.cpp
+    verify.exe
+
+The Python check confirms the construction, all 66 pair separations, the absence of a first cut, the exact weights and strict thresholds. The C++ check confirms completeness of the combinatorial upper bound. The browser diagram is explanatory. It does not run the full permutation enumeration.
+
+## 6. Exact count of order constraints admitting equality
+
+Of the 107,546 cases reaching the sharp bound, **102,258** admit the optimal side product, in **12,865** symmetry orbits. The other 5,288 fail at least one further chain inequality. This counts abstract permutation constraint systems, not distinct geometric placements. Different systems can produce the same geometry. Continuous slack can also yield multiple placements for a single system.
+
+Run the supplemental checks in the directory containing sharp.txt:
+
+    c++ -std=c++17 -O3 residual.cpp -o residual
+    ./residual
+    python -B orders.py sharp.txt
+
+For MSVC compile residual.cpp alone with the same flags as verify.cpp. The first field of each line encodes the permutation in base twelve with a and b for 10 and 11. The next five fields are bit masks F,G,T,H,J. residual.cpp checks distinctness, minimality under the eight symmetries and membership in case 3 by calling the same classifier as the exhaustive checker. The cardinality thus verifies completeness. The Python test validates every supplied six-chain certificate and checks equality feasibility independently.
+
+The equality conditions of that certificate fix each of the twelve lengths. For a prescribed order place square i immediately to the right of every earlier square of smaller rank and above every earlier square of larger rank, choosing the smallest coordinates meeting those inequalities. The right edge is the largest sum of an increasing chain ending at i. The top edge is the analogous decreasing chain maximum. These recurrences prove by induction that the constraints are feasible exactly when all these maxima are ≤1. Every pair is separated along one of the two axes. This assigns a packing to a constraint system without requiring that sorting the resulting centers produce the same system.
+
+To do this with small integers orders.py encodes a,b,c by 565741454, 434258546, 717129273 on a scale of 2000000000. The program first tests the sign of each possible chain sum minus one against exact arithmetic in Q(√13). All (6+1)(4+1)(2+1) count triples are checked, including exact ties. The numerical encoding is used only for these comparisons. The feasible orbits have sizes 8, 4 and 2 with multiplicities 12703, 155 and 7 respectively.
+</pre></details></section>
+<footer>비교 기준은 <a href="https://erich-friedman.github.io/mathmagic/1219.html">Erich Friedman의 Math Magic 2019년 12월 문제</a>에 실린 12개 값 9/2²⁶이다. 도형을 회전해도 되는 경우에도 이 배치를 쓸 수 있다. 회전을 허용한 최댓값과 최초성은 확인하지 않았다. 이 계산 증명은 아직 동료 심사를 받지 않았다.</footer>
+</article></main>
+<script>
+const $=id=>document.getElementById(id),A=(7-Math.sqrt(13))/12,ref=9/2**26,P=a=>a**6*(.5-a)**4*((1-a)/2)**2;
+const colors=['#345fd3','#f8a460','#91d6c1'],sets=[[],[0,1,2,3],[4,5,6,7],[8,10,11],[9,10,11],[2,6,8,9],[3,7,8,9]];
+let group=0;
+function draw(){
+ const k=+$('size').value,a=k<=1000?.25+(A-.25)*k/1000:A+(1/3-A)*(k-1000)/1000,b=.5-a,c=(1-a)/2;
+ const data=[];
+ for(const y of [0,1]){let x=0;for(const s of [a,a,b,b]){data.push([x,y*(1-s),s,x<2*a-1e-10?0:1]);x+=s}}
+ data.push([1-a,b,a,0],[1-a,.5,a,0],[0,(1-c)/2,c,2],[c,(1-c)/2,c,2]);
+ $('board').innerHTML='<rect width="500" height="500" fill="#e9edf5"/>'+data.map(([x,y,s,h],i)=>'<g opacity="'+(!group||sets[group].includes(i)?1:.15)+'"><rect x="'+x*500+'" y="'+y*500+'" width="'+s*500+'" height="'+s*500+'" fill="'+colors[h]+'" stroke="white" stroke-width="2"/><text x="'+(x+s/2)*500+'" y="'+((y+s/2)*500+10)+'" font-size="30" text-anchor="middle" font-weight="700" fill="'+(h?'#182d4d':'white')+'">'+"ABC"[h]+'</text></g>').join('')+'<rect width="500" height="500" stroke="#152846" stroke-width="2" fill="none"/>';
+ for(const [i,v] of [a,b,c].entries())$(['av','bv','cv'][i]).textContent=v.toFixed(5);
+ $('gain').textContent=(P(a)>ref?'+':'')+((P(a)/ref-1)*100).toFixed(3)+'%';
+ $('product').textContent='P = '+(P(a)*1e7).toFixed(10)+' × 10⁻⁷';
+ let gaps=0;for(let i=0;i<12;i++)for(let j=0;j<i;j++)if([0,1].some(h=>data[i][h]+data[i][2]<=data[j][h]+1e-12||data[j][h]+data[j][2]<=data[i][h]+1e-12))gaps++;
+ $('fit').textContent=gaps+'쌍 분리 확인';
+ $('caption').textContent=k===1000?'열두 변의 곱이 가장 크다. B는 A보다 작고 C는 A보다 크다.':k===0?'공개 표의 값과 곱이 같다. 슬라이더를 오른쪽으로 옮겨 보자.':k<1000?'A를 키울 때마다 곱이 커진다.':'A를 더 키우면 B와 C가 작아져 곱이 줄어든다.';
+ $('rowtext').textContent=group?(['','위','아래','가운데 위','가운데 아래','오른쪽 안','오른쪽 끝'][group]+' 묶음의 변 길이 합은 '+(group===3||group===4?'a + 2c':'2a + 2b')+' = '+sets[group].reduce((x,i)=>x+data[i][2],0).toFixed(6)+'이다.'):'묶음 버튼을 누르면 길이의 합이 1인 정사각형만 진하게 보인다.';
+ let X=v=>56+526*(v-.25)*12,Y=v=>72-510*(P(v)/ref-1);
+ $('graph').innerHTML='<path d="M56 72H582" stroke="#8b99b5" stroke-dasharray="5 5"/><g font-size="15" fill="#455571"><text x="10" y="77">표 값</text><text x="50" y="175">¼</text><text x="571" y="175">⅓</text><text x="'+(X(A)+9)+'" y="16">최댓값</text></g><polyline points="'+Array.from({length:251},(_,i)=>{let v=.25+i/3000;return X(v)+','+Y(v)}).join(' ')+'" stroke="#345fd3" stroke-width="4" fill="none"/><circle cx="'+X(a)+'" cy="'+Y(a)+'" r="8" fill="#d96118" stroke="white" stroke-width="2"/>';
+}
+for(let [i,name] of ['전체','위','아래','가운데 위','가운데 아래','오른쪽 안','오른쪽 끝'].entries()){
+ let el=document.createElement('button');el.textContent=name;el.setAttribute('aria-pressed',i===0);
+ el.onclick=()=>{group=i;for(let b of $('buttons').children)b.setAttribute('aria-pressed',b===el);draw()};$('buttons').append(el)
+}
+$('size').oninput=draw;for(let [id,v] of [['ref',0],['best',1000],['edge',2000]])$(id).onclick=()=>{$('size').value=v;draw()};draw();
+const seq=Array.from({length:12},(_,i)=>i),hard=Array.from('3820a6b91745',c=>parseInt(c,12)),idx=x=>31-Math.clz32(x&-x);
+const list=m=>seq.filter(i=>m&(1<<i)),count=m=>list(m).length;
+function solve(input){
+ let p=input,order=seq;
+ for(let s=0;s<8;s++){
+   let r=seq.slice();if(s&4)r.sort((i,j)=>input[i]-input[j]);if(s&1)r.reverse();
+   let z=r.map(i=>s&4?i:input[i]);if(s&2)z=z.map(x=>11-x);
+   let i=z.findIndex((x,k)=>x!==p[k]);if(i>=0&&z[i]<p[i]){p=z;order=r}
+ }
+ const res=(type,arr,info)=>({type,groups:arr.map(m=>list(m).map(i=>order[i]).sort((a,b)=>a-b)),info});
+ function seek(av,n){
+   let u=[],d=[];
+   for(let i of list(av)){
+     let a=0,b=0;
+     for(let j of list(av&((1<<i)-1))){
+       if(p[j]<p[i]){if(count(u[j])>count(a))a=u[j]}else if(count(d[j])>count(b))b=d[j];
+     }
+     u[i]=a|1<<i;d[i]=b|1<<i;
+     if(count(u[i])>=n)return u[i];if(count(d[i])>=n)return d[i];
+   }return 0
+ }
+ let f=seek(4095,6);if(f)return res(0,[f],'여섯 변의 합이 1 이하다. 나머지 여섯 조각의 넓이 합도 1 이하다. 따라서 곱은 1/6⁹ 이하다.');
+ f=seek(4095,5);if(f){let g=seek(4095^f,4);if(g)return res(1,[f,g],'서로 겹치지 않는 두 묶음에 변 길이의 합과 전체 넓이의 상한을 함께 적용하면 곱이 최댓값보다 작다.')}
+ const score=[30000,6931,4055,2877,2231,1823,1542,1335,1178,1054,953,870,800,741,690,645,606,572,541,513,488,465,445,426,408,392,377,364,351,339,328,317,308,299,290,282,274,267,260,253,247,241,235,230,225,220,215,211,206,202,198,194,190,187,183,180,177,174,171,168],v=seq.map(()=>0),masks=[];
+ for(let k=1;k<=60;k++){
+   let hi=[],lo=[],winner=0;
+   for(let i=0;i<12;i++){
+    let a=0,b=0;
+    for(let j=0;j<i;j++){if(p[j]<p[i])a=Math.max(a,hi[j]);else b=Math.max(b,lo[j])}
+    let step=score[v[i]]*4096+(1<<i);
+    hi[i]=a+step;lo[i]=b+step;winner=Math.max(winner,hi[i],lo[i]);
+   }
+   masks.push(winner&4095);for(const i of list(winner&4095))v[i]++;
+   const prod=v.reduce((x,y)=>x*BigInt(y),1n);
+   if(prod*12n**12n>=6830674n*BigInt(k)**12n)return res(2,masks,'묶음 '+k+'개를 더했다. 각 숫자가 등장한 횟수를 모두 곱하면 '+prod.toLocaleString('ko')+'이다. 이 값으로 계산한 상한은 1/6,830,674 이하다.');
+ }
+ function mono(m){let z=list(m).map(i=>p[i]);return [1,-1].some(s=>z.every((x,i)=>!i||(x-z[i-1])*s>0))}
+ let four=[];for(let m=1;m<4096;m++)if(count(m)===4&&mono(m))four.push(m);
+ for(let a of four)for(let b of four)if(a<b&&!(a&b)){
+   let r=4095^a^b;
+   for(let t=r;t;t=(t-1)&r){
+     if(count(t)!==2)continue;
+     let x=r^(t&-t),y=r^(t&(t-1));
+     if(!mono(x)||!mono(y))continue;
+     const extra=four.filter(m=>(m&r)===t);
+     for(let h of extra)for(let j of extra)if((h&j)===t)return res(3,[a,b,x,y,h,j],'여섯 묶음에 아래의 가중치를 적용하면 최적 배치의 곱이 상한으로 나온다. 이제 최적 길이를 넣어 모든 묶음을 확인한다.');
+   }
+ }
+ throw Error('검증하지 못한 순열')
+}
+function drawOrder(answer){
+ const group=answer.groups,area=$('layout');
+ area.hidden=answer.type!==3;
+ if(area.hidden)return;
+ const U=group[2].filter(i=>group[3].includes(i)),B=group[4].concat(group[5]).filter(i=>group[4].includes(i)!==group[5].includes(i));
+ const v=seq.map(i=>U.includes(i)?2:B.includes(i)?1:0);
+ const lens=v.map(h=>[565741454,434258546,717129273][h]),ends=[],tops=[];
+ let ok=true;
+ for(let i=0;i<12;i++){
+    let x=0,y=0;
+    for(let j=0;j<i;j++){if(values[j]<values[i])x=Math.max(x,ends[j]);else y=Math.max(y,tops[j])}
+    ends.push(x+lens[i]);tops.push(y+lens[i]);
+    if(Math.max(ends[i],tops[i])>2000000000)ok=false;
+ }
+ $('caseStatus').textContent=ok?'이 순열의 부등식을 모두 만족하며 최댓값을 내는 배치다. 각 숫자는 위에서 선택한 순위다.':'이 순열에서는 등호가 성립하지 않는다. 최적 길이를 넣으면 바깥 테두리를 넘는다.';
+ $('smallBoard').style.display=ok?'block':'none';
+ if(ok)$('smallBoard').innerHTML=seq.map(i=>{let x=(ends[i]-lens[i])/4000000,y=(2000000000-tops[i])/4000000,s=lens[i]/4000000;return '<rect fill="'+colors[v[i]]+'" x="'+x+'" y="'+y+'" width="'+s+'" height="'+s+'" stroke="white" stroke-width="2"/><text x="'+(x+s/2)+'" y="'+(y+s/2+10)+'" font-size="30" text-anchor="middle" fill="'+(v[i]?'#16243f':'white')+'" font-weight="700">'+(values[i]+1)+'</text>'}).join('');
+ return ok;
+}
+let values=hard.slice(),pick=-1;
+function display(){
+ let {type,groups,info}=solve(values);drawOrder({type,groups});
+ $('verdict').textContent=['여섯 변으로 충분하다','다섯 개와 네 개로 나뉜다','묶음에 정수 가중치를 준다','여섯 식에서 정확한 상한을 얻는다'][type];
+ $('reason').textContent=info;$('lines').replaceChildren();$('slots').replaceChildren();
+ for(let g of groups){
+    const z=g.map(i=>values[i]+1);
+    if(![1,-1].some(t=>z.every((x,i)=>!i||t*(x-z[i-1])>0)))throw Error('순서 오류');
+    let l=document.createElement('div');l.textContent=z.join(' → ');$('lines').append(l)
+ }
+ for(let i of seq){
+    let b=document.createElement('button');b.textContent=values[i]+1;b.setAttribute('aria-pressed',pick===i);
+    b.className=groups[0].includes(i)?'on':groups[1]?.includes(i)?'on2':'';
+    b.onclick=()=>{if(pick===-1)pick=i;else{[values[i],values[pick]]=[values[pick],values[i]];pick=-1}display();$('slots').children[i].focus({preventScroll:true})};$('slots').append(b)
+ }
+ $('msg').textContent=pick<0?'숫자를 선택하면 자리를 바꿀 수 있다.':(values[pick]+1)+' 선택. 바꿀 숫자를 한 번 더 누르세요.';
+}
+$('swap').onclick=()=>{pick=-1;for(let i=11;i>0;i--){let j=Math.floor(Math.random()*(i+1));[values[i],values[j]]=[values[j],values[i]]}display()};
+$('sorted').onclick=()=>{pick=-1;values=seq.slice();display()};const examples=["21540983ba76","2185a07b4396","26150a8b4397","26a1b0894375","2791580b3a64","31640a8b9275","32540a8b1976","327610ab5948","3289570b41a6","3519b8a04276","3615ab890274","362a480b9175","36a25b081974","372598b041a6","37928b0a4165","3827ba016495","416598b03a27","42751ab08396","4319b6a02587","4591b08a3726","47261ab08395"];let pos=0;$('hard').onclick=()=>{pick=-1;values=Array.from(examples[pos++%examples.length],c=>parseInt(c,12));display()};display()
+</script></html>

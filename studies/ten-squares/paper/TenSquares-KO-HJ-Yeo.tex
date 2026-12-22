@@ -1,0 +1,251 @@
+\RequirePackage{fix-cm}
+\documentclass[11pt]{article}
+\usepackage[paperwidth=182mm,paperheight=257mm,left=19mm,right=19mm,top=23mm,bottom=21mm,headheight=15pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,tikz,booktabs,hyperref}
+\usepackage[no-math]{fontspec}
+\setmainfont{Pretendard}[ItalicFont={Pretendard},BoldFont={Pretendard Bold}]
+\setsansfont{Pretendard}[BoldFont={Pretendard Bold}]
+\XeTeXlinebreaklocale "ko"
+\XeTeXlinebreakskip=0pt plus 0.08em
+\renewcommand{\refname}{참고문헌}
+\widowpenalty=10000\clubpenalty=10000
+\hypersetup{hidelinks,pdftitle={열 조각 중 하나만 돌릴 때: 개선을 막는 격자 구조},pdfauthor={H. J. Yeo}}
+\definecolor{ink}{gray}{0}
+\definecolor{sea}{gray}{0}
+\definecolor{largefill}{gray}{.91}
+\definecolor{smallfill}{gray}{.64}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{1em}
+
+\newfontfamily\paperDisplay{Pretendard}[BoldFont={Pretendard Bold}]
+\newfontfamily\paperMedium{Pretendard SemiBold}
+\newfontfamily\paperRoman{Cambria}
+\makeatletter
+{\paperRoman\xdef\paperFamily{\f@family}}
+\DeclareSymbolFont{paperdigits}{TU}{\paperFamily}{m}{n}
+\DeclareSymbolFont{paperletters}{TU}{\paperFamily}{m}{it}
+\newcommand{\paperRange}[3]{%
+  \@tempcnta=#1\relax
+  \loop\ifnum\@tempcnta<#2\relax
+    \global\Umathcode\@tempcnta=7 #3 \@tempcnta
+    \advance\@tempcnta by 1
+  \repeat}
+\AtBeginDocument{%
+  \paperRange{48}{58}{\sympaperdigits}%
+  \paperRange{65}{91}{\sympaperletters}%
+  \paperRange{97}{123}{\sympaperletters}}
+\makeatother
+\makeatletter
+
+\makeatother
+\setlength{\tabcolsep}{4pt}
+
+\raggedbottom
+
+\usepackage{fancyhdr}
+
+% Manuscript typography
+\definecolor{printink}{HTML}{000000}
+\definecolor{ruleink}{HTML}{8A8A8A}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-13pt plus -2pt minus -2pt}{5pt}{\normalfont\displayFace\fontsize{14.8}{18.5}\selectfont\color{editorial}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt}{4pt}{\normalfont\paperMedium\fontsize{12}{16}\selectfont\color{editorial}}}
+\makeatother
+\newcommand{\head}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\hd}[1]{\head{#1}}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{{\color{ruleink}\hrule height\headrulewidth width\headwidth}}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=8000 \clubpenalty=8000
+\renewcommand{\arraystretch}{1.13}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}H. J. Yeo}
+\fancyhead[C]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}열 조각 중 하나만 돌릴 때 개선을 막는 격자 구조}
+\fancyhead[R]{\paperMedium\fontsize{9}{11}\selectfont\color{editorial}\thepage}
+
+
+\AtBeginDocument{\fontsize{11.4}{16.9}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}}
+
+% Print hierarchy for standalone research manuscripts
+\definecolor{editorial}{HTML}{000000}
+\definecolor{editorialGray}{HTML}{333333}
+\definecolor{editorialLine}{HTML}{8A8A8A}
+\newfontfamily\displayFace{Pretendard Bold}[LetterSpace=-1.6]
+\newcommand{\leadtitle}[1]{\par\begingroup\raggedright\setlength{\parskip}{0pt}%
+\color{editorial}\displayFace\fontsize{24.5}{29.4}\selectfont #1\par\endgroup}
+\newcommand{\creditline}[2]{\vspace{10pt}\par\begingroup\paperDisplay\setlength{\parskip}{0pt}%
+\color{editorialGray}\fontsize{9.6}{13.5}\selectfont
+\noindent{\paperMedium\fontsize{11.5}{14}\selectfont\color{black}H. J. Yeo}\hspace{11pt}#1\par
+\vskip 2pt\noindent #2\par\endgroup}
+\newcommand{\titleline}{\par\vskip 11pt{\color{editorial}\hrule height 1.05pt}\vskip 10pt}
+\newcommand{\abstractlabel}[1]{{\paperMedium\fontsize{11.5}{14}\selectfont\color{editorial}#1}\hspace{3pt}}
+\begin{document}
+\thispagestyle{plain}
+\leadtitle{열 조각 중 하나만 돌릴 때\\개선을 막는 격자 구조}
+\creditline{연세대학교 약학대학, 대한민국 인천}{2026년 12월 21일 \hfill 동료 심사 전 원고}\titleline
+
+작은 정사각형 하나를 돌려 \(3\times3\) 타일 배치보다 변 길이의 합을 키울 수 있을까? 조각의 크기가 달라도 되고 빈틈도 허용하는 한 부류의 배치에서, 합을 키울 수 없음을 컴퓨터의 도움으로 증명한다. 회전한 조각이 충분히 작은 모든 배치가 이 결론의 적용 범위에 들어간다.
+
+\textbf{길이 4의 사슬}은 어느 한 좌표축에 투영한 열린 구간들이 서로 겹치지 않는 정사각형 네 개를 뜻한다. 그 축에 수직인 한 직선이 네 조각을 모두 지날 필요는 없다.
+
+\begin{center}
+\begin{tikzpicture}[scale=.76]
+\foreach \x/\y in {0/0,1/0,2/0,0/1,2/1,0/2,1/2,2/2}{
+ \draw[fill=black!8] (\x,\y) rectangle ++(1,1);}
+\draw[fill=black!8] (1,1) rectangle (1.5,1.5);
+\draw[fill=black!50] (1.5,1.5) rectangle (2,2);
+\draw[thick] (0,0) rectangle (3,3);
+\node[below,font=\small] at (1.5,-.05) {합이 3인 배치};
+\begin{scope}[xshift=5cm]
+\draw[thick] (0,0) rectangle (3,3);
+\foreach \x/\y/\d in {0/0/.68,.74/1.43/.71,1.54/.75/.7,2.32/2.26/.68}{
+\draw[fill=black!17] (\x,\y) rectangle ++(\d,\d);
+\draw[dashed,thin] (\x,\y)--(\x,-.08) (\x+\d,\y)--(\x+\d,-.08);
+\draw[very thick] (\x,-.08)--(\x+\d,-.08);}
+\node[below,font=\small] at (1.5,-.11) {가로 사슬};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\textbf{정리.} 단위 정사각형 안에 상자와 변이 나란한 정사각형 아홉 개와 한 변이 \(s>0\)이고 각이 \(\theta\)인 정사각형 하나를 놓자. 경계끼리는 닿아도 된다. 대칭성에 따라 \(0\le\theta\le\pi/4\)로 두고, \(z=\tan\theta\), \(W=\sqrt{1+z^2}\)라 쓰자. 평행한 조각 아홉 개 안에 길이 4의 사슬이 없으면 변 길이의 합 \(S\)는
+\[
+ S\le 3-s\left(\frac{1+z^2/2}{W}-1\right)
+\]
+을 만족한다. 회전각이 양수이면 이 상한은 3보다 작다.
+
+\textbf{따름정리.} 조각 하나만 돌려 합을 3보다 크게 만들려면 평행한 조각 아홉 개의 가장 긴 사슬 길이가 정확히 4여야 하며
+\[
+ \frac{1}{12}<s<\frac{1+\sqrt{5/8}}{3}
+\]
+이어야 한다. 또한 길이 4의 사슬 두 개를 택하면 항상 조각 하나 이상을 공유해야 한다. 길이 4의 사슬이 있고 \(s\)가 위 범위에 있는 경우와 여러 조각을 돌리는 문제는 미해결로 남긴다.
+
+\newpage
+\section{격자 구조가 생기는 이유}
+평행한 조각마다 왼쪽에서 오른쪽으로 이어져 그 조각에서 끝나는 가장 긴 사슬의 길이에서 1을 뺀 값을 \(i\)라 하자. 아래에서 위로 이어지는 사슬에 대해서도 같은 방식으로 \(j\)를 정한다. 두 조각의 가로 투영이 서로 겹치지 않으면 오른쪽 조각의 \(i\)가 더 크다. 세로 방향에서도 같은 성질이 성립한다. 임의의 두 조각은 적어도 한 축에서 투영의 내부가 겹치지 않는다.
+
+따라서 정리의 가정 아래에서 아홉 조각의 순위쌍은 모두 다르고 \(\{0,1,2\}^2\)를 채운다. 같은 열에 속한 세 조각을 가로축에 투영하면 열린 구간이 쌍마다 겹치므로 세 구간에 모두 속하는 점이 있다. 열마다 그런 점의 가로 좌표를 기준점으로 정하고, 행마다 같은 방식으로 세로 기준점을 정한다. 어느 행에서든 세 조각의 가로 투영이 순위 순서대로 분리되어 있으므로 열의 기준점도 그 순서대로 놓인다. 행의 기준점도 마찬가지다. 기준점의 간격은 일정할 필요가 없다.
+
+\textbf{기준점이 들어갈 수 없는 띠.} 회전한 조각 \(T\)의 한 변이 \(W\)가 되도록 길이 단위를 바꾼다. 그러면 상자의 한 변은 \(3L=W/s\)다. \(T\)를 꼭 맞게 둘러싸고 상자와 변이 나란한 정사각형을 둘레 상자라 하자. 이 상자의 한 변은 \(U=1+z\)이고 왼쪽 아래를 원점으로 잡았을 때 \(T\)의 꼭짓점은
+\[
+ (z,0),\quad(U,z),\quad(1,U),\quad(0,1)
+\]
+이다. 새 단위로 잰 평행한 조각 아홉 개의 변 길이를 \(d_{ij}\)라 하고 \(R=9L-\sum d_{ij}\)로 둔다. \(R\ge 1+z^2/2\)임을 보여야 한다. 귀류법을 위해 \(R<1+z^2/2\)라고 가정한다.
+
+열의 기준점을 지나는 세로선에서 평행한 아홉 조각을 놓고 남은 길이는 \(R\) 이하다. 그 열의 조각만으로 이미 세 변 길이의 합만큼을 차지하고, 각 열에서 그 합을 \(3L\)에서 뺀 세 값은 모두 음이 아니며 그 합이 \(R\)이기 때문이다. 행에서도 마찬가지다. 그런데 둘레 상자 기준 가로 좌표가 \([z,1]\)에 있는 세로선이 \(T\)에서 잘라 내는 선분은 모두 길이가 \(1+z^2\)다. 기울기가 \(z\)인 두 직선 사이의 세로 차이로 이 길이를 얻는다. 따라서 열의 기준점은 이 구간에 들어갈 수 없다. \(90^\circ\) 돌리면 행에도 같은 결론이 성립한다. \(z=0\)일 때는 공통 구간이 열려 있으므로 둘레 상자의 변을 피해 기준점을 고를 수 있다.
+
+\newpage
+\section{이웃을 확인할 네 가지 경우}
+금지 띠 왼쪽에 있는 열 기준점의 개수를 \(a\), 가로로 놓인 금지 띠 아래에 있는 행 기준점의 개수를 \(b\)라 하자. \(90^\circ\) 돌려도 회전각은 같고 \((a,b)\)는 \((3-b,a)\)로 바뀐다. 두 수의 쌍을 \(ab\)로 쓰면 대표 유형은 \(00,01,02,11\)이다.
+
+\begin{center}
+\begin{tikzpicture}[scale=2.05]
+\fill[black!10] (.43,0) rectangle (1,1.43);
+\fill[black!10] (0,.43) rectangle (1.43,1);
+\draw[dashed] (0,0) rectangle (1.43,1.43);
+\draw[thick,fill=black!26] (.43,0)--(1.43,.43)--(1,1.43)--(0,1)--cycle;
+\draw[fill=white] (-.3449,-.16) rectangle (.2451,.43);
+\draw[dotted] (0,-.16)--(0,.43) (-.3449,0)--(.2451,0);
+\fill (.2451,.43) circle (.018);
+\node[left] at (-.3449,.215) {\(q\)};
+\node[below] at (.12255,-.16) {\(p\)};
+\node[above] at (1,1.43) {\(1\)};
+\node[below] at (.43,0) {\(z\)};
+\node at (.715,.715) {\(T\)};
+\node[right,align=left,font=\small] at (1.6,.70) {왼쪽 아래 꼭짓점\\[2pt]\(p+zq\le z\)};
+\end{tikzpicture}
+\end{center}
+
+\(i\in\{a-1,a\}\), \(j\in\{b-1,b\}\)를 모두 만족하는 이웃만 고른다. 왼쪽 이웃의 열 기준점은 둘레 상자 기준 \(z\)보다 왼쪽에 있고 오른쪽 이웃의 기준점은 \(1\)보다 오른쪽에 있다. 위아래 방향도 같다.
+
+이웃마다 해당하는 둘레 상자의 꼭짓점에서 안쪽으로 거리를 잰다. 이웃의 안쪽 끝 변까지의 가로와 세로 거리를 각각 \(p,q\)라 하고, 끝 변이 상자에 닿기 전에 멈추면 거리에 음의 부호를 붙인다. 다음 조건 중 적어도 하나가 성립한다.
+\[
+ p\le0,\quad q\le0,\quad
+ \begin{cases}
+ p+zq\le z&\text{왼쪽 아래 또는 오른쪽 위},\\
+ zp+q\le z&\text{오른쪽 아래 또는 왼쪽 위}.
+ \end{cases}
+\]
+두 거리가 모두 양수이면 이웃과 둘레 상자의 내부가 만나는 부분은 \(T\)를 피하는 직사각형이다. 이 직사각형은 연결되어 있으므로 모서리의 삼각형 하나 안에 들어간다. 기준점에 관한 부등식에 따라 이 직사각형을 투영한 구간은 해당 모서리 쪽의 바깥 띠에 걸친다. 따라서 해당 모서리에 있는 삼각형만 가능하다. 삼각형의 경계까지 포함하면 직사각형에서 가장 안쪽에 있는 꼭짓점도 위의 직선 부등식을 만족한다. 회전각이 0이면 두 내부의 교집합은 비어 있어야 한다.
+
+\newpage
+\section{격자의 일차 부등식}
+평행한 조각의 왼쪽 아래 꼭짓점을 \((iL+x_{ij},jL+y_{ij})\), 한 변을 \(L+u_{ij}\)로 쓰고, 둘레 상자의 원점을 \((aL+X,bL+Y)\)로 쓴다. 각 칸에서 \(r=x+u,\ v=y+u\)로 두면 공통 제약은 다음과 같다.
+\[
+\begin{aligned}
+0&\le x_{0j},& r_{ij}&\le x_{i+1,j},&r_{2j}&\le0,\\
+0&\le y_{i0},& v_{ij}&\le y_{i,j+1},&v_{i2}&\le0.
+\end{aligned}
+\]
+존재하는 첨자에만 적용한다. 이 제약은 같은 행과 열의 조각 순서와 상자의 벽에서 나온다. 또한 \(a=0\)이면 \(X\ge0\), \(b=0\)이면 \(Y\ge0\)이다.
+
+\(i,j\in\{0,1\}\)일 때, 각 \(2\times2\) 블록에서 대각선으로 마주 보는 두 쌍은 각각 가로와 세로 중 하나로 분리되어야 한다. 순위 규칙상 각 쌍의 순서는 다음 두 식에 나타난 순서로 정해진다.
+\[
+\begin{array}{lll}
+ A_{ij}:& r_{ij}\le x_{i+1,j+1}&\text{또는 }v_{ij}\le y_{i+1,j+1},\\
+ B_{ij}:& r_{i,j+1}\le x_{i+1,j}&\text{또는 }v_{i+1,j}\le y_{i,j+1}.
+\end{array}
+\]
+2절의 이웃에 대해서는 위에서 얻은 세 후보 부등식을 \(T_{ij}\)라 하고 다음 식을 대입한다.
+\[
+ p=\begin{cases}r_{ij}-X&i<a,\\X+U-x_{ij}&i=a,\end{cases}
+ \quad
+ q=\begin{cases}v_{ij}-Y&j<b,\\Y+U-y_{ij}&j=b.\end{cases}
+\]
+마지막 부등식은 귀류법의 가정이다.
+\[
+ R-1-z^2/2=-\sum u_{ij}-1-z^2/2<0.
+\]
+모두 배치에 필요한 조건이다. 다른 제약을 빼면 조건을 만족하는 해가 없음을 증명하기가 더 쉬워지지는 않는다. 자유변수는 29개다. 길이 \(L\)은 식을 정리하면 사라진다.
+
+\newpage
+\section{연속 구간을 다루는 유한 증명}
+각 부등식의 우변을 좌변으로 옮긴다. 각 선택 조합에서 이렇게 얻은 일차식을 \(F_i\le0\)로 쓴다. 위에서 본 가정에 해당하는 행 하나는 엄격한 부등식이다. \(z\)에 대한 각 계수의 차수는 2 이하다. \(0\le z<1\)에서 \(z=h/(1+h)\)로 두고
+\[
+ G_i(h)=2(1+h)^2 F_i(h/(1+h))
+\]
+를 만든다. 검증서는 사용하는 각 행에 계수가 모두 음이 아닌 정수인 다항식 \(P_i(h)\)를 배정한다. 엄격한 부등식에 배정한 다항식에서는 상수항과 최고차항 계수가 양수다. \(\sum P_i G_i\)에서 자유변수는 모두 항등적으로 소거되고 남은 다항식의 계수는 전부 음이 아니다. 따라서 \(h\ge0\)에서 이 합은 0 이상이다. 그런데 각 행의 부등식과 그 가중치를 적용하면 이 합이 음수여야 하므로 모순이다. \(z=1\)에서는 가중치 차수의 공통 상한을 \(D\)라 하고 합에서 \(D+2\)차 항의 계수를 택한다. 이는 각 \(2F_i(1)\)에 음이 아닌 가중치를 붙여 더한 값이며 엄격한 부등식의 가중치는 여전히 양수다.
+
+\begin{center}\small
+\begin{tabular}{crrr}\toprule
+유형 & 이웃 수 & 선택 조합 수 & 검증서 수\\\midrule
+00 & 1 & 768 & 3\\
+01 & 2 & 2,304 & 6\\
+02 & 2 & 2,304 & 6\\
+11 & 4 & 20,736 & 222\\\midrule
+합계 && 26,112 & 237\\\bottomrule
+\end{tabular}\end{center}
+
+이웃이 \(m\)개인 유형에는 선택 조합이 \(2^8 3^m\)개 있다. 어떤 선택의 제약을 쓰지 않고도 검증서를 만들 수 있다. 이때 해당 검증서는 나머지 선택이 같은 모든 조합에 적용된다. \texttt{ten.json}을 같은 폴더에 두고 \texttt{python verify.py}를 실행한다. 검사기는 부등식의 각 행을 다시 만들고 모든 다항식 항등식을 확인한다. 모든 선택 조합을 열거해 검증서가 하나 이상 적용되는지도 검사한다. 가중치를 찾는 데는 부동소수점 선형계획법 솔버를 썼다. 검증에는 Python 표준 라이브러리의 정확한 산술 연산만 사용한다. 이로써 컴퓨터를 활용한 증명이 끝난다.
+
+\newpage
+\section{합이 3을 넘을 수 있는 경우}
+상자의 한 변이 3이 되도록 확대하고 \(t=3s\)로 쓰자. 합을 늘리려면 새 단위에서 변 길이의 합이 9를 넘어야 한다. 평행한 조각 다섯 개가 사슬을 이루면 그 변 길이의 합 \(c\)는 3 이하다. 코시--슈바르츠 부등식을 적용하면 필요한 넓이는 다음 값보다 커야 한다.
+\[
+ c^2/5+(9-c)^2/5\ \ge\ 9.
+\]
+격자에 관한 정리에 따르면 가장 긴 사슬 길이가 3 이하일 때도 합을 늘릴 수 없다. 따라서 가장 긴 사슬의 길이는 4여야 한다.
+
+평행한 조각 중 가장 작은 조각을 빼고 그 한 변을 \(m\)이라 하자. Baek, Koizumi, Ueoro의 정리 1.1에 \(k=3,c=-1\)을 넣으면 남은 여덟 조각의 변 길이의 합은 8 이하다. 따라서 \(t+m>1\)이다. 길이 4의 사슬이 있으면 \(m\le 3/4\)이므로 \(t>1/4\)이다.
+
+변 길이의 합이 \(c\le3\)인 길이 4의 사슬을 잡자. 나머지 평행한 조각 다섯 개의 변 길이의 합은 \(9-t-c\)보다 크다. 넓이 제약을 적용하면
+\[
+ 9>t^2+c^2/4+(9-t-c)^2/5
+ \ge t^2+9/4+(6-t)^2/5
+\]
+를 얻는다. 마지막 부등식은 \(c\)의 범위를 제한하지 않았을 때 최솟값을 주는 \(c=4(9-t)/9\)가 \(t<9/4\)에서 3보다 크다는 점을 이용한다. 평행한 아홉 조각 전체에 넓이 제약을 적용하면 \(9>t^2+(9-t)^2/9\)이므로 실제로 \(t<9/5\)이다. 이차식을 정리하면 앞에서 제시한 \((t-1)^2<5/8\)을 얻는다.
+
+길이 4의 사슬 두 개가 조각을 공유하지 않으면 두 사슬에서 변 길이의 합은 6 이하다. 남은 평행한 조각의 한 변을 \(d\)라 하면 이 조각과 \(T\)의 변 길이의 합은 3 이하다. 두 조각을 분리하는 단위 방향 \(n\)에 대해 \(v=|n_x|+|n_y|\), \(w=\cos\theta+\sin\theta\)로 두면, 중심을 그 방향에 투영했을 때 두 점 사이 거리는 다음을 만족한다.
+\[
+ (dv+t)/2\le \text{거리}\le (3-(d+tw)/2)v .
+\]
+분리축 정리에 따라 \(n\)은 좌표축 방향이나 \(T\)의 변에 수직인 방향 중에서 택할 수 있다. 그러면 \(v=1\) 또는 \(v=w\)이므로 \(w+1/v\ge2\)다. 따라서 \(d+t\le3\)이고, 합이 9를 넘는다는 가정에 모순이다.
+
+\textbf{관련 연구.} 평행 배치에 관한 정리는 \href{https://arxiv.org/abs/2411.07274}{Baek, Koizumi, Ueoro (2024)}를 참고하라. \href{https://www.erdosproblems.com/106}{에르되시 문제 106번}에서는 \href{https://github.com/Sprite143/erdos-106-counterexample}{실버스타인과 Claude Opus 5}가 열일곱 조각으로 반례를 제시했다. \href{https://github.com/RO-BURa/erdos106-f5-one-tilted-square/blob/main/PROOF.md}{RO-BURa의 다섯 조각 연구}에서도 모서리의 삼각형 네 개를 이용한다. 연구의 우선권을 주장하지 않는다.
+
+\textbf{연구 기여.} H. J. Yeo가 연구를 이끌었다. OpenAI Codex는 논증과 코드를 개발하고 그림을 제작했으며 원고를 작성했다. 이 원고는 외부 동료 심사 전이다.
+\end{document}

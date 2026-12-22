@@ -1,0 +1,188 @@
+\RequirePackage{fix-cm}
+\documentclass[11pt]{article}
+\usepackage[paperwidth=182mm,paperheight=257mm,left=19mm,right=19mm,top=23mm,bottom=21mm,headheight=15pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,tikz,booktabs,fontspec,hyperref}
+\setmainfont{Cambria}[RawFeature={-liga,-clig,-calt}]
+\hypersetup{hidelinks,pdftitle={Outcome shifts in seven-pile exact slow 2-Nim},pdfauthor={H. J. Yeo}}
+\raggedbottom
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+
+\newcommand{\fin}{\hfill$\square$}
+\newcommand{\Pp}{\mathsf P}
+\newcommand{\Nn}{\mathsf N}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+
+\usepackage{fancyhdr}
+
+% Manuscript typography
+\definecolor{printink}{HTML}{000000}
+\definecolor{ruleink}{HTML}{8A8A8A}
+
+\newfontfamily\paperDisplay{Pretendard}[BoldFont={Pretendard Bold}]
+\newfontfamily\paperMedium{Pretendard SemiBold}
+\newfontfamily\paperRoman{Cambria}
+\makeatletter
+{\paperRoman\xdef\paperFamily{\f@family}}
+\DeclareSymbolFont{paperdigits}{TU}{\paperFamily}{m}{n}
+\DeclareSymbolFont{paperletters}{TU}{\paperFamily}{m}{it}
+\newcommand{\paperRange}[3]{%
+  \@tempcnta=#1\relax
+  \loop\ifnum\@tempcnta<#2\relax
+    \global\Umathcode\@tempcnta=7 #3 \@tempcnta
+    \advance\@tempcnta by 1
+  \repeat}
+\AtBeginDocument{%
+  \paperRange{48}{58}{\sympaperdigits}%
+  \paperRange{65}{91}{\sympaperletters}%
+  \paperRange{97}{123}{\sympaperletters}}
+\makeatother
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-13pt plus -2pt minus -2pt}{5pt}{\normalfont\displayFace\fontsize{14.8}{18.5}\selectfont\color{editorial}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt}{4pt}{\normalfont\paperMedium\fontsize{12}{16}\selectfont\color{editorial}}}
+\makeatother
+\newcommand{\head}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\hd}[1]{\head{#1}}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{{\color{ruleink}\hrule height\headrulewidth width\headwidth}}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=8000 \clubpenalty=8000
+\renewcommand{\arraystretch}{1.13}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}H. J. Yeo}
+\fancyhead[C]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}Outcome shifts in seven-pile exact slow 2-Nim}
+\fancyhead[R]{\paperMedium\fontsize{9}{11}\selectfont\color{editorial}\thepage}
+
+\AtBeginDocument{\fontsize{11.5}{15.8}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}}
+
+% Print hierarchy for standalone research manuscripts
+\definecolor{editorial}{HTML}{000000}
+\definecolor{editorialGray}{HTML}{333333}
+\definecolor{editorialLine}{HTML}{8A8A8A}
+\newfontfamily\displayFace{Pretendard Bold}[LetterSpace=-1.6]
+\newcommand{\leadtitle}[1]{\par\begingroup\raggedright\setlength{\parskip}{0pt}%
+\color{editorial}\displayFace\fontsize{25}{30.0}\selectfont #1\par\endgroup}
+\newcommand{\creditline}[2]{\vspace{10pt}\par\begingroup\paperDisplay\setlength{\parskip}{0pt}%
+\color{editorialGray}\fontsize{9.6}{13.5}\selectfont
+\noindent{\paperMedium\fontsize{11.5}{14}\selectfont\color{black}H. J. Yeo}\hspace{11pt}#1\par
+\vskip 2pt\noindent #2\par\endgroup}
+\newcommand{\titleline}{\par\vskip 11pt{\color{editorial}\hrule height 1.05pt}\vskip 10pt}
+\newcommand{\abstractlabel}[1]{{\paperMedium\fontsize{11.5}{14}\selectfont\color{editorial}#1}\hspace{3pt}}
+\begin{document}
+\thispagestyle{plain}
+\leadtitle{Outcome shifts in seven-pile\\ exact slow 2-Nim}
+\creditline{College of Pharmacy, Yonsei University}{21 December 2026 \hfill Research draft}\titleline
+
+\textbf{Question.} In exact slow 2-Nim a move removes one token from each of two different positive piles. The player unable to move loses. Write $\Pp$ for a loss for the player to move and $\Nn$ for a win. A shift is a sorted nonnegative integer vector $y$ such that $x$ and $x+y$ have the same outcome for every sorted $x$. All orders here are nondecreasing. Does every shift increase the optimal duration by a constant? This is the seven-pile question in [1, \S9].
+
+\textbf{Our results.} For seven piles, any nonzero shift must increase \emph{every} pile. In fact six-pile Moore slow 2-Nim has no nonzero shift fixing its first pile. A finite certificate on pages 2--3 proves this for arbitrarily large piles. We also prove the duration claim whenever the two largest entries of the shift agree. More generally we isolate the positions at which a shift could fail the duration claim. The full question remains open here.
+
+\head{1. Two games}
+In Moore slow 2-Nim one may decrease either one or two distinct positive piles by one. Write $D(z)$ for its optimal duration and $R(z,f)$ for that of the exact game with an additional largest pile $f$. In both games the winner minimizes duration and the loser maximizes it. Terminal duration is zero. Recursively, take one plus the least even option value if available, otherwise one plus the largest odd value. Thus even duration means $\Pp$.
+
+If $f>\sum z_i$, the extra pile can always supply a partner for any single decrement, so $R(z,f)=D(z)$. Taking $f$ arbitrarily large proves that deleting the last coordinate of an exact shift gives a Moore shift. This observation also follows from [1, Theorem 3.1].
+\newpage
+\head{2. A six-pile obstruction}
+\textbf{Theorem 1.} A Moore shift $b$ on six piles with $b_1=0$ is zero.
+
+\textit{Proof.} Suppose otherwise. Repeated application permits replacing $b$ by $B=20b$. Let $G$ consist of indices $i=1,\ldots,5$ with $B_i<B_{i+1}$. We write an offset $v$ for the actual position $B+v$. Offsets need not be sorted across a rise. Within each constant block of $B$ they must be sorted. All offsets used are between $-2$ and $5$, so blocks cannot cross. Negative offsets occur only in positive blocks.
+
+Let $C(v)$ consist of the offsets obtained by subtracting one from one or two different entries, retaining nonnegativity of the actual piles and order within each block. These are exactly the sorted options. Decrements in an equal run can always be made at the start of the run.
+
+For $v_1=0$, the actual outcome is $\Pp$ precisely when the last five offsets $(a,b',c,d,e)$ satisfy
+\[
+ a\equiv b',\qquad c\equiv d,\qquad e\equiv a+d\pmod 2. \tag{1}
+\]
+Indeed, the first pile is empty and $B$ is even. This is the five-pile Moore criterion from [1, \S4]. One can check it independently. Represent the five successive gaps from zero by 0 if zero, 1 if odd and 2 if positive even. This preserves parities and all legal canonical index sets. For each of the $3^5$ representatives, (1) holds exactly when no successor satisfies (1). Induction on the total proves the criterion.
+
+The following seven digit strings are $\Pp$ before translation, by direct recursion on the small piles. Hence they remain $\Pp$ as offsets.
+\[
+\begin{gathered}
+111111,\quad111123,\quad111125,\quad111145,\\
+111244,\quad111333,\quad112235.
+\end{gathered}
+\]
+Call their set $A$ and put $U=\bigcup_{a\in A} C(a)$. Every member of $U$ must be $\Nn$.
+\newpage
+\head{3. The certificate}
+Mark an offset $w$ as $\Nn$ if any of these tests succeeds.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item $w\in U$, or $w_1=0$ and (1) fails.
+\item One or two offsets are odd. Decreasing them leaves all piles even, a $\Pp$ position by the strategy of repeating the opponent's move.
+\item Some $v\in C(w)$ has $v_1=0$ and satisfies (1).
+\end{itemize}
+Table 1 gives the finite checks, applied in row order. A bar over a digit means its negative. ``All'' refers to the marks above.
+
+\begin{center}\small
+\begin{tabular}{@{}cl@{}}
+\toprule
+Rise present & Contradiction check\\
+\midrule
+5 & $011110\in C(111111)$ satisfies (1).\\
+3 & $011023\in C(111123)$ satisfies (1).\\
+1 & For $k=4,5$, $u_k=(1,0,1,2,3,k)\in U$.\\
+  & All of $C(u_k)$ except possibly $v_k=(1,\bar1,0,2,3,k)$\\
+  & are marked. Also $v_k\in C(u_k)$ and $v_4\in C(v_5)$.\\
+2 & $110234\in U$. All its options are marked.\\
+4 & $111101\in U$. All its options are marked.\\
+\bottomrule
+\end{tabular}\\[4pt]
+Table 1. The rows cover $16,8,4,2,1$ rise sets respectively.
+\end{center}
+
+The first two rows give a move between losses. In the third row each $u_k$ must have a losing option, forcing both $v_k$ to be losses, again adjacent. In each remaining row a win has no losing option. This exhausts the nonempty rise sets and proves Theorem 1. \fin
+
+The accompanying \texttt{check\_nim.py} verifies every membership and marking test directly. It uses only integer arithmetic and the Python standard library. The largest translation is unbounded. Only the local offsets are enumerated.
+
+\textbf{Corollary.} A seven-pile exact shift fixing the smallest pile is zero. By Theorem 1 only the last entry could increase. But $(0,0,0,0,2,2,3)$ has duration 3, whereas increasing the last pile to at least 5 gives duration 4. Apply a multiple of the shift. The same exclusion holds for $n\ge7$ if the first $n-6$ piles are fixed, by setting the first $n-7$ piles to zero.
+\newpage
+\head{4. Reading duration from outcomes}
+Let $n\ge 5$. For an exact position $(z,f)$ put $S=\sum z_i$, $m=\max z_i$, $T=S+m$, $q=\fl{T/2}$ and $H=\fl{(S+f)/2}$. We use [1, Theorem 3.1 and Lemma 3.2], which give $T\le2D+[D\text{ odd}]$ and
+\[
+ R=\begin{cases}
+ \min(D,H)&S+f\text{ odd},\\
+ D&S+f\text{ even},\ D\le H,\\
+ H\text{ or }H-1&S+f\text{ even},\ D>H.
+ \end{cases}
+\]
+In the last case the outcome distinguishes the two values.
+
+\textbf{Theorem 2.} Let $y=(b,c)$ be a shift. Its total is $2h$ with $h$ even. For all $z$, $D(z+b)\le D(z)+h$. Equality holds if any of the following conditions holds.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item $c=\max b$.
+\item $D(z)>q$.
+\item $D(z)$ is even and $z\ne0$.
+\end{enumerate}
+Whenever equality holds, $R(x+y)=R(x)+h$ for every $x=(z,f)$.
+
+\textit{Proof.} First suppose the shift total is even, $2h$. In the odd-total positions take $f=2j+1-S$, so $j$ ranges over every integer at least $q$. The two duration sequences
+\[
+ \min(D,j),\qquad \min(D',j+h),\qquad D'=D(z+b)
+\]
+have equal parities term by term. Take $z$ consisting of two piles of size 4 and zeros. Then $D=8$ by the two-pile recurrence and $q=6$. The first sequence changes parity from $j=6$ to 7. Thus the second cannot yet be constant at 6 and its first term is $6+h$, forcing $h$ even. Applying this argument to $2y$ first shows that the original total is even. Applying it to $y$ shows that total is divisible by four.
+\newpage
+\head{5. The remaining boundary}
+The sequence $\min(D,j)$ changes parity between $j$ and $j+1$ exactly for $j<D$. Comparing changes for $j\ge q$ gives
+\[
+ \max(q,D'-h)=D,
+\]
+since $D\ge q$. This proves the upper bound and condition 2. When $c=\max b$, the new $T$ is $T+2h$. The Moore lower bound then gives $D'\ge q+h$, proving condition 1.
+
+For condition 3 it remains to treat even $D=q$ with $z\ne0$. The stronger bound $T\le 2D$ implies $T=2D$. The entries cannot all equal a positive $t$. Indeed, from an even-duration position the losing player can always take just one token and the winning player takes at most two. Thus $S\le 3D/2$. With $l=n-1\ge4$ equal piles this would give $lt\le3(l+1)t/4$, impossible.
+
+Increase the rightmost entry below $m$ by one to form $w$. This preserves order. The move back to $z$ gives odd $D(w)\le D+1$. Its new $T$ is $2D+1$, so $D(w)\ge D$ and hence $D(w)=D+1$. Condition 2 gives $D(w+b)=D+1+h$. The same decrement leads to $z+b$, a loss by shift invariance in Moore's game. The minimum rule therefore gives $D'\ge D+h$, as required.
+
+Finally, if $D'=D+h$, the half-total increases by $h$. The displayed reduction on page 4 gives the desired exact duration, using equal outcomes and even $h$ to break the two-value tie. \fin
+
+\textbf{What remains.} For seven piles only strictly positive shifts with a strict final rise need attention. A failure can occur only at $z=0$ or at odd $D(z)=q$. We have not shown that such shifts exist.
+
+\small
+[1] R. S\'anchez Gal\'an and Y. Xu, \emph{A general reduction and explicit remoteness formulas for exact slow 2-Nim}, \href{https://arxiv.org/abs/2611.27343}{arXiv:2611.27343} (2026). The authors' question concerns all sorted seven-pile shifts.
+\par\medskip
+\textit{Research note.} Developed with OpenAI Codex. No external peer review or claim of priority.
+\end{document}

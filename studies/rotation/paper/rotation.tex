@@ -1,0 +1,287 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,left=24mm,right=24mm,top=25mm,bottom=24mm,headheight=15pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,tikz,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{000000}
+\definecolor{sea}{HTML}{000000}
+\definecolor{aqua}{HTML}{C4C4C4}
+\definecolor{gold}{HTML}{777777}
+\hypersetup{colorlinks=true,allcolors=black,pdftitle={Local stability under rotations of square tilings}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\paperDisplay\fontsize{8.6}{11}\selectfont\color{black}GEOMETRY \quad / \quad RESEARCH NOTE}
+\fancyhead[R]{\paperDisplay\fontsize{8.6}{11}\selectfont\color{black}Square tilings under rotation}
+\fancyfoot[L]{\paperDisplay\fontsize{8.6}{11}\selectfont\color{black}Working draft \quad 21 December 2026 \quad / \quad Not peer reviewed}
+\fancyfoot[R]{\small\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+
+\usepackage[no-math]{fontspec}
+\setmainfont{Cambria}[RawFeature={-liga,-clig,-calt}]
+
+% Manuscript typography
+\definecolor{printink}{HTML}{000000}
+\definecolor{ruleink}{HTML}{8A8A8A}
+
+\newfontfamily\paperDisplay{Pretendard}[BoldFont={Pretendard Bold}]
+\newfontfamily\paperMedium{Pretendard SemiBold}
+\newfontfamily\paperRoman{Cambria}
+\makeatletter
+{\paperRoman\xdef\paperFamily{\f@family}}
+\DeclareSymbolFont{paperdigits}{TU}{\paperFamily}{m}{n}
+\DeclareSymbolFont{paperletters}{TU}{\paperFamily}{m}{it}
+\newcommand{\paperRange}[3]{%
+  \@tempcnta=#1\relax
+  \loop\ifnum\@tempcnta<#2\relax
+    \global\Umathcode\@tempcnta=7 #3 \@tempcnta
+    \advance\@tempcnta by 1
+  \repeat}
+\AtBeginDocument{%
+  \paperRange{48}{58}{\sympaperdigits}%
+  \paperRange{65}{91}{\sympaperletters}%
+  \paperRange{97}{123}{\sympaperletters}}
+\makeatother
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-13pt plus -2pt minus -2pt}{5pt}{\normalfont\displayFace\fontsize{14.8}{18.5}\selectfont\color{editorial}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt}{4pt}{\normalfont\paperMedium\fontsize{12}{16}\selectfont\color{editorial}}}
+\makeatother
+\newcommand{\head}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\hd}[1]{\head{#1}}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{{\color{ruleink}\hrule height\headrulewidth width\headwidth}}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=8000 \clubpenalty=8000
+\renewcommand{\arraystretch}{1.13}
+\AtBeginDocument{\fontsize{11}{14.3}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}}
+\pdfstringdefDisableCommands{\def\quad{ }}
+
+% Print hierarchy for standalone research manuscripts
+\definecolor{editorial}{HTML}{000000}
+\definecolor{editorialGray}{HTML}{333333}
+\definecolor{editorialLine}{HTML}{8A8A8A}
+\newfontfamily\displayFace{Pretendard Bold}[LetterSpace=-1.6]
+\newcommand{\leadtitle}[1]{\par\begingroup\raggedright\setlength{\parskip}{0pt}%
+\color{editorial}\displayFace\fontsize{24}{28.799999999999997}\selectfont #1\par\endgroup}
+\newcommand{\creditline}[2]{\vspace{10pt}\par\begingroup\paperDisplay\setlength{\parskip}{0pt}%
+\color{editorialGray}\fontsize{9.6}{13.5}\selectfont
+\noindent{\paperMedium\fontsize{11.5}{14}\selectfont\color{black}H. J. Yeo}\hspace{11pt}#1\par
+\vskip 2pt\noindent #2\par\endgroup}
+\newcommand{\titleline}{\par\vskip 11pt{\color{editorial}\hrule height 1.05pt}\vskip 10pt}
+\newcommand{\abstractlabel}[1]{{\paperMedium\fontsize{11.5}{14}\selectfont\color{editorial}#1}\hspace{3pt}}
+\begin{document}\leadtitle{Local stability under rotations\\of the $m^2+2$ square tilings}\titleline
+Can the product of the side lengths be improved by turning some squares slightly, moving others, and adjusting their sizes? For the following tilings we prove that every sufficiently small nontrivial change makes the product strictly smaller. The result concerns a neighbourhood of each tiling. A better packing far away is not ruled out.
+
+\hd{1 \quad A finite neighbourhood}
+Fix $m\ge2$. In the unit square put
+\[
+ b=\frac1{m+1},\qquad a=\frac m{m^2-1},\qquad c=mb=(m-1)a.
+\]
+Use a top row $T_0,\ldots,T_m$ of side $b$ from left to right. Below it place $m-1$ columns of $m-1$ squares of side $a$. Insert a vertical strip of $m$ squares $R_0,\ldots,R_{m-1}$ of side $b$, bottom to top, after $i$ big columns, $0\le i\le m-1$. Rigid symmetries of the box are allowed. These are the axis-parallel winners described in [1].
+\begin{center}
+\begin{tikzpicture}[x=.19cm,y=.19cm,font=\sffamily\footnotesize]
+\foreach \off/\slot/\txt in {0/2/Corner,36/1/Interior strip}{
+\begin{scope}[xshift=\off*0.19cm]
+\foreach \j in {0,1}{
+\pgfmathsetmacro{\xx}{9*\j+6*(\j>=\slot)}
+\foreach \k in {0,1}{\draw[fill=aqua,draw=ink](\xx,9*\k) rectangle ++(9,9);}}
+\foreach \k in {0,1,2}{\draw[fill=gold!15,draw=ink](9*\slot,6*\k) rectangle ++(6,6) node[midway]{$R_{\k}$};}
+\foreach \k in {0,1,2,3}{\draw[fill=sea!13,draw=ink](6*\k,18) rectangle ++(6,6) node[midway]{$T_{\k}$};}
+\node[below=3pt,ink] at (12,0){\txt};
+\end{scope}}
+\fill[gold](18,18) circle(2.6pt);
+\end{tikzpicture}
+\end{center}
+\hd{Proposition}
+Match the squares to their original positions. Let $\eta$ be the largest absolute change in any centre coordinate, side length or angle in radians. Write $s_j$ for each original side and $s'_j,\alpha_j$ for the new side and angle. For any packing with disjoint interiors inside the unit square and $\eta\le b/[100(m-1)]$,
+\[
+ \boxed{\displaystyle
+ \log\frac{\prod_j s_j}{\prod_j s'_j}
+ \ \ge\ \frac12\sum_j(s'_j-s_j)^2+\frac1{32}\sum_j\alpha_j^2 .}
+\]
+The product can stay unchanged only if all squares also keep their positions.
+\newpage
+\hd{2 \quad A weighted family of cuts}
+For a horizontal or vertical line through a fixed list $S$ of original tiles put $D(S)=1-\sum_{j\in S}s'_j$. Each line below is chosen at a midpoint between consecutive grid coordinates on the relevant axis, at distance at least $b/[2(m-1)]$ from tile boundaries parallel to it. Indeed $a$ and $b$ are integer multiples of $b/(m-1)$. A midpoint in a longer interval with the same clearance also works.
+
+Every original crossing still goes through opposite sides of its tile. For example, for a horizontal line the vertical distance to the new centre must be at most $s'_j(\cos\alpha_j-|\sin\alpha_j|)/2$. A clearance of $4\eta$ from the old top and bottom suffices, since $s'_j\le1$, $|\alpha_j|\le\eta$ and each centre coordinate and side changes by at most $\eta$. Its chord has length $s'_j\sec\alpha_j$. Thus every real cut satisfies
+\[
+ D(S)\ge\sum_{j\in S}s'_j(\sec\alpha_j-1)\ge0 .
+\]
+
+\hd{Weights and incidences}
+By reflection assume $i\ge1$. Put $d=(2m-1)/m$, $h=m-2$ and $P=m+1-d\ge d$.
+\begin{itemize}
+\item Give the horizontal top row weight $P$.
+\item Below the top, split $[0,c]$ at all multiples of $a$ and $b$. For each interval of length $\lambda$ give its horizontal midpoint cut weight $h\lambda/a$.
+\item Assign one vertical cut of weight $d$ per big column. Match the left columns in order to $T_0,\ldots,T_{i-1}$ and the right columns to $T_{i+2},\ldots,T_m$. Choose the midpoint of each overlap. These overlaps have positive length since $ka<(k+1)b$ for $0\le k<m-1$, also reading from the right.
+\item For $i<m-1$, the strip $[ia,ia+b]$ overlaps both $T_i$ and $T_{i+1}$ in positive length. Take one vertical cut of weight $d$ through each overlap.
+\end{itemize}
+For $i=m-1$, take the real right column through all $R$ and $T_m$, of weight $d$. Also count the list of all $R$ and $T_{m-1}$ with weight $d$. This last list is a \emph{virtual cut}. Its deficit need not be nonnegative. We handle it on page 3.
+
+Each tile receives total weight $1/s_j$. For a big tile this is $h+d=1/a$. For a strip tile it is $hb/a+2d=m+1$, and for a top tile it is $P+d=m+1$. Therefore, including any virtual cut,
+\[
+ \sum_S w_S D(S)=-\sum_j (s'_j-s_j)/s_j .
+\]
+\newpage
+
+ \hd{3 \quad The four-way contact}
+Suppose $i=m-1$. Let $A$ and $B$ be the real deficits of the top row and the right column, respectively. Write $T=T_{m-1}$, $R=R_{m-1}$. Let $U$ be the moved bottom-right corner of $T$, and $V$ the moved top-left corner of $R$. Both were at $(c,c)$. Each moved by at most $3\eta$ in each coordinate, by the centre, side and angle bounds.
+
+\hd{Controlling a slope by a deficit}
+On every horizontal line at height $y\in[c+4\eta,1-4\eta]$ all top tiles are crossed through opposite sides and in their original order. Their chord endpoints are affine functions of $y$. The gaps, including the walls, are nonnegative and total at most $A$. Any partial sum of the gaps therefore has slope at most $2A/b$ in absolute value, since the interval has length at least $b/2$.
+
+The right endpoint of a tile is the sum of the chord lengths up to that tile plus the gaps preceding it. Chord lengths are constant on this interval. Hence $|\tan\alpha_T|\le2A/b$, and similarly $|\tan\alpha_R|\le2B/b$. Continue the right supporting line of $T$ to $y=U_y$, at most $7\eta$ from $c+4\eta$. There it passes through $U$. Since the chord lengths dominate the side lengths, we get
+\[
+ U_x\ge\sum_{k<m}s'_{T_k}-14\eta A/b,\qquad
+ V_y\ge\sum_{k<m}s'_{R_k}-14\eta B/b.
+\]
+The other end of the right edge of $T$ lies below or on the top wall. Similarly the top edge of $R$ stops at or before the right wall. Using $1-\cos\alpha\le|\alpha\tan\alpha|$ gives
+\[
+ U_y\le1-s'_T+2\eta A/b,\qquad V_x\le1-s'_R+2\eta B/b.
+\]
+
+\hd{Which virtual cut to use}
+The two numbers $U_x-V_x$ and $V_y-U_y$ cannot both exceed $12\eta(A+B)/b$. Otherwise the midpoint of $UV$ would lie strictly inside both tiles. Indeed the inward projections from either corner are positive: each coordinate difference exceeds the other in absolute value times the relevant absolute tangent, since $\|U-V\|_\infty\le6\eta$. Each projection is less than $6\eta<b-\eta$, so it cannot reach the far edge.
+
+If $V_y-U_y$ is below or at that threshold, the preceding inequalities give
+\[
+ 1-\sum_{k<m}s'_{R_k}-s'_T\ge-28\eta(A+B)/b.
+\]
+Otherwise the same bound holds for $1-\sum_{k<m}s'_{T_k}-s'_R$. In the latter case transpose the entire certificate across the diagonal, interchanging the roles of top and right.
+\newpage
+\hd{4 \quad Absorbing the error}
+Let $E$ be the weighted sum of the real deficits in the chosen certificate. In the corner case it includes both $A$ and $B$ with weights at least $d$. Thus
+\[
+ \sum_S w_S D(S)\ge E-28d\eta(A+B)/b\ge E/2.
+\]
+For an interior strip the sum is simply $E$. Each tile receives at least $1/(2s_j)$ in real weight, since the virtual cut, when present, uses only small tiles and $d\le(m+1)/2$. Using $s'_j\ge s_j/2$ and $\sec\alpha-1\ge\alpha^2/4$ for the small angles considered,
+\[
+ \frac E2\ge \frac12\sum_j \frac{s'_j}{2s_j}(\sec\alpha_j-1)
+ \ge \frac1{32}\sum_j\alpha_j^2 .
+\]
+Finally, on $(0,1]$ the second derivative of $\log s$ is at most $-1$. The tangent estimate with quadratic remainder yields
+\[
+ \sum_j\log\frac{s_j}{s'_j}
+ \ge -\sum_j\frac{s'_j-s_j}{s_j}+\frac12\sum_j(s'_j-s_j)^2 .
+\]
+This proves the displayed bound on page 1.
+
+\hd{Why translations cannot preserve equality}
+If the product is unchanged, all sizes and angles are unchanged. The tiles fill the box by area. Through any given original tile take a horizontal cut with the same grid clearance as on page 2. The original list of lengths already adds up to one. The tiles still meet the line in the same order, and the lengths are unchanged. No gap can occur. Hence the horizontal position of the tile is unchanged. A vertical cut similarly fixes its height. \hfill$\square$
+
+\hd{Position control}
+Assume $\eta\le b/[100(m-1)]$ as in the proposition. Let $\Delta$ denote the logarithmic loss on page 1, $n=m^2+2$ and $S=\sum_j|s'_j-s_j|$. In fact
+\[
+ \eta\le (\sqrt{2n}+2\sqrt{32})\sqrt{\Delta}.
+\]
+To see this, take the horizontal cut through a tile as in the preceding paragraph. Its left chord endpoint is at least the sum of the new side lengths to its left, since each chord length is at least the corresponding side. Its right chord endpoint is at most one minus the sum to its right. Using its own minimum length as well, the chord midpoint differs from the old centre coordinate by at most $S$. The horizontal distance from this midpoint to the new centre's vertical axis is at most $|\tan\alpha_j|\le2|\alpha_j|$. Use a vertical cut for the other coordinate. Now $S\le\sqrt{2n\Delta}$ and $|\alpha_j|\le\sqrt{32\Delta}$, as required. This also covers $m=2$, where some of the proof's horizontal weights vanish.
+
+\newpage
+\hd{5 \quad A sharp example with six squares}
+For $m=2$ the exponent cannot be improved to a linear lower bound for loss. Set $0<\varepsilon<1/1000$. Starting from the corner layout, put one big square of side $2/3-2\varepsilon$ at the bottom left. Across the top, flush with the top wall and each other from left to right, place three squares with sides
+\[
+ 1/3+2\varepsilon,\qquad 1/3-\varepsilon,\qquad 1/3-\varepsilon.
+\]
+Stack two further squares of side $1/3+\varepsilon/2$ at the bottom right. The stack ends at height $2/3+\varepsilon$, touching the last two top tiles. It lies strictly to the right of the first top tile and the big square. The big square reaches the bottom of the first top tile. All interiors are disjoint.
+
+\begin{center}
+\begin{tikzpicture}[x=5cm,y=5cm,font=\sffamily\footnotesize]
+\foreach \off/\eps/\lbl in {0/0/Original,1.32/0.035/Perturbed}{
+\begin{scope}[shift={(\off,0)}]
+\pgfmathsetmacro{\bigside}{2/3-2*\eps}
+\pgfmathsetmacro{\leftside}{1/3+2*\eps}
+\pgfmathsetmacro{\other}{1/3-\eps}
+\pgfmathsetmacro{\rs}{1/3+\eps/2}
+\draw[draw=ink,fill=aqua](0,0)rectangle(\bigside,\bigside);
+\draw[draw=ink,fill=sea!15](0,1)rectangle(\leftside,\bigside)node[midway]{$T_0$};
+\foreach \k in {0,1}{
+\draw[draw=ink,fill=sea!15](\leftside+\k*\other,1)rectangle ++(\other,-\other);
+\draw[draw=ink,fill=gold!18](1,\k*\rs)rectangle ++(-\rs,\rs)node[midway]{$R_{\k}$};}
+\draw[ink](0,0) rectangle(1,1);
+\node[below=4pt] at (.5,0){\lbl};
+\end{scope}}
+\end{tikzpicture}\\[4pt]
+{\footnotesize\color{ink}The displacement is exaggerated to make the unoccupied area visible.}
+\end{center}
+The ratio of new to old products is
+\[
+ (1+6\varepsilon)(1-3\varepsilon)^3(1+3\varepsilon/2)^2 .
+\]
+Thus $\Delta=(135/4)\varepsilon^2+O(\varepsilon^3)$ while $\eta\ge2\varepsilon$. The quadratic order is sharp already for six squares, even without turning any of them.
+
+\newpage
+\hd{6 \quad The sliding family with one fewer square}
+Now use $m^2+1$ squares in the unit box. Consider the row-oriented axis-parallel maximizers of [1]. There are $m-1$ rows of $m$ squares of side $1/m$ and one row of $m+1$ squares of side $1/(m+1)$. Within each row the bottom heights vary by at most
+\[
+ \delta=\frac{1}{m(m+1)}.
+\]
+This is the offset range in [1] after rescaling to the unit box. The transposed families have the same property with the coordinates interchanged.
+
+\hd{Uniform local result}
+For each row, all its vertical intervals have a common interval of length at least $1/(m+1)-\delta=(m-1)\delta$. A horizontal line through its midpoint has clearance at least $(m-1)\delta/2$ in every square of the row. If $\eta\le(m-1)\delta/16$, the chord argument of page 2 applies simultaneously to all these rows, even when different squares rotate independently.
+
+On a row of $k$ tiles, apply the arithmetic--geometric mean inequality to the chords to obtain
+\[
+ \prod_{j\ \text{in row}}s'_j
+ \le k^{-k}\prod_{j\ \text{in row}}\cos\alpha_j .
+\]
+Multiplying across the rows gives
+\[
+ \frac{\prod_j s'_j}{\prod_j s_j}\le\prod_j\cos\alpha_j\le1.
+\]
+Equality forces all angles to vanish and all original side lengths to remain unchanged. The rows still fill their widths. With the vertical offsets allowed by nonoverlap and the walls, some configurations can still slide.
+
+\hd{Example}
+For $m=3$, the two rows of three squares each and the row of four squares retain their product bound for $\eta\le1/96$. With eleven tiles, the bound on page 1 applies for $\eta\le1/800$ around each of the eight axis-parallel optima. These are certified sufficient radii. Neither argument asserts global optimality under arbitrary rotations.
+
+\newpage
+\hd{7 \quad The exact slope threshold}
+Let $f$ be differentiable, strictly increasing and strictly concave on $(0,\infty)$. For $m^2+2$ pieces, each tiling on page 1 is a strict local maximizer of $\sum_j f(s_j)$ under independent rotations if and only if
+\[
+ \boxed{ f'(b)\le 2 f'(a). }
+\]
+Together with Corollary 2 of [1], the same condition is necessary and sufficient for these layouts to maximize the score globally among axis-parallel packings. Apply that corollary to the rescaled function $u\mapsto f(bu)$.
+
+\hd{Sufficiency}
+Put $u=f'(a)$ and $w=f'(b)$, so $w>u>0$. Replace the three weights on page 2 by
+\[
+ d=\frac{mw-(m-1)u}{m+1},\qquad h=u-d,\qquad P=w-d.
+\]
+Then $h\ge0$, $P\ge d>0$, and $h+d=u$, $2d+hb/a=w$. The virtual cut estimate and absorption on pages 3 and 4 are unchanged. Thus $\sum f'(s_j)(s'_j-s_j)\le -E/2\le0$. Strict concavity forces original sizes at equality. Every tile meets a positive real cut even if $h=0$. The chord and position arguments force zero rotation and no translation.
+
+\hd{Necessity}
+Write $l=m-1$. For $0<\varepsilon<b/(2m^3)$, choose the following sides.
+\[
+ \begin{array}{ll}
+ \text{big columns} & a-\varepsilon\\
+ R_0,\ldots,R_{m-1} & b+l^2\varepsilon/(2m)\\
+ T_i,T_{i+1} & b-l^2\varepsilon/2\\
+ \text{other top tiles} & b+l\varepsilon .
+ \end{array}
+\]
+Pack the top row flush with the top wall in order. Its width remains one. Pack the columns and strip in the original order flush left and bottom. Their total width is $1-(m^2-1)\varepsilon/(2m)$. Each big column is wider than an enlarged top tile since $a-b>m\varepsilon$. Thus on either side of the strip there is enough horizontal room for all enlarged top tiles on that side. The strip lies entirely under the two shortened tiles. Its height equals one minus their side, while each big column has height one minus the enlarged side. This proves feasibility.
+
+The first-order gain is $l^2\varepsilon(w-2u)/2+o(\varepsilon)$. If $w>2u$, every such tiling admits arbitrarily small improvements, even without rotation. For the harmonic mean use $f(s)=-1/s$. The ratio $w/u=(m/(m-1))^2$ meets the condition exactly for $m\ge4$.
+
+\hd{Scope and provenance}
+The proofs use only the layouts specified here. The classification in [1] identifies them as the axis-parallel maximizers.
+
+{\small [1] H. J. Yeo, \href{https://yeohj0710.github.io/packing-products/}{\emph{From sliding squares to rigid tilings}}, preprint, 20 December 2026. The original product problem appears in E. Friedman's \href{https://erich-friedman.github.io/mathmagic/1219.html}{\emph{Math Magic}, December 2019}.
+
+AI-assisted research draft. Claude Fable 5.2 suggested a first-order corner argument and the six-square example, and found the perturbation proving necessity above. OpenAI Codex developed the cut weights used here, the finite perturbation bound and the extension to interior strips. No external peer review or priority determination.}
+\end{document}
+
+
+
+
+
+
+

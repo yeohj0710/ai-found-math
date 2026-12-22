@@ -1,0 +1,237 @@
+\RequirePackage{fix-cm}
+\documentclass[11pt]{article}
+\usepackage[paperwidth=182mm,paperheight=257mm,left=19mm,right=19mm,top=23mm,bottom=21mm,headheight=15pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,tikz,booktabs,fontspec,hyperref}
+\setmainfont{Cambria}[RawFeature={-liga,-clig,-calt}]
+\hypersetup{hidelinks,pdftitle={The maximum side product of five freely oriented squares},pdfauthor={H. J. Yeo}}
+\raggedbottom
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+
+\newcommand{\fin}{\hfill$\square$}
+
+\usepackage{fancyhdr}
+
+% Manuscript typography
+\definecolor{printink}{HTML}{000000}
+\definecolor{ruleink}{HTML}{8A8A8A}
+
+\newfontfamily\paperDisplay{Pretendard}[BoldFont={Pretendard Bold}]
+\newfontfamily\paperMedium{Pretendard SemiBold}
+\newfontfamily\paperRoman{Cambria}
+\makeatletter
+{\paperRoman\xdef\paperFamily{\f@family}}
+\DeclareSymbolFont{paperdigits}{TU}{\paperFamily}{m}{n}
+\DeclareSymbolFont{paperletters}{TU}{\paperFamily}{m}{it}
+\newcommand{\paperRange}[3]{%
+  \@tempcnta=#1\relax
+  \loop\ifnum\@tempcnta<#2\relax
+    \global\Umathcode\@tempcnta=7 #3 \@tempcnta
+    \advance\@tempcnta by 1
+  \repeat}
+\AtBeginDocument{%
+  \paperRange{48}{58}{\sympaperdigits}%
+  \paperRange{65}{91}{\sympaperletters}%
+  \paperRange{97}{123}{\sympaperletters}}
+\makeatother
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-13pt plus -2pt minus -2pt}{5pt}{\normalfont\displayFace\fontsize{14.8}{18.5}\selectfont\color{editorial}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt}{4pt}{\normalfont\paperMedium\fontsize{12}{16}\selectfont\color{editorial}}}
+\makeatother
+\newcommand{\head}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\hd}[1]{\head{#1}}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{{\color{ruleink}\hrule height\headrulewidth width\headwidth}}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=8000 \clubpenalty=8000
+\renewcommand{\arraystretch}{1.13}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}H. J. Yeo}
+\fancyhead[C]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}The maximum side product of five freely oriented squares}
+\fancyhead[R]{\paperMedium\fontsize{9}{11}\selectfont\color{editorial}\thepage}
+
+\AtBeginDocument{\fontsize{11.5}{15.8}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}}
+
+% Print hierarchy for standalone research manuscripts
+\definecolor{editorial}{HTML}{000000}
+\definecolor{editorialGray}{HTML}{333333}
+\definecolor{editorialLine}{HTML}{8A8A8A}
+\newfontfamily\displayFace{Pretendard Bold}[LetterSpace=-1.6]
+\newcommand{\leadtitle}[1]{\par\begingroup\raggedright\setlength{\parskip}{0pt}%
+\color{editorial}\displayFace\fontsize{25}{30.0}\selectfont #1\par\endgroup}
+\newcommand{\creditline}[2]{\vspace{10pt}\par\begingroup\paperDisplay\setlength{\parskip}{0pt}%
+\color{editorialGray}\fontsize{9.6}{13.5}\selectfont
+\noindent{\paperMedium\fontsize{11.5}{14}\selectfont\color{black}H. J. Yeo}\hspace{11pt}#1\par
+\vskip 2pt\noindent #2\par\endgroup}
+\newcommand{\titleline}{\par\vskip 11pt{\color{editorial}\hrule height 1.05pt}\vskip 10pt}
+\newcommand{\abstractlabel}[1]{{\paperMedium\fontsize{11.5}{14}\selectfont\color{editorial}#1}\hspace{3pt}}
+\begin{document}
+\thispagestyle{plain}
+\leadtitle{The maximum side product of\\ five freely oriented squares}
+\creditline{College of Pharmacy, Yonsei University}{21 December 2026 \hfill Research draft}\titleline
+
+\textbf{Theorem.} Let five squares of positive sides $s_i$ lie in the closed unit square with pairwise disjoint interiors. Allow each square to rotate independently. Then
+\[
+                 \boxed{\displaystyle\prod_{i=1}^5s_i\leq\frac1{108}.}
+\]
+Every winning piece is parallel to the container. Two have side $1/2$ and three have side $1/3$. Page 5 describes how far each can slide.
+
+\begin{center}
+\begin{tikzpicture}[x=3.9cm,y=3.9cm]
+\foreach \d/\a/\b/\c/\e/\f in {0/0/0/0/0/0,1.28/.035/.096/.076/.115/.155}{
+\begin{scope}[shift={(\d,0)}]
+\draw[fill=black!13] (0,\a) rectangle ++(.5,.5);
+\draw[fill=black!13] (.5,\b) rectangle ++(.5,.5);
+\draw[fill=black!32] (0,.5+\c) rectangle ++(1/3,1/3);
+\draw[fill=black!32] (1/3,.5+\e) rectangle ++(1/3,1/3);
+\draw[fill=black!32] (2/3,.5+\f) rectangle ++(1/3,1/3);
+\draw[thick] (0,0) rectangle (1,1);
+\end{scope}}
+\draw[dashed] (1.22, .78)--(2.34,.78);
+\end{tikzpicture}
+\end{center}
+\textbf{Figure 1.} Both packings attain the bound. The dashed line cuts all three smaller squares in segments of their full side length.
+
+Friedman's \emph{Math Magic} [1] lists this product. The earlier parallel theorem [2] includes the case of five squares. Here we establish the upper bound and rigidity of the angles under independent rotations.
+
+\textbf{Proof strategy.} Two squares always have side sum at most one. A line that cuts three others in sufficiently long chords will finish the argument by the arithmetic--geometric mean inequality (AM--GM). We prove that such a line exists whenever the product reaches $1/108$. This last step uses a finite integer certificate. No side-sum theorem for five squares is assumed.
+\newpage
+\head{1. Chords and separating lines}
+Write $x,y$ for twice a square's centre coordinates. Let $\theta$ be its angle from the nearest axis, in $[0,\pi/4]$. Put
+\[
+ c=\cos\theta,\quad d=\sin\theta,\quad
+ w=s(c+d),\quad r=s(c-d),\quad v=w/s.
+\]
+The bounding box gives $w\le x,y\le 2-w$. We have $s\le w$, $0\le r\le s$ and
+\[
+ r\ge 3.415s-2.415w.
+\]
+Indeed $\sqrt{2-v^2}$ is concave on $[1,\sqrt2]$, with secant slope $-(1+\sqrt2)$. All terminating decimals here are exact.
+
+\textbf{A useful interval.} Set $Q=2.415s-1.415w>0$. A vertical line of doubled abscissa $u$ with $|u-x|<Q$ cuts a chord of length at least $s$, strictly longer for a tilted square. The horizontal statement follows by symmetry.
+
+To see this, put $a=|u-x|$. For $d>0$ the chord length is $s/c$ up to $a=r$. From there to $a=w$ it falls linearly to zero, giving $(w-a)/(2cd)$. This follows by intersecting opposite edges first and adjacent edges thereafter. The threshold for length $s$ is therefore
+\[
+ w-2cds=s(1+v-v^2)=s[1-v(v-1)]\ge Q.
+\]
+For $d=0$ the statement follows directly.
+
+\textbf{A pair of squares.} Let $A\ge B\ge0$ be the sorted absolute differences of doubled centre coordinates. For some $0\le t\le1$,
+\[
+ A+tB\ \ge\ H_i(t)+H_j(t),\qquad
+ H(t)=\max\{w-tr,\ r+tw,\ s\sqrt{1+t^2}\}. \tag{1}
+\]
+Indeed take a separating normal with largest absolute component one and other component of modulus $t$. The absolute doubled centre projection is at most $A+tB$. In these units each square contributes its full projection width. Up to signed coordinate permutations the normal is $(1,t)$, and the width is
+\[
+ s\bigl(|c+td|+|tc-d|\bigr)=\max(w-tr,r+tw)
+\]
+or $w+tr$ for the opposite tilt, which is at least both terms. The inscribed disk gives the last term. This argument permits contact.
+\newpage
+\head{2. Reduction to a finite certificate}
+The decreasing and increasing terms $(w-tr)/(1+t)$ and $(r+tw)/(1+t)$ meet at $t=d/c$, with common value $s^2/w$. Hence
+\[
+ A\ge\frac{A+tB}{1+t}\ge\frac{s_i^2}{w_i}+\frac{s_j^2}{w_j}.
+\]
+Since $A\le2-w_i-w_j$, we obtain
+\[
+ 2\ge\sum_{m=i,j}\left(w_m+\frac{s_m^2}{w_m}\right)
+ =2(s_i+s_j)+\sum_{m=i,j}\frac{(w_m-s_m)^2}{w_m}.
+\]
+Thus $s_i+s_j\le1$, with equality requiring both pieces parallel.
+
+Suppose $\prod s_i\ge1/108$. Each triple has side sum at least one, since the other two have product at most $1/4$ and AM--GM applies to the triple. If for one triple the three open intervals $(x_i-Q_i,x_i+Q_i)$ intersect, a single line supplies three chords of total length at most one. Their relative interiors are inside the pieces. This forces equality, parallelism of all three and three sides $1/3$. The remaining two have product $1/4$, so they are parallel with sides $1/2$. The same argument works with $y$.
+
+\textbf{Certificate claim.} Assume no triple has a common interval point on either axis. The following rows and the rules on page 4 yield a contradiction.
+
+Order the five centres by increasing $x+y$ and record their ranks by increasing $x-y$. Break ties arbitrarily in each list. For $i<j$ an increasing pair gives $A=x_j-x_i$, $B=|y_j-y_i|$. A decreasing pair exchanges $x,y$. This holds also for ties. Signed permutations of the diagonal coordinates are symmetries about the box centre. They act by reversing positions, complementing ranks and taking inverses. The checker covers all 120 orders with 23 representatives.
+
+The initial rows are the box and $r,w$ bounds of page 2, the pair and triple sums, $A\ge B$, and
+\[
+ A\ge\sum_{m=i,j} (2a_ms_m-a_m^2w_m),\qquad
+ a_m\in\{1,0.8,0.7\},
+\]
+by completing the square in $s_m^2/w_m$. We also use $\sum s_i\ge1.959$, verified by the next page's AM--GM test.
+\newpage
+\head{3. Rules of the proof tree}
+All nodes use linear inequalities in the same 25 variables $s_i,w_i,r_i,x_i,y_i$. A child inherits all rows on its path.
+
+\textbf{Mean.} For positive integers $d_i,b,k$ append $\sum d_i s_i\ge b/k$ after checking
+\[
+ 108 b^5\le(5k)^5\prod_i d_i .
+\]
+This follows by AM--GM on $d_i s_i$. In the initial row $k=1000$ and all $d_i=1$. Later $k=10000$.
+
+\textbf{Line.} For a chosen triple and coordinate $z=x$ or $y$, the absence of common interior forces
+\[
+ z_i-z_j\ge Q_i+Q_j
+\]
+for some ordered pair of distinct members. The largest left endpoint is at least the smallest right endpoint. Use all six choices.
+
+\textbf{Axis.} For a chosen pair fix a witness $t$ of (1). Split on the sign of the transverse difference, so that $B$ is linear. For each sign use $[0,1/4],[1/4,1/2],[1/2,1]$. A later split of that pair bisects the current interval and keeps its sign. In a child with $l\le t\le u$, require $A+uB$ to dominate the sum of any one entry per piece from
+\[
+ w-ur,\quad r+lw,\quad s\sqrt{1+l^2},\quad
+ (1+l)(2as-a^2w)\quad (a=1,0.8).
+\]
+Each entry bounds $H(t)$ from below. Next $(A+tB)/(1+t)$ decreases weakly. Require $A+lB$ to dominate the analogous sums from
+\[
+ \frac{1+l}{1+u}(w-ur),\quad r+lw,\quad
+ \frac{1+l}{1+u}s\sqrt{1+u^2}.
+\]
+These follow by dividing (1) by $1+t$ and using the monotonicity of each term on $[0,1]$. In particular $\sqrt{1+t^2}/(1+t)$ decreases. For $z=N/D$, replace $\sqrt{1+z^2}$ by
+$\lfloor\sqrt{10^8(D^2+N^2)}\rfloor/(10000D)$ and clear positive denominators.
+
+\textbf{End.} Add the specified rows with positive integer weights. If the result is $C\cdot V\le b$, check $b<2\sum_j\min(C_j,0)$. This is impossible since $0\le V_j\le2$ for all 25 variables.
+\newpage
+\head{4. Verification and equality}
+The supplied data give the following counts. The checker reconstructs the rows and requires every child of each split.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Operation & Count\\ \midrule
+AM--GM additions & 9,233\\
+Separating direction splits & 2,554\\
+Triple interval splits & 467\\
+Strict integer contradictions & 8,792\\
+\bottomrule
+\end{tabular}
+\end{center}
+Following a purported packing through the tree always leaves at least one child available. Every path ends in a contradiction. Thus a common chord line must exist at product at least $1/108$, proving the theorem by page 3. Figure 1 attains the bound. \fin
+
+\textbf{All maximizers.} Use a symmetry so the line through the three small pieces is horizontal. Their chords fill the width, so the left endpoints are $0,1/3,2/3$. Almost every vertical line therefore meets one small piece and at most one large piece. The two large widths sum to one, so their left endpoints are $0,1/2$.
+
+The middle small piece overlaps both large pieces in horizontal projection. They must both be below it or both above it, since $1/2+1/3+1/2>1$. Each outer small piece lies on the same side of its large neighbour as the middle piece, because all three small pieces meet the common line in their interiors.
+
+After reflection if needed, write the bottom ordinates of the large pieces as $a,b$ and those of the small pieces as $1/2+u,1/2+v,1/2+z$, in left-to-right order. The complete parameter set is
+\[
+ 0\le a,b,u,v,z\le1/6,\quad
+ a\le\min(u,v),\quad b\le\min(v,z).
+\]
+Conversely these inequalities ensure containment and separation. The five offsets vary over a full-dimensional convex polytope. The choice of edge for the large pair gives four disjoint families when pieces are unlabelled and the box is fixed. In particular, the full set of winners from the parallel problem survives unchanged.
+\newpage
+\head{5. Reproduction and scope}
+Unpack \texttt{FiveSquares-checks.zip}. Keep \texttt{verify.py} and \texttt{five.json.gz} in the same directory. With Python 3.10 or later, run
+\begin{center}\texttt{python -B verify.py}\end{center}
+Use the default assertion settings. No external packages, network access or optimization solver are needed. The verifier checks a finite implication from the rows of pages 3 and 4. The geometric reduction and classification are mathematical arguments above.
+
+\textbf{Data format.} The compressed JSON contains one tree per lexicographically minimal representative, in order. Labels and row indices start at zero. Each node is an array with one of four tags.
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item \texttt{mean} stores the five multipliers, $b$, and its single child.
+\item \texttt{line} stores twice the lexicographic triple index plus zero for $x$ or one for $y$, followed by six children in permutation order.
+\item \texttt{axis} stores the lexicographic pair index and its children. The initial order is positive sign then negative sign, with intervals from left to right. Bisection uses the lower half first.
+\item \texttt{end} stores alternating row indices and positive weights. Each path uses the row order of \texttt{verify.py}.
+\end{itemize}
+Floating-point linear programming suggested branches and weights. All checks at the leaves use integers. Truncation of a square root weakens an inequality only in the permitted direction.
+
+\textbf{Scope.} The objective here is the product of five sides. This result does not determine the largest sum of ten sides. No claim of publication priority or external peer review is made. H. J. Yeo directed the project. OpenAI Codex developed the argument, software and draft.
+
+\textbf{References}
+
+[1] E. Friedman, \href{https://erich-friedman.github.io/mathmagic/1219.html}{\emph{Math Magic}, December 2019}, Squares in Squares, entry for five pieces. The displayed construction supplies the benchmark.
+
+[2] H. J. Yeo, \href{https://github.com/yeohj0710/packing-products}{\emph{From sliding squares to rigid tilings}}, project preprint, 2026. See also the parallel classification in \texttt{plus/proof.md}, Section 3.
+\end{document}

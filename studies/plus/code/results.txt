@@ -1,0 +1,33 @@
+n 5 product 1/108
+n 6 product 2/729
+n 10 product 1/186624
+n 11 product 81/67108864
+n 17 product 1/52428800000
+n 18 product 262144/75084686279296875
+n 26 product 1/4449462890625000000
+n 27 product 152587890625/4395857662958700117202783174656
+identities 2..1000 OK
+chains OK, permutations 41160
+5 tiles, total vertices 52
+10 tiles, total vertices 380
+17 tiles, total vertices 3432
+26 tiles, total vertices 38336
+65 tiles, total vertices 160597328
+101 tiles, total vertices 86417835892
+257 tiles, total vertices 138789533882300876320
+grid scan 5 tiles 52 placements 344 states
+grid scan 6 tiles 4 placements 15 states
+grid scan 11 tiles 8 placements 68 states
+grid scan 18 tiles 12 placements 243 states
+grid scan 27 tiles 16 placements 724 states
+grid scan 38 tiles 20 placements 1927 states
+OK
+grid 6 n 5 multisets 2 states 239 solutions 52
+grid 6 n 6 multisets 2 states 53 solutions 4
+grid 12 n 10 multisets 6 states 5124 solutions 380
+grid 8 n 11 multisets 1 states 64 solutions 8
+grid 15 n 18 multisets 1 states 177 solutions 12
+grid 24 n 27 multisets 1 states 378 solutions 16
+grid 35 n 38 multisets 1 states 691 solutions 20
+grid 48 n 51 multisets 1 states 1140 solutions 24
+grid 63 n 66 multisets 1 states 1749 solutions 28

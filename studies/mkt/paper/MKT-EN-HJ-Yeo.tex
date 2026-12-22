@@ -1,0 +1,213 @@
+\RequirePackage{fix-cm}
+\documentclass[11pt]{article}
+\usepackage[paperwidth=182mm,paperheight=257mm,left=19mm,right=19mm,top=23mm,bottom=21mm,headheight=15pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,tikz,booktabs,fontspec,hyperref}
+\setmainfont{Cambria}[RawFeature={-liga,-clig,-calt}]
+\hypersetup{hidelinks,pdftitle={Optimal schedules for MKT01, MKT02 and MKT04},pdfauthor={H. J. Yeo}}
+\raggedbottom
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+
+\newcommand{\fin}{\hfill$\square$}
+\newcommand{\repo}{https://github.com/andrealbrechtl/agent-heuristics-jobshop-supplement}
+
+\usepackage{fancyhdr}
+
+% Manuscript typography
+\definecolor{printink}{HTML}{000000}
+\definecolor{ruleink}{HTML}{8A8A8A}
+
+\newfontfamily\paperDisplay{Pretendard}[BoldFont={Pretendard Bold}]
+\newfontfamily\paperMedium{Pretendard SemiBold}
+\newfontfamily\paperRoman{Cambria}
+\makeatletter
+{\paperRoman\xdef\paperFamily{\f@family}}
+\DeclareSymbolFont{paperdigits}{TU}{\paperFamily}{m}{n}
+\DeclareSymbolFont{paperletters}{TU}{\paperFamily}{m}{it}
+\newcommand{\paperRange}[3]{%
+  \@tempcnta=#1\relax
+  \loop\ifnum\@tempcnta<#2\relax
+    \global\Umathcode\@tempcnta=7 #3 \@tempcnta
+    \advance\@tempcnta by 1
+  \repeat}
+\AtBeginDocument{%
+  \paperRange{48}{58}{\sympaperdigits}%
+  \paperRange{65}{91}{\sympaperletters}%
+  \paperRange{97}{123}{\sympaperletters}}
+\makeatother
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-13pt plus -2pt minus -2pt}{5pt}{\normalfont\displayFace\fontsize{14.8}{18.5}\selectfont\color{editorial}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt}{4pt}{\normalfont\paperMedium\fontsize{12}{16}\selectfont\color{editorial}}}
+\makeatother
+\newcommand{\head}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\hd}[1]{\head{#1}}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{{\color{ruleink}\hrule height\headrulewidth width\headwidth}}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=8000 \clubpenalty=8000
+\renewcommand{\arraystretch}{1.13}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}H. J. Yeo}
+\fancyhead[C]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}Optimal two-vehicle schedules for MKT01, MKT02 and MKT04}
+\fancyhead[R]{\paperMedium\fontsize{9}{11}\selectfont\color{editorial}\thepage}
+
+\AtBeginDocument{\fontsize{11.5}{15.8}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}}
+
+% Print hierarchy for standalone research manuscripts
+\definecolor{editorial}{HTML}{000000}
+\definecolor{editorialGray}{HTML}{333333}
+\definecolor{editorialLine}{HTML}{8A8A8A}
+\newfontfamily\displayFace{Pretendard Bold}[LetterSpace=-1.6]
+\newcommand{\leadtitle}[1]{\par\begingroup\raggedright\setlength{\parskip}{0pt}%
+\color{editorial}\displayFace\fontsize{25}{30.0}\selectfont #1\par\endgroup}
+\newcommand{\creditline}[2]{\vspace{10pt}\par\begingroup\paperDisplay\setlength{\parskip}{0pt}%
+\color{editorialGray}\fontsize{9.6}{13.5}\selectfont
+\noindent{\paperMedium\fontsize{11.5}{14}\selectfont\color{black}H. J. Yeo}\hspace{11pt}#1\par
+\vskip 2pt\noindent #2\par\endgroup}
+\newcommand{\titleline}{\par\vskip 11pt{\color{editorial}\hrule height 1.05pt}\vskip 10pt}
+\newcommand{\abstractlabel}[1]{{\paperMedium\fontsize{11.5}{14}\selectfont\color{editorial}#1}\hspace{3pt}}
+\begin{document}
+\thispagestyle{plain}
+\leadtitle{Optimal two-vehicle schedules\\ for MKT01, MKT02 and MKT04}
+\creditline{College of Pharmacy, Yonsei University}{21 December 2026 \hfill Research draft}\titleline
+\textbf{Theorem.} On the three instance files distributed with [1], the minimum completion times are as follows. The first two numeric columns give the lower bound and the authors' own feasible time from Table 8 of [1]. Trips give the minimum number of loaded movements among schedules attaining that optimum.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+File & LB [1] & Time [1] & Optimum & Trips\\
+\midrule
+MKT01 &167&173&\textbf{173}&35\\
+MKT02 &120&124&\textbf{124}&19\\
+MKT04 &235&238&\textbf{236}&62\\
+\bottomrule
+\end{tabular}
+\end{center}
+The MKT01 witness is from [1]. For MKT02 we give an alternative to the 20-trip schedule of [1]. For MKT04 we improve both 238 and the separately reported 237. Reference [1] also lists a report of 122 for MKT02 without a schedule. Our exclusion of 122 concerns precisely the distributed data and rules. It does not identify the cause of the discrepancy.
+
+\head{1. Model}
+Two identical vehicles of capacity one and all jobs start at station 0. Each operation runs without interruption on one eligible machine, with at most one operation per machine at a time. Job order is fixed. A location change requires a loaded trip after the previous operation, including initial dispatch from 0. Between trips a vehicle must reach its next pickup. Waiting is allowed and buffers are unlimited. Completion is at the last machine, with no return trip.
+
+All times in these three input files are integers. Fixing assignments and resource orders gives differences of event times bounded below by integers. Flooring all event times preserves these inequalities and exact durations. To prove an integer optimum it suffices to rule out the preceding integer horizon.
+\newpage
+\head{2. A bound from the last two vehicle stops}
+Write $T_{ab}$ for travel time from $a$ to $b$ and $\pi_a=T_{a0}$. All three matrices satisfy $\pi_0=0$ and
+\[
+ w(a,b)=T_{ab}+\pi_b-\pi_a\ge0.
+\]
+Call $w$ the adjusted travel time. Up to a vehicle's last delivery at location $v$ and time $e$, its adjusted loaded and empty times plus waiting sum to $e+\pi_v$ by cancellation.
+
+Enumerate every choice of eligible machines separately for each job. A block is a maximal run on one machine, with a single incoming trip. Record its origin $a$, destination $b$, earliest delivery $\ell$ ignoring other jobs, total processing $p$ and cumulative adjusted loaded time. A block's operations need not be contiguous in time.
+
+Let $A_j$ be job $j$'s minimum adjusted loaded time over all routes, $c_j$ the chosen route's excess over $A_j$, and $S=\sum_j A_j$. If $E$ is the fleet's total adjusted empty time and waiting through the last deliveries, a horizon $H$ requires
+\begin{equation}
+ 2H-S=\sum_j c_j+E+\sum_{k=1}^{2}(H-e_k-\pi_{v_k}).
+ \tag{1}
+\end{equation}
+Both vehicles must be used since $S+1-\max_v\pi_v>H$ in every test. The 1 accounts for processing after the last delivery.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+File & Job routes & $S$ & $H$ & $2H-S$\\
+\midrule
+MKT01 &474&356&172&$-12$\\
+MKT02 &34,972&261&123&$-15$\\
+MKT04 &1,244&490&235&$-20$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Route counts sum the per-job products of the numbers of eligible choices, before merging identical block descriptions.
+
+A vehicle ending on a job's final block at $v$ contributes at least $c_j+p-\pi_v$, including that job's excess. If both vehicles finish on the same machine for distinct jobs, add at least $\min(p,q)$ to the two scores. Indeed, both runs must fit after the earlier delivery, so that delivery must precede its individual deadline by at least the other processing duration.
+\newpage
+\head{3. Endpoints and the MKT04 proof}
+The chronologically last delivery must be final for its job. Suppose the other vehicle ends at $b$ on a nonfinal block of job $j$. Let $W$ be processing from that block on, plus all later loaded travel of $j$. Its score is at least $c_j+W-\pi_b$. If both vehicles end on $j$, add $p-\pi_v$ for its final run at $v$ of length $p$, charging $c_j$ only once.
+
+Otherwise let the other vehicle end with $u\to z$ for job $h$, with final processing $q$. This vehicle alone must carry all remaining trips of $j$, finishing those trips at $v$ before picking up $h$. Thus in the nonfinal score replace $W$ by
+\[
+ W+\max\{0,\delta(v,u)+T_{uz}+q-p\},
+\]
+where $\delta$ is directed shortest travel time. Indeed, from the last delivery of $j$ we must allow both its processing $p$ and the chain through $u,z$ ending with processing $q$. Add the final score of $h$. The verifier enumerates these cases, discarding a pair if even the uncorrected lower bound exceeds $2H-S$. None can survive (1) at the three test horizons.
+
+\textbf{MKT04.} For $H=235$ the budget is $-20$. The minimum final score is $-10$, attained only by jobs 2 and 12 on machine 7. Both require two units there. Their joint score is at least $-18$. This excludes 235. Our schedule ends with those two jobs on machine 7 during $[232,234]$ and $[234,236]$.
+
+At 236, the minimum nonfinal score is 3, so both endpoints are still final. The only possible job pairs are $(2,12),(2,14),(12,14)$. Each saturates the bound of $-18$, including any common-machine correction. In every surviving pair both routes have zero excess. Hence all jobs take minimum-cost routes and $E=0$.
+
+No such route ends at machine 3, and any empty move there from elsewhere has positive adjusted time. Each delivery to 3 would require a later pickup there. The first arrival could not take a job away immediately, and each later arrival could supply at most one pickup. This is impossible. Excluding machine 3 leaves per-job trip minima summing to 62, attained by our schedule.
+\newpage
+\head{4. Exhaustion of late deliveries}
+For MKT01 and MKT02 we rule out all suffixes long enough to come from a feasible schedule. Time bounds may be loose throughout.
+
+\textbf{Initial pair.} Try all unordered pairs of distinct final jobs and both routes, using vehicle symmetry. Let $g$ be $2H-S$ minus their two final scores. Reject negative $g$, or $g<\min(p,q)$ on a common machine. By (1) a final delivery $a\to b$ has time in $[H-p-g,H-p]$ and no earlier than $\ell$. Record the requirement of $p$ machine units within $[H-p-g,H]$. Its pickup deadline $H-p-T_{ab}$ bounds both this vehicle's previous arrival at $a$ and the job's preceding completion.
+
+\textbf{State.} On each vehicle a pair $(u,d)$ requires reaching $u$ by $d$ for the next fixed pickup. Every remaining delivery has time at most $C$, initially $H$. The initial pair need not be the two latest deliveries globally. With this cutoff, the adjusted loaded work still possible on that vehicle is at most
+\[
+ K(u,d,C)=\max\bigl(\{0\}\cup
+ \{\pi_v+\min(C,d-T_{vu}):v>0\}\bigr).
+\]
+Indeed the last remaining delivery must leave time to reach $u$ and the adjusted work through that delivery telescopes. The zero covers an empty prefix.
+
+Let $R$ sum the adjusted costs of the unplaced route prefixes, using $A_j$ for each unseen job. Reject if $R>K_1+K_2$. Take a latest remaining delivery, trying either vehicle and any job with blocks left. Use the last remaining block of the job. For an unseen job try every route, charging its excess against $K_1+K_2-R$. The initial job deadline $D$ is $H$ for an unseen job.
+
+\textbf{Update.} For a candidate $a\to b$ on $(u,d)$ replace that job's term in $R$ by its exact cost before this trip to obtain $R'$. The delivery time $e$ satisfies
+\[
+ e\le U=\min(C,d-T_{bu},D-p).
+\]
+\newpage
+\head{5. Time windows and verification}
+Let $\bar K(U)$ be the other vehicle's capacity at cutoff $U$. On the chosen vehicle earlier adjusted loaded work is at most $e-T_{ab}+\pi_a$, by cancellation up to this pickup. Therefore
+\[
+ e\ge L=\max(\ell,R'-\bar K(U)-\pi_a+T_{ab}).
+\]
+Reject if $L>U$. Otherwise require $p$ processing units within $[L,D]$ on $b$. If this and previously recorded requirements on $b$ whose windows lie entirely inside $[L,D]$ exceed $D-L$, reject. This test permits interruptions between operations of a block.
+
+Recurse with cutoff $U$, replacing the selected vehicle's state by $(a,U-T_{ab})$ and that job's deadline by $U-T_{ab}$. Retain its route. A feasible schedule survives these tests by induction, choosing a latest remaining delivery at each step. Ties cause no loss since all time bounds are inclusive.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+File & Min.\ trips & States & Deepest & Stop depth\\
+\midrule
+MKT01 &33&1,396,500&25&26\\
+MKT02 &19&7,482&4&6\\
+\bottomrule
+\end{tabular}
+\end{center}
+Depth counts fixed deliveries including the initial pair. States count visits after the capacity test. Reaching the stop depth even before that test would make the proof fail. Neither search reaches it, yet every schedule needs at least the sum of the individual minimum trip counts. This proves both exclusions. The 19-trip MKT02 witness also minimizes loaded trips without a horizon constraint.
+
+\textbf{Reproduction.} Run \texttt{python verify.py} in the extracted archive. It checks input hashes, the exclusions and all four schedules, including empty travel. The makespan proofs require only the Python standard library. Section 6 adds a C++17 check for the MKT01 trip minimum.
+
+\small
+[1] A. Albrecht, E. M. Frazzon, L. C. Coelho and B. Vieira, \emph{Agent-written heuristics versus commercial solvers on unsolved job-shop benchmark instances}.\\
+\href{https://arxiv.org/abs/2611.17682}{arXiv:2611.17682} (2026), \S6.4, Table 8 and \href{\repo/tree/main/3_fjspt}{supplement}.
+
+\textit{Developed with OpenAI Codex. No external peer review or claim of priority.}
+\newpage
+\normalsize
+\head{6. Minimum trips for MKT01 at time 173}
+Individual minima sum to 33. A schedule using at most 34 trips therefore belongs to one of ten cases. Allow one job one extra trip and restrict all others to their minima. Recompute $A_j$ on these restricted routes. The endpoint tests eliminate nonfinal stops in every case. Except when job 5 gets the allowance, the interval search fails to reach depth 3. In case 5, use the following integer search.
+
+\textbf{Residual budget.} Try each final route pair and subtract the final scores from $2H-S$. Try all nonnegative integer deficits $H-p-e$ for both deliveries within that budget and deduct them. Each vehicle now has an exact pickup $(u,t)$. Let $r$ be the remaining budget. As in Section 4, try every latest remaining delivery, paying the excess $c$ only on first selecting its job's route.
+
+For a delivery $a\to b$ at time $e$, enumerate every integer from $\ell$ through $\min(C,D-p,t-T_{bu})$ that leaves
+\[
+ r'=r-c-(t-e+\pi_u-\pi_b)\ge0.
+\]
+The last term charges waiting and adjusted empty travel. Recurse with cutoff $e$, pickup and job deadline $e-T_{ab}$, and budget $r'$. Test machine work in $[e,D]$ and intervals from $e$ to any later recorded deadline, counting only contained windows.
+
+\textbf{Two cuts.} Each pending pickup must satisfy
+\[
+ t\le C+\max\bigl(\{0\}\cup
+ \{r+\pi_v-\pi_u:v>0,\ w(v,u)\le r\}\bigr).
+\]
+This follows from the preceding drop by $C$. With no predecessor the pickup must be at 0 and $t\le r$. The right side is monotone in both $C$ and $r$, allowing early termination of descending time loops.
+
+If exactly one terminal drop is at 1, no other job can end there within budget, and no empty entry there is affordable, every earlier drop at 1 must be followed by a pickup at 1 by counting trips. If such a drop remains unplaced, positive waiting is necessary at the first such drop. No earlier job could be ready there. Ties do not help.
+
+\texttt{trips.py} and \texttt{trips.cpp} visit 73,193,334 states in case 5, reaching depth 26. Depth 32 would fail the check. This excludes 34 or fewer and proves the minimum of 35.
+\end{document}

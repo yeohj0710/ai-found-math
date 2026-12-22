@@ -1,0 +1,323 @@
+\RequirePackage{fix-cm}
+\documentclass[11pt]{article}
+\usepackage[paperwidth=182mm,paperheight=257mm,left=19mm,right=19mm,top=23mm,bottom=21mm,headheight=15pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,tikz,booktabs,fontspec,hyperref}
+\setmainfont{Cambria}[RawFeature={-liga,-clig,-calt}]
+\widowpenalty=10000\clubpenalty=10000
+\hypersetup{hidelinks}
+\definecolor{ink}{gray}{0}
+\definecolor{sea}{gray}{0}
+\definecolor{largefill}{gray}{.91}
+\definecolor{smallfill}{gray}{.64}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{1em}
+
+\newfontfamily\paperDisplay{Pretendard}[BoldFont={Pretendard Bold}]
+\newfontfamily\paperMedium{Pretendard SemiBold}
+\newfontfamily\paperRoman{Cambria}
+\makeatletter
+{\paperRoman\xdef\paperFamily{\f@family}}
+\DeclareSymbolFont{paperdigits}{TU}{\paperFamily}{m}{n}
+\DeclareSymbolFont{paperletters}{TU}{\paperFamily}{m}{it}
+\newcommand{\paperRange}[3]{%
+  \@tempcnta=#1\relax
+  \loop\ifnum\@tempcnta<#2\relax
+    \global\Umathcode\@tempcnta=7 #3 \@tempcnta
+    \advance\@tempcnta by 1
+  \repeat}
+\AtBeginDocument{%
+  \paperRange{48}{58}{\sympaperdigits}%
+  \paperRange{65}{91}{\sympaperletters}%
+  \paperRange{97}{123}{\sympaperletters}}
+\makeatother
+\makeatletter
+
+\makeatother
+\setlength{\tabcolsep}{4pt}
+
+\raggedbottom
+
+\usepackage{fancyhdr}
+
+% Manuscript typography
+\definecolor{printink}{HTML}{000000}
+\definecolor{ruleink}{HTML}{8A8A8A}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-13pt plus -2pt minus -2pt}{5pt}{\normalfont\displayFace\fontsize{14.8}{18.5}\selectfont\color{editorial}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt}{4pt}{\normalfont\paperMedium\fontsize{12}{16}\selectfont\color{editorial}}}
+\makeatother
+\newcommand{\head}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\hd}[1]{\head{#1}}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{{\color{ruleink}\hrule height\headrulewidth width\headwidth}}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=8000 \clubpenalty=8000
+\renewcommand{\arraystretch}{1.13}
+\hypersetup{pdftitle={How many squares must lie nearly parallel to the box?},pdfauthor={H. J. Yeo}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}H. J. Yeo}
+\fancyhead[C]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}How many squares must lie nearly parallel to the box?}
+\fancyhead[R]{\paperMedium\fontsize{9}{11}\selectfont\color{editorial}\thepage}
+
+
+\AtBeginDocument{\fontsize{11.5}{15.8}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}}
+
+% Print hierarchy for standalone research manuscripts
+\definecolor{editorial}{HTML}{000000}
+\definecolor{editorialGray}{HTML}{333333}
+\definecolor{editorialLine}{HTML}{8A8A8A}
+\newfontfamily\displayFace{Pretendard Bold}[LetterSpace=-1.6]
+\newcommand{\leadtitle}[1]{\par\begingroup\raggedright\setlength{\parskip}{0pt}%
+\color{editorial}\displayFace\fontsize{25}{30.0}\selectfont #1\par\endgroup}
+\newcommand{\creditline}[2]{\vspace{10pt}\par\begingroup\paperDisplay\setlength{\parskip}{0pt}%
+\color{editorialGray}\fontsize{9.6}{13.5}\selectfont
+\noindent{\paperMedium\fontsize{11.5}{14}\selectfont\color{black}H. J. Yeo}\hspace{11pt}#1\par
+\vskip 2pt\noindent #2\par\endgroup}
+\newcommand{\titleline}{\par\vskip 11pt{\color{editorial}\hrule height 1.05pt}\vskip 10pt}
+\newcommand{\abstractlabel}[1]{{\paperMedium\fontsize{11.5}{14}\selectfont\color{editorial}#1}\hspace{3pt}}
+\begin{document}
+\thispagestyle{plain}
+\leadtitle{How many squares must lie\\nearly parallel to the box?}
+\creditline{College of Pharmacy, Yonsei University\quad Incheon, Republic of Korea}{21 December 2026 \hfill Preprint}\titleline
+
+Place ten squares of arbitrary sizes and orientations inside a unit square, with disjoint interiors. For each piece take the smaller angle between a side and the nearest coordinate axis. Sort these angles as \(\theta_1\le\cdots\le\theta_{10}\). Write
+\[
+ q(\theta)=\sin\theta\cos\theta,\qquad 0\le\theta\le\pi/4.
+\]
+\textbf{Theorem 1.} If the sum of the ten side lengths exceeds three, then all four restrictions below hold. The middle column is exact. The last gives the corresponding cutoff \(\tfrac12\arcsin(2r)\) in degrees, rounded for display.
+\begin{center}
+\begin{tabular}{lcc}\toprule
+Rank by tilt & Required inequality & Cutoff\\\midrule
+First & \(q(\theta_1)<7/36\) & \(11.443^\circ\)\\
+Second & \(q(\theta_2)<6/25\) & \(14.343^\circ\)\\
+Third & \(q(\theta_3)<5/16\) & \(19.341^\circ\)\\
+Fourth & \(q(\theta_4)<40/89\) & \(32.005^\circ\)\\\bottomrule
+\end{tabular}
+\end{center}
+For example, if all ten pieces are tilted by at least \(12^\circ\), the sum is at most three. Their angles need not agree. The theorem still permits many arrangements close to the axes. Whether ten pieces can ever beat three remains open here.
+
+\textbf{Why the boundary matters.} A piece standing on a corner fills little of a narrow strip along a wall. Four strips together need enough area covered. A square near a corner can help at two walls, but two pieces cannot both cover the same interior point. We exploit that restriction at four specific points.
+
+\textbf{Larger packings.} For \(k^2+1\) pieces beating \(k\), we bound the first \(k+1\) tilts and show that many nearly parallel pieces must lie near the walls when \(k\) is large.
+
+\newpage
+\section{The area near a wall}
+Use \(d\) for a side length, \(q=q(\theta)\) and \(u=\cos\theta+\sin\theta=\sqrt{1+2q}\). The smallest axis-parallel box around this piece has side \(du\). Inside the box the piece contains the concentric parallel square of side \(d/u\), by projection onto its own axes.
+
+Let the \emph{frame} consist of the four strips of width \(h\) adjoining the walls of the tray. Write \(F\) for the area of the piece in the frame. If its box has clearance \(e<h\) from one wall and \(q>0\), the area in that strip is at most
+\[
+ \frac{(h-e)^2}{2q}.
+\]
+Indeed the two edges from the nearest vertex form a wedge. Cutting the wedge at height \(h-e\) gives a triangle of base \((h-e)(\tan\theta+\cot\theta)\). A second bound valid at every angle is \(\sqrt2\,hd\), since no chord exceeds the diagonal.
+
+\begin{center}
+\begin{tikzpicture}[scale=.92]
+\fill[black!10] (0,0) rectangle (5.3,.95);
+\draw[thick] (0,0)--(5.3,0);
+\draw[dashed] (0,.95)--(5.3,.95);
+\fill[black!40] (1.925,.95)--(2.3,.2)--(3.8,.95)--cycle;
+\draw[thick] (2.3,.2)--(4.5,1.3)--(3.4,3.5)--(1.2,2.4)--cycle;
+\draw[<->] (.36,0)--(.36,.95) node[midway,right]{\(h\)};
+\draw[thin] (2.3,.2)--(1,.2);
+\node[above] at (1.18,.2){\(e\)};
+\node[right] at (4.7,0){wall};
+\end{tikzpicture}
+\end{center}
+If the piece meets only two adjacent strips and \(d\ge h\), then \(F\le2hd-h^2\). Reflect the tray to put the walls at the bottom and left. The point at offsets \((d,d)\) from the lower left of the box lies in the inscribed parallel square, since \(u+1/u\ge2\). Shrink the piece toward that point by the factor \(1-h/d\). The resulting square of area \((d-h)^2\) lies outside both strips, up to boundaries.
+
+\newpage
+\section{Four corner points}
+We prove one row at a time. Suppose the total \(S>3\). For row \(m=0,1,2,3\) assume at most \(m\) pieces have \(q<r\). Designate those and enough others to give \(m\) exceptions. Each ordinary piece has \(q\ge r\). Take \(b=h^2/(2r)\).
+\begin{center}
+\begin{tabular}{ccccc}\toprule
+\(m\)&\(h\)&\(a\)&\(r\)&\(b\)\\\midrule
+0& \(1/20\)&\(3/10\)&\(7/36\)&\(9/1400\)\\
+1& \(1/17\)&\(5/17\)&\(6/25\)&\(25/3468\)\\
+2& \(1/14\)&\(2/7\)&\(5/16\)&\(2/245\)\\
+3& \(1/12\)&\(11/40\)&\(40/89\)&\(89/11520\)\\\bottomrule
+\end{tabular}
+\end{center}
+Put one point at distance \(p=2/11\) from both incident walls at each corner. Write \(I=1\) if the piece contains at least one of these points in its interior, and \(I=0\) otherwise. We claim
+\[
+ F-(d-a)^2\le
+ \begin{cases}
+ b+bI &\text{ordinary},\\
+ 2ah-b+bI &\text{exceptional}.
+ \end{cases} \tag{1}
+\]
+The subtraction charges a piece that is unusually small or large. Only four pieces can have \(I=1\).
+
+\textbf{Opposite walls.} Every \(d<3/5\), because \(1\ge d^2+(S-d)^2/9>d^2+(3-d)^2/9\). If the box meets opposite strips, then \(du\ge1-2h\ge5/6\), so \(d>29/50\) and \(q>2/5\). Even all four strips give \(F\le2h^2/q<5h^2<(d-a)^2\). This proves (1) here.
+
+We can now assume at most two adjacent strips. In coordinates based at their common corner, let \(e\) be the larger of the two clearances of the box. The inscribed square shows that
+\[
+ d>p,\quad e+dq/u<p\quad\Longrightarrow\quad I=1 . \tag{2}
+\]
+Its near edges have offsets at most \(e+dq/u\), and its far edges have offsets at least \(d\).
+
+\newpage
+\section{Verification of the two bounds}
+\textbf{Ordinary pieces.} Each strip contributes at most \(b\), so only the two-strip case with \(I=0\) requires work. If \(d\le p\), the cost \((d-a)^2\ge(a-p)^2\ge b\) suffices. Otherwise (2) gives \(e+dq/u\ge p\). Since \(q/u\le1/\sqrt8\) and the table gives \(p\ge h+a/\sqrt8\), we have
+\[
+ h-e\le(d-a)/\sqrt8.
+\]
+For the strip with clearance \(e\), we may assume \(h-e>0\). Its contribution is at most \((d-a)^2/(16q)\le(d-a)^2\) since \(r>1/16\). The other strip contributes at most \(b\).
+
+\textbf{Exceptional pieces.} A single strip contributes at most \(\sqrt2\,hd\). Completing the square gives
+\[
+ F-(d-a)^2\le\sqrt2\,ha+h^2/2\le2ah-b .
+\]
+For two strips and \(d<h\), use \(F\le h^2\le(d-a)^2\). Otherwise Section 1 gives
+\[
+ F-(d-a)^2\le2ah-(d-a-h)^2.
+\]
+This suffices unless \(F-(d-a)^2>2ah-b\). In that case \(|d-a-h|<\sqrt b\), so \(p<d<9/20\) by the table. Also
+\[
+ q\le\frac{h^2}{2ah-b}<\frac{19}{100}
+\]
+by the two wedge estimates when \(q>0\), and trivially when \(q=0\). Thus
+\[
+ e+dq/u\le h+dq<1/12+(9/20)(19/100)<p.
+\]
+Equation (2) now gives \(I=1\), proving (1) in the final case.
+
+All constant comparisons in Sections 2 and 3 follow from the four rational rows. The accompanying script checks them with exact fractions, using \(\sqrt2<10/7\) in the single-strip estimate.
+
+\newpage
+\section{Summing over the frame}
+Write \(G=1-\sum d_i^2\) for the total empty area. Since the frame has area \(4h-4h^2\), (1) and \(\sum I_i\le4\) imply
+\[
+\begin{aligned}
+ G+\sum_i(d_i-a)^2
+ &\ge 4h-4h^2-\sum_i\big(F_i-(d_i-a)^2\big)\\
+ &\ge 4h-4h^2-(14-2m)b-2mah\\
+ &=1-6a+10a^2.
+\end{aligned}
+\]
+The last identity holds for each row of the table. But the left side equals \(1-2aS+10a^2\), strictly smaller for \(S>3\). This proves Theorem 1. \hfill\(\square\)
+
+\begin{center}
+\begin{tikzpicture}[scale=4.4]
+\fill[black!13] (0,0) rectangle (1,1);
+\fill[white] (.08333,.08333) rectangle (.91667,.91667);
+\draw[thick] (0,0) rectangle (1,1);
+\draw[dashed] (.08333,.08333) rectangle (.91667,.91667);
+\foreach \x in {.181818,.818182}{\foreach \y in {.181818,.818182}{\fill (\x,\y) circle (.012);}}
+\draw[<->] (0,.181818)--(.181818,.181818) node[midway,above]{\(p\)};
+\draw[<->] (.181818,0)--(.181818,.181818) node[midway,right]{\(p\)};
+\draw[<->] (.55,.91667)--(.55,1);
+\node[above] at (.55,1){\(h\)};
+\end{tikzpicture}
+\end{center}
+The frame for \(m=3\) and the four interior points. Their role is to limit how many pieces can occupy substantial area near two walls. The points stay fixed as the frame width changes.
+
+\textbf{Scope.} No ordering of the sizes, common orientation, or prescribed contacts were used. These tests do not exclude an improvement by pieces with several small tilts. There is no claim of sharpness for the four angles.
+
+\newpage
+\section{A finite bound for every larger tray}
+\textbf{Theorem 2.} Suppose \(k\ge4\) is an integer and \(k^2+1\) pieces in a unit square have total side length greater than \(k\). Sort their tilts as before. Then for every integer \(0\le m\le k\),
+\[
+ q(\theta_{m+1})<\frac{k^2+5-2m}{2(2k-m)^2}.
+\]
+In particular, for every \(k\ge3\) a packing beating \(k\) must have a piece with \(q< (k^2+5)/(8k^2)\). The case \(k=3\) of this last assertion is exactly the first row of Theorem 1.
+
+\textbf{Proof.} Scale to a tray of side \(k\). The scaled total \(S>k^2\) gives \(G+\sum(d_i-1)^2=2k^2+1-2S<1\), with \(G\) the uncovered area. Thus \(d_i<2\). Assume at most \(m\) pieces fall below the displayed threshold \(r\), and select \(m\) exceptions as in Section 2. Set
+\[
+ t=2k-m,\enspace N=k^2+5-2m,\enspace h=\frac1{t+2/k},
+ \enspace a=th,\enspace b=\frac{a^2}{N},\enspace p=\frac35.
+\]
+Then \(b=h^2/(2r)\). We have \(t\ge k\ge4,\ h\le2/9,\ 8/9\le a<1,\ N\ge13\). No piece meets opposite strips since \(k-2h>2\sqrt2\).
+
+We check (1) with these constants. For ordinary pieces, \(4N-t^2=20+m(4k-8-m)>0\), so \(r>1/8\). Also \(p>h+a/\sqrt8\) and \((a-p)^2>1/13\ge b\). Section 3 applies. For exceptions, \(N=k(k-4)+2t+5\ge2t+5\), so
+\[
+ b/h^2\le t^2/(2t+5)<4t/7-1/2
+\]
+by \(2t^2+26t-35>0\). This gives the single-strip estimate using \(\sqrt2<10/7\). For two strips, \(d<h\) is immediate since \(a\ge4h\). Otherwise an excess over \(2ah-b\) forces
+\[
+ |d-a-h|<\sqrt b,\quad q\le\frac1{2t-t^2/N}<1/6.
+\]
+Indeed \(t^2/N<t/2\). Thus \(p<d<8/5\) and \(h+dq<p\), giving (2). This proves (1). Now sum as in Section 4. Substituting \(a=th\) and \(1/h=t+2/k\) gives
+\[
+ G+\sum(d_i-a)^2\ge 4kh-4h^2-Nb-2mah
+ = k^2-2ak^2+(k^2+1)a^2,
+\]
+contradicting \(S>k^2\). \hfill\(\square\)
+
+\newpage
+\section{How many pieces must have small tilt?}
+\textbf{Theorem 3.} Fix \(c>1/2\). In any packing of \(k^2+1\) squares in a unit square with total side length greater than \(k\), at least
+\[
+ (4-2/c)k-O_c(1)
+\]
+distinct pieces have both clearance at most \(c/k^2\) from a wall and \(q<c/k\), as \(k\to\infty\). In particular, for \(c=1\) this gives at least \(2k-O(1)\) such pieces.
+
+\textbf{Proof.} Scale to a tray of side \(k\), and let \(d_i\) be the scaled sides. Write \(G\) for its empty area. The exact identity
+\[
+ G+\sum_i(d_i-1)^2=2k^2+1-2\sum_i d_i<1
+\]
+gives \(d_i<2\). Set \(h=c/k<1/2\) for large \(k\). Count each pair of a piece and a wall with clearance at most \(h\) as one incidence. Give it weight \(w=1\) for \(q<h\), and \(w=h/q\) otherwise. Write \(W\) for the total weight and \(J\) for the number of incidences with \(q<h\).
+
+\textbf{A wider strip bounds the weights.} Put \(u_0=\sqrt{1+2h}\). Each incident piece has area at least \(w\min(d,1)^2\) in the strip of width \(h+u_0\) along that wall. Indeed, shrink about a closest point to side \(\min(d,1)\sqrt w\). Its width is at most \(u_0\), since \(w(1+2q)\le1+2h\). Disjoint interiors along each wall give
+\[
+ \sum_{\rm incidences} w\min(d,1)^2\le4k(h+u_0).
+\]
+Put \(V=\sum_i(d_i-1)^2<1-G\). For \(k\ge4\) no piece meets opposite strips since \(k-2h>2\sqrt2\). Apply the Euclidean triangle inequality to \(\sqrt w=\sqrt w\min(d,1)+\sqrt w(1-d)_+\) over incidences. Each piece occurs at most twice, so
+\[
+ \sqrt W\le\sqrt{4k(h+u_0)}+\sqrt{2V}.
+\]
+Since \(u_0\le 1+h\), this gives \(W\le4k+O_c(1+\sqrt{kV})\). Keeping \(V\) in the estimate will control the error in our final count.
+
+\newpage
+\section{The narrow strips force small tilts}
+For \(q\ge h\), the area contributed to the narrow strip is at most \(h^2/(2q)=hw/2\). These incidences contribute at most \(h(W-J)/2\) in total.
+
+For \(q<h\) every slice parallel to the wall has length at most \(d/\cos\theta\). Here \(\theta<\tfrac12\arcsin(2h)=O_c(1/k)\). By Cauchy--Schwarz, the sum of the sides over these \(J\) incidences is at most \(J+\sqrt{2JV}\). Thus they contribute at most
+\[
+ h(1+O_c(k^{-2}))(J+\sqrt{2JV})
+   \le hJ+O_c(k^{-1}+\sqrt{V/k})
+\]
+since \(J\le W=O_c(k)\). Overlaps of strips only increase these upper estimates. The frame has area \(4kh-4h^2\). Consequently for some \(A=A(c)>0\),
+\[
+ 1>G+V\ge 2c-\frac{cJ}{2k}+V-A\sqrt{V/k}-A/k.
+\]
+Here we substituted \(h=c/k\) and the bound on \(W\). Since \(V-A\sqrt{V/k}\ge-A^2/(4k)\), we obtain \(J\ge(4-2/c)k-O_c(1)\).
+
+\textbf{Distinct pieces.} For large \(k\) a piece cannot meet opposite strips because its width is less than \(2\sqrt2\). A piece meeting two adjacent strips lies in a corner box of side \(4\). Only a bounded number can do so. Those with \(d\ge1/2\) have area at least \(1/4\), and there are fewer than four with \(d<1/2\) by the variance bound. Thus replacing \(J\) by the number of distinct pieces costs \(O(1)\). Rescale to the unit tray. \hfill\(\square\)
+
+\textbf{Consequence.} Along any sequence of such packings, the smallest tilt in radians satisfies
+\[
+ \limsup_{k\to\infty} k\min_i\theta_i\le 1/2 .
+\]
+Indeed every fixed \(c>1/2\) gives at least one qualifying piece for all sufficiently large \(k\), and \(\tfrac12\arcsin(2c/k)\sim c/k\).
+
+\textbf{An explicit example.} For \(k\ge8\) take \(h=1/k\). If \(J=0\), then \(W\le(2\sqrt{k+2}+\sqrt{2V})^2\). Completing the square in \(\sqrt V\) gives
+\[
+ G+V\ge 4-\frac4{k^2}-\frac W{2k}+V
+ \ge 2-\frac4{k^2}-\frac4k-\frac{2(k+2)}{k(k-1)}>1,
+\]
+where the last bound increases with \(k\) and holds at 8. Thus some piece has \(q<1/k\) within \(1/k^2\) of a wall in the unit tray.
+
+\newpage
+\section{Context and reproducibility}
+\textbf{The question.} \href{https://www.erdosproblems.com/106}{Erd\H{o}s problem 106} concerns the sum of the side lengths of \(k^2+1\) squares in a unit square. The benchmark \(k\) is attained by splitting one cell of a regular tiling into two half-size squares along a diagonal, leaving two quarters empty.
+
+Baek, Koizumi and Ueoro [1] proved the assertion for parallel pieces. A construction of Silverstein with Claude Opus 5 [2] beats four for seventeen squares. Embedding it in a corner of a larger grid also yields improvements for every \(k\ge4\). The estimates here give necessary conditions for a strict improvement. They do not decide the unrestricted ten-square case.
+
+\textbf{Relation to prior estimates.} The area identity, the use of boundary losses, and earlier minimum-tilt estimates appear in the public report [3]. Its Section 4 gives a large-\(k\) minimum-angle estimate with leading coefficient \(1/0.2745\). Here the four fixed points control multiple walls for ten pieces. For large \(k\), weighting the contribution of each piece in two strips of different widths gives a count of distinct pieces, as well as the coefficient \(1/2\) above.
+
+\textbf{Reproduction.} Run \texttt{python verify\_walls.py}. It checks the four rows of Theorem 1 and selected constant bounds in Sections 5 and 7 by rational arithmetic. The program only rounds angles for display. The geometric arguments and general proofs are given above.
+
+\begingroup\raggedright
+\begin{thebibliography}{9}\setlength\itemsep{3pt}
+\bibitem{bku} J. Baek, J. Koizumi and T. Ueoro. \href{https://arxiv.org/abs/2411.07274}{\emph{A note on the Erd\H{o}s conjecture about square packing}} (2024).
+\bibitem{silver} C. Silverstein with Claude Opus 5. \href{https://github.com/Sprite143/erdos-106-counterexample}{\emph{A candidate counterexample to Erd\H{o}s problem 106}} (2026).
+\bibitem{kaba} kylekaba. \href{https://github.com/kylekaba/erdos-problem-106/blob/main/ERDOS_106_REPORT.md}{\emph{An attack on Erd\H{o}s problem 106}}, Section 4. GitHub report (2026).
+\end{thebibliography}
+\endgroup
+\textbf{Disclosure.} H. J. Yeo directed the project. OpenAI Codex developed the proofs, checks, figures and text. This preprint has not undergone external peer review. No priority claim is made.
+\end{document}

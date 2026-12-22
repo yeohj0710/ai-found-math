@@ -1,0 +1,272 @@
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=24mm,headheight=15pt,headsep=15pt]{geometry}
+\usepackage{amsmath,amssymb,tikz,booktabs,hyperref,fancyhdr}
+\usepackage[no-math]{fontspec}
+
+\setmainfont{Pretendard}[BoldFont={Pretendard Bold}]
+\XeTeXlinebreaklocale "ko"
+\XeTeXlinebreakskip=0pt plus .08em
+\hypersetup{hidelinks,pdfauthor={H. J. Yeo},pdftitle={정삼각형의 변 길이 곱}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\paperDisplay\fontsize{8.6}{11}\selectfont\color{editorialGray} 이산기하학 / 도형 배치}
+\fancyhead[R]{\paperDisplay\fontsize{8.6}{11}\selectfont\color{editorialGray} 연구 노트 \quad / \quad 0\thepage}
+\fancyfoot[L]{\paperDisplay\fontsize{8.6}{11}\selectfont\color{editorialGray} 단위 정사각형 안의 정삼각형}\fancyfoot[R]{\footnotesize\thepage\ / 4}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\newfontfamily\paperDisplay{Pretendard}[BoldFont={Pretendard Bold}]
+\newfontfamily\paperMedium{Pretendard SemiBold}
+\newfontfamily\paperRoman{Cambria}
+\makeatletter
+{\paperRoman\xdef\paperFamily{\f@family}}
+\DeclareSymbolFont{paperdigits}{TU}{\paperFamily}{m}{n}
+\DeclareSymbolFont{paperletters}{TU}{\paperFamily}{m}{it}
+\newcommand{\paperRange}[3]{%
+  \@tempcnta=#1\relax
+  \loop\ifnum\@tempcnta<#2\relax
+    \global\Umathcode\@tempcnta=7 #3 \@tempcnta
+    \advance\@tempcnta by 1
+  \repeat}
+\AtBeginDocument{%
+  \paperRange{48}{58}{\sympaperdigits}%
+  \paperRange{65}{91}{\sympaperletters}%
+  \paperRange{97}{123}{\sympaperletters}}
+\makeatother
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-12pt}{6pt}{\paperDisplay\bfseries\fontsize{16}{20}\selectfont}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-11pt}{5pt}{\paperDisplay\bfseries\fontsize{13}{16}\selectfont}}
+\makeatother
+
+% Print hierarchy for standalone research manuscripts
+\definecolor{editorial}{HTML}{000000}
+\definecolor{editorialGray}{HTML}{333333}
+\definecolor{editorialLine}{HTML}{8A8A8A}
+\newfontfamily\displayFace{Pretendard Bold}[LetterSpace=-1.6]
+\newcommand{\leadtitle}[1]{\par\begingroup\raggedright\setlength{\parskip}{0pt}%
+\color{editorial}\displayFace\fontsize{23.5}{28.2}\selectfont #1\par\endgroup}
+\newcommand{\creditline}[2]{\vspace{10pt}\par\begingroup\paperDisplay\setlength{\parskip}{0pt}%
+\color{editorialGray}\fontsize{9.6}{13.5}\selectfont
+\noindent{\paperMedium\fontsize{11.5}{14}\selectfont\color{black}H. J. Yeo}\hspace{11pt}#1\par
+\vskip 2pt\noindent #2\par\endgroup}
+\newcommand{\titleline}{\par\vskip 11pt{\color{editorial}\hrule height 1.05pt}\vskip 10pt}
+\newcommand{\abstractlabel}[1]{{\paperMedium\fontsize{11.5}{14}\selectfont\color{editorial}#1}\hspace{3pt}}
+\begin{document}
+
+\fontsize{11.4}{16.9}\selectfont
+\leadtitle{정삼각형의 변 길이 곱}\vskip 6pt
+한 변이 1인 정사각형 안에 정삼각형 $n$개를 놓는다. 크기와 방향은 자유롭게 정할 수 있다. 경계는 맞닿아도 되지만 내부는 겹치면 안 된다. 각 삼각형의 변 길이를 모두 곱한 값 $P$는 얼마나 커질 수 있을까?
+\begin{center}\begin{minipage}[c]{.55\linewidth}\centering
+\begin{tikzpicture}[x=83mm,y=83mm]
+\definecolor{piece}{HTML}{444444}
+\draw[fill=piece,draw=white,line width=.52pt] (0.3883157878,1.0000000000) -- (0.0000000000,1.0000000000) -- (0.1941578939,0.6637086631) -- cycle;
+\node[text=white,font=\bfseries\fontsize{11}{12}\selectfont] at (0.194157894,0.887902888) {1};
+\definecolor{piece}{HTML}{444444}
+\draw[fill=piece,draw=white,line width=.52pt] (0.3143439434,0.5089038866) -- (0.3143439434,0.0000000000) -- (0.7550676372,0.2544519433) -- cycle;
+\node[text=white,font=\bfseries\fontsize{11}{12}\selectfont] at (0.461251841,0.254451943) {2};
+\definecolor{piece}{HTML}{444444}
+\draw[fill=piece,draw=white,line width=.52pt] (1.0000000000,0.2262290800) -- (1.0000000000,0.6131145400) -- (0.6649473633,0.4196718100) -- cycle;
+\node[text=white,font=\bfseries\fontsize{11}{12}\selectfont] at (0.888315788,0.419671810) {3};
+\definecolor{piece}{HTML}{D9D9D9}
+\draw[fill=piece,draw=white,line width=.52pt] (0.6081597393,0.0000000000) -- (1.0000000000,0.0000000000) -- (0.8040798696,0.3393436200) -- cycle;
+\node[text=black,font=\bfseries\fontsize{11}{12}\selectfont] at (0.804079870,0.113114540) {4};
+\definecolor{piece}{HTML}{444444}
+\draw[fill=piece,draw=white,line width=.52pt] (0.3143439434,0.1814865603) -- (0.3143439434,0.5444596810) -- (0.0000000000,0.3629731207) -- cycle;
+\node[text=white,font=\bfseries\fontsize{11}{12}\selectfont] at (0.209562629,0.362973121) {5};
+\definecolor{piece}{HTML}{D9D9D9}
+\draw[fill=piece,draw=white,line width=.52pt] (0.0000000000,0.7758057754) -- (0.0000000000,0.3629731207) -- (0.3575235665,0.5693894480) -- cycle;
+\node[text=black,font=\bfseries\fontsize{11}{12}\selectfont] at (0.119174522,0.569389448) {6};
+\definecolor{piece}{HTML}{444444}
+\draw[fill=piece,draw=white,line width=.52pt] (0.7766315755,1.0000000000) -- (0.3883157878,1.0000000000) -- (0.5824736816,0.6637086631) -- cycle;
+\node[text=white,font=\bfseries\fontsize{11}{12}\selectfont] at (0.582473682,0.887902888) {7};
+\definecolor{piece}{HTML}{444444}
+\draw[fill=piece,draw=white,line width=.52pt] (0.6649473633,0.3064829077) -- (0.6649473633,0.7113248654) -- (0.3143439434,0.5089038866) -- cycle;
+\node[text=white,font=\bfseries\fontsize{11}{12}\selectfont] at (0.548079557,0.508903887) {8};
+\definecolor{piece}{HTML}{444444}
+\draw[fill=piece,draw=white,line width=.52pt] (0.6649473633,0.8065572700) -- (0.6649473633,0.4196718100) -- (1.0000000000,0.6131145400) -- cycle;
+\node[text=white,font=\bfseries\fontsize{11}{12}\selectfont] at (0.776631576,0.613114540) {9};
+\definecolor{piece}{HTML}{D9D9D9}
+\draw[fill=piece,draw=white,line width=.52pt] (0.0000000000,0.3629731207) -- (0.0000000000,0.0000000000) -- (0.3143439434,0.1814865603) -- cycle;
+\node[text=black,font=\bfseries\fontsize{11}{12}\selectfont] at (0.104781314,0.181486560) {10};
+\definecolor{piece}{HTML}{444444}
+\draw[fill=piece,draw=white,line width=.52pt] (1.0000000000,0.6131145400) -- (1.0000000000,1.0000000000) -- (0.6649473633,0.8065572700) -- cycle;
+\node[text=white,font=\bfseries\fontsize{11}{12}\selectfont] at (0.888315788,0.806557270) {11};
+\definecolor{piece}{HTML}{444444}
+\draw[fill=piece,draw=white,line width=.52pt] (0.1941578939,0.6637086631) -- (0.5824736816,0.6637086631) -- (0.3883157878,1.0000000000) -- cycle;
+\node[text=white,font=\bfseries\fontsize{11}{12}\selectfont] at (0.388315788,0.775805775) {12};
+\draw[line width=.65pt] (0,0) rectangle (1,1);
+\end{tikzpicture}
+\end{minipage}\hfill\begin{minipage}[c]{.41\linewidth}\raggedright
+{\bfseries 정삼각형 12개\par}\medskip{\Large\bfseries +16.32\%\par}\medskip
+Math Magic 표에 실린 수치와 비교한 증가율이다. 이 배치에서 삼각형이 덮는 면적은 정사각형의 약 82.78\%다.
+
+삼각형 번호는 2쪽의 식 순서와 같다. 흰 선은 경계를 구분하기 위해 그렸다. 접촉 여부는 정확한 좌표로 판정한다.
+\end{minipage}\end{center}
+\begin{center}\renewcommand{\arraystretch}{1.4}\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}rrrr@{}}\toprule
+$n$ & 공개표의 $P$ & 검산한 하한 & 증가율\\\midrule
+5 & 0.0542 & 0.05782243855398 & +6.68\%\\
+6 & 0.0211 & 0.02131705403360 & +1.03\%\\
+12 & 0.0000128 & 0.00001488866240709 & +16.32\%\\
+\bottomrule\end{tabular*}\end{center}
+공개표의 각 수에서 마지막 자릿값을 한 단위 올려도 여기서 구한 하한이 더 크다. 세 배치 모두 실제로 가능하다. 전체 최댓값과 최초 발견 여부는 아직 확인하지 못했다.
+\par\medskip{\small 비교 자료     Erich Friedman, Math Magic, 2019년 12월호, “Triangles in Squares”. 자료에 표시된 수정일은 2026년 12월 14일이다. 위 표에 옮긴 소수 세 개를 기준으로 비교했다.\par\url{https://erich-friedman.github.io/mathmagic/1219.html}\par}
+\newpage\section*{세 배치의 정확한 좌표}
+
+왼쪽 아래가 원점이다. $S=\sqrt{3}$, $H=S/2$로 둔다. $U(x,y,l)$과 $D(x,y,l)$의 밑변은 $(x,y)$부터 $(x+l,y)$까지다. 꼭짓점은 각각 위와 아래의 $(x+l/2,y\pm Hl)$이다. $R$과 $L$의 밑변은 $(x,y)$부터 $(x,y+l)$까지이며, 꼭짓점은 각각 오른쪽과 왼쪽의 $(x\pm Hl,y+l/2)$이다.
+\par\bigskip{\bfseries\large 정삼각형 5개\par}
+\begin{minipage}[c]{.30\linewidth}
+\begin{tikzpicture}[x=46mm,y=46mm]
+\definecolor{piece}{HTML}{444444}
+\draw[fill=piece,draw=white,line width=.52pt] (0.3694004000,0.4538847268) -- (1.0000000000,0.4538847268) -- (0.6847002000,1.0000000000) -- cycle;
+\node[text=white,font=\bfseries\fontsize{8.5}{12}\selectfont] at (0.684700200,0.635923151) {1};
+\definecolor{piece}{HTML}{444444}
+\draw[fill=piece,draw=white,line width=.52pt] (1.0000000000,0.4538847268) -- (0.4758990616,0.4538847268) -- (0.7379495308,0.0000000000) -- cycle;
+\node[text=white,font=\bfseries\fontsize{8.5}{12}\selectfont] at (0.737949531,0.302589818) {2};
+\definecolor{piece}{HTML}{444444}
+\draw[fill=piece,draw=white,line width=.52pt] (0.6847002000,1.0000000000) -- (0.0000000000,1.0000000000) -- (0.3423501000,0.4070322328) -- cycle;
+\node[text=white,font=\bfseries\fontsize{8.5}{12}\selectfont] at (0.342350100,0.802344078) {3};
+\definecolor{piece}{HTML}{D9D9D9}
+\draw[fill=piece,draw=white,line width=.52pt] (0.2138485924,0.0000000000) -- (0.7379495308,0.0000000000) -- (0.4758990616,0.4538847268) -- cycle;
+\node[text=black,font=\bfseries\fontsize{8.5}{12}\selectfont] at (0.475899062,0.151294909) {4};
+\definecolor{piece}{HTML}{444444}
+\draw[fill=piece,draw=white,line width=.52pt] (0.0000000000,0.6046881552) -- (0.0000000000,0.1171457640) -- (0.4222240962,0.3609169596) -- cycle;
+\node[text=white,font=\bfseries\fontsize{8.5}{12}\selectfont] at (0.140741365,0.360916960) {5};
+\draw[line width=.65pt] (0,0) rectangle (1,1);
+\end{tikzpicture}
+\end{minipage}\hfill\begin{minipage}[c]{.685\linewidth}\fontsize{11}{18}\selectfont
+$a = 0.6305996$\par
+$b = 2S/3 - a,\quad c = 1 - a/2$\par
+$e = H(1 - 3b/2 + S/3 - c/3)$\par
+$U(1-a,Hb,a)\quad D(1-b,Hb,b)\quad D(0,1,c)$\par
+$U(1-3b/2,0,b)\quad R(0,1-Sc/3-e,e)$\par
+\end{minipage}\par
+\par\bigskip{\bfseries\large 정삼각형 6개\par}
+\begin{minipage}[c]{.30\linewidth}
+\begin{tikzpicture}[x=46mm,y=46mm]
+\definecolor{piece}{HTML}{444444}
+\draw[fill=piece,draw=white,line width=.52pt] (1.0000000000,0.5451462000) -- (1.0000000000,1.0000000000) -- (0.6060850542,0.7725731000) -- cycle;
+\node[text=white,font=\bfseries\fontsize{8.5}{12}\selectfont] at (0.868695018,0.772573100) {1};
+\definecolor{piece}{HTML}{444444}
+\draw[fill=piece,draw=white,line width=.52pt] (0.5278895420,0.4331959872) -- (0.5278895420,1.0000000000) -- (0.0370228680,0.7165979936) -- cycle;
+\node[text=white,font=\bfseries\fontsize{8.5}{12}\selectfont] at (0.364267317,0.716597994) {2};
+\definecolor{piece}{HTML}{444444}
+\draw[fill=piece,draw=white,line width=.52pt] (0.5278895420,0.8177193000) -- (0.5278895420,0.2725731000) -- (1.0000000000,0.5451462000) -- cycle;
+\node[text=white,font=\bfseries\fontsize{8.5}{12}\selectfont] at (0.685259695,0.545146200) {3};
+\definecolor{piece}{HTML}{D9D9D9}
+\draw[fill=piece,draw=white,line width=.52pt] (0.1943930206,0.0000000000) -- (0.6852596947,0.0000000000) -- (0.4398263577,0.4251030096) -- cycle;
+\node[text=black,font=\bfseries\fontsize{8.5}{12}\selectfont] at (0.439826358,0.141701003) {4};
+\definecolor{piece}{HTML}{444444}
+\draw[fill=piece,draw=white,line width=.52pt] (0.0000000000,0.7379731564) -- (0.0000000000,0.1711691436) -- (0.4908666740,0.4545711500) -- cycle;
+\node[text=white,font=\bfseries\fontsize{8.5}{12}\selectfont] at (0.163622225,0.454571150) {5};
+\definecolor{piece}{HTML}{D9D9D9}
+\draw[fill=piece,draw=white,line width=.52pt] (1.0000000000,0.0000000000) -- (1.0000000000,0.5451462000) -- (0.5278895420,0.2725731000) -- cycle;
+\node[text=black,font=\bfseries\fontsize{8.5}{12}\selectfont] at (0.842629847,0.272573100) {6};
+\draw[line width=.65pt] (0,0) rectangle (1,1);
+\end{tikzpicture}
+\end{minipage}\hfill\begin{minipage}[c]{.685\linewidth}\fontsize{11}{18}\selectfont
+$r = 0.5451462$\par
+$t = 1 - Hr,\quad e = (1 + 2S/3 - 5r/6)/3,\quad d = He$\par
+$L(1,r,1-r)\quad L(t,1-e,e)\quad R(t,r/2,r)$\par
+$U(1-Sr/3-d,0,d)\quad R(0,1-2e+St/3,e)\quad L(1,0,r)$\par
+\end{minipage}\par
+\par\bigskip{\bfseries\large 정삼각형 12개\par}
+\begin{minipage}[c]{.30\linewidth}
+\begin{tikzpicture}[x=46mm,y=46mm]
+\definecolor{piece}{HTML}{444444}
+\draw[fill=piece,draw=white,line width=.52pt] (0.3883157878,1.0000000000) -- (0.0000000000,1.0000000000) -- (0.1941578939,0.6637086631) -- cycle;
+\node[text=white,font=\bfseries\fontsize{8.5}{12}\selectfont] at (0.194157894,0.887902888) {1};
+\definecolor{piece}{HTML}{444444}
+\draw[fill=piece,draw=white,line width=.52pt] (0.3143439434,0.5089038866) -- (0.3143439434,0.0000000000) -- (0.7550676372,0.2544519433) -- cycle;
+\node[text=white,font=\bfseries\fontsize{8.5}{12}\selectfont] at (0.461251841,0.254451943) {2};
+\definecolor{piece}{HTML}{444444}
+\draw[fill=piece,draw=white,line width=.52pt] (1.0000000000,0.2262290800) -- (1.0000000000,0.6131145400) -- (0.6649473633,0.4196718100) -- cycle;
+\node[text=white,font=\bfseries\fontsize{8.5}{12}\selectfont] at (0.888315788,0.419671810) {3};
+\definecolor{piece}{HTML}{D9D9D9}
+\draw[fill=piece,draw=white,line width=.52pt] (0.6081597393,0.0000000000) -- (1.0000000000,0.0000000000) -- (0.8040798696,0.3393436200) -- cycle;
+\node[text=black,font=\bfseries\fontsize{8.5}{12}\selectfont] at (0.804079870,0.113114540) {4};
+\definecolor{piece}{HTML}{444444}
+\draw[fill=piece,draw=white,line width=.52pt] (0.3143439434,0.1814865603) -- (0.3143439434,0.5444596810) -- (0.0000000000,0.3629731207) -- cycle;
+\node[text=white,font=\bfseries\fontsize{8.5}{12}\selectfont] at (0.209562629,0.362973121) {5};
+\definecolor{piece}{HTML}{D9D9D9}
+\draw[fill=piece,draw=white,line width=.52pt] (0.0000000000,0.7758057754) -- (0.0000000000,0.3629731207) -- (0.3575235665,0.5693894480) -- cycle;
+\node[text=black,font=\bfseries\fontsize{8.5}{12}\selectfont] at (0.119174522,0.569389448) {6};
+\definecolor{piece}{HTML}{444444}
+\draw[fill=piece,draw=white,line width=.52pt] (0.7766315755,1.0000000000) -- (0.3883157878,1.0000000000) -- (0.5824736816,0.6637086631) -- cycle;
+\node[text=white,font=\bfseries\fontsize{8.5}{12}\selectfont] at (0.582473682,0.887902888) {7};
+\definecolor{piece}{HTML}{444444}
+\draw[fill=piece,draw=white,line width=.52pt] (0.6649473633,0.3064829077) -- (0.6649473633,0.7113248654) -- (0.3143439434,0.5089038866) -- cycle;
+\node[text=white,font=\bfseries\fontsize{8.5}{12}\selectfont] at (0.548079557,0.508903887) {8};
+\definecolor{piece}{HTML}{444444}
+\draw[fill=piece,draw=white,line width=.52pt] (0.6649473633,0.8065572700) -- (0.6649473633,0.4196718100) -- (1.0000000000,0.6131145400) -- cycle;
+\node[text=white,font=\bfseries\fontsize{8.5}{12}\selectfont] at (0.776631576,0.613114540) {9};
+\definecolor{piece}{HTML}{D9D9D9}
+\draw[fill=piece,draw=white,line width=.52pt] (0.0000000000,0.3629731207) -- (0.0000000000,0.0000000000) -- (0.3143439434,0.1814865603) -- cycle;
+\node[text=black,font=\bfseries\fontsize{8.5}{12}\selectfont] at (0.104781314,0.181486560) {10};
+\definecolor{piece}{HTML}{444444}
+\draw[fill=piece,draw=white,line width=.52pt] (1.0000000000,0.6131145400) -- (1.0000000000,1.0000000000) -- (0.6649473633,0.8065572700) -- cycle;
+\node[text=white,font=\bfseries\fontsize{8.5}{12}\selectfont] at (0.888315788,0.806557270) {11};
+\definecolor{piece}{HTML}{444444}
+\draw[fill=piece,draw=white,line width=.52pt] (0.1941578939,0.6637086631) -- (0.5824736816,0.6637086631) -- (0.3883157878,1.0000000000) -- cycle;
+\node[text=white,font=\bfseries\fontsize{8.5}{12}\selectfont] at (0.388315788,0.775805775) {12};
+\draw[line width=.65pt] (0,0) rectangle (1,1);
+\end{tikzpicture}
+\end{minipage}\hfill\begin{minipage}[c]{.685\linewidth}\fontsize{11}{18}\selectfont
+$b = 0.38688546$\par
+$d = 11b/4 - 2 + 3S/4,\quad a = (1 - bS/3)/2$\par
+$t = Hd,\quad x = 1 - Hb,\quad f = 2S(x-t)/3$\par
+$e = 1 - S/6 - f/2,\quad g = H(1-2b+(1-t-eS/3)S/3)$\par
+$D(0,1,a)\quad R(t,0,e)\quad L(1,1-2b,b)$\par
+$U(t+eS/3,0,g)\quad L(t,d/2,d)\quad R(0,d,1-aS/3-d)$\par
+$D(a,1,a)\quad L(x,e-f/2,f)\quad R(x,1-3b/2,b)$\par
+$R(0,0,d)\quad L(1,1-b,b)\quad U(a/2,1-Ha,a)$\par
+\end{minipage}\par
+\medskip{\small 이 쪽의 유한소수는 모두 정확한 유리수다. 각 목록은 왼쪽에서 오른쪽으로, 위에서 아래로 읽는다. 스칼라 식에서 나란히 쓴 기호는 곱셈을 뜻한다.\par}
+\newpage\section*{각 크기를 따로 바꿀 때의 상한}
+
+번호를 매긴 삼각형의 방향과 weights.json의 분리 방향을 고정한다. 각 삼각형의 위치와 크기는 따로 바꿀 수 있다. 2쪽의 배치보다 곱을 더 키울 수 있는 비율은 $n=5$, 6일 때 $10^{-14}$ 미만이고 $n=12$일 때 $10^{-13}$ 미만이다.
+
+\subsection*{1\quad 선형 제약식}
+삼각형 $i$의 꼭짓점을 $p_i+l_i v_{ik}$로 쓴다. $p_i$는 첫 꼭짓점이고 $l_i>0$은 변 길이이며 $v_{ik}$는 변 길이가 1일 때 고정된 상대 위치다. $u$와 세 상대 위치의 내적 중 가장 큰 값을 $h_i(u)$라 하자. $u$ 방향으로 $i$가 $j$보다 앞에 오도록 분리하려면 다음 조건이 필요하다.
+
+\[u\cdot(p_i-p_j)+l_i h_i(u)+l_j h_j(-u)\le 0.\]
+각 벽의 바깥쪽을 향하는 좌표축 단위벡터를 $u$로 잡는다. $u$와 $p_i$의 내적에 $l_i$ $h_i(u)$를 더한 값은 정사각형 안에서 $u$와 $x$의 내적이 갖는 최댓값을 넘지 못한다. 검산기는 기록된 벽과 분리선을 복원해 해당 배치가 조건을 만족하는지 검사한다.
+
+\subsection*{2\quad 가중합}
+각 부등식에 지정한 양의 정수 가중치를 곱해 더한다. 위치 좌표에 관한 항 $c x$가 남으면 $0\le x\le 1$이므로 $c x\ge \min(0,c)$를 쓴다. 그러면 변 길이의 양의 가중합에 상한이 생긴다. 계수를 $w_i$, 상한을 $B$로 쓰면 다음을 얻는다.
+
+\[\sum_i w_i l_i\le B\quad\text{이면}\quad P\le \frac{(B/n)^n}{\prod_i w_i}.\]
+$w_i l_i$에 산술평균과 기하평균의 부등식을 적용한 결과다. dual.py는 $w_i>0$을 확인한다. 이어 우변을 실제 곱의 정확한 값에 주장한 배수를 곱한 수와 직접 비교한다. 이 결과는 지정한 방향과 분리 조건에서만 성립한다.
+
+\subsection*{3\quad 좌표식에 따른 추가 검산}
+2쪽의 각 배치에서 첫 매개변수를 $\pm 0.0000001$ 범위로 바꾼다. 양 끝점에서 각 쌍을 분리하는 변을 똑같이 고를 수 있다. 변 방향은 고정되고 좌표는 매개변수의 일차식이므로 같은 부등식이 구간 전체에서 성립한다. 부호를 고려한 모든 길이는 양수다.
+
+곱에 로그를 취하면 양의 정의역에서 이계도함수는 $-\sum_i (l_i^\prime/l_i)^2<0$이다. 일계도함수는 구간 양 끝에서 양수에서 음수로 바뀌고 중심에서 절댓값이 0.000001보다 작다. 접선으로 상한을 구하면 로그값의 차이는 $10^{-13}$ 미만이다. families.py로 이 조건들을 정확히 검산한다.
+
+\newpage\section*{정삼각형 5개부터 30개까지의 검산값}
+
+개수별로 가능한 배치 하나에서 구한 하한을 적었다. 비교 자료에는 9\textasciitilde{}11개와 13\textasciitilde{}30개의 값이 없다. 7개와 8개는 참고로 실었다. 어느 행도 최초 발견을 주장하지 않는다.
+\begin{center}\renewcommand{\arraystretch}{1.22}\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}rrrr@{}}\toprule
+$n$ & 검산한 $P$의 내림값 & $n$ & 검산한 $P$의 내림값\\\midrule
+5 & \texttt{0.05782243855398} & 18 & \texttt{2.586060867745E-9}\\
+6 & \texttt{0.02131705403360} & 19 & \texttt{5.140304138069E-10}\\
+7 & \texttt{0.007812500000000} & 20 & \texttt{9.944944252844E-11}\\
+8 & \texttt{0.002791137421157} & 21 & \texttt{1.650952129774E-11}\\
+9 & \texttt{0.0006722992078662} & 22 & \texttt{4.452643612548E-12}\\
+10 & \texttt{0.0001891376961965} & 23 & \texttt{7.961464916177E-13}\\
+11 & \texttt{0.00005585306055643} & 24 & \texttt{1.486233783925E-13}\\
+12 & \texttt{0.00001488866240709} & 25 & \texttt{2.435856288050E-14}\\
+13 & \texttt{0.000004386604503985} & 26 & \texttt{5.108487851233E-15}\\
+14 & \texttt{0.000001099716267189} & 27 & \texttt{7.755968714152E-16}\\
+15 & \texttt{2.168535480822E-7} & 28 & \texttt{1.343657130475E-16}\\
+16 & \texttt{5.272405398332E-8} & 29 & \texttt{1.940740266501E-17}\\
+17 & \texttt{1.058389071557E-8} & 30 & \texttt{3.596116231992E-18}\\
+\bottomrule\end{tabular*}\end{center}
+\subsection*{정수로 하는 검산}
+각 좌표는 정수 $a$, $b$와 양의 공통분모 $D$를 써서 $(a+b\sqrt 3)/D$로 나타낸다. 두 항의 부호가 같으면 합의 부호가 바로 정해진다. 다르면 $a^2$과 $3b^2$을 비교한다. 분모를 없애면 합과 곱을 구해도 같은 형태가 유지된다.
+
+파이썬 검산기는 모든 꼭짓점이 정사각형 안에 있는지, 방향이 양인지, 세 변의 길이 제곱이 같은지 확인한다. 각 쌍에서는 다른 삼각형 전체가 바깥에 있거나 맞닿는 지지변을 찾는다. 브라우저는 각 변의 법선에 투영한 구간을 비교한다. 두 방식 모두 곱의 제곱을 유리수 구간 양 끝값의 제곱과 비교한다.
+\par\bigskip{\bfseries\small 재현 방법    /    Python 3.10 이상\par}
+\texttt{\small python -B verify.py\quad python -B dual.py\quad python -B families.py}
+\end{document}

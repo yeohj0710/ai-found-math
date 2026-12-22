@@ -1,0 +1,280 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,left=24mm,right=24mm,top=25mm,bottom=24mm,headheight=15pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,tikz,fancyhdr,hyperref}
+\usepackage[no-math]{fontspec}
+\setmainfont{Pretendard}[ItalicFont={Pretendard},BoldFont={Pretendard Bold}]
+\setsansfont{Pretendard}[BoldFont={Pretendard Bold}]
+\XeTeXlinebreaklocale "ko"
+\XeTeXlinebreakskip=0pt plus 0.08em
+\definecolor{ink}{HTML}{000000}
+\definecolor{sea}{HTML}{000000}
+\definecolor{aqua}{HTML}{C4C4C4}
+\definecolor{gold}{HTML}{777777}
+\hypersetup{colorlinks=true,allcolors=black,pdftitle={정사각형 타일 배치의 회전에 대한 국소 안정성}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\paperDisplay\fontsize{8.6}{11}\selectfont\color{black}기하 \quad / \quad 연구 노트}
+\fancyhead[R]{\paperDisplay\fontsize{8.6}{11}\selectfont\color{black}회전을 허용한 정사각형 배치}
+\fancyfoot[L]{\paperDisplay\fontsize{8.6}{11}\selectfont\color{black}연구 초고 \quad 2026년 12월 21일 \quad / \quad 동료 심사 전}
+\fancyfoot[R]{\small\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+
+% Manuscript typography
+\definecolor{printink}{HTML}{000000}
+\definecolor{ruleink}{HTML}{8A8A8A}
+
+\newfontfamily\paperDisplay{Pretendard}[BoldFont={Pretendard Bold}]
+\newfontfamily\paperMedium{Pretendard SemiBold}
+\newfontfamily\paperRoman{Cambria}
+\makeatletter
+{\paperRoman\xdef\paperFamily{\f@family}}
+\DeclareSymbolFont{paperdigits}{TU}{\paperFamily}{m}{n}
+\DeclareSymbolFont{paperletters}{TU}{\paperFamily}{m}{it}
+\newcommand{\paperRange}[3]{%
+  \@tempcnta=#1\relax
+  \loop\ifnum\@tempcnta<#2\relax
+    \global\Umathcode\@tempcnta=7 #3 \@tempcnta
+    \advance\@tempcnta by 1
+  \repeat}
+\AtBeginDocument{%
+  \paperRange{48}{58}{\sympaperdigits}%
+  \paperRange{65}{91}{\sympaperletters}%
+  \paperRange{97}{123}{\sympaperletters}}
+\makeatother
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-13pt plus -2pt minus -2pt}{5pt}{\normalfont\displayFace\fontsize{14.8}{18.5}\selectfont\color{editorial}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt}{4pt}{\normalfont\paperMedium\fontsize{12}{16}\selectfont\color{editorial}}}
+\makeatother
+\newcommand{\head}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\hd}[1]{\head{#1}}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{{\color{ruleink}\hrule height\headrulewidth width\headwidth}}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=8000 \clubpenalty=8000
+\renewcommand{\arraystretch}{1.13}
+\AtBeginDocument{\fontsize{10.8}{14.9}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}}
+\pdfstringdefDisableCommands{\def\quad{ }}
+
+% Print hierarchy for standalone research manuscripts
+\definecolor{editorial}{HTML}{000000}
+\definecolor{editorialGray}{HTML}{333333}
+\definecolor{editorialLine}{HTML}{8A8A8A}
+\newfontfamily\displayFace{Pretendard Bold}[LetterSpace=-1.6]
+\newcommand{\leadtitle}[1]{\par\begingroup\raggedright\setlength{\parskip}{0pt}%
+\color{editorial}\displayFace\fontsize{23.5}{28.2}\selectfont #1\par\endgroup}
+\newcommand{\creditline}[2]{\vspace{10pt}\par\begingroup\paperDisplay\setlength{\parskip}{0pt}%
+\color{editorialGray}\fontsize{9.6}{13.5}\selectfont
+\noindent{\paperMedium\fontsize{11.5}{14}\selectfont\color{black}H. J. Yeo}\hspace{11pt}#1\par
+\vskip 2pt\noindent #2\par\endgroup}
+\newcommand{\titleline}{\par\vskip 11pt{\color{editorial}\hrule height 1.05pt}\vskip 10pt}
+\newcommand{\abstractlabel}[1]{{\paperMedium\fontsize{11.5}{14}\selectfont\color{editorial}#1}\hspace{3pt}}
+\begin{document}\leadtitle{정사각형 \(m^2+2\)개로 이루어진 타일 배치의\\회전에 대한 국소 안정성}\titleline
+정사각형 몇 개를 조금 돌리고 다른 조각을 옮기면서 크기까지 조절하면 변 길이의 곱을 더 키울 수 있을까? 아래 타일 배치에서는 배치가 달라지는 모든 충분히 작은 변화가 곱을 엄격히 줄인다는 것을 증명한다. 결과는 각 타일 배치의 근방에 적용된다. 그 근방 밖에는 더 좋은 배치가 있을 수 있다.
+
+\hd{1 \quad 안정성이 성립하는 근방}
+\(m\ge2\)를 고정한다. 한 변이 1인 정사각형에서 다음과 같이 놓자.
+\[
+ b=\frac1{m+1},\qquad a=\frac m{m^2-1},\qquad c=mb=(m-1)a.
+\]
+맨 위에는 한 변이 \(b\)인 조각 \(T_0,\ldots,T_m\)을 왼쪽부터 차례로 놓는다. 그 아래에는 한 변이 \(a\)인 조각을 \(m-1\)열로 놓되, 각 열에 \(m-1\)개씩 쌓는다. 큰 조각의 열 \(i\)개를 지난 자리에 한 변이 \(b\)인 조각 \(R_0,\ldots,R_{m-1}\)을 아래부터 쌓아 세로 띠를 끼운다. 여기서 \(0\le i\le m-1\)이다. 상자 전체의 대칭도 허용한다. 문헌 [1]은 이 배치들이 축에 평행한 최적 배치임을 보인다.
+\begin{center}
+\begin{tikzpicture}[x=.19cm,y=.19cm,font=\sffamily\footnotesize]
+\foreach \off/\slot/\txt in {0/2/모서리형,36/1/내부 띠형}{
+\begin{scope}[xshift=\off*0.19cm]
+\foreach \j in {0,1}{
+\pgfmathsetmacro{\xx}{9*\j+6*(\j>=\slot)}
+\foreach \k in {0,1}{\draw[fill=aqua,draw=ink](\xx,9*\k) rectangle ++(9,9);}}
+\foreach \k in {0,1,2}{\draw[fill=gold!15,draw=ink](9*\slot,6*\k) rectangle ++(6,6) node[midway]{$R_{\k}$};}
+\foreach \k in {0,1,2,3}{\draw[fill=sea!13,draw=ink](6*\k,18) rectangle ++(6,6) node[midway]{$T_{\k}$};}
+\node[below=3pt,ink] at (12,0){\txt};
+\end{scope}}
+\fill[gold](18,18) circle(2.6pt);
+\end{tikzpicture}
+\end{center}
+\hd{명제}
+바뀐 배치의 각 조각을 원래 위치에 대응시킨다. \(\eta\)는 중심의 각 좌표, 변 길이, 회전각(라디안)의 변화량 가운데 가장 큰 절댓값이다. 각 조각의 원래 변 길이를 \(s_j\), 새 변 길이와 회전각을 각각 \(s'_j,\alpha_j\)라 하자. 조각이 단위 정사각형 안에 있고 내부가 서로 겹치지 않으며 \(\eta\le b/[100(m-1)]\)이면
+\[
+ \boxed{\displaystyle
+ \log\frac{\prod_j s_j}{\prod_j s'_j}
+ \ \ge\ \frac12\sum_j(s'_j-s_j)^2+\frac1{32}\sum_j\alpha_j^2 .}
+\]
+곱이 그대로라면 모든 조각의 위치도 그대로다.
+\newpage
+\hd{2 \quad 절단선과 가중치}
+원래 배치에서 가로선이나 세로선이 지나는 조각의 목록을 \(S\)라 하고, \(D(S)=1-\sum_{j\in S}s'_j\)를 그 목록의 부족분이라 하자. 아래의 각 절단선은 해당 축에서 이웃한 격자 좌표의 중점에 잡는다. 절단선과 평행한 조각 경계까지 거리는 적어도 \(b/[2(m-1)]\)이다. 실제로 \(a\)와 \(b\)는 \(b/(m-1)\)의 정수배다. 같은 여유를 확보할 수 있으면 더 긴 구간의 중점도 쓸 수 있다.
+
+절단선은 배치가 바뀐 뒤에도 원래 지나던 조각의 마주 보는 두 변을 지난다. 예를 들어 가로선과 새 중심 사이의 세로 거리가 \(s'_j(\cos\alpha_j-|\sin\alpha_j|)/2\) 이하여야 한다. \(s'_j\le1\), \(|\alpha_j|\le\eta\)이고 중심의 각 좌표와 변 길이는 최대 \(\eta\)만큼 바뀌므로, 원래 윗변과 아랫변에서 \(4\eta\)씩 떨어져 있으면 충분하다. 절단선이 조각 안을 지나는 선분의 길이는 \(s'_j\sec\alpha_j\)이다. 따라서 실제 절단선마다
+\[
+ D(S)\ge\sum_{j\in S}s'_j(\sec\alpha_j-1)\ge0 .
+\]
+
+\hd{절단선별 가중치}
+필요하면 반사해 \(i\ge1\)로 놓는다. \(d=(2m-1)/m\), \(h=m-2\), \(P=m+1-d\ge d\)라 하자.
+\begin{itemize}
+\item 맨 윗줄의 가로 절단선에 가중치 \(P\)를 준다.
+\item 윗줄 아래 구간 \([0,c]\)를 \(a\)의 배수와 \(b\)의 배수에서 모두 나눈다. 길이 \(\lambda\)인 구간의 중점을 지나는 가로 절단선에 가중치 \(h\lambda/a\)를 준다.
+\item 큰 조각의 열마다 가중치 \(d\)인 세로 절단선을 하나 놓는다. 왼쪽 열은 \(T_0,\ldots,T_{i-1}\)에, 오른쪽 열은 \(T_{i+2},\ldots,T_m\)에 순서대로 대응시킨다. 열과 대응 조각이 가로로 겹치는 구간의 중점을 잡는다. \(0\le k<m-1\)에서 \(ka<(k+1)b\)이고 오른쪽에서 세어도 같으므로, 이 구간들의 길이는 양수다.
+\item \(i<m-1\)이면 세로 띠 \([ia,ia+b]\)는 \(T_i,T_{i+1}\) 각각과 양의 길이만큼 겹친다. 겹치는 두 구간마다 가중치 \(d\)인 세로 절단선을 하나씩 잡는다.
+\end{itemize}
+\(i=m-1\)이면 모든 \(R\)과 \(T_m\)을 지나는 오른쪽 열의 실제 절단선에 가중치 \(d\)를 준다. 여기에 모든 \(R\)과 \(T_{m-1}\)을 묶은 목록도 가중치 \(d\)로 더한다. 이 마지막 목록을 \emph{가상 절단선}이라 한다. 부족분이 음수일 수 있는 이 경우는 3쪽에서 다룬다.
+
+각 조각을 지나는 절단선의 가중치 합은 \(1/s_j\)이다. 큰 조각은 \(h+d=1/a\), 세로 띠의 조각은 \(hb/a+2d=m+1\), 윗줄 조각은 \(P+d=m+1\)이다. 따라서 가상 절단선까지 포함하면
+\[
+ \sum_S w_S D(S)=-\sum_j (s'_j-s_j)/s_j .
+\]
+\newpage
+
+\hd{3 \quad 네 조각이 만나는 교점}
+\(i=m-1\)이라 하자. 맨 윗줄과 오른쪽 열의 실제 부족분을 각각 \(A,B\)라 한다. \(T=T_{m-1}\), \(R=R_{m-1}\)로 놓는다. 배치가 바뀐 뒤 \(T\)의 오른쪽 아래 꼭짓점을 \(U\), \(R\)의 왼쪽 위 꼭짓점을 \(V\)라 하자. 둘 다 원래 \((c,c)\)에 있었다. 중심, 변 길이, 회전각의 변화량으로부터 각 꼭짓점의 좌표가 최대 \(3\eta\)만큼 바뀌었음을 알 수 있다.
+
+\hd{부족분으로 기울기 제어}
+높이 \(y\in[c+4\eta,1-4\eta]\)에서 모든 가로선은 윗줄 조각 각각의 마주 보는 두 변을 원래 순서대로 지난다. 각 조각 안에서 잘린 선분의 양 끝 좌표는 \(y\)의 일차함수다. 벽에 인접한 틈까지 포함하면 각 틈은 음이 아닌 길이를 가지며, 모두 합해도 \(A\) 이하이다. 따라서 틈의 길이를 일부 더한 함수는 구간 전체에서 \(0\)과 \(A\) 사이에 있고, 구간 길이가 적어도 \(b/2\)이므로 기울기의 절댓값은 \(2A/b\) 이하이다.
+
+조각 안에서 잘린 선분의 오른쪽 끝 좌표는 해당 조각까지의 선분 길이와 그 앞의 틈 길이를 더한 값이다. 이 구간에서 선분의 길이는 일정하다. 따라서 \(|\tan\alpha_T|\le2A/b\)이고, 같은 방법으로 \(|\tan\alpha_R|\le2B/b\)이다. \(T\)의 오른쪽 변을 잇는 직선을 \(y=U_y\)까지 연장한다. 이 높이는 \(c+4\eta\)에서 최대 \(7\eta\)만큼 떨어져 있고, 직선은 그곳에서 \(U\)를 지난다. 잘린 선분의 길이는 변 길이 이상이므로
+\[
+ U_x\ge\sum_{k<m}s'_{T_k}-14\eta A/b,\qquad
+ V_y\ge\sum_{k<m}s'_{R_k}-14\eta B/b.
+\]
+\(T\)의 오른쪽 변의 반대쪽 끝은 위쪽 벽에 닿거나 그 아래에 있다. 마찬가지로 \(R\)의 윗변 끝은 오른쪽 벽을 넘지 않는다. \(1-\cos\alpha\le|\alpha\tan\alpha|\)를 적용하면
+\[
+ U_y\le1-s'_T+2\eta A/b,\qquad V_x\le1-s'_R+2\eta B/b .
+\]
+
+\hd{가상 절단선의 선택}
+\(U_x-V_x\)와 \(V_y-U_y\)가 모두 \(12\eta(A+B)/b\)보다 클 수는 없다. 둘 다 크다면 \(UV\)의 중점이 두 조각의 내부에 놓인다. 실제로 \(\|U-V\|_\infty\le6\eta\)이므로 각 좌표 차이는 다른 좌표 차이의 절댓값에 해당 회전각의 탄젠트 절댓값을 곱한 것보다 크다. 따라서 어느 꼭짓점에서든 중점의 변 방향 투영은 안쪽으로 향한다. 각 투영 길이는 \(6\eta<b-\eta\)보다 작으므로 맞은편 변에 이르지 않는다.
+
+\(V_y-U_y\)가 그 기준 이하이면 위 부등식으로부터
+\[
+ 1-\sum_{k<m}s'_{R_k}-s'_T\ge-28\eta(A+B)/b
+\]
+를 얻는다. 그보다 크면 \(1-\sum_{k<m}s'_{T_k}-s'_R\)에 같은 하한이 적용된다. 이 경우 절단선과 가중치 구성을 대각선에 대해 반사해 윗줄과 오른쪽 열의 역할을 바꾼다.
+\newpage
+\hd{4 \quad 가상 절단선 오차의 흡수}
+선택한 절단선 구성에서 실제 부족분의 가중합을 \(E\)라 하자. 모서리형에서는 \(A,B\)가 각각 가중치 \(d\) 이상으로 포함된다. 따라서
+\[
+ \sum_S w_S D(S)\ge E-28d\eta(A+B)/b\ge E/2.
+\]
+내부 띠형의 합은 \(E\)다. 가상 절단선은 작은 조각만 지나고 \(d\le(m+1)/2\)이므로, 실제 절단선에서 각 조각이 받는 가중치는 \(1/(2s_j)\) 이상이다. 여기서 \(s'_j\ge s_j/2\)이고, 이처럼 작은 각에서는 \(\sec\alpha-1\ge\alpha^2/4\)이므로
+\[
+ \frac E2\ge \frac12\sum_j \frac{s'_j}{2s_j}(\sec\alpha_j-1)
+ \ge \frac1{32}\sum_j\alpha_j^2 .
+\]
+마지막으로 \((0,1]\)에서 \(\log s\)의 이계도함수는 \(-1\) 이하이다. 접선 추정에 이차 나머지항을 포함하면
+\[
+ \sum_j\log\frac{s_j}{s'_j}
+ \ge -\sum_j\frac{s'_j-s_j}{s_j}+\frac12\sum_j(s'_j-s_j)^2 .
+\]
+따라서 1쪽의 부등식이 성립한다.
+
+\hd{등호에서 위치가 고정되는 이유}
+곱이 그대로면 크기와 각도는 모두 그대로다. 조각 넓이의 합이 상자 넓이와 같으므로 조각이 상자를 가득 채운다. 원래 배치의 조각 하나를 골라 2쪽과 같은 격자 여유를 두고 가로 절단선을 긋는다. 원래 이 선이 지나는 조각들의 길이 합은 이미 1이다. 조각들은 여전히 같은 순서로 가로선과 만나며 길이도 그대로이므로 틈이 생길 수 없다. 따라서 그 조각의 가로 위치는 그대로다. 세로 절단선을 쓰면 높이도 고정된다. \hfill\(\square\)
+
+\hd{위치 변화량의 상한}
+명제와 같이 \(\eta\le b/[100(m-1)]\)이라고 하자. 1쪽의 로그 손실을 \(\Delta\), 조각 수를 \(n=m^2+2\), 길이 변화의 절댓값 합을 \(S=\sum_j|s'_j-s_j|\)라 하면
+\[
+ \eta\le (\sqrt{2n}+2\sqrt{32})\sqrt{\Delta}.
+\]
+앞 문단과 같이 한 조각을 지나는 가로 절단선을 긋는다. 각 선분의 길이가 해당 변 길이 이상이므로 이 조각에서 잘린 선분의 왼쪽 끝 좌표는 왼쪽 조각들의 새 변 길이 합 이상이다. 오른쪽 끝 좌표는 1에서 오른쪽 조각들의 새 변 길이 합을 뺀 값 이하이다. 해당 조각의 선분 길이도 새 변 길이 이상이므로, 선분 중점의 가로 좌표와 원래 중심의 가로 좌표 간 거리는 \(S\) 이하이다. 이 중점과 새 중심을 지나는 세로축 사이의 가로 거리는 \(|\tan\alpha_j|\le2|\alpha_j|\) 이하이다. 다른 좌표는 세로 절단선을 써서 구한다. 이제 \(S\le\sqrt{2n\Delta}\)와 \(|\alpha_j|\le\sqrt{32\Delta}\)를 적용한다. 이 결론은 증명에 쓰인 일부 가로 절단선의 가중치가 0인 \(m=2\)에서도 성립한다.
+
+\newpage
+\hd{5 \quad 정사각형 여섯 개에서의 최적 차수}
+\(m=2\)에서는 손실의 하한을 변화량에 비례하는 일차식으로 높일 수 없다. \(0<\varepsilon<1/1000\)이라 하자. 모서리형 배치에서 출발해 왼쪽 아래에 한 변이 \(2/3-2\varepsilon\)인 큰 조각을 놓는다. 위쪽 벽에는 아래 변 길이의 조각 세 개를 왼쪽부터 차례로 빈틈없이 붙인다.
+\[
+ 1/3+2\varepsilon,\qquad 1/3-\varepsilon,\qquad 1/3-\varepsilon.
+\]
+오른쪽 아래에 한 변이 \(1/3+\varepsilon/2\)인 조각 두 개를 더 쌓는다. 이 열의 높이는 \(2/3+\varepsilon\)이고, 윗줄 마지막 두 조각에 닿는다. 이 열은 윗줄 첫 조각과 큰 조각보다 완전히 오른쪽에 있다. 큰 조각은 윗줄 첫 조각의 아랫변에 닿는다. 어느 두 조각도 내부가 겹치지 않는다.
+
+\begin{center}
+\begin{tikzpicture}[x=5cm,y=5cm,font=\sffamily\footnotesize]
+\foreach \off/\eps/\lbl in {0/0/원래 배치,1.32/0.035/바꾼 배치}{
+\begin{scope}[shift={(\off,0)}]
+\pgfmathsetmacro{\bigside}{2/3-2*\eps}
+\pgfmathsetmacro{\leftside}{1/3+2*\eps}
+\pgfmathsetmacro{\other}{1/3-\eps}
+\pgfmathsetmacro{\rs}{1/3+\eps/2}
+\draw[draw=ink,fill=aqua](0,0)rectangle(\bigside,\bigside);
+\draw[draw=ink,fill=sea!15](0,1)rectangle(\leftside,\bigside)node[midway]{$T_0$};
+\foreach \k in {0,1}{
+\draw[draw=ink,fill=sea!15](\leftside+\k*\other,1)rectangle ++(\other,-\other);
+\draw[draw=ink,fill=gold!18](1,\k*\rs)rectangle ++(-\rs,\rs)node[midway]{$R_{\k}$};}
+\draw[ink](0,0) rectangle(1,1);
+\node[below=4pt] at (.5,0){\lbl};
+\end{scope}}
+\end{tikzpicture}\\[4pt]
+{\footnotesize\color{ink}빈 공간이 보이도록 변화량을 과장했다.}
+\end{center}
+새 변 길이의 곱을 원래 곱으로 나눈 값은
+\[
+ (1+6\varepsilon)(1-3\varepsilon)^3(1+3\varepsilon/2)^2
+\]
+이다. 따라서 \(\Delta=(135/4)\varepsilon^2+O(\varepsilon^3)\)이고 \(\eta\ge2\varepsilon\)이다. 정사각형 여섯 개만으로도 조각을 전혀 회전하지 않고 손실의 이차 차수가 최적임을 보인다.
+
+\newpage
+\hd{6 \quad 한 조각 적을 때 이동할 수 있는 배치}
+이제 단위 상자에 정사각형 \(m^2+1\)개를 놓는다. 문헌 [1]에서 조각의 변이 축에 평행하고 가로줄을 이루는 최적 배치를 보자. \(m-1\)줄에는 한 변이 \(1/m\)인 조각이 \(m\)개씩 있고, 한 줄에는 한 변이 \(1/(m+1)\)인 조각이 \(m+1\)개 있다. 같은 줄에서 조각의 아랫변 높이 차는 최대
+\[
+ \delta=\frac{1}{m(m+1)}
+\]
+이다. 문헌 [1]의 이동량 범위를 단위 상자에 맞춰 환산한 값이다. 두 축을 바꾼 배치에도 좌표만 바꾸면 같은 성질이 성립한다.
+
+\hd{모든 배치에 공통인 국소 결과}
+한 줄을 이루는 조각들의 세로 투영 구간은 길이가 적어도 \(1/(m+1)-\delta=(m-1)\delta\)인 공통 구간을 갖는다. 그 중점을 지나는 가로선은 윗변과 아랫변에서 적어도 \((m-1)\delta/2\)만큼 떨어져 있다. \(\eta\le(m-1)\delta/16\)이라면, 조각이 각기 다른 각도로 돌아가더라도 2쪽의 절단선 논증을 모든 줄에 동시에 적용할 수 있다.
+
+조각이 \(k\)개인 줄에서, 절단선이 조각 안을 지나는 선분의 길이에 산술평균과 기하평균의 부등식을 적용하면
+\[
+ \prod_{j\ \text{해당 줄}}s'_j
+ \le k^{-k}\prod_{j\ \text{해당 줄}}\cos\alpha_j .
+\]
+모든 줄에서 얻은 부등식을 곱하면
+\[
+ \frac{\prod_j s'_j}{\prod_j s_j}\le\prod_j\cos\alpha_j\le1
+\]
+이다. 등호가 성립하려면 모든 회전각이 0이고 변 길이도 원래대로여야 한다. 각 줄의 조각은 여전히 상자의 폭을 가득 채운다. 일부 배치에서는 조각이 서로 겹치거나 벽을 넘지 않는 범위에서 세로로 움직일 수 있다.
+
+\hd{예시}
+\(m=3\)이면 조각 세 개로 이루어진 두 줄과 조각 네 개로 이루어진 한 줄에서 \(\eta\le1/96\)일 때 곱의 상한이 유지된다. 조각이 열한 개면 축에 평행한 최적 배치 여덟 개 각각의 근방에서 \(\eta\le1/800\)일 때 1쪽의 부등식이 성립한다. 이 값들은 각 결론이 성립하기에 충분함을 증명한 반경이다. 두 논증에서 임의의 회전을 허용한 전체 배치의 최적성은 열린 문제로 남는다.
+
+\newpage
+\hd{7 \quad 도함수의 정확한 경계 조건}
+\(f\)가 \((0,\infty)\)에서 미분 가능하고 엄밀히 증가하며 엄밀히 오목하다고 하자. 정사각형 \(m^2+2\)개를 개별적으로 회전할 수 있을 때 1쪽의 각 타일 배치가 \(\sum_j f(s_j)\)의 엄격한 국소 최댓값을 주는 필요충분조건은 다음과 같다.
+\[
+ \boxed{ f'(b)\le 2 f'(a). }
+\]
+문헌 [1]의 따름정리 2와 결합하면, 축에 평행한 배치 전체에서 이 배치들이 점수를 최대화할 필요충분조건도 같다. 그 따름정리를 환산한 함수 \(u\mapsto f(bu)\)에 적용하면 된다.
+
+\hd{충분성}
+\(u=f'(a)\), \(w=f'(b)\)로 두면 \(w>u>0\)이다. 2쪽의 세 가중치를 다음과 같이 바꾼다.
+\[
+ d=\frac{mw-(m-1)u}{m+1},\qquad h=u-d,\qquad P=w-d.
+\]
+그러면 \(h\ge0\), \(P\ge d>0\)이고 \(h+d=u\), \(2d+hb/a=w\)이다. 가상 절단선의 하한을 구하고 그 오차를 흡수하는 3쪽과 4쪽의 논증은 그대로 적용된다. 따라서 \(\sum f'(s_j)(s'_j-s_j)\le -E/2\le0\)이다. \(f\)가 엄밀히 오목하므로 등호가 성립하려면 변 길이는 모두 원래와 같아야 한다. \(h=0\)이어도 각 조각은 가중치가 양수인 실제 절단선과 만난다. 절단선과 위치에 관한 앞의 논증에 따라 회전각이 모두 0이고 평행이동도 없다.
+
+\hd{필요성}
+\(l=m-1\)이라 하자. \(0<\varepsilon<b/(2m^3)\)일 때 변 길이를 다음과 같이 잡는다.
+\[
+ \begin{array}{ll}
+ \text{큰 조각의 열} & a-\varepsilon\\
+ R_0,\ldots,R_{m-1} & b+l^2\varepsilon/(2m)\\
+ T_i,T_{i+1} & b-l^2\varepsilon/2\\
+ \text{나머지 윗줄 조각} & b+l\varepsilon .
+ \end{array}
+\]
+윗줄 조각을 순서대로 위쪽 벽에 붙여 놓는다. 윗줄 너비는 여전히 1이다. 큰 조각의 열과 작은 조각의 띠를 원래 순서대로 왼쪽과 아래쪽 벽에 붙여 놓는다. 이 부분의 전체 너비는 \(1-(m^2-1)\varepsilon/(2m)\)이다. \(a-b>m\varepsilon\)이므로 큰 조각의 각 열은 길이를 늘린 윗줄 조각보다 넓다. 따라서 띠 양쪽에 길이를 늘린 윗줄 조각을 모두 놓을 가로 공간이 있다. 띠는 길이를 줄인 두 조각의 바로 아래에 완전히 들어간다. 띠 높이는 1에서 그 두 조각의 변 길이를 뺀 값이다. 큰 조각의 각 열의 높이는 1에서 길이를 늘린 윗줄 조각의 변 길이를 뺀 값이다. 따라서 이 배치를 실제로 만들 수 있다.
+
+점수의 변화는 \(l^2\varepsilon(w-2u)/2+o(\varepsilon)\)이다. \(w>2u\)이면 조각을 회전하지 않고도 각 타일 배치를 얼마든지 작게 바꿔 점수를 높일 수 있다. 조화평균을 다루려면 \(f(s)=-1/s\)로 둔다. 비율 \(w/u=(m/(m-1))^2\)은 정확히 \(m\ge4\)에서 조건을 만족한다.
+
+\hd{적용 범위와 연구 과정}
+이 증명은 여기서 명시한 배치에 적용된다. 문헌 [1]의 분류는 이 배치들이 축에 평행한 최적 배치임을 보인다.
+
+{\small [1] H. J. Yeo, \href{https://yeohj0710.github.io/packing-products/}{\emph{From sliding squares to rigid tilings}}, 사전 공개 원고, 2026년 12월 20일. 곱을 최대화하는 원래 문제는 E. Friedman의 \href{https://erich-friedman.github.io/mathmagic/1219.html}{\emph{Math Magic}, 2019년 12월호}에 실렸다.
+
+AI를 활용한 연구 초고다. Claude Fable 5.2는 모서리형 배치의 일차 논증과 정사각형 여섯 개의 예를 제안했고, 위에서 필요성을 증명하는 데 쓴 변형을 찾았다. OpenAI Codex는 여기서 쓴 절단선 가중치와 유한한 변화량에 대한 부등식을 도출하고, 증명을 내부 띠가 있는 배치로 확장했다. 외부 동료 심사를 받거나 연구 우선권을 확인한 바 없다.}
+\end{document}

@@ -1,0 +1,371 @@
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=24mm,right=24mm,top=25mm,bottom=24mm,headheight=15pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,tikz,booktabs,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{000000}
+\definecolor{sea}{HTML}{000000}
+\definecolor{largefill}{HTML}{E8E8E8}
+\definecolor{smallfill}{HTML}{A3A3A3}
+\hypersetup{colorlinks=true,allcolors=black,pdftitle={From sliding squares to rigid tilings: Maximizing the product of side lengths},pdfauthor={H. J. Yeo}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\paperDisplay\fontsize{8.6}{11}\selectfont\color{black}H. J. Yeo}
+\fancyhead[R]{\paperDisplay\fontsize{8.6}{11}\selectfont\color{black}From sliding squares to rigid tilings}
+\fancyfoot[L]{\paperDisplay\fontsize{8.6}{11}\selectfont\color{black}Preprint \quad 20 December 2026}
+\fancyfoot[R]{\small\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{cor}{Corollary}
+\newcommand{\tile}[4]{\draw[fill=#4,draw=ink,line width=.52pt] (#1,#2) rectangle ++(#3,#3);}
+\newcommand{\boxedge}{\draw[draw=ink,line width=1pt] (0,0) rectangle (24,24);}
+\newcommand{\flex}[1]{%
+\foreach \x in {0,8,16}{\tile{\x}{0}{8}{largefill}\tile{\x}{16}{8}{largefill}}
+\foreach \x in {0,12,18}{\tile{\x}{9}{6}{smallfill}}
+\tile{6}{#1}{6}{smallfill}\boxedge}
+\newcommand{\rigid}{\foreach \x in {0,9}{\foreach \y in {0,9}{\tile{\x}{\y}{9}{largefill}}}
+\foreach \x in {0,6,12,18}{\tile{\x}{18}{6}{smallfill}}
+\foreach \y in {0,6,12}{\tile{18}{\y}{6}{smallfill}}\boxedge}
+\newcommand{\middleband}{\foreach \x in {0,15}{\foreach \y in {0,9}{\tile{\x}{\y}{9}{largefill}}}
+\foreach \x in {0,6,12,18}{\tile{\x}{18}{6}{smallfill}}
+\foreach \y in {0,6,12}{\tile{9}{\y}{6}{smallfill}}\boxedge}
+
+\usepackage[no-math]{fontspec}
+\setmainfont{Cambria}[RawFeature={-liga,-clig,-calt}]
+
+% Manuscript typography
+\definecolor{printink}{HTML}{000000}
+\definecolor{ruleink}{HTML}{8A8A8A}
+
+\newfontfamily\paperDisplay{Pretendard}[BoldFont={Pretendard Bold}]
+\newfontfamily\paperMedium{Pretendard SemiBold}
+\newfontfamily\paperRoman{Cambria}
+\makeatletter
+{\paperRoman\xdef\paperFamily{\f@family}}
+\DeclareSymbolFont{paperdigits}{TU}{\paperFamily}{m}{n}
+\DeclareSymbolFont{paperletters}{TU}{\paperFamily}{m}{it}
+\newcommand{\paperRange}[3]{%
+  \@tempcnta=#1\relax
+  \loop\ifnum\@tempcnta<#2\relax
+    \global\Umathcode\@tempcnta=7 #3 \@tempcnta
+    \advance\@tempcnta by 1
+  \repeat}
+\AtBeginDocument{%
+  \paperRange{48}{58}{\sympaperdigits}%
+  \paperRange{65}{91}{\sympaperletters}%
+  \paperRange{97}{123}{\sympaperletters}}
+\makeatother
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-13pt plus -2pt minus -2pt}{5pt}{\normalfont\displayFace\fontsize{15.4}{19}\selectfont\color{editorial}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt}{4pt}{\normalfont\paperMedium\fontsize{12}{16}\selectfont\color{editorial}}}
+\makeatother
+\newcommand{\head}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\hd}[1]{\head{#1}}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{{\color{ruleink}\hrule height\headrulewidth width\headwidth}}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=8000 \clubpenalty=8000
+\renewcommand{\arraystretch}{1.13}
+\AtBeginDocument{\fontsize{11}{14.3}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}}
+
+% Print hierarchy for standalone research manuscripts
+\definecolor{editorial}{HTML}{000000}
+\definecolor{editorialGray}{HTML}{333333}
+\definecolor{editorialLine}{HTML}{8A8A8A}
+\newfontfamily\displayFace{Pretendard Bold}[LetterSpace=-1.6]
+\newcommand{\leadtitle}[1]{\par\begingroup\raggedright\setlength{\parskip}{0pt}%
+\color{editorial}\displayFace\fontsize{24}{28.799999999999997}\selectfont #1\par\endgroup}
+\newcommand{\creditline}[2]{\vspace{10pt}\par\begingroup\paperDisplay\setlength{\parskip}{0pt}%
+\color{editorialGray}\fontsize{9.6}{13.5}\selectfont
+\noindent{\paperMedium\fontsize{11.5}{14}\selectfont\color{black}H. J. Yeo}\hspace{11pt}#1\par
+\vskip 2pt\noindent #2\par\endgroup}
+\newcommand{\titleline}{\par\vskip 11pt{\color{editorial}\hrule height 1.05pt}\vskip 10pt}
+\newcommand{\abstractlabel}[1]{{\paperMedium\fontsize{11.5}{14}\selectfont\color{editorial}#1}\hspace{3pt}}
+\renewenvironment{abstract}{\par\begingroup\fontsize{10.8}{15.4}\selectfont\abstractlabel{\abstractname}}{\par\endgroup}
+\begin{document}
+\thispagestyle{plain}
+\leadtitle{From sliding squares to rigid tilings}
+{\paperDisplay\fontsize{13.4}{17}\selectfont\color{editorialGray}Maximizing the product of side lengths in a square\par}
+\creditline{College of Pharmacy, Yonsei University, Incheon, Republic of Korea}{Preprint \hfill 20 December 2026}\titleline
+\begin{abstract}
+Pack squares of variable sizes in a square with all edges parallel. Which arrangements maximize the product of their side lengths? For each integer \(m\ge2\), we determine the maximum and classify all maximizers for \(m^2+1\) and \(m^2+2\) pieces. In the first case there are \(2m\) connected families, each parametrized by a convex polytope of dimension \(m^2+1\). In the second there are exactly \(4(m-1)\) isolated tilings. The proof combines a known side-sum bound with two monotone subsequences and a classification of tilings by squares of two sizes.
+\end{abstract}
+\section{What changes when one square is added?}
+Imagine a square tray 24 units wide. Choose the size of each piece. Keep every edge parallel to the tray, allow touching, and never overlap the interiors. Score a packing by multiplying one side length from each piece. A tiny piece can be costly. For example, two lengths 2 and 8 give a score of 16, while 5 and 5 give 25 with the same sum.
+
+\begin{center}
+\begin{tikzpicture}[x=.178cm,y=.178cm,font=\small\sffamily,text=ink]
+\foreach \x in {0,8,16}{\foreach \y in {0,8}{\tile{\x}{\y}{8}{largefill}}}
+\foreach \x in {0,8}{\tile{\x}{16}{8}{largefill}}
+\foreach \x in {16,20}{\tile{\x}{16}{4}{smallfill}}\boxedge
+\node at (12,-2.7){A \quad Split a corner};
+\begin{scope}[xshift=5.28cm]\flex{8}
+\draw[ink,<->,line width=.9pt] (9,9)--(9,13);
+\node at (12,-2.7){B \quad Replace a row};\end{scope}
+\begin{scope}[xshift=10.56cm]\rigid
+\node at (12,-2.7){C \quad Eleven pieces};\end{scope}
+\end{tikzpicture}
+\end{center}
+{\small\textbf{Figure 1.} A and B each contain ten pieces. White space is unused. In B the marked piece can rise by two units. C is one of the eight optimal packings of eleven pieces.}
+
+\textbf{Ten pieces.} Start with nine squares of side 8. In A, replace one by two of side 4. In B, replace three by four of side 6. Both have total side length 72. A covers more area (544 versus 528), yet B wins by over 26 percent. Cancel the six shared factors of 8 to see why:
+\[
+   \frac{\text{score of B}}{\text{score of A}}
+       =\frac{6^4}{8^2\cdot4^2}=\frac{81}{64}.
+\]
+B attains the maximum. Sliding the marked piece leaves its size unchanged, so every intermediate position is also optimal.
+
+\textbf{Eleven pieces.} In C, four squares of side 9 and seven of side 6 fill the tray. Why must every winner fill it? Could there be a completely different winner? Answering both questions requires ruling out every choice of sizes and positions. We do this for every starting grid size \(m\), including the \(3\times3\) example here.
+\newpage
+
+\section*{A picture guide to the proof}
+\textbf{What makes a proof harder than a good score?} One drawing shows what is possible. A better drawing could still exist. Even if a drawing wins, others might tie it. We therefore have to answer two questions in order. Which sizes can win? Once we know those sizes, where can the pieces go?
+
+\subsection*{First, look at the room left for movement}
+In B the six big pieces use eight units at the top and eight at the bottom. That leaves a strip eight units high. A piece of height six has two units to spare. Slide just that piece. Even a move of one thousandth of a unit produces a new winner. In C, every bit of the tray is occupied. To find out how many arrangements survive, imagine drawing a straight line across the tray.
+
+\begin{center}
+\begin{tikzpicture}[x=.206cm,y=.206cm,font=\small\sffamily,text=ink]
+\middleband
+\draw[ink,line width=1.25pt,densely dashed] (-1,21)--(25,21);
+\draw[ink,line width=1.25pt,densely dashed] (-1,5)--(25,5);
+\begin{scope}[xshift=6.5cm]
+\foreach \x in {0,6,12,18}{\draw[draw=ink,fill=smallfill] (\x,17) rectangle ++(6,4);
+\node at (\x+3,19){6};}
+\node[anchor=west] at (0,23.5){Across the top};
+\node[anchor=west] at (0,14.5){\(6+6+6+6=24\)};
+\foreach \x in {0,15}{\draw[draw=ink,fill=largefill] (\x,3) rectangle ++(9,4);
+\node at (\x+4.5,5){9};}
+\draw[draw=ink,fill=smallfill] (9,3) rectangle ++(6,4);
+\node at (12,5){6};
+\node[anchor=west] at (0,9.5){Across the lower part};
+\node[anchor=west] at (0,.5){\(9+6+9=24\)};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+{\small\textbf{Figure 2.} The dashed lines pass through different pieces. The bars record only the lengths along each line. Try to make 24 with exactly one 9 and any number of 6s.}
+
+\subsection*{Next, turn the picture into a restriction}
+One 9 leaves 15, which cannot be filled by 6s. Three 9s are already too long. So a line that avoids the edges must cross either four small pieces or two big pieces and one small piece, in some order. Turn the tray a quarter turn and the same rule still holds.
+
+Here is the surprising part. Every vertical line that sees only small pieces must pass through the \emph{same} small square on any given mixed row, because that row has just one. Section 5 shows that these lines occupy exactly six units of width. Together they pin down a strip. The same reasoning pins down a horizontal strip. At least one must touch a wall. The result is an L or a T. Turn each shape four ways to get all eight winners.
+
+\subsection*{Why the example scales}
+Start instead with any square array, say seven rows of seven. The theorem predicts infinitely many winners for 50 pieces and exactly 24 for 51. No fresh computer search is needed. The same argument works for an array with a million rows. The next pages replace the starting number of rows by the letter \(m\).
+\newpage
+\section{The maximum and the tools for proving it}
+Divide all lengths by the tray width. This multiplies all scores for a fixed number \(n\) of pieces by the same factor. Let \(P_n\) denote the greatest product in the unit square. Pieces are unlabelled. We count placements in a fixed box, so a rotation or reflection of the entire arrangement may give a different placement. Individual pieces must remain axis-parallel.
+
+\begin{thm}\label{main}
+For every integer \(m\ge2\), the maxima are
+\begin{align}
+ P_{m^2+1}&=\left(\frac1m\right)^{m^2-m}
+             \left(\frac1{m+1}\right)^{m+1},\label{one}\\
+ P_{m^2+2}&=\left(\frac{m}{m^2-1}\right)^{(m-1)^2}
+             \left(\frac1{m+1}\right)^{2m+1}.\label{two}
+\end{align}
+Each base is a side length and its exponent is the exact number of such pieces in every maximizer. The space of maximizing placements has the following connected components.
+\begin{center}
+\begin{tabular}{@{}lclc@{}}\toprule
+Pieces & Components & Shape of each & Up to symmetry\\\midrule
+\(m^2+1\)& \(2m\)& Polytope of dimension \(m^2+1\)& \(\lceil m/2\rceil\)\\
+\(m^2+2\)& \(4(m-1)\)& Single point & \(\lceil m/2\rceil\)\\\bottomrule
+\end{tabular}
+\end{center}
+\end{thm}
+Here a component is a family within which one can move continuously between any two winners while staying optimal. The last column counts families after identifying the eight symmetries of the box. We use the usual coordinate topology on lower-left corners and sides, modulo permutations of the pieces.
+
+\textbf{Background.} Friedman \cite{fr} posed the product problem and lists examples agreeing with both formulas for \(2\le m\le5\). We address its parallel case. Baek, Koizumi and Ueoro \cite{bku} determined the greatest sum of sides in this setting. Formula \eqref{one} follows quickly from that bound and a long chain. The extra work lies in \eqref{two} and in recovering all positions in both cases. For related chain constraints with prescribed sizes see Badger \cite{badger}.
+
+\begin{lemma}[Shifted grid, following \cite{bku}]\label{sum}
+In a box of integer side \(H\), write \(s_i\) for the scaled sides and \(S=\sum_i s_i\). Then \(2\lceil S\rceil\le H^2+n\).
+\end{lemma}
+\begin{proof}
+Draw vertical lines one unit apart with a uniform random offset in \([0,1)\). Each piece meets \(s_i\) lines on average, by integration over its horizontal projection. Choose an offset with total count at least \(\lceil S\rceil\), avoiding all boundaries. Choose a horizontal offset independently with the same property. For piece \(i\) both line counts \(u_i,v_i\) are either \(\lfloor s_i\rfloor\) or \(\lceil s_i\rceil\). Thus \((u_i-1)(v_i-1)\ge0\). Each of the \(H^2\) crossings belongs to at most one piece, so
+\[
+  2\lceil S\rceil\le\sum_i(u_i+v_i)\le n+\sum_i u_iv_i\le n+H^2.\qedhere
+\]
+\end{proof}
+
+\textbf{How to prove a product bound.} Choose target sides \(t_i>0\). The arithmetic mean is at least the geometric mean, so
+\[
+ \sum_i s_i/t_i\le n \quad\Longrightarrow\quad
+ \prod_i s_i\le\prod_i t_i,
+ \qquad\text{with equality only if every }s_i=t_i.
+\]
+This reduces the search over sizes to finding a suitable group of short pieces. Section 3 finds one row. Section 4 uses two chains, and Section 5 locates the two strips they ultimately force.
+\newpage
+
+\section{One extra square: all the ways to slide}
+\textbf{Finding a row without assuming a grid.} Give each center a rank by sorting on \(x-y\). Now read these ranks in order of increasing \(x+y\). Break ties arbitrarily in each ordering. Call a monotone subsequence a chain. For an increasing chain, any two successive centers satisfy \(\Delta x\ge|\Delta y|\). Since the interiors are disjoint, \(\Delta x\) is at least half the sum of their sides. Thus their horizontal projections have disjoint interiors and the sides on the chain sum to at most \(H\). A decreasing chain gives the same conclusion vertically.
+
+Whenever \(n>m^2\), some chain has length at least \(m+1\). Indeed, assign to each position the lengths of the longest increasing and decreasing subsequences ending there. For any earlier and later position one of the two lengths strictly increases, so all pairs differ. At most \(m^2\) pairs have both lengths at most \(m\). This is the monotone subsequence argument of Erd\H{o}s and Szekeres \cite{es}.
+
+\textbf{The sizes.} Take \(n=m^2+1\) and \(H=m\). Lemma~\ref{sum} gives \(S\le m^2\). Choose a chain \(C\) of \(m+1\) pieces and set \(t_i=e=m/(m+1)\) there and \(t_i=1\) elsewhere. Then
+\[
+  \sum_i s_i/t_i=S+\frac1m\sum_{i\in C}s_i\le m^2+1.
+\]
+A row of \(m+1\) small squares and \(m-1\) rows of \(m\) unit squares attain these targets. Rescaling gives \eqref{one} and forces exactly these sizes.
+
+\textbf{The common gap.} Transpose the axes to make \(C\) horizontal if needed. The small pieces project onto consecutive intervals of length \(e\) filling the width. Almost every vertical line meets one small piece and at most \(m-1\) unit pieces. The latter count integrates to \(m(m-1)\), forcing equality almost everywhere. Thus exactly \(m-1\) unit pieces start at the left wall. They extend to \(x=1\), where the entire stack must be replaced. Repeating gives columns starting at \(0,\ldots,m-1\).
+
+Column \(i\) overlaps precisely small pieces \(i,i+1\) in positive width, numbering from zero. Their vertical intervals must fit in gaps in the same stack. Those gaps have total length 1, and \(2e>1\), so the two use the same gap. With \(j\) unit pieces below, this gap lies in \([j,j+1]\). Adjacent columns share a small piece of positive height, forcing the same \(j\) throughout.
+
+\textbf{All positions.} Set \(d=1-e\). In a fixed band \(0\le j<m\), the lower-left corners are
+\[
+ \begin{array}{lll}
+ \text{small }k & (ke,\,j+\alpha_k) & 0\le k\le m,\\
+ \text{unit }(i,r)& (i,\,r+\beta_{ir}+e\,\mathbf1_{\{r\ge j\}})&
+ 0\le i<m,\quad 0\le r\le m-2 .
+ \end{array}
+\]
+All offsets lie in \([0,d]\). In each column the \(\beta_{ir}\) are nondecreasing in \(r\). They must lie below or at both \(\alpha_i,\alpha_{i+1}\) for \(r<j\), and above or at both for \(r\ge j\). These are exactly the nonoverlap and wall constraints, by comparing consecutive vertical intervals.
+
+Strict choices exist by taking lower offsets near zero, small-piece offsets near \(d/2\), and upper offsets near \(d\), with each stack strictly ordered. Hence the polytope has dimension \(n\). The map to unlabelled placements is continuous and injective by the prescribed ordering, thus a homeomorphism onto its image by compactness. The small pieces overlap vertically in pairs, so their direction and band are unique. The \(2m\) disjoint compact connected images are the components. Reflection pairs \(j\) with \(m-1-j\), and transposition exchanges directions.
+\newpage
+
+\section{Two extra squares: why every winner fills the box}
+Let \(n=m^2+2\) and \(h=m+1\). One chain constrains too few pieces. We find two chains and control the cost of counting a shared square twice.
+
+\begin{lemma}\label{chain}
+There is a chain of length \(h+1\), or there are two chains of length \(h\) sharing at most one piece.
+\end{lemma}
+\begin{proof}
+Assume the longest length is \(h\). If both directions attain it, an increasing and a decreasing subsequence intersect in at most one position. Otherwise reverse the ranks if necessary so that every longest chain increases. Deleting any one position leaves more than \(m^2\) entries, so no position belongs to every longest chain.
+
+Group positions on longest chains into layers by their index along such a chain. The index equals the longest increasing length ending there, since a longer prefix would extend the chain. Within a layer the ranks decrease from left to right. Each chain visits every layer, so no layer is a singleton.
+
+Choose the first position of each layer. These positions increase because the first entry of the next layer has a predecessor in the current layer. Their ranks also increase because the first entry of the current layer has a successor in the next layer, whose first entry has the largest rank in that layer. Choosing the last positions also works: use a successor to compare positions and a predecessor to compare ranks. The two chains are disjoint.
+\end{proof}
+
+\textbf{The shared piece.} Work at scale \(H=h\). Put \(K=m^2+m+1\). Lemma~\ref{sum} gives \(S\le K\), since \(n+h^2=2K+1\). Write \(\Delta=K-S\) for the shortfall. Delete any piece \(z\). The remaining \(m^2+1\) pieces have sum at most \(mh\), by the preceding section scaled to this box. Consequently
+\begin{equation}\label{delete}
+ S-s_z\le mh=K-1,\qquad s_z\ge1-\Delta .
+\end{equation}
+Thus a very small shared piece would force a compensating loss in the total sum.
+
+\textbf{Selecting the short pieces.} We can choose \(p=2h-1\) pieces with sum \(T\le p+\Delta\). There are three cases in Lemma~\ref{chain}.
+\begin{itemize}\setlength\itemsep{2pt}
+\item A chain of \(h+1\) pieces has sum \(X\le h\). Add the \(m-1\) shortest of the remaining \(m(m-1)\) pieces. Then \(T\le X+(K-X)/m\le h+m=p\).
+\item Two disjoint \(h\)-chains have average side at most 1. Keep their \(p\) shortest pieces.
+\item Two \(h\)-chains meeting at \(z\) have union of size \(p\). By \eqref{delete}, its sum is at most \(2h-s_z\le p+\Delta\).
+\end{itemize}
+Give the selection target 1 and the remaining \((m-1)^2\) pieces target \(b=m/(m-1)\). Then
+\[
+ \sum_i s_i/t_i=\frac{(m-1)S+T}{m}
+ \le n-\frac{m-2}{m}\Delta\le n .
+\]
+Equality in the product requires the target sizes even for \(m=2\). They cover area \(p+(m-1)^2b^2=h^2\). An \((m-1)\times(m-1)\) block of side-\(b\) squares leaves two adjacent strips of width 1 for unit squares. This proves \eqref{two}. Full area forces a tiling, whose possible layouts we now determine.
+\newpage
+\section{Why there are exactly \texorpdfstring{\(4(m-1)\)}{4(m-1)} tilings}
+Full coverage alone does not give the count. The key is to locate two strips by looking at one straight cut at a time.
+
+\textbf{Reading a cut.} Write \(a=m-1\). Multiply the preceding lengths by \(a\). The box now has side \(L=m^2-1=ma+a\), with \(a^2\) large squares of side \(m\) and \(2m+1\) small squares of side \(a\). A horizontal cut avoiding tile edges meets \(U\) large and \(V\) small pieces. Then
+\[
+ mU+aV=L,\quad \gcd(m,a)=1
+ \quad\Longrightarrow\quad (U,V)=(0,m+1)\ \text{or}\ (a,1).
+\]
+Indeed \(a\) divides \(U\) and \(L/m<m\). Integrating \(U\) over the height gives \(ma^2\). Hence the mixed cuts occupy height \(ma\), leaving height \(a\) for all-small cuts. The analogous vertical cuts consisting only of small pieces have total width \(a\).
+
+\textbf{Locating the strips.} The unique small piece on any mixed horizontal cut must cover every all-small vertical cut. Their total width equals its side, so up to endpoints they form a single interval \([im,im+a]\), where \(i\) counts large pieces to its left. Similarly the horizontal strip is \([jm,jm+a]\) in the vertical coordinate, with \(0\le i,j\le a\). The small pieces cover precisely the union of the strips. Each remaining rectangle is tiled uniquely by large squares, by filling successive rows from the boundary.
+
+\begin{center}
+\begin{tikzpicture}[x=.111cm,y=.111cm]
+\foreach \k in {0,1,2,3}{
+\begin{scope}[xshift=\k*3.5cm]
+\begin{scope}[rotate around={90*\k:(12,12)}]\rigid\end{scope}
+\begin{scope}[yshift=-3cm]\begin{scope}[rotate around={90*\k:(12,12)}]\middleband\end{scope}\end{scope}
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+{\small\textbf{Figure 3.} All eight winners for eleven pieces. The small squares form an L in the top row and a T in the bottom row. Each row represents one symmetry class.}
+
+\textbf{Why a strip must touch the boundary.} Suppose \(0<i<a\). Since \(a\) does not divide \(im\), the vertical strip is off the small-square grid. Within the horizontal strip, every generic row has small intervals starting at multiples of \(a\). Each projects partly outside the vertical strip, so its piece cannot extend above or below the horizontal strip. Each therefore fills its height. Below it the vertical strip has length \(jm\), divisible by \(a\), forcing \(j=0\) or \(a\).
+
+Conversely, if \(j\) is an endpoint, fill the horizontal strip and then the remaining vertical arm of length \(ma\). This is forced for interior \(i\). Transpose for interior \(j\). If both are endpoints, the arms are forced from their free ends, leaving a single corner square. Thus each integer pair on the perimeter of \([0,a]^2\) gives exactly one tiling. There are \(4a\) pairs. Up to box symmetries the distance along an edge to its nearer corner ranges from 0 to \(\lfloor a/2\rfloor\), giving \(\lceil m/2\rceil\) classes. This completes the proof of Theorem~\ref{main}.
+\newpage
+
+\section{What if the pieces move in steps?}
+In Figure 1B the marked piece slides continuously. A computer screen or a board with grid lines suggests a different question. How many optimal positions remain when corners must lie on a prescribed grid?
+
+\begin{cor}\label{grid}
+For \(m^2+1\) pieces impose a grid of mesh \(1/[m(m+1)q]\) in the unit box, with \(q\) a positive integer. For \(0\le j<m\) let \(M_j\) have rows and columns indexed by \(0,\ldots,q\), with
+\[
+ (M_j)_{uv}=\binom{\min(u,v)+j}{j}
+             \binom{q-\max(u,v)+m-1-j}{m-1-j}.
+\]
+The number of placements attaining \eqref{one} on this grid is
+\(2\sum_{j=0}^{m-1}\mathbf1^{\mathsf T} M_j^m\mathbf1\), where \(\mathbf1\) is the column of ones.
+\end{cor}
+\begin{proof}
+At scale \(H=m\), each offset is a multiple of \(d/q\). For two adjacent small-piece offsets \(u,v\) in these steps, the \(j\) offsets below them form a weakly increasing list from 0 through \(\min(u,v)\). The \(m-1-j\) above form such a list from \(\max(u,v)\) through \(q\). Counting lists with repetition gives the two binomial factors. Multiply over columns and sum over the \(m+1\) small offsets. Matrix multiplication performs this sum. Finally count both orientations.
+\end{proof}
+
+For \(q=1\) the two-by-two matrix has diagonal \(m-j,j+1\) and both off-diagonal entries 1. With ten pieces, the three bands give 68, 54 and 68 placements in each direction. Indeed, by reflection the first and last counts agree, and
+\[
+ M_0=\begin{pmatrix}3&1\\1&1\end{pmatrix},\qquad
+ M_1=\begin{pmatrix}2&1\\1&2\end{pmatrix},\qquad
+ 2(68+54+68)=380 .
+\]
+Thus a grid of twelfths already gives 380 winners. These are precisely the vertices of the component polytopes. Binary offsets after division by \(d\) are vertices of the enclosing cube. Conversely each normalized offset vector is the average of its binary threshold vectors over thresholds in \([0,1]\). Thresholding preserves the inequalities, so a nonbinary vector cannot be extreme.
+
+\subsection*{Counting positions versus counting families}
+One slide already gives infinitely many placements, even if all other pieces are held fixed. A grid makes the count finite. The table compares the continuous families and their grid positions with the unrestricted positions of the next puzzle, still with parallel edges.
+\begin{center}
+\begin{tabular}{@{}c r r r@{}}\toprule
+&\multicolumn{2}{c}{\(m^2+1\) pieces} & \(m^2+2\) pieces\\
+\cmidrule(lr){2-3}\cmidrule(l){4-4}
+\(m\) & Families & Positions for \(q=1\) & All positions\\\midrule
+2 & 4 & 52 & 4\\
+3 & 6 & 380 & 8\\
+4 & 8 & 3,432 & 12\\
+5 & 10 & 38,336 & 16\\
+8 & 16 & 160,597,328 & 28\\\bottomrule
+\end{tabular}
+\end{center}
+For example, with 65 pieces and a grid of 72 divisions per side, there are more than 160 million winners. With 66 pieces, even if we remove the grid and allow arbitrary real coordinates, there are only 28.
+\newpage
+
+\section{Other ways to score the same packing}
+The product rewards balance. Its logarithm is the sum of the logarithms of the sides, and each extra unit of length helps a short piece more than a long one. The same reasoning applies to a class of other scores.
+\begin{cor}
+Use the scaled lengths of Sections 3 and 4, respectively. Suppose \(f\) is differentiable, strictly concave and increasing on the positive real line. For \(m^2+1\) pieces the maximizers of \(\sum_i f(s_i)\) are exactly those of Theorem~\ref{main}. For \(m^2+2\) the same holds provided \(f'(1)\le 2f'(m/(m-1))\).
+\end{cor}
+\begin{proof}
+At each target use the tangent inequality
+\[
+ f(s_i)-f(t_i)\le f'(t_i)(s_i-t_i),
+\]
+strict unless \(s_i=t_i\). In the first case the sum of the right sides is
+\[
+ f'(1)(S-m^2)+(f'(e)-f'(1))\left(\sum_{i\in C}s_i-m\right)\le0,
+\]
+since both coefficients are nonnegative and both parentheses are nonpositive. In the second case, using the selection of Section 4, this sum is
+\[
+ -f'(b)\Delta+(f'(1)-f'(b))(T-p)
+ \le \bigl(f'(1)-2f'(b)\bigr)\Delta\le0 .
+\]
+The target sizes are feasible and equality forces them in each case.
+\end{proof}
+For example, take \(f(x)=-1/x\). Maximizing its sum maximizes the harmonic mean \(n/\sum_i(1/s_i)\). The extra condition becomes \((m/(m-1))^2\le2\), which holds for \(m\ge4\). Thus for those \(m\) both puzzles have the same winners under the geometric and harmonic means. Both means scale linearly when the tray is resized.
+
+\subsection*{Scope and reproducibility}
+The proof allows unequal sizes and requires parallel edges. It leaves the effect of arbitrary rotations open. One can also ask which other consecutive counts exhibit this transition. The continuous result uses no numerical search. The \href{https://github.com/yeohj0710/packing-products}{companion repository} includes finite checks and the earlier \href{https://sq12lab.vercel.app/plus}{research note}.
+
+{\small\textbf{Research disclosure.} H. J. Yeo directed the project. OpenAI Codex (GPT-6.3 Astra, high effort during the original work) provided substantial assistance with mathematical exploration, proofs, code, figures and writing. Claude reviewed earlier notes. There has been no external peer review. The \href{https://github.com/yeohj0710/packing-products/blob/main/METHODS.md}{session record} gives a four-hour upper bound for the original 12-bundle work window, including unrelated activity. It does not measure time to prove this theorem.}
+
+\begingroup\small\raggedright\setlength{\parskip}{0pt}
+\begin{thebibliography}{9}\setlength\itemsep{1pt}
+\bibitem{bku} J. Baek, J. Koizumi and T. Ueoro. \emph{A note on the Erd\H{o}s conjecture about square packing}. \href{https://arxiv.org/abs/2411.07274v2}{arXiv:2411.07274v2} (2024), Theorems 1.1 and 2.1.
+\bibitem{badger} M. Badger. \emph{Axis-parallel square packing with an exact formula for optimal packing of seven squares}. \href{https://arxiv.org/abs/2610.22622v2}{arXiv:2610.22622v2} (2026), Section 2.
+\bibitem{es} P. Erd\H{o}s and G. Szekeres. \emph{A combinatorial problem in geometry}. Compositio Mathematica \textbf{2} (1935), 463--470.
+\bibitem{fr} E. Friedman. \href{https://erich-friedman.github.io/mathmagic/1219.html}{\emph{Math Magic, Problem of the Month}}, December 2019. Accessed 20 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

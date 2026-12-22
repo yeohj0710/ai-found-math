@@ -1,0 +1,281 @@
+\RequirePackage{fix-cm}
+\documentclass[11pt]{article}
+\usepackage[paperwidth=182mm,paperheight=257mm,left=18.8mm,right=18.8mm,top=23mm,bottom=21mm,headheight=15pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,tikz,booktabs,fontspec,hyperref}
+\setmainfont{Cambria}[RawFeature={-liga,-clig,-calt}]
+\hypersetup{hidelinks,pdftitle={A common rotation cannot increase the maximum sum of square sides},pdfauthor={H. J. Yeo}}
+\raggedbottom
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+
+\newcommand{\fin}{\hfill$\square$}
+
+\usepackage{fancyhdr}
+
+% Manuscript typography
+\definecolor{printink}{HTML}{000000}
+\definecolor{ruleink}{HTML}{8A8A8A}
+
+\newfontfamily\paperDisplay{Pretendard}[BoldFont={Pretendard Bold}]
+\newfontfamily\paperMedium{Pretendard SemiBold}
+\newfontfamily\paperRoman{Cambria}
+\makeatletter
+{\paperRoman\xdef\paperFamily{\f@family}}
+\DeclareSymbolFont{paperdigits}{TU}{\paperFamily}{m}{n}
+\DeclareSymbolFont{paperletters}{TU}{\paperFamily}{m}{it}
+\newcommand{\paperRange}[3]{%
+  \@tempcnta=#1\relax
+  \loop\ifnum\@tempcnta<#2\relax
+    \global\Umathcode\@tempcnta=7 #3 \@tempcnta
+    \advance\@tempcnta by 1
+  \repeat}
+\AtBeginDocument{%
+  \paperRange{48}{58}{\sympaperdigits}%
+  \paperRange{65}{91}{\sympaperletters}%
+  \paperRange{97}{123}{\sympaperletters}}
+\makeatother
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-13pt plus -2pt minus -2pt}{5pt}{\normalfont\displayFace\fontsize{14.8}{18.5}\selectfont\color{editorial}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt}{4pt}{\normalfont\paperMedium\fontsize{12}{16}\selectfont\color{editorial}}}
+\makeatother
+\newcommand{\head}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\hd}[1]{\head{#1}}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{{\color{ruleink}\hrule height\headrulewidth width\headwidth}}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=8000 \clubpenalty=8000
+\renewcommand{\arraystretch}{1.13}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}H. J. Yeo}
+\fancyhead[C]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}A common rotation and the maximum sum of square sides}
+\fancyhead[R]{\paperMedium\fontsize{9}{11}\selectfont\color{editorial}\thepage}
+
+\AtBeginDocument{\fontsize{11.5}{15.8}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}}
+
+% Print hierarchy for standalone research manuscripts
+\definecolor{editorial}{HTML}{000000}
+\definecolor{editorialGray}{HTML}{333333}
+\definecolor{editorialLine}{HTML}{8A8A8A}
+\newfontfamily\displayFace{Pretendard Bold}[LetterSpace=-1.6]
+\newcommand{\leadtitle}[1]{\par\begingroup\raggedright\setlength{\parskip}{0pt}%
+\color{editorial}\displayFace\fontsize{25}{30.0}\selectfont #1\par\endgroup}
+\newcommand{\creditline}[2]{\vspace{10pt}\par\begingroup\paperDisplay\setlength{\parskip}{0pt}%
+\color{editorialGray}\fontsize{9.6}{13.5}\selectfont
+\noindent{\paperMedium\fontsize{11.5}{14}\selectfont\color{black}H. J. Yeo}\hspace{11pt}#1\par
+\vskip 2pt\noindent #2\par\endgroup}
+\newcommand{\titleline}{\par\vskip 11pt{\color{editorial}\hrule height 1.05pt}\vskip 10pt}
+\newcommand{\abstractlabel}[1]{{\paperMedium\fontsize{11.5}{14}\selectfont\color{editorial}#1}\hspace{3pt}}
+\begin{document}
+\thispagestyle{plain}
+\leadtitle{A common rotation and the\\ maximum sum of square sides}
+\creditline{College of Pharmacy, Yonsei University}{21 December 2026 \hfill Research draft}\titleline
+
+Place $n$ squares of positive, possibly unequal sizes in a unit square. Interiors are disjoint and boundaries may touch. Require only that the small squares be parallel to one another. They may all have the same arbitrary inclination to the container. Write $S$ for their total side length.
+
+\textbf{Theorem 1.} For integers $k\ge1$ and $a$ with $-k<a<k$, let $n=k^2+2a+1$. Then
+\[
+                  \boxed{\displaystyle\max S=k+\frac{a}{k}.}
+\]
+Every maximizer is parallel to the container. Together with the perfect squares this determines the answer for every positive $n$.
+
+\begin{center}
+\begin{tikzpicture}[x=3.84cm,y=3.84cm]
+\foreach \b/\ang/\sc in {0/0/1,1.3/12/.84}{
+\begin{scope}[shift={(\b,0)}]
+\draw[thick] (0,0) rectangle (1,1);
+\begin{scope}[shift={(.5,.5)},rotate=\ang,scale=\sc]
+\begin{scope}[shift={(-.5,-.5)}]
+\foreach \i in {0,1,2}\foreach \j in {0,1,2}{
+\ifnum\numexpr\i+3*\j\relax=4\else
+\draw[fill=black!10] (\i/3,\j/3) rectangle ++(1/3,1/3);\fi}
+\draw[fill=black!37] (1/3,1/3) rectangle ++(1/6,1/6);
+\draw[fill=black!37] (.5,.5) rectangle ++(1/6,1/6);
+\end{scope}\end{scope}
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\textbf{Ten squares.} The left packing gives $8/3+2/6=3$. On the right the pieces share a $12^\circ$ tilt. Even allowing every size and position to change, that angle forces $S<3$. The theorem does not treat all independent rotations.
+
+For axis-parallel squares the formula and its attainment are known [1]. We prove the strict upper bound for every nonzero common tilt. A shifted lattice handles small tilts. For the remaining angles we estimate empty area along the four walls. The two proofs meet at $\sin\theta=1/k$.
+\newpage
+\head{1. A conditional lattice count}
+Write $K=k^2+a$, so $2K=n+k^2-1$. Measure the common tilt $\theta$ from the nearest container axis. Put $c=\cos\theta$, $s=\sin\theta$ and $u=c+s$. Work in axes parallel to the pieces, scaling the container to side $H$. Its width and height are $Hu$.
+
+For $x,y\in[0,1)$ consider the lattice $(x+\mathbb Z)\times(y+\mathbb Z)$. Denote by $N(x,y)$ its point count in the container. Ignore the null sets where a lattice line contains an edge or a point lies on a boundary. For piece $i$ let $p_i(x),q_i(y)$ count vertical and horizontal lines meeting its interior. Put $P=\sum p_i$ and $Q=\sum q_i$. Then
+\[
+ \int_0^1 P(x)\,dx=\int_0^1 Q(y)\,dy=HS.
+\]
+Each count on a piece equals its scaled side rounded up or down. Thus $(p_i-1)(q_i-1)\ge0$. The lattice count in that piece is exactly $p_iq_i$. Disjointness gives the counting inequality of [1] in the piece frame,
+\[
+ P(x)+Q(y)\le n+N(x,y). \tag{1}
+\]
+
+\textbf{Key observation.} Suppose every family of unit-spaced vertical lines intersecting the container in more than $k$ positive chords has total chord length at most $k^2$. Suppose the same holds horizontally. Then $HS\le K$.
+
+Indeed, if $HS>K$, each of the sets $P\ge K+1$ and $Q\ge K+1$ has positive measure by integrality. For almost every $x$ in the first set, integrate (1) over $y$ alone to obtain
+\[
+ \int_0^1 N(x,y)\,dy\ \ge P(x)+HS-n>2K+1-n=k^2.
+\]
+This integral is precisely the sum of the vertical chord lengths. Such an $x$ therefore supplies at most $k$ lines meeting the container. Likewise a high $y$ supplies at most $k$ horizontal lines.
+
+Choose a generic pair from the product of the two positive-measure sets. Their lines have at most $k^2$ intersections in the container. Yet (1) demands at least $2K+2-n=k^2+1$. This contradiction proves the observation.
+\newpage
+\head{2. The scale for small angles}
+Assume $0<s\le1/k$ and choose
+\[
+ H=\frac{k(1+kcs)}{c+ks},\qquad
+ H-k=\frac{k(1-c)(1-ks)}{c+ks}.
+\]
+We have $Hu\le k+ks\le k+1$. Indeed $(1-ks)u\le c+ks$ because $s\le ks$ and $u>0$, so $(H-k)u\le k(1-c)$.
+
+A generic shift thus meets at most $k+1$ columns. If it meets exactly $k+1$, the extreme lines are distance $k$ apart. Let $e,f$ be their distances to the two supporting vertical lines, so $e+f=Hu-k$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.08cm,y=1.08cm]
+\draw[thick,fill=black!5] (.65,0)--(3.65,.65)--(3,3.65)--(0,3)--cycle;
+\draw[dotted] (0,-.2)--(0,3.8) (3.65,-.2)--(3.65,3.8);
+\foreach \i in {.325,1.325,2.325,3.325}{\draw[gray] (\i,-.2)--(\i,3.85);}
+\draw[line width=1.5pt] (.325,1.5)--(.325,3.0704167) (3.325,.5795833)--(3.325,2.15);
+\draw[<->] (.325,-.27)--node[below]{$k$}(3.325,-.27);
+\node at (.16,4.04){$e$};\node at (3.49,4.04){$f$};
+\end{tikzpicture}
+\end{center}
+\textbf{Figure 2.} Schematic for $k=3$. Each extreme chord is contained in the wedge from the corresponding vertex. Its length is at most $e(\tan\theta+\cot\theta)=e/(cs)$ on the left and $f/(cs)$ on the right.
+
+Each of the other $k-1$ chords is at most $H/c$ by projection on a side direction. The sum is therefore at most
+\[
+ (k-1)\frac Hc+\frac{Hu-k}{cs}
+ =\frac{H(c+ks)-k}{cs}=k^2.
+\]
+The horizontal calculation is identical. Section 1 gives $S\le K/H$, strictly below $K/k$ when $0<s<1/k$. At $s=0$ take $H=k$ directly in Section 1. For $k=1$ this already covers every angle.
+\newpage
+\head{3. A boundary estimate for independent tilts}
+\textbf{Theorem 2.} Allow independent orientations. For $k\ge2$ and $n$ as in Theorem 1, if every folded tilt satisfies $\sin\theta_i\ge1/k$, then $S<K/k$.
+
+Scale the container to side $k$, with scaled sides $d_i$. Suppose $\sum d_i\ge K$. Denote uncovered area by $G$ and put $V=\sum(d_i-1)^2$. We have
+\[
+ G+V=k^2+n-2\sum d_i\le1. \tag{2}
+\]
+In particular $d_i\le2$. Use the frame of width $h=1/(2k)$ along the four walls. Its area is $2-1/k^2$. Write $F$ for the area covered in the frame.
+
+For each piece let $q=\sin\theta_i\cos\theta_i$ and $u=\sqrt{1+2q}$. By monotonicity on $[0,\pi/4]$,
+\[
+ q\ge q_0=\frac{\sqrt{1-1/k^2}}{k}.
+\]
+At a wall let $e$ be the clearance of the piece. Put $\lambda=(1-e/h)_+^2$, with $x_+=\max(x,0)$. As in Figure 2, the two edges from the closest vertex bound a wedge. Integration of its chords gives a covered area at most
+\[
+ \frac{(h-e)_+^2}{2q} = C\lambda w,\qquad
+ C=\frac{h^2}{2q_0},\quad w=\frac{q_0}{q}\le1. \tag{3}
+\]
+Summing over the walls can only overcount covered area.
+
+Here $d$ denotes the scaled side of the current piece. If the bounding width $du$ is at most $k-h$, clearances at opposite walls sum to at least $h$. Thus their two $\lambda$ values sum to at most one. For $k\ge3$ this always holds since
+\[
+ du\le2\sqrt2<17/6\le k-h.
+\]
+Each piece then contributes at most two to the sum of the four $\lambda$ values. The use of clearances allows a piece to meet opposite strips without incurring two full charges there.
+\newpage
+\head{4. Two widths of boundary strip}
+For $k\ge3$ let $W=\sum\lambda w$, summing over all pieces and walls. By (3), $F\le CW$. We now control $W$ by the amount of material in wider strips. Put $u_0=\sqrt{1+2q_0}$.
+
+For each piece meeting a narrow strip, shrink about a closest vertex to side $\sqrt w\min(d,1)$. The copy remains in the piece and has width at most $u_0$, because
+\[
+ w(1+2q)=w+2q_0\le1+2q_0.
+\]
+At each wall these copies fit into a strip of width $h+u_0$. Since $\lambda\le1$, their areas give
+\[
+ \sum\lambda w\min(d,1)^2\le 4k(h+u_0)=M.
+\]
+Write $1=\min(d,1)+(1-d)_+$ and apply the Euclidean triangle inequality to the vector with entries $\sqrt{\lambda w}$. By the opposite-wall estimate on page 4,
+\[
+ \sqrt W\le\sqrt M+\sqrt{2V}.
+\]
+Here $u_0\le1+1/k$, so $M\le4k+6$. Also $kq_0\ge\sqrt{8/9}>15/16$, giving $C\le 2/(15k)$.
+
+Since $G\ge2-1/k^2-F$, we conclude
+\begin{align*}
+ G+V &\ge 2-1/k^2+V-C(\sqrt M+\sqrt{2V})^2\\
+ &\ge 2-1/k^2-\frac{CM}{1-2C}\\
+ &\ge 2-1/k^2-\frac{8k+12}{15k-4}
+ \ \ge\ \frac{373}{369}>1.
+\end{align*}
+The second step completes the square in $\sqrt V$. In the last line the bound is increasing for $k\ge3$, with its minimum at three. This contradicts (2).
+
+This argument refines the use of two boundary strips in [3]. For ten pieces it suffices here to reach the transition at $\sin\theta=1/3$. The first-tilt threshold in [3] is stronger for that particular count.
+\newpage
+\head{5. The small frame at \texorpdfstring{$k=2$}{k=2}}
+Here $n=3,5,7$, $h=1/4$ and the frame has area $7/4$. We have $q\ge\sqrt3/4$ and $u\ge4/3$. Equation (3) gives at most $\lambda/(8\sqrt3)$ per piece and wall.
+
+\textbf{A pair bound.} For two pieces in this tray of side two,
+\[
+ \sum_{i=1}^2 d_i(u_i+1/u_i)\le4.
+\]
+Indeed choose a separating normal $m$ with $\lVert m\rVert_1=1$. The centre distance projected on it is at most $2-\sum_i d_i u_i/2$ by the bounding boxes. Piece $i$ contains a concentric axis-parallel square of side $d_i/u_i$, as is seen by projecting onto its own two axes. The projected centre distance is therefore at least $\sum_i d_i/(2u_i)$. This proves the bound. Since $u+1/u$ increases for $u\ge1$, each pair has side sum at most $48/25$.
+
+Call a piece wide if $du>7/4$. Its side then exceeds $7/(4\sqrt2)>123/100$. There is at most one such piece. A wide piece contributes at most four to the sum of the $\lambda$ values, and every other piece at most two.
+
+\textbf{Three pieces.} We have $F\le8/(8\sqrt3)<3/4$, so $G>1$.
+
+\textbf{Five pieces.} If a wide piece has side $d$, summing its four pair bounds gives
+\[
+ \sum d_i\le4(48/25)-3d<399/100<4.
+\]
+Otherwise $F\le10/(8\sqrt3)<3/4$. Both cases are impossible.
+
+\textbf{Seven pieces.} We have $F\le16/(8\sqrt3)=2/\sqrt3$. The reverse triangle inequality and the area bound give $V\ge(\sqrt7-2)^2$. Thus
+\[
+ G+V\ge 7/4-2/\sqrt3+11-4\sqrt7>1,
+\]
+using $2/\sqrt3<1.155$ and $\sqrt7<2.646$. This finishes Theorem 2. Along with Section 2 it proves strictness in Theorem 1 for every nonzero common tilt. Attainment at zero follows from [1]. \fin
+\newpage
+\head{6. Ten pieces at different angles}
+The estimate $S\le K/H$ from Section 2 has room for independent changes in orientation. Fix reference axes at angle $\theta$ to the container, with $0<\sin\theta<1/k$. Measure the angular distance of piece $i$ to these axes by $\delta_i\in[0,\pi/4]$, reducing modulo a quarter turn. Denote the original sides in the unit tray by $b_i$.
+
+Using the method of [2, T4], take in each piece the concentric square aligned with the reference axes, of side $b_i/(\cos\delta_i+\sin\delta_i)$. This is the inscribed square used on page 6, in a rotated frame. Applying Section 2 to these squares gives
+\[
+ \sum_i\frac{b_i}{\cos\delta_i+\sin\delta_i}\le\frac{K}{H}.
+\]
+Consequently any strict improvement over $K/k$ requires
+\[
+ \sum_i b_i\left(1-\frac1{\cos\delta_i+\sin\delta_i}\right)>
+ \frac{K}{k}\frac{(1-c)(1-ks)}{1+kcs}.
+\]
+This condition must hold for every such reference frame. In particular, if all $\delta_i\le\delta$, then $S\le(1+\delta)K/H$, where $\delta$ is in radians.
+
+\textbf{An example with ten independent tilts.} Take $k=3$, $a=0$, $\theta=10^\circ$ and $\delta=\pi/720$. This allows every signed direction from $9.75^\circ$ to $10.25^\circ$ relative to the same axis. The elementary bounds $s<7/40$ and $c<197/200$ give
+\[
+ 3-\frac9H=\frac{3(1-c)(1-3s)}{1+3cs}>\frac{171}{12200}.
+\]
+Indeed $157/900<\pi/18<11/63$, and $\cos x\le1-x^2/2+x^4/24$ there. Hence
+\[
+ S<\left(1+\frac{22}{7\cdot720}\right)
+ \left(3-\frac{171}{12200}\right)<2.9991.
+\]
+A reflection gives the corresponding negative interval. This example does not combine positive and negative tilts of that size. A common absolute value of tilt is weaker than a common orientation.
+\newpage
+\head{7. Scope and checks}
+For $m^2<n<(m+1)^2$, exactly one of $n-m^2$ and $n-(m+1)^2$ is odd. Use the corresponding $k$ and $a=(n-k^2-1)/2$. This gives $-k<a<k$. For $n=m^2$, area and Cauchy--Schwarz give $S\le m$, attained by the regular grid. Equality requires full coverage. A nonzero common tilt leaves the container edges covered at only finitely many points, impossible for a full tiling by finitely many closed squares.
+
+\textbf{Relation to prior work.} Baek, Koizumi and Ueoro [1] established the formula for pieces aligned with the tray. The common-orientation argument T2 in [2] averages the lattice count over both shifts. Its T3 gives an exact bound in a Pythagorean case. Here we keep one shift fixed, locate the shifts with high line counts, then combine them. The choice of $H$ makes the extreme-chord bound exact at the required threshold. Sections 3--5 adapt the boundary method of [3].
+
+The orientation hypothesis matters. Silverstein's example [4] gives a sum greater than four with seventeen pieces of different orientations. Whether ten arbitrarily oriented squares can beat three remains open in this work.
+
+\textbf{Checks.} Run \texttt{python -B check\_common.py} with Python 3.10 or later. It checks rational inequalities and samples rational shifts using direct line intersections. The argument is analytic and does not depend on a numerical search.
+
+\textbf{References}
+
+[1] J. Baek, J. Koizumi and T. Ueoro, \href{https://arxiv.org/abs/2411.07274}{\emph{A note on the Erd\H{o}s conjecture about square packing}}, Theorem 1.1, 2024.
+
+[2] kylekaba, \href{https://github.com/kylekaba/erdos-problem-106/blob/main/ERDOS_106_REPORT.md}{\emph{An attack on Erd\H{o}s Problem 106}}, public research report, 2026, T2 and T3.
+
+[3] H. J. Yeo, \href{https://github.com/yeohj0710/packing-products/tree/9bc0900b6a0aaff5387c0de99dddb7c0b636b8b7/side-sum/ten/walls}{\emph{Boundary tilts}}, project preprint, 2026.
+
+[4] C. Silverstein with Claude Opus 5, \href{https://github.com/Sprite143/erdos-106-counterexample}{\emph{A candidate counterexample to Erd\H{o}s Problem 106}}, 2026.
+
+\textbf{Disclosure.} H. J. Yeo directed the project. OpenAI Codex developed the arguments, checks and draft. No claim of priority or external peer review is made.
+\end{document}

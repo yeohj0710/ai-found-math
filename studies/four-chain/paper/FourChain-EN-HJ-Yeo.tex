@@ -1,0 +1,255 @@
+\RequirePackage{fix-cm}
+\documentclass[11pt]{article}
+\usepackage[paperwidth=182mm,paperheight=257mm,left=19mm,right=19mm,top=23mm,bottom=21mm,headheight=15pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,tikz,booktabs,fontspec,hyperref}
+\setmainfont{Cambria}[RawFeature={-liga,-clig,-calt}]
+\widowpenalty=10000\clubpenalty=10000
+\hypersetup{hidelinks}
+\definecolor{ink}{gray}{0}
+\definecolor{sea}{gray}{0}
+\definecolor{largefill}{gray}{.91}
+\definecolor{smallfill}{gray}{.64}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{1em}
+
+\newfontfamily\paperDisplay{Pretendard}[BoldFont={Pretendard Bold}]
+\newfontfamily\paperMedium{Pretendard SemiBold}
+\newfontfamily\paperRoman{Cambria}
+\makeatletter
+{\paperRoman\xdef\paperFamily{\f@family}}
+\DeclareSymbolFont{paperdigits}{TU}{\paperFamily}{m}{n}
+\DeclareSymbolFont{paperletters}{TU}{\paperFamily}{m}{it}
+\newcommand{\paperRange}[3]{%
+  \@tempcnta=#1\relax
+  \loop\ifnum\@tempcnta<#2\relax
+    \global\Umathcode\@tempcnta=7 #3 \@tempcnta
+    \advance\@tempcnta by 1
+  \repeat}
+\AtBeginDocument{%
+  \paperRange{48}{58}{\sympaperdigits}%
+  \paperRange{65}{91}{\sympaperletters}%
+  \paperRange{97}{123}{\sympaperletters}}
+\makeatother
+\makeatletter
+
+\makeatother
+\setlength{\tabcolsep}{4pt}
+
+\raggedbottom
+
+\usepackage{fancyhdr}
+
+% Manuscript typography
+\definecolor{printink}{HTML}{000000}
+\definecolor{ruleink}{HTML}{8A8A8A}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-13pt plus -2pt minus -2pt}{5pt}{\normalfont\displayFace\fontsize{14.8}{18.5}\selectfont\color{editorial}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt}{4pt}{\normalfont\paperMedium\fontsize{12}{16}\selectfont\color{editorial}}}
+\makeatother
+\newcommand{\head}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\hd}[1]{\head{#1}}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{{\color{ruleink}\hrule height\headrulewidth width\headwidth}}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=8000 \clubpenalty=8000
+\renewcommand{\arraystretch}{1.13}
+\hypersetup{pdftitle={A sharp four-chain bound for nine parallel squares},pdfauthor={H. J. Yeo}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}H. J. Yeo}
+\fancyhead[C]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}A sharp four-chain bound for nine parallel squares}
+\fancyhead[R]{\paperMedium\fontsize{9}{11}\selectfont\color{editorial}\thepage}
+
+
+\AtBeginDocument{\fontsize{11.5}{15.8}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}}
+
+% Print hierarchy for standalone research manuscripts
+\definecolor{editorial}{HTML}{000000}
+\definecolor{editorialGray}{HTML}{333333}
+\definecolor{editorialLine}{HTML}{8A8A8A}
+\newfontfamily\displayFace{Pretendard Bold}[LetterSpace=-1.6]
+\newcommand{\leadtitle}[1]{\par\begingroup\raggedright\setlength{\parskip}{0pt}%
+\color{editorial}\displayFace\fontsize{25}{30.0}\selectfont #1\par\endgroup}
+\newcommand{\creditline}[2]{\vspace{10pt}\par\begingroup\paperDisplay\setlength{\parskip}{0pt}%
+\color{editorialGray}\fontsize{9.6}{13.5}\selectfont
+\noindent{\paperMedium\fontsize{11.5}{14}\selectfont\color{black}H. J. Yeo}\hspace{11pt}#1\par
+\vskip 2pt\noindent #2\par\endgroup}
+\newcommand{\titleline}{\par\vskip 11pt{\color{editorial}\hrule height 1.05pt}\vskip 10pt}
+\newcommand{\abstractlabel}[1]{{\paperMedium\fontsize{11.5}{14}\selectfont\color{editorial}#1}\hspace{3pt}}
+\begin{document}
+\thispagestyle{plain}
+\leadtitle{A sharp four-chain bound\\for nine parallel squares}
+\creditline{College of Pharmacy, Yonsei University\quad Incheon, Republic of Korea}{21 December 2026 \hfill Preprint}\titleline
+\textbf{How much does a fourth piece cost?} Nine equal squares tile a unit square with total side length three. Requiring four pieces to fit side by side cuts the best sum by one sixth.
+
+\textbf{Theorem 1.} Pack nine axis-parallel squares in a unit square with disjoint interiors. If four of them have pairwise disjoint open projections on one axis, then
+\[
+ \sum_{i=1}^9 d_i\le\frac{17}{6}.
+\]
+Here \(d_i\) is the side length of piece \(i\). No single line has to cross all four members of the chain. The proof uses exact integer certificates.
+
+\begin{center}
+\begin{tikzpicture}[scale=.26]
+\foreach \x in {0,3,6,9}{\draw[fill=black!20] (\x,0) rectangle ++(3,3);}
+\foreach \x in {0,4,8}{\draw[fill=black!6] (\x,3) rectangle ++(4,4);}
+\foreach \x in {0,5}{\draw[fill=black!33] (\x,7) rectangle ++(5,5);}
+\draw[thick] (0,0) rectangle (12,12);
+\draw[<->] (0,-.8)--(12,-.8) node[midway,below] {\(12\)};
+\node[right] at (12.7,1.5) {\(4\times3=12\)};
+\node[right] at (12.7,5) {\(3\times4=12\)};
+\node[right] at (12.7,9.5) {\(2\times5=10\)};
+\end{tikzpicture}
+\end{center}
+The picture uses a tray of side twelve. The three rows have heights three, four and five, and the nine pieces contribute \(34/12=17/6\) after scaling.
+
+\textbf{Application.} If nine parallel pieces and a tenth piece of side \(s\) at any angle have sum greater than three, then
+\[
+ \boxed{\quad 1/6<s<573/1000.\quad}
+\]
+Using our earlier grid obstruction [2], we also show that the one-tilt total is always strictly below \(37/12\). The exact maximum and the case of several tilts remain open here.
+
+\newpage
+\section{Four starting configurations}
+Work in a tray of side three. Our target is \(17/2\). Rotate the tray, if necessary, so that the four-chain is horizontal. Label its members \(1,2,3,4\) from left to right.
+
+\textbf{Five pieces always contain a triple.} Give each of the remaining five pieces two ranks, the longest horizontal and vertical chain lengths ending there within the five, counting from the left and from below. Two different squares are separated along at least one axis. The later square has a strictly higher rank on that axis. If both ranks were at most two, there would be only four different rank pairs. This proves the claim.
+
+Label a triple \(5,6,7\) in its chain order. The last two also separate on at least one axis. Give them labels \(8,9\) in that order. We need only the choices HHH, HHV, HVH and HVV, with one letter for each group. A packing with several possible labels need only occur once.
+
+\textbf{The initial inequalities.} Let \(x_i,y_i\) be the lower left corner of square \(i\). Each of \(x_i,y_i,d_i\) lies in \([0,3]\). Use
+\[
+ x_i+d_i\le3,\qquad y_i+d_i\le3,\qquad
+ \sum_{j\ne i}d_j\le8 .
+\]
+The last inequality follows by removing piece \(i\). Baek, Koizumi and Ueoro [1, Theorem 1.1] give the eight-piece parallel bound \(8/3\) in a unit tray, using \(k=3,c=-1\).
+
+For each consecutive pair \(i,j\) in a group add \(x_i+d_i\le x_j\) for H, or \(y_i+d_i\le y_j\) for V. No equal lengths, alignments or wall contacts are assumed.
+
+\newpage
+\section{How to verify the bound}
+At a split choose a pair \(i,j\). The four children add one inequality each, in this order:
+\[
+\begin{array}{ll}
+ x_i+d_i\le x_j,& x_j+d_j\le x_i,\\
+ y_i+d_i\le y_j,& y_j+d_j\le y_i .
+\end{array}
+\]
+These alternatives cover all disjoint interiors, including boundary contacts. Some children may overlap. A branch may stop as soon as the inequalities used so far suffice.
+
+At each leaf the companion file gives nonnegative integer multipliers for inequalities on that path, and a positive integer \(D\). Adding the weighted inequalities gives
+\[
+ \sum_{i=1}^9 (a_i d_i+b_i x_i+c_i y_i)\le B .
+\]
+The checker verifies \(a_i\ge D,\ b_i,c_i\ge0\) for every \(i\), and \(2B\le17D\). Since all variables are nonnegative, the desired bound follows directly.
+
+\begin{center}
+\begin{tabular}{lrr}\toprule
+Groups & Splits & Leaves\\\midrule
+HHH & 2,255 & 6,766\\
+HHV & 2,172 & 6,517\\
+HVH & 3,168 & 9,505\\
+HVV & 1,480 & 4,441\\\midrule
+Total & 9,075 & 27,229\\\bottomrule
+\end{tabular}
+\end{center}
+
+Run \texttt{python verify\_four.py} next to \texttt{nine.json.gz}. The checker rebuilds the four root systems, visits every child of every split and checks the integer sums. A numerical linear solver guided the search for pairs and multipliers. The proof uses no numerical tolerance. The example on page one attains the bound. \hfill\(\square\)
+
+\newpage
+\section{A necessary range for the tenth side}
+Return to a unit tray. Suppose nine parallel squares and a square \(T\) of side \(s\) tilted by \(0<\theta\le\pi/4\) have total greater than three. Reflection and quarter turns suffice for this angle range. At zero tilt [1] excludes an improvement.
+
+If there is no four-chain among the nine, [2] bounds the sum by three. Hence Theorem 1 applies and \(s>1/6\).
+
+\textbf{Area budget.} The four-chain contributes \(c\le1\). The other five parallel squares sum to more than \(3-s-c\). By Cauchy--Schwarz, the unoccupied area \(E\) satisfies
+\[
+ E<1-s^2-\frac{c^2}{4}-\frac{(3-s-c)^2}{5}
+ \le\frac34-s^2-\frac{(2-s)^2}{5}.
+\]
+Indeed \(s<3/5\) since \(s^2+(3-s)^2/9<1\). The quadratic area cost is minimized at \(c=4(3-s)/9>1\) without the constraint, so it decreases up to \(c=1\).
+
+\textbf{A replacement test.} Write \(v=\cos\theta+\sin\theta\). A central parallel square of side \(s/v\) fits in \(T\), since its projections on both axes of \(T\) have length \(s\). Replace \(T\) by four equal parallel squares tiling this smaller square. The thirteen parallel pieces have total at most \(7/2\) by [1] with \(k=4,c=-2\). Thus
+\[
+ 3-s+\frac{2s}{v}<\frac72,
+ \qquad v>\frac{2s}{s+1/2}.
+\]
+For a large tenth square a strict improvement would therefore require a substantial tilt. Such a tilt leaves empty area near the four sloping edges. We quantify this on the next page.
+
+\newpage
+\section{The cost of the four sloping edges}
+In a right triangle with legs \(a,b\), any \(n\) axis-parallel rectangles leave area at least \(ab/(2(n+1))\) uncovered. Put the right angle at the origin. Enlarge each rectangle toward the origin, keeping its upper right corner fixed. Enlarge it upward to the hypotenuse. This can only increase the union.
+
+\begin{center}
+\begin{tikzpicture}[scale=.74]
+\draw[fill=black!5] (0,0)--(0,3)--(6,0)--cycle;
+\draw[fill=black!27] (0,0)--(0,2)--(2,2)--(2,1)--(4,1)--(4,0)--cycle;
+\draw[dashed] (2,0)--(2,2) (4,0)--(4,1);
+\node[below] at (1,0) {\(\Delta_1\)};
+\node[below] at (3,0) {\(\Delta_2\)};
+\node[below] at (5,0) {\(\Delta_3\)};
+\end{tikzpicture}
+\end{center}
+
+Sort the right endpoints together with \(0,a\). On each consecutive interval of width \(\Delta_i\), the uncovered wedge has area \(b\Delta_i^2/(2a)\). Summing and using \(\sum\Delta_i^2\ge a^2/(n+1)\) proves the assertion.
+
+The bounding box of \(T\) leaves four such triangles with legs \(s\cos\theta,s\sin\theta\). Each positive-area intersection of a parallel piece with the box is a rectangle confined to one triangle, since its interior is connected and avoids \(T\). The four counts \(n_j\) sum to at most nine. The minimum of \(\sum 1/(n_j+1)\) is \(5/4\), attained at \(2,2,2,3\) in some order by discrete convexity. Consequently
+\[
+ E\ge\frac58s^2\sin\theta\cos\theta
+ =\frac5{16}s^2(v^2-1).
+\]
+If \(s\ge573/1000\), substitute the lower bound for \(v\) from Section 3. The resulting lower bound increases with \(s\), while the area budget decreases. At \(573/1000\) the budget minus this lower bound is already
+\[
+ -\frac{2815782211}{92106320000000}<0 .
+\]
+This proves the claimed upper cutoff. \hfill\(\square\)
+
+\newpage
+\section{A uniform bound with one tilt}
+\textbf{Theorem 2.} With nine parallel squares and one square at an arbitrary angle, the sum \(S\) of the ten side lengths in the unit square satisfies
+\[
+   S<\frac{37}{12}.
+\]
+The easy area bound is \(\sqrt{10}\). Both bounds exceed three, the value attained without any tilt.
+
+\textbf{Proof.} Suppose \(S\ge 3+\delta\) with \(\delta=1/12\). By [2] there is a four-chain. Theorem 1 yields
+\[
+ s\ge 3+\delta-17/6=1/4 .
+\]
+Replace the tilted piece by the single inscribed parallel square of side \(s/v\) from Section 3. The ten-piece parallel bound [1] gives \(S-s+s/v\le3\), hence
+\[
+ v\ge\frac{s}{s-\delta}.
+\]
+The area cost of the four-chain and the other five parallel pieces is at least \(1/4+(2+\delta-s)^2/5\), by the same minimization as in Section 3. Add the area of \(T\) and the compulsory empty area from Section 4. Feasibility requires
+\[
+ \frac{(2+\delta-s)^2}{5}+s^2+
+ \frac5{16}s^2\left[\left(\frac{s}{s-\delta}\right)^2-1\right]
+ \le\frac34 .
+\]
+Set \(x=12s-4\ge-1\). Subtract \(3/4\) from the left and multiply by \(1{,}658{,}880(s-\delta)^2\). Expansion gives
+\[
+ 96x^4+594x^3+943x^2+88x+64 .
+\]
+Since \(x^3\ge-x^2\), this is at least \(349x^2+88x+64>0\) by its negative discriminant. This contradiction proves the bound. \hfill\(\square\)
+
+\newpage
+\section{Scope and references}
+The nine-piece result is sharp under its chain hypothesis. The bounds on the tilted tenth side are necessary conditions. We have no example beating three with ten squares and do not claim that either endpoint of the remaining interval can be approached by such examples.
+
+The rank argument and projection chains are standard tools. Badger [3] uses projection chains for a different problem with prescribed side lengths. For related geometric ideas see the corner triangles in [4] and the staircase interface in [5]. We use an elementary rectangle count to control the four corners at once.
+
+\begingroup\raggedright
+\begin{thebibliography}{9}\setlength\itemsep{4pt}
+\bibitem{bku} J. Baek, J. Koizumi and T. Ueoro. \emph{A note on the Erd\H{o}s conjecture about square packing}. \href{https://arxiv.org/abs/2411.07274}{arXiv:2411.07274} (2024).
+\bibitem{grid} H. J. Yeo. \href{https://github.com/yeohj0710/packing-products/tree/edb00bbcc6b40ce8835979ecabc35ebe932051c4/side-sum/ten}{\emph{Ten squares with one tilt. A grid obstruction}}. Preprint and exact certificates (2026).
+\bibitem{badger} M. Badger. \emph{An exact formula for optimal axis-parallel packing of eight squares}. \href{https://arxiv.org/abs/2610.28504}{arXiv:2610.28504} (2026).
+\bibitem{five} RO-BURa. \href{https://github.com/RO-BURa/erdos106-f5-one-tilted-square/blob/main/PROOF.md}{\emph{Five squares in the unit square with exactly one tilted square}}. GitHub research note (2026).
+\bibitem{kaba} kylekaba. \href{https://github.com/kylekaba/erdos-problem-106/blob/main/ERDOS_106_REPORT.md}{\emph{An attack on Erd\H{o}s problem 106}}, Section 4, staircase interface lemma. GitHub report (2026).
+\end{thebibliography}
+\endgroup
+
+\textbf{Research disclosure.} H. J. Yeo directed the project. OpenAI Codex developed the proofs, search, verification code, illustrations and text. This is a preprint without external peer review. No priority claim is made.
+\end{document}

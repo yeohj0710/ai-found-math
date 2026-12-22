@@ -1,0 +1,113 @@
+# AI가 찾은 수학, 컴퓨터과학 연구 결과
+
+[English](README.md) | [웹사이트](https://hyeongjunyeo.vercel.app/math) | [기계가 읽는 목록](studies.json)
+
+이 저장소에는 AI(GPT-6.3 Astra)가 증명이나 배치를 찾은 연구 31건이 있습니다. 여형준은 목표를 정하고 AI를 돌린 뒤, 연구자가 확인하고 쓸 수 있도록 결과를 공개합니다. 이 분야의 전문가가 아닌 약학대학 학생이며, 증명 자체의 공로는 주장하지 않습니다.
+
+**아직 어떤 결과도 사람 전문가가 검토하지 않았습니다.** 확인이 필요한 심사 전 원고로 읽어 주세요. 무엇을 무엇으로 확인했고 무엇을 확인하지 않았는지 연구마다 적었습니다.
+
+**누구든지 이 자료를 다시 쓰고, 고치고, 넓혀서 발표해도 됩니다. 검증을 마친 판을 자기 이름으로 내도 됩니다.** 허락을 받을 필요는 없습니다. 출처로 이 저장소를 적어 주세요([인용 방법](CITATION.cff)).
+
+## 먼저 볼 연구 4건
+
+### 1. [가장 작은 어트랙터에 비례하는 문자열 표현](studies/reachability/README.md)
+
+반복이 많은 글은 몇 군데만 표시해도, 그 안의 모든 낱말이 적어도 한 번은 표시를 지납니다. 필요한 표시가 가장 적을 때의 개수를 γ라고 합니다. 알려진 바로는 최초로, 길이가 n인 모든 문자열을 O(γ log n)비트로 저장하고 그대로 되돌릴 수 있음을 증명한 심사 전 초안입니다.
+
+- 최초 여부: 알려진 바로는 최초로, 모든 문자열을 가장 작은 어트랙터 크기에 비례하는 공간에 저장할 수 있음을 증명했습니다. AI로 한 문헌 조사에 근거한 말이며, 최초임을 확정하는 근거는 아닙니다.
+- 다른 AI의 검토: 있음. Claude Opus 5.6이 증명을 단계마다 다시 유도하고 프로그램을 따로 짰으며, 빈틈을 찾지 못했습니다. 공개한 원고의 설명도 이 AI가 다시 썼습니다.
+- Lean 증명: 일부. 보조정리 2.2, 4.1, 4.2, 4.4만 Lean 4로 끝까지 증명했습니다. 핵심 정리는 아직 아닙니다.
+- 논문: [한국어](studies/reachability/paper/String-Attractor-Representation-KO-HJ-Yeo.pdf), [영어](studies/reachability/paper/String-Attractor-Representation-EN-HJ-Yeo.pdf). [해설](https://hyeongjunyeo.vercel.app/math/reachability). 영상: 제작 중
+
+### 2. [최소 문법 문제의 로그 미만 근사비](studies/smallest-grammar/README.md)
+
+긴 문자열을 짧은 규칙 몇 개로 바꿔 쓰는 문제입니다. 가장 작은 규칙 묶음의 크기를 g라고 할 때, 새 알고리즘은 길이가 n인 문자열에서 크기가 g의 O(log(n/g) / log log(n/g))배 안에 드는 규칙 묶음을 빠르게 만듭니다. 알려진 바로는 최초로 일반 근사비 O(log(n/g))를 더 낮춘 심사 전 초안입니다.
+
+- 최초 여부: 알려진 바로는 최초로, 일반 근사비 O(log(n/g))를 더 낮췄습니다. AI로 한 문헌 조사에 근거한 말이며, 최초임을 확정하는 근거는 아닙니다.
+- 다른 AI의 검토: 있음. Claude Opus 5.6이 크기 증명을 다시 유도하고 프로그램을 따로 짰으며, 빈틈을 찾지 못했습니다. 실행 시간 부분은 읽어서 확인했고 구현하지는 않았습니다. 공개한 원고의 설명도 이 AI가 다시 썼습니다.
+- 논문: [한국어](studies/smallest-grammar/paper/Smallest-Grammar-KO-HJ-Yeo.pdf), [영어](studies/smallest-grammar/paper/Smallest-Grammar-EN-HJ-Yeo.pdf). [해설](https://hyeongjunyeo.vercel.app/math/smallest-grammar). 영상: 제작 중
+
+### 3. [가중 문자열 어트랙터의 이중 로그 근사 상한과 하한](studies/string-attractor/README.md)
+
+문자열에 표시를 남길 때, 위치마다 비용이 다르면 표시를 더 많이 해도 총비용이 줄 수 있습니다. 이 초안은 P ≠ NP를 가정할 때 다항 시간 알고리즘이 최악의 경우 보장할 수 있는 근사비의 차수가 Θ(log log n)임을 보입니다.
+
+- 최초 여부: 조사한 문헌을 기준으로, 비용이 다른 문제에서 근사비의 상한과 하한이 같은 차수임을 처음 증명했습니다. 2026년 12월 22일까지 AI로 443건을 훑은 조사에 근거한 말이며, 최초임을 확정하는 근거는 아닙니다.
+- 다른 AI의 검토: 있음. Claude Opus 5.6이 원고를 검토하고, 이어서 강화한 비용 하한도 검토했으며, 결론을 무너뜨리는 오류를 찾지 못했습니다. 그 뒤에 문장을 더 다듬었습니다.
+- 논문: [한국어](studies/string-attractor/paper/Weighted-String-Attractors-KO-HJ-Yeo.pdf), [영어](studies/string-attractor/paper/Weighted-String-Attractors-EN-HJ-Yeo.pdf). [해설](https://hyeongjunyeo.vercel.app/math/string-attractor). 영상: [한국어](https://www.youtube.com/watch?v=rASPWz7MJaM), [영어](https://www.youtube.com/watch?v=vJCne2S8Dt4)
+
+### 4. [이진 문자열 병합 후 토큰 수의 최적 근사율](studies/binary-merge/README.md)
+
+이진 문자열을 압축한 뒤 남는 토큰 수에 대해 추측 38의 두 병합 방식에서 최적 근사율의 상한과 하한을 제시합니다. 하한은 지수 시간 가설(ETH)을 가정합니다.
+
+- 최초 여부: 최초라고 주장하지 않습니다.
+- 다른 AI의 검토: 일부. Claude Opus 5.5가 발췌본에서 보조정리 4와 10에 관한 두 질문을 검토했고 반례를 찾지 못했습니다. 논문 전체 검토는 끝내지 못했습니다. 증명을 찾은 AI가 하한을 더 짧게 다시 유도하기도 했습니다.
+- 논문: [한국어](studies/binary-merge/paper/Binary-Merge-Approximation-KO-HJ-Yeo.pdf), [영어](studies/binary-merge/paper/Binary-Merge-Approximation-EN-HJ-Yeo.pdf). [해설](https://hyeongjunyeo.vercel.app/math/binary-merge). 영상: [한국어](https://www.youtube.com/watch?v=R8mNjZTycdo), [영어](https://www.youtube.com/watch?v=d3f_KjsehdM)
+
+## 나머지 연구 27건
+
+| 연구 | 결과의 종류 | 컴퓨터 검산 | 다른 AI의 검토 | Lean | 사람 전문가 | 본문 |
+|---|---|---|---|---|---|---|
+| [정사각형 10개와 11개의 최적 배치 수](studies/plus/README.md) | 최댓값 증명 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/plus/paper/packing-ko.pdf) |
+| [그래프의 독립집합 개수에 나타나는 극댓값](studies/peaks/README.md) | 상한과 하한 | 보조 시험 | 일부 | 없음 | 없음 | [PDF](studies/peaks/paper/Peaks-KO-HJ-Yeo.pdf) |
+| [같은 각도로 기울인 정사각형의 변 길이 합](studies/common-angle/README.md) | 최댓값 증명 | 보조 시험 | 없음 | 없음 | 없음 | [PDF](studies/common-angle/paper/CommonAngle-KO-HJ-Yeo.pdf) |
+| [모두 높은 지지율로 당선돼도 대표가 없는 유권자들](studies/weak-sw-jr/README.md) | 계산 복잡도 증명 | 보조 시험 | 없음 | 없음 | 없음 | [PDF](studies/weak-sw-jr/paper/Weak-SW-JR-KO-HJ-Yeo.pdf) |
+| [위원을 한 명씩 바꿔도 대표성을 지키는 조건](studies/ejr/README.md) | 상한 개선 | 보조 시험 | 없음 | 없음 | 없음 | [PDF](studies/ejr/paper/EJR-KO-HJ-Yeo.pdf) |
+| [정사각형 5개를 자유롭게 돌려도 변 길이 곱은 최대 1/108](studies/five-squares/README.md) | 최댓값 증명 | 증명의 일부 | 없음 | 없음 | 없음 | [PDF](studies/five-squares/paper/FiveSquares-KO-HJ-Yeo.pdf) |
+| [한 조각의 회전과 변 길이의 합](studies/side-sum/README.md) | 하한 증명 | 보조 시험 | 없음 | 없음 | 없음 | [PDF](studies/side-sum/paper/SideSum-KO-HJ-Yeo.pdf) |
+| [조금 돌려도 유지되는 최고점](studies/rotation/README.md) | 작은 변화에서 증명 | 보조 시험 | 일부 | 없음 | 없음 | [PDF](studies/rotation/paper/Rotation-KO-HJ-Yeo.pdf) |
+| [목표 달성 확률의 선택과 최적 마감일](studies/target-probability/README.md) | 최적 조건 증명 | 보조 시험 | 없음 | 없음 | 없음 | [PDF](studies/target-probability/paper/Targets-KO-HJ-Yeo.pdf) |
+| [원 9개의 최적 배치 네 가지](studies/nine/README.md) | 최댓값 증명 | 증명의 일부 | 있음 | 없음 | 없음 | [글](studies/nine/code/proof.md) |
+| [14개로 채운 상자와 한 칸 빈 격자](studies/grid14/README.md) | 최댓값 증명 | 증명의 일부 | 있음 | 없음 | 없음 | [글](studies/grid14/code/proof.md) |
+| [정사각형 9개 중 4개를 나란히 놓을 때의 최대 합](studies/four-chain/README.md) | 최댓값 증명 | 증명의 일부 | 없음 | 없음 | 없음 | [PDF](studies/four-chain/paper/FourChain-KO-HJ-Yeo.pdf) |
+| [정사각형 10개 중 하나만 돌리면 합이 3을 넘을까?](studies/ten-squares/README.md) | 부분 증명 | 증명의 일부 | 없음 | 없음 | 없음 | [PDF](studies/ten-squares/paper/TenSquares-KO-HJ-Yeo.pdf) |
+| [정사각형 10개를 모두 12도 이상 기울이면?](studies/walls/README.md) | 부분 증명 | 상수 비교 | 없음 | 없음 | 없음 | [PDF](studies/walls/paper/BoundaryTilts-KO-HJ-Yeo.pdf) |
+| [돌 7무더기 게임의 승패 보존 조건](studies/nim-shifts/README.md) | 부분 증명 | 증명의 일부 | 없음 | 없음 | 없음 | [PDF](studies/nim-shifts/paper/NimShifts-KO-HJ-Yeo.pdf) |
+| [자와 컴퍼스로 그리는 원 7개의 최적 배치](studies/seven/README.md) | 최댓값 증명 | 증명의 일부 | 있음 | 없음 | 없음 | [글](studies/seven/code/proof.md) |
+| [원 6개에 남는 대각선 대칭](studies/six/README.md) | 최댓값 증명 | 증명의 일부 | 있음 | 없음 | 없음 | [글](studies/six/code/proof.md) |
+| [정사각형 12개의 세 가지 크기](studies/all12/README.md) | 최댓값 증명 | 증명의 일부 | 있음 | 없음 | 없음 | [글](studies/all12/code/proof.md) |
+| [13개의 최댓값과 다섯 가지 개선 사례](studies/lock/README.md) | 최댓값과 하한 | 증명의 일부 | 있음 | 없음 | 없음 | [글](studies/lock/code/proof.md) |
+| [원 8개의 대칭과 아홉 번째 원](studies/eight/README.md) | 최댓값 증명 | 증명의 일부 | 있음 | 없음 | 없음 | [글](studies/eight/code/proof.md) |
+| [원 5개가 고른 서로 다른 반지름](studies/five/README.md) | 최댓값 증명 | 증명의 일부 | 있음 | 없음 | 없음 | [글](studies/five/code/proof.md) |
+| [아홉 정사각형에 필요한 계산 규칙의 수](studies/strategies/README.md) | 하한 증명 | 증명의 일부 | 없음 | 없음 | 없음 | [글](studies/strategies/code/README.md) |
+| [정삼각형 5개부터 30개까지](studies/tri/README.md) | 하한 증명 | 증명의 일부 | 있음 | 없음 | 없음 | [PDF](studies/tri/paper/Triangles-KO-HJ-Yeo.pdf) |
+| [로봇 두 대로 세 생산 일정을 최적화하는 법](studies/mkt/README.md) | 최솟값 증명 | 증명의 일부 | 없음 | 없음 | 없음 | [PDF](studies/mkt/paper/MKT-KO-HJ-Yeo.pdf) |
+| [정사각형 7개의 최고점](studies/packing/README.md) | 최댓값 증명 | 증명의 일부 | 있음 | 없음 | 없음 | [글](studies/packing/code/proof.md) |
+| [운반 로봇 두 대의 최단 생산 일정](studies/mkt05/README.md) | 최솟값 증명 | 증명의 일부 | 없음 | 없음 | 없음 | [PDF](studies/mkt05/paper/MKT05-KO-HJ-Yeo.pdf) |
+| [세 원은 두 크기, 네 원은 한 크기](studies/circles/README.md) | 최댓값 증명 | 증명의 일부 | 있음 | 없음 | 없음 | [글](studies/circles/code/proof.md) |
+
+표 읽는 법은 이렇습니다.
+
+- **컴퓨터 검산.** "증명의 일부"는 증명이 유한한 계산에 기대며, 그 계산을 다시 돌려 볼 수 있다는 뜻입니다. "보조 시험"은 프로그램이 예시만 확인하고 증명은 따로 있다는 뜻입니다. "상수 비교"는 숫자 비교만 맡았다는 뜻입니다.
+- **다른 AI의 검토.** 증명을 찾은 AI와 다른 모델이 논증을 읽었는지 적었습니다. "일부"는 정해진 질문만 봤다는 뜻입니다. AI의 검토는 동료 심사가 아닙니다.
+- **Lean.** 증명 보조기 Lean으로 형식 증명을 했는지 적었습니다.
+- **사람 전문가.** 그 분야 연구자가 확인했는지 적었습니다.
+
+나머지 27건은 최초라고 주장하지 않습니다. 공개된 표의 값을 높인 연구에는 어느 표를 언제 보고 비교했는지 적어 두었습니다.
+
+## 직접 검산하기
+
+Python 3.10 이상이 필요합니다. 일부 검산에는 Node.js, NumPy, SciPy도 씁니다.
+
+```sh
+git clone https://github.com/yeohj0710/ai-found-math.git
+cd ai-found-math
+python run_checks.py              # 빠른 검산 전부, 몇 분
+python run_checks.py five-squares # 연구 하나만
+python run_checks.py --slow       # 오래 걸리거나 컴파일이 필요한 검산까지(C++, Rust)
+```
+
+2026년 12월 22일에 Windows 11과 Python 3.13에서 새로 받은 사본으로 오래 걸리는 것까지 전부 돌렸고 모두 통과했습니다. 검산은 유한한 계산이 맞는지 보여 줄 뿐, 일반 정리를 증명하지는 않습니다.
+
+## 폴더 구성
+
+`studies/<이름>/` 안에 상태를 적은 README, 영어와 한국어 PDF와 TeX 또는 Typst 원본이 있는 `paper/`, 프로그램과 인증서가 있는 `code/`, 그림 `figure.svg`가 있습니다. 초기 연구 11건은 조판한 논문 대신 증명 글(`code/proof.md`)이나 예전 형식의 글을 실었습니다. 영상은 유튜브에 두고 링크만 겁니다.
+
+정사각형, 원, 정삼각형 배치 연구는 [packing-products](https://github.com/yeohj0710/packing-products)에 먼저 공개했습니다. 처음 만든 압축 파일과 시각 증명은 그곳에 그대로 있습니다.
+
+## 오류 제보
+
+연구 이름, 쪽이나 줄 번호, 빠진 단계나 반례를 적어 [이슈](https://github.com/yeohj0710/ai-found-math/issues)로 알려 주세요. 확인한 빈틈은 그 연구의 상태에 표시합니다. 맞다고 확인한 경우에도 알려 주시면 큰 도움이 됩니다. [자세한 안내](CONTRIBUTING.md)
+
+## 이용 허락
+
+논문, 글, 그림은 [CC BY 4.0](LICENSE), 코드는 [MIT](LICENSE-CODE)입니다. 영상의 음악과 음성, PDF에 들어간 글꼴, 다른 연구자의 입력 자료는 여기에 들어가지 않습니다. [예외 목록](NOTICE.md)

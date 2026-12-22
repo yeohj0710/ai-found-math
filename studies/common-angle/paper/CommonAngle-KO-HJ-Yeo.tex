@@ -1,0 +1,286 @@
+\RequirePackage{fix-cm}
+\documentclass[11pt]{article}
+\usepackage[paperwidth=182mm,paperheight=257mm,left=18.8mm,right=18.8mm,top=23mm,bottom=21mm,headheight=15pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,tikz,booktabs,hyperref}
+\usepackage[no-math]{fontspec}
+\setmainfont{Pretendard}[ItalicFont={Pretendard},BoldFont={Pretendard Bold}]
+\setsansfont{Pretendard}[BoldFont={Pretendard Bold}]
+\XeTeXlinebreaklocale "ko"
+\XeTeXlinebreakskip=0pt plus 0.08em
+
+\hypersetup{hidelinks,pdftitle={공통 회전각과 정사각형 변 길이 합의 최댓값},pdfauthor={H. J. Yeo}}
+\raggedbottom
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+
+\newcommand{\fin}{\hfill$\square$}
+
+\usepackage{fancyhdr}
+
+% Manuscript typography
+\definecolor{printink}{HTML}{000000}
+\definecolor{ruleink}{HTML}{8A8A8A}
+
+\newfontfamily\paperDisplay{Pretendard}[BoldFont={Pretendard Bold}]
+\newfontfamily\paperMedium{Pretendard SemiBold}
+\newfontfamily\paperRoman{Cambria}
+\makeatletter
+{\paperRoman\xdef\paperFamily{\f@family}}
+\DeclareSymbolFont{paperdigits}{TU}{\paperFamily}{m}{n}
+\DeclareSymbolFont{paperletters}{TU}{\paperFamily}{m}{it}
+\newcommand{\paperRange}[3]{%
+  \@tempcnta=#1\relax
+  \loop\ifnum\@tempcnta<#2\relax
+    \global\Umathcode\@tempcnta=7 #3 \@tempcnta
+    \advance\@tempcnta by 1
+  \repeat}
+\AtBeginDocument{%
+  \paperRange{48}{58}{\sympaperdigits}%
+  \paperRange{65}{91}{\sympaperletters}%
+  \paperRange{97}{123}{\sympaperletters}}
+\makeatother
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-13pt plus -2pt minus -2pt}{5pt}{\normalfont\displayFace\fontsize{14.8}{18.5}\selectfont\color{editorial}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt}{4pt}{\normalfont\paperMedium\fontsize{12}{16}\selectfont\color{editorial}}}
+\makeatother
+\newcommand{\head}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\hd}[1]{\head{#1}}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{{\color{ruleink}\hrule height\headrulewidth width\headwidth}}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=8000 \clubpenalty=8000
+\renewcommand{\arraystretch}{1.13}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}H. J. Yeo}
+\fancyhead[C]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}공통 회전각과 정사각형 변 길이 합의 최댓값}
+\fancyhead[R]{\paperMedium\fontsize{9}{11}\selectfont\color{editorial}\thepage}
+
+\AtBeginDocument{\fontsize{11.4}{16.9}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}}
+
+% Print hierarchy for standalone research manuscripts
+\definecolor{editorial}{HTML}{000000}
+\definecolor{editorialGray}{HTML}{333333}
+\definecolor{editorialLine}{HTML}{8A8A8A}
+\newfontfamily\displayFace{Pretendard Bold}[LetterSpace=-1.6]
+\newcommand{\leadtitle}[1]{\par\begingroup\raggedright\setlength{\parskip}{0pt}%
+\color{editorial}\displayFace\fontsize{22}{26.4}\selectfont #1\par\endgroup}
+\newcommand{\creditline}[2]{\vspace{10pt}\par\begingroup\paperDisplay\setlength{\parskip}{0pt}%
+\color{editorialGray}\fontsize{9.6}{13.5}\selectfont
+\noindent{\paperMedium\fontsize{11.5}{14}\selectfont\color{black}H. J. Yeo}\hspace{11pt}#1\par
+\vskip 2pt\noindent #2\par\endgroup}
+\newcommand{\titleline}{\par\vskip 11pt{\color{editorial}\hrule height 1.05pt}\vskip 10pt}
+\newcommand{\abstractlabel}[1]{{\paperMedium\fontsize{11.5}{14}\selectfont\color{editorial}#1}\hspace{3pt}}
+\begin{document}
+\thispagestyle{plain}
+\leadtitle{공통 회전각과 정사각형 변 길이 합의 최댓값}
+\creditline{연세대학교 약학대학}{2026년 12월 21일 \hfill 연구 초고}\titleline
+
+한 변이 1인 정사각형 상자 안에 한 변의 길이가 양수인 정사각형 $n$개를 놓는다. 조각의 크기는 서로 달라도 된다. 조각의 내부는 겹치지 않고 경계는 맞닿아도 된다. 작은 정사각형끼리는 서로 나란해야 한다. 상자에 대해 모든 조각이 같은 각도로 기울어져도 된다. 각 조각의 한 변 길이를 더한 값을 $S$로 쓴다.
+
+\textbf{정리 1.} $k\ge1$과 $a$가 정수이고 $-k<a<k$일 때 $n=k^2+2a+1$이라 하자. 그러면
+\[
+                  \boxed{\displaystyle\max S=k+\frac{a}{k}.}
+\]
+최댓값을 달성하는 모든 배치에서 조각은 상자와 나란하다. $n$이 완전제곱수인 경우까지 합치면 모든 양의 정수 $n$에 대한 답을 얻는다.
+
+\begin{center}
+\begin{tikzpicture}[x=3.84cm,y=3.84cm]
+\foreach \b/\ang/\sc in {0/0/1,1.3/12/.84}{
+\begin{scope}[shift={(\b,0)}]
+\draw[thick] (0,0) rectangle (1,1);
+\begin{scope}[shift={(.5,.5)},rotate=\ang,scale=\sc]
+\begin{scope}[shift={(-.5,-.5)}]
+\foreach \i in {0,1,2}\foreach \j in {0,1,2}{
+\ifnum\numexpr\i+3*\j\relax=4\else
+\draw[fill=black!10] (\i/3,\j/3) rectangle ++(1/3,1/3);\fi}
+\draw[fill=black!37] (1/3,1/3) rectangle ++(1/6,1/6);
+\draw[fill=black!37] (.5,.5) rectangle ++(1/6,1/6);
+\end{scope}\end{scope}
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\textbf{열 조각.} 왼쪽 배치에서는 $8/3+2/6=3$이다. 오른쪽에서는 모든 조각이 $12^\circ$만큼 기울어져 있다. 이 각도에서는 조각의 크기와 위치를 모두 조정해도 $S<3$이다. 조각마다 자유롭게 회전하는 경우 전체는 정리의 범위 밖이다.
+
+조각이 상자와 나란할 때는 [1]이 이미 공식을 증명하고 최댓값을 달성하는 배치를 제시했다. 여기서는 공통 기울기 각이 0이 아니면 합이 그 최댓값보다 작음을 증명한다. 작은 각에서는 격자를 평행이동하고, 나머지 각에서는 네 벽을 따라 남는 빈 넓이를 추정한다. 두 증명의 경계는 $\sin\theta=1/k$이다.
+\newpage
+\head{1. 조건부 격자점 계산}
+$K=k^2+a$로 놓으면 $2K=n+k^2-1$이다. 공통 기울기 각 $\theta$는 가장 가까운 상자 축을 기준으로 잰다. $c=\cos\theta$, $s=\sin\theta$, $u=c+s$로 놓자. 조각의 변과 나란한 축을 사용하고 상자의 한 변을 $H$로 확대하거나 축소한다. 이 좌표계에서 상자의 가로와 세로 폭은 모두 $Hu$이다.
+
+$x,y\in[0,1)$에 대해 격자 $(x+\mathbb Z)\times(y+\mathbb Z)$를 생각하자. 상자 안 격자점의 개수를 $N(x,y)$로 쓴다. 격자선이 변을 포함하거나 격자점이 경계 위에 놓이는 경우는 측도가 0이므로 제외한다. 조각 $i$의 내부와 만나는 수직선 및 수평선의 개수를 각각 $p_i(x),q_i(y)$라 하고, $P=\sum p_i$, $Q=\sum q_i$로 두면
+\[
+ \int_0^1 P(x)\,dx=\int_0^1 Q(y)\,dy=HS.
+\]
+각 조각에서 두 개수는 모두 환산한 변 길이를 올림하거나 내림한 값이다. 따라서 $(p_i-1)(q_i-1)\ge0$이다. 이 조각 안의 격자점 개수는 정확히 $p_iq_i$이다. 조각의 내부가 겹치지 않으므로 [1]의 부등식을 조각 기준 좌표계에서도 얻는다.
+\[
+ P(x)+Q(y)\le n+N(x,y). \tag{1}
+\]
+
+\textbf{핵심 관찰.} 간격이 1인 수직선들이 상자를 잘라 길이가 양수인 현을 $k$개보다 많이 만들 때마다 그 현 길이의 합이 $k^2$ 이하라고 하자. 수평선에도 같은 조건이 성립하면 $HS\le K$이다.
+
+실제로 $HS>K$이면 $P,Q$가 정숫값을 가지므로 $P\ge K+1$인 집합과 $Q\ge K+1$인 집합은 모두 측도가 양수다. 첫 번째 집합에 속하는 거의 모든 $x$에서 (1)을 $y$에 대해서만 적분하면
+\[
+ \int_0^1 N(x,y)\,dy\ \ge P(x)+HS-n>2K+1-n=k^2.
+\]
+이 적분은 수직선이 만드는 현 길이의 합이다. 따라서 이런 $x$에서 상자와 만나는 수직선은 최대 $k$개다. 마찬가지로 두 번째 집합의 $y$에서는 수평선이 최대 $k$개다.
+
+측도가 양수인 두 집합의 곱에서 앞서 제외한 경우를 피하여 $(x,y)$를 고른다. 이 격자선들의 상자 안 교점은 최대 $k^2$개다. 그러나 (1)에 따르면 최소 $2K+2-n=k^2+1$개여야 한다. 이 모순으로 관찰을 증명했다.
+\newpage
+\head{2. 작은 각에서의 상자 크기}
+$0<s\le1/k$라 하고
+\[
+ H=\frac{k(1+kcs)}{c+ks},\qquad
+ H-k=\frac{k(1-c)(1-ks)}{c+ks}
+\]
+로 놓는다. 그러면 $Hu\le k+ks\le k+1$이다. 실제로 $s\le ks$와 $u>0$에서 $(1-ks)u\le c+ks$가 성립하므로 $(H-k)u\le k(1-c)$이다.
+
+따라서 앞서 제외한 경우를 피하면 상자와 만나는 수직선은 최대 $k+1$개다. 정확히 $k+1$개라면 양 끝 격자선 사이의 거리는 $k$이다. 상자에 접하는 양쪽 수직선까지 양 끝 격자선에서 잰 거리를 각각 $e,f$라 하면 $e+f=Hu-k$이다.
+
+\begin{center}
+\begin{tikzpicture}[x=1.08cm,y=1.08cm]
+\draw[thick,fill=black!5] (.65,0)--(3.65,.65)--(3,3.65)--(0,3)--cycle;
+\draw[dotted] (0,-.2)--(0,3.8) (3.65,-.2)--(3.65,3.8);
+\foreach \i in {.325,1.325,2.325,3.325}{\draw[gray] (\i,-.2)--(\i,3.85);}
+\draw[line width=1.5pt] (.325,1.5)--(.325,3.0704167) (3.325,.5795833)--(3.325,2.15);
+\draw[<->] (.325,-.27)--node[below]{$k$}(3.325,-.27);
+\node at (.16,4.04){$e$};\node at (3.49,4.04){$f$};
+\end{tikzpicture}
+\end{center}
+\textbf{그림 2.} $k=3$일 때의 개략도. 양 끝 현은 각각 해당 꼭짓점에서 뻗는 두 변 사이에 놓인다. 왼쪽 현의 길이는 최대 $e(\tan\theta+\cot\theta)=e/(cs)$이고 오른쪽 현의 길이는 최대 $f/(cs)$이다.
+
+나머지 $k-1$개 현은 상자 변 방향에 정사영하면 각각 길이가 최대 $H/c$이다. 따라서 현 길이의 합은 다음을 넘지 않는다.
+\[
+ (k-1)\frac Hc+\frac{Hu-k}{cs}
+ =\frac{H(c+ks)-k}{cs}=k^2.
+\]
+수평선에도 같은 계산을 적용한다. 1절에 따라 $S\le K/H$이고, $0<s<1/k$이면 $K/H<K/k$이다. $s=0$에서는 1절에 바로 $H=k$를 대입한다. $k=1$이면 여기까지로 모든 각을 다룬 셈이다.
+\newpage
+\head{3. 독립 회전과 경계 띠의 넓이}
+\textbf{정리 2.} 조각마다 독립적으로 회전할 수 있다고 하자. $k\ge2$이고 $n$이 정리 1과 같을 때, 각 조각이 가장 가까운 상자 축과 이루는 각 $\theta_i$가 모두 $\sin\theta_i\ge1/k$를 만족하면 $S<K/k$이다.
+
+상자의 한 변을 $k$로 환산하고, 이때 조각 $i$의 변 길이를 $d_i$라 한다. $\sum d_i\ge K$라고 가정하자. 빈 넓이를 $G$로 쓰고 $V=\sum(d_i-1)^2$로 놓으면
+\[
+ G+V=k^2+n-2\sum d_i\le1. \tag{2}
+\]
+특히 $d_i\le2$이다. 네 벽을 따라 폭 $h=1/(2k)$인 띠를 잡는다. 네 띠가 이루는 테두리의 넓이는 $2-1/k^2$이다. 이 중 조각이 덮은 넓이를 $F$라 하자.
+
+조각마다 $q=\sin\theta_i\cos\theta_i$, $u=\sqrt{1+2q}$라 하자. $q$는 $[0,\pi/4]$에서 단조증가하므로
+\[
+ q\ge q_0=\frac{\sqrt{1-1/k^2}}{k}.
+\]
+한 벽과 조각 사이의 거리를 $e$라 한다. $x_+=\max(x,0)$로 쓰고 $\lambda=(1-e/h)_+^2$로 놓자. 그림 2처럼 벽에 가장 가까운 꼭짓점에서 뻗는 두 변이 쐐기 모양의 영역을 이룬다. 이 영역을 가로지르는 현의 길이를 적분하면 조각이 띠에서 덮는 넓이는 다음을 넘지 않는다.
+\[
+ \frac{(h-e)_+^2}{2q} = C\lambda w,\qquad
+ C=\frac{h^2}{2q_0},\quad w=\frac{q_0}{q}\le1. \tag{3}
+\]
+네 벽에서 각각 덮인 넓이를 더하면 중복을 포함하므로 실제 덮인 넓이의 상계를 얻는다.
+
+지금 보는 조각의 환산 변 길이를 $d$라 하자. 조각을 둘러싼 축 평행 상자의 폭 $du$가 $k-h$ 이하이면 마주 보는 두 벽과의 거리 합은 $h$ 이상이다. 따라서 두 벽의 $\lambda$를 더하면 1 이하이다. $k\ge3$일 때는
+\[
+ du\le2\sqrt2<17/6\le k-h
+\]
+이므로 이 조건이 항상 성립한다. 이때 조각 하나가 네 벽의 $\lambda$ 합에 보태는 값은 최대 2다. 이렇게 벽까지의 거리를 반영하면 한 조각이 마주 보는 양쪽 띠에 닿더라도 두 벽에 각각 1씩 더할 필요가 없다.
+\newpage
+\head{4. 폭이 다른 두 경계 띠}
+$k\ge3$이라 하자. 모든 조각과 벽에 대해 더한 값을 $W=\sum\lambda w$라 하면 (3)에 따라 $F\le CW$이다. 더 넓은 띠에 들어가는 조각의 넓이로 $W$를 제한한다. $u_0=\sqrt{1+2q_0}$라 하자.
+
+좁은 띠와 만나는 각 조각을 벽에 가장 가까운 꼭짓점을 중심으로 축소하여 한 변이 $\sqrt w\min(d,1)$인 복사본을 만든다. 복사본은 원래 조각 안에 있고
+\[
+ w(1+2q)=w+2q_0\le1+2q_0
+\]
+이므로 폭이 최대 $u_0$이다. 각 벽에서 이 복사본들은 폭 $h+u_0$인 띠 안에 놓인다. $\lambda\le1$이므로 복사본의 넓이를 더하면
+\[
+ \sum\lambda w\min(d,1)^2\le 4k(h+u_0)=M.
+\]
+$1=\min(d,1)+(1-d)_+$로 쓰고 성분이 $\sqrt{\lambda w}$인 벡터에 유클리드 삼각부등식을 적용한다. 3절의 마주 보는 벽에 대한 추정으로부터
+\[
+ \sqrt W\le\sqrt M+\sqrt{2V}
+\]
+를 얻는다. $u_0\le1+1/k$이므로 $M\le4k+6$이다. 또 $kq_0\ge\sqrt{8/9}>15/16$이므로 $C\le 2/(15k)$이다.
+
+$G\ge2-1/k^2-F$이므로
+\begin{align*}
+ G+V &\ge 2-1/k^2+V-C(\sqrt M+\sqrt{2V})^2\\
+ &\ge 2-1/k^2-\frac{CM}{1-2C}\\
+ &\ge 2-1/k^2-\frac{8k+12}{15k-4}
+ \ \ge\ \frac{373}{369}>1.
+\end{align*}
+둘째 줄에서는 $\sqrt V$에 대해 완전제곱을 만들었다. 마지막 줄의 하계는 $k\ge3$에서 증가하며 $k=3$일 때 가장 작다. 이는 (2)와 모순이다.
+
+이 논증은 [3]에서 폭이 다른 두 경계 띠를 사용하는 방법을 개선한다. 열 조각의 경우 여기서는 $\sin\theta=1/3$ 경계까지 다루면 충분하다. 이 조각 수에 한해서는 [3]에서 처음 기울어진 조각에 대해 얻은 문턱값이 더 강하다.
+\newpage
+\head{5. \texorpdfstring{$k=2$}{k=2}일 때의 경계 띠}
+이 경우 $n=3,5,7$이고 $h=1/4$이며 테두리의 넓이는 $7/4$이다. $q\ge\sqrt3/4$, $u\ge4/3$이며, (3)에 따라 조각 하나와 벽 하나에 해당하는 넓이는 최대 $\lambda/(8\sqrt3)$이다.
+
+\textbf{두 조각의 변 길이 합.} 한 변이 2인 이 상자에 놓인 두 조각은
+\[
+ \sum_{i=1}^2 d_i(u_i+1/u_i)\le4
+\]
+를 만족한다. 실제로 두 조각을 분리하는 직선의 법선 $m$을 $\lVert m\rVert_1=1$이 되게 고르자. 두 조각을 둘러싼 축 평행 상자를 고려하면 중심 간 거리를 $m$ 방향에 정사영한 값은 최대 $2-\sum_i d_i u_i/2$이다. 조각 $i$는 중심이 같고 상자와 나란한 한 변 $d_i/u_i$의 정사각형을 포함한다. 이 정사각형을 조각의 두 축에 정사영하면 이를 확인할 수 있다. 따라서 중심 간 거리의 정사영은 최소 $\sum_i d_i/(2u_i)$이다. 두 부등식을 합치면 위 식을 얻는다. $u+1/u$는 $u\ge1$에서 증가하므로 두 조각의 변 길이 합은 최대 $48/25$이다.
+
+$du>7/4$인 조각을 폭이 넓다고 하자. 이 조각의 변 길이는 $7/(4\sqrt2)>123/100$보다 크다. 두 조각의 합에 대한 상계 때문에 폭이 넓은 조각은 최대 하나다. 이 조각이 $\lambda$의 합에 보태는 값은 최대 4이고, 나머지 조각은 각각 최대 2를 보탠다.
+
+\textbf{세 조각.} $F\le8/(8\sqrt3)<3/4$이므로 $G>1$이다.
+
+\textbf{다섯 조각.} 폭이 넓은 조각의 변 길이가 $d$라면 이 조각을 포함하는 네 쌍의 상계를 더해
+\[
+ \sum d_i\le4(48/25)-3d<399/100<4
+\]
+를 얻는다. 폭이 넓은 조각이 없으면 $F\le10/(8\sqrt3)<3/4$이다. 두 경우 모두 가정과 모순이다.
+
+\textbf{일곱 조각.} $F\le16/(8\sqrt3)=2/\sqrt3$이다. 역삼각부등식과 넓이 상계로부터 $V\ge(\sqrt7-2)^2$를 얻는다. 따라서
+\[
+ G+V\ge 7/4-2/\sqrt3+11-4\sqrt7>1
+\]
+이다. 마지막 부등식은 $2/\sqrt3<1.155$와 $\sqrt7<2.646$에서 따른다. 이로써 정리 2를 증명했다. 2절과 함께 정리 1에서 공통 기울기 각이 0이 아니면 부등식이 엄격함을 보인다. 기울기 각이 0일 때 최댓값을 달성하는 배치는 [1]에 있다. \fin
+\newpage
+\head{6. 서로 다른 각도의 열 조각}
+2절의 추정 $S\le K/H$에는 조각마다 각도를 바꿀 여유가 있다. 상자에 대해 $0<\sin\theta<1/k$를 만족하는 각 $\theta$의 기준 축을 잡자. 조각 $i$와 기준 축 사이의 각도 차이를 $90^\circ$를 주기로 줄여 $\delta_i\in[0,\pi/4]$로 나타낸다. 한 변이 1인 원래 상자에서 조각의 변 길이를 $b_i$라 하자.
+
+[2, T4]의 방법을 따라, 각 조각 안에 중심이 같고 기준 축과 나란한 정사각형을 잡는다. 한 변의 길이는 $b_i/(\cos\delta_i+\sin\delta_i)$이다. 5절에서 사용한 내접 정사각형을 회전한 좌표계에서 잡은 것이다. 이 정사각형들에 2절을 적용하면
+\[
+ \sum_i\frac{b_i}{\cos\delta_i+\sin\delta_i}\le\frac{K}{H}
+\]
+이다. 따라서 합이 $K/k$보다 크려면
+\[
+ \sum_i b_i\left(1-\frac1{\cos\delta_i+\sin\delta_i}\right)>
+ \frac{K}{k}\frac{(1-c)(1-ks)}{1+kcs}
+\]
+가 성립해야 한다. 위 조건은 가능한 모든 기준 축에서 성립해야 한다. 특히 모든 $\delta_i\le\delta$이면 $S\le(1+\delta)K/H$이다. 여기서 $\delta$의 단위는 라디안이다.
+
+\textbf{독립적으로 회전한 열 조각의 예.} $k=3$, $a=0$, $\theta=10^\circ$, $\delta=\pi/720$로 놓자. 같은 축을 기준으로 각 조각의 회전각은 $9.75^\circ$에서 $10.25^\circ$까지 자유롭게 고를 수 있다. $s<7/40$과 $c<197/200$을 사용하면
+\[
+ 3-\frac9H=\frac{3(1-c)(1-3s)}{1+3cs}>\frac{171}{12200}
+\]
+을 얻는다. 실제로 $157/900<\pi/18<11/63$이고 이 구간에서 $\cos x\le1-x^2/2+x^4/24$이다. 따라서
+\[
+ S<\left(1+\frac{22}{7\cdot720}\right)
+ \left(3-\frac{171}{12200}\right)<2.9991.
+\]
+반사하면 대응하는 음의 구간에서도 같은 결과를 얻는다. 이 예는 모든 각이 같은 부호일 때의 결과다. 기울기 각의 절댓값이 같다는 조건은 조각의 방향이 모두 같다는 조건보다 약하다.
+\newpage
+\head{7. 적용 범위와 검증}
+$m^2<n<(m+1)^2$이면 $n-m^2$와 $n-(m+1)^2$ 중 정확히 하나가 홀수다. 그에 해당하는 제곱수의 밑을 $k$로 고르고 $a=(n-k^2-1)/2$로 두면 $-k<a<k$이다. $n=m^2$이면 넓이와 코시--슈바르츠 부등식으로 $S\le m$을 얻고, 정규 격자 배치가 등호를 이룬다. 등호가 성립하려면 상자 전체를 덮어야 한다. 공통 기울기 각이 0이 아니면 조각과 상자 변이 만나는 점은 유한 개뿐이다. 따라서 유한 개의 닫힌 정사각형으로 상자를 가득 덮을 수 없다.
+
+\textbf{선행 연구.} Baek, Koizumi, Ueoro [1]는 조각이 상자와 나란할 때 공식을 증명했다. [2]의 공통 방향 논증 T2는 두 평행이동 변수 모두에 대해 격자점 개수를 평균 낸다. 같은 글의 T3는 피타고라스 관계를 만족하는 경우 정확한 상계를 준다. 여기서는 한 변수를 고정하고 격자선 개수가 많은 평행이동을 찾은 뒤 둘을 결합한다. $H$를 위와 같이 고르면 양 끝 현에서 얻은 상계가 필요한 문턱값과 정확히 일치한다. 3절부터 5절까지는 [3]의 경계 추정법을 응용한다.
+
+방향에 관한 가정이 중요하다. Silverstein의 예 [4]는 방향이 서로 다른 열일곱 조각으로 변 길이 합이 4를 넘는 배치를 제시한다. 열 조각을 자유롭게 회전시켜 합이 3을 넘을 수 있는지는 이 연구에서 미해결로 남는다.
+
+\textbf{검증.} Python 3.10 이상에서 \texttt{python -B check\_common.py}를 실행한다. 이 스크립트는 유리수 부등식을 확인하고, 유리수만큼 평행이동한 몇몇 경우를 직선의 교점을 직접 계산하여 점검한다. 본문은 해석적 증명이며 수치 탐색에 의존하지 않는다.
+
+\textbf{참고문헌}
+
+[1] J. Baek, J. Koizumi, T. Ueoro, \href{https://arxiv.org/abs/2411.07274}{\emph{A note on the Erd\H{o}s conjecture about square packing}}, 정리 1.1, 2024.
+
+[2] kylekaba, \href{https://github.com/kylekaba/erdos-problem-106/blob/main/ERDOS_106_REPORT.md}{\emph{An attack on Erd\H{o}s Problem 106}}, 공개 연구 보고서, 2026, T2 및 T3.
+
+[3] H. J. Yeo, \href{https://github.com/yeohj0710/packing-products/tree/9bc0900b6a0aaff5387c0de99dddb7c0b636b8b7/side-sum/ten/walls}{\emph{Boundary tilts}}, 프로젝트 사전 공개 원고, 2026.
+
+[4] C. Silverstein과 Claude Opus 5, \href{https://github.com/Sprite143/erdos-106-counterexample}{\emph{A candidate counterexample to Erd\H{o}s Problem 106}}, 2026.
+
+\textbf{기여 및 공개 사항.} H. J. Yeo가 프로젝트를 총괄했다. OpenAI Codex가 논증, 검증 코드, 초고를 작성했다. 연구의 우선권을 주장하거나 외부 동료 심사를 받았다고 밝히는 글은 아니다.
+\end{document}

@@ -1,0 +1,257 @@
+\RequirePackage{fix-cm}
+\documentclass[11pt]{article}
+\usepackage[paperwidth=182mm,paperheight=257mm,left=19mm,right=19mm,top=23mm,bottom=21mm,headheight=15pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,tikz,booktabs,hyperref}
+\usepackage[no-math]{fontspec}
+\setmainfont{Pretendard}[ItalicFont={Pretendard},BoldFont={Pretendard Bold}]
+\setsansfont{Pretendard}[BoldFont={Pretendard Bold}]
+\XeTeXlinebreaklocale "ko"
+\XeTeXlinebreakskip=0pt plus 0.08em
+\renewcommand{\refname}{참고문헌}
+\widowpenalty=10000\clubpenalty=10000
+
+\hypersetup{hidelinks,pdftitle={축에 평행한 정사각형 아홉 개에서 네 조각 사슬이 주는 최적 상한},pdfauthor={H. J. Yeo}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{1em}
+
+\newfontfamily\paperDisplay{Pretendard}[BoldFont={Pretendard Bold}]
+\newfontfamily\paperMedium{Pretendard SemiBold}
+\newfontfamily\paperRoman{Cambria}
+\makeatletter
+{\paperRoman\xdef\paperFamily{\f@family}}
+\DeclareSymbolFont{paperdigits}{TU}{\paperFamily}{m}{n}
+\DeclareSymbolFont{paperletters}{TU}{\paperFamily}{m}{it}
+\newcommand{\paperRange}[3]{%
+  \@tempcnta=#1\relax
+  \loop\ifnum\@tempcnta<#2\relax
+    \global\Umathcode\@tempcnta=7 #3 \@tempcnta
+    \advance\@tempcnta by 1
+  \repeat}
+\AtBeginDocument{%
+  \paperRange{48}{58}{\sympaperdigits}%
+  \paperRange{65}{91}{\sympaperletters}%
+  \paperRange{97}{123}{\sympaperletters}}
+\makeatother
+\makeatletter
+
+\makeatother
+\setlength{\tabcolsep}{4pt}
+
+\raggedbottom
+
+\usepackage{fancyhdr}
+
+% Manuscript typography
+\definecolor{printink}{HTML}{000000}
+\definecolor{ruleink}{HTML}{8A8A8A}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-13pt plus -2pt minus -2pt}{5pt}{\normalfont\displayFace\fontsize{14.8}{18.5}\selectfont\color{editorial}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt}{4pt}{\normalfont\paperMedium\fontsize{12}{16}\selectfont\color{editorial}}}
+\makeatother
+\newcommand{\head}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\hd}[1]{\head{#1}}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{{\color{ruleink}\hrule height\headrulewidth width\headwidth}}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=8000 \clubpenalty=8000
+\renewcommand{\arraystretch}{1.13}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}H. J. Yeo}
+\fancyhead[C]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}축에 평행한 정사각형 아홉 개에서 네 조각 사슬이 주는 최적 상한}
+\fancyhead[R]{\paperMedium\fontsize{9}{11}\selectfont\color{editorial}\thepage}
+
+
+\AtBeginDocument{\fontsize{11.4}{16.9}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}}
+
+% Print hierarchy for standalone research manuscripts
+\definecolor{editorial}{HTML}{000000}
+\definecolor{editorialGray}{HTML}{333333}
+\definecolor{editorialLine}{HTML}{8A8A8A}
+\newfontfamily\displayFace{Pretendard Bold}[LetterSpace=-1.6]
+\newcommand{\leadtitle}[1]{\par\begingroup\raggedright\setlength{\parskip}{0pt}%
+\color{editorial}\displayFace\fontsize{24.5}{29.4}\selectfont #1\par\endgroup}
+\newcommand{\creditline}[2]{\vspace{10pt}\par\begingroup\paperDisplay\setlength{\parskip}{0pt}%
+\color{editorialGray}\fontsize{9.6}{13.5}\selectfont
+\noindent{\paperMedium\fontsize{11.5}{14}\selectfont\color{black}H. J. Yeo}\hspace{11pt}#1\par
+\vskip 2pt\noindent #2\par\endgroup}
+\newcommand{\titleline}{\par\vskip 11pt{\color{editorial}\hrule height 1.05pt}\vskip 10pt}
+\newcommand{\abstractlabel}[1]{{\paperMedium\fontsize{11.5}{14}\selectfont\color{editorial}#1}\hspace{3pt}}
+\begin{document}
+\thispagestyle{plain}
+\leadtitle{축에 평행한 정사각형 아홉 개에서\\네 조각 사슬이 주는 최적 상한}
+\creditline{연세대학교 약학대학\quad 대한민국 인천}{2026년 12월 21일 \hfill 동료 심사 전 원고}\titleline
+
+같은 크기의 정사각형 아홉 개로 단위 정사각형을 채우면 변 길이의 합은 3이다. 한 축을 따라 네 조각을 나란히 놓아야 한다는 조건을 더하면 최댓값은 \(1/6\)만큼 줄어든다.
+
+\textbf{정리 1.} 단위 정사각형 안에 축에 평행한 정사각형 아홉 개를 내부가 서로 겹치지 않게 놓는다. 한 축에서 네 조각의 투영 구간 내부가 쌍마다 겹치지 않으면
+\[
+ \sum_{i=1}^9 d_i\le\frac{17}{6}.
+\]
+여기서 \(d_i\)는 \(i\)번째 조각의 한 변 길이다. 이런 네 조각을 사슬이라 부른다. 한 직선이 네 조각을 모두 가로지를 필요는 없다. 증명에는 정수로 검증할 수 있는 인증서를 사용한다.
+
+\begin{center}
+\begin{tikzpicture}[scale=.26]
+\foreach \x in {0,3,6,9}{\draw[fill=black!20] (\x,0) rectangle ++(3,3);}
+\foreach \x in {0,4,8}{\draw[fill=black!6] (\x,3) rectangle ++(4,4);}
+\foreach \x in {0,5}{\draw[fill=black!33] (\x,7) rectangle ++(5,5);}
+\draw[thick] (0,0) rectangle (12,12);
+\draw[<->] (0,-.8)--(12,-.8) node[midway,below] {\(12\)};
+\node[right] at (12.7,1.5) {\(4\times3=12\)};
+\node[right] at (12.7,5) {\(3\times4=12\)};
+\node[right] at (12.7,9.5) {\(2\times5=10\)};
+\end{tikzpicture}
+\end{center}
+그림의 상자는 한 변이 12다. 세 줄의 높이는 각각 3, 4, 5이고, 상자를 단위 정사각형으로 축소하면 아홉 조각의 변 길이 합은 \(34/12=17/6\)이다.
+
+\textbf{응용.} 축에 평행한 아홉 조각과 임의의 각도로 놓인 한 변 길이 \(s\)인 열 번째 조각의 변 길이 합이 3을 넘으면
+\[
+ \boxed{\quad 1/6<s<573/1000.\quad}
+\]
+앞서 얻은 격자 제약 [2]을 이용해, 기울어진 조각이 하나일 때 합이 항상 \(37/12\)보다 작음도 보인다. 정확한 최댓값과 여러 조각이 기울어진 경우는 이 논문에서 열린 문제로 남긴다.
+
+\newpage
+\section{출발 배치 네 가지}
+한 변이 3인 상자에서 계산한다. 목표 상한은 \(17/2\)다. 필요하면 상자를 돌려 네 조각 사슬을 가로 방향으로 놓는다. 사슬의 각 조각에 왼쪽부터 \(1,2,3,4\)를 붙인다.
+
+\textbf{다섯 조각 안의 세 조각 사슬.} 나머지 다섯 조각에 각각 두 순위를 부여한다. 가로 순위는 왼쪽부터, 세로 순위는 아래부터 세었을 때, 다섯 조각 안에서 그 조각으로 끝나는 가장 긴 사슬의 길이다. 서로 다른 두 조각은 적어도 한 축에서 분리된다. 해당 축에서 뒤에 오는 조각의 순위가 반드시 더 높다. 두 순위가 모두 2 이하면 가능한 순위 쌍은 네 가지뿐이다. 다섯 조각에는 서로 다른 순위 쌍이 필요하므로 어느 한 방향에 길이가 3 이상인 사슬이 있다.
+
+세 조각 사슬을 골라 사슬 순서대로 \(5,6,7\)을 붙인다. 마지막 두 조각도 적어도 한 축에서 분리되므로 그 순서대로 \(8,9\)를 붙인다. 각 묶음의 방향을 가로 H, 세로 V로 나타내면 HHH, HHV, HVH, HVV만 확인하면 된다. 번호를 여러 방식으로 붙일 수 있는 배치도 한 번 이상 포함하면 충분하다.
+
+\textbf{초기 부등식.} 정사각형 \(i\)의 왼쪽 아래 꼭짓점의 좌표를 \((x_i,y_i)\)라 하자. \(x_i,y_i,d_i\)는 각각 \([0,3]\)에 속한다. 다음 부등식을 사용한다.
+\[
+ x_i+d_i\le3,\qquad y_i+d_i\le3,\qquad
+ \sum_{j\ne i}d_j\le8 .
+\]
+마지막 부등식은 \(i\)번째 조각을 빼면 얻는다. Baek, Koizumi, Ueoro는 [1, 정리 1.1]에 \(k=3,c=-1\)을 대입해 단위 정사각형에 축과 평행하게 놓인 여덟 조각의 합이 \(8/3\) 이하임을 보였다.
+
+각 묶음에서 연속하는 두 조각 \(i,j\)마다 H이면 \(x_i+d_i\le x_j\), V이면 \(y_i+d_i\le y_j\)를 추가한다. 변 길이가 같거나, 변이 일직선에 놓이거나, 벽에 닿는다는 가정은 없다.
+
+\newpage
+\section{상한 검증}
+한 번 분기할 때마다 조각 쌍 \(i,j\)를 고른다. 네 하위 분기에 다음 부등식을 하나씩 순서대로 추가한다.
+\[
+\begin{array}{ll}
+ x_i+d_i\le x_j,& x_j+d_j\le x_i,\\
+ y_i+d_i\le y_j,& y_j+d_j\le y_i .
+\end{array}
+\]
+내부가 겹치지 않는 모든 배치는 네 경우 중 적어도 하나에 속한다. 경계만 맞닿는 배치도 포함한다. 한 배치가 여러 하위 분기에 들어갈 수 있다. 도중에 모은 부등식으로 상한을 보일 수 있으면 그 분기를 끝낸다.
+
+첨부 파일은 각 말단에서 해당 경로의 부등식에 곱할 음이 아닌 정수와 양의 정수 \(D\)를 제공한다. 각 부등식에 해당 정수를 곱해 더하면
+\[
+ \sum_{i=1}^9 (a_i d_i+b_i x_i+c_i y_i)\le B .
+\]
+검증 프로그램은 모든 \(i\)에 대해 \(a_i\ge D\), \(b_i,c_i\ge0\)이며 \(2B\le17D\)임을 확인한다. 모든 변수가 음이 아니므로 곧바로 원하는 상한을 얻는다.
+
+\begin{center}
+\begin{tabular}{lrr}\toprule
+묶음 방향 & 분기 수 & 말단 수\\\midrule
+HHH & 2,255 & 6,766\\
+HHV & 2,172 & 6,517\\
+HVH & 3,168 & 9,505\\
+HVV & 1,480 & 4,441\\\midrule
+합계 & 9,075 & 27,229\\\bottomrule
+\end{tabular}
+\end{center}
+
+\texttt{nine.json.gz}가 있는 폴더에서 \texttt{python verify\_four.py}를 실행한다. 프로그램은 시작 부등식 체계 네 개를 재구성하고, 모든 분기의 하위 분기를 빠짐없이 방문해 정수 합을 확인한다. 분기에 쓸 조각 쌍과 정수 계수를 찾는 과정에는 수치 선형계획법을 사용했다. 증명에는 수치 허용오차가 들어가지 않는다. 첫 쪽의 예가 상한을 달성한다. \hfill\(\square\)
+
+\newpage
+\section{열 번째 조각의 변 길이에 필요한 범위}
+다시 단위 정사각형을 쓴다. 축에 평행한 아홉 조각과 변 길이 \(s\), 기울기 \(0<\theta\le\pi/4\)인 조각 \(T\)의 변 길이 합이 3을 넘는다고 가정한다. 반사와 \(90^\circ\) 회전만으로 이 각도 범위를 얻을 수 있다. 기울기가 0일 때는 [1]에 따라 합이 3을 넘을 수 없다.
+
+아홉 조각에 네 조각 사슬이 없으면 [2]에 따라 합이 3 이하이다. 따라서 정리 1을 적용할 수 있고 \(s>1/6\)이다.
+
+\textbf{빈 넓이의 상한.} 네 조각 사슬의 변 길이 합을 \(c\le1\)이라 하자. 축에 평행한 나머지 다섯 조각의 합은 \(3-s-c\)보다 크다. 코시--슈바르츠 부등식에 따라 빈 넓이 \(E\)는
+\[
+ E<1-s^2-\frac{c^2}{4}-\frac{(3-s-c)^2}{5}
+ \le\frac34-s^2-\frac{(2-s)^2}{5}.
+\]
+실제로 \(s^2+(3-s)^2/9<1\)이므로 \(s<3/5\)이다. \(c\)에 대한 제약을 풀면 넓이에서 빼는 이차식은 \(c=4(3-s)/9>1\)에서 최소가 된다. 따라서 \(c=1\)까지 감소한다.
+
+\textbf{평행한 조각으로 대체.} \(v=\cos\theta+\sin\theta\)라 하자. \(T\)와 중심이 같고 축에 평행한 정사각형의 변 길이가 \(s/v\)이면, \(T\)의 두 축으로 투영한 길이가 모두 \(s\)이므로 \(T\)에 들어간다. \(T\) 대신 이 작은 정사각형을 빈틈없이 채우는 같은 크기의 정사각형 네 개를 넣는다. 축에 평행한 열세 조각의 변 길이 합은 [1]에 \(k=4,c=-2\)를 적용하면 \(7/2\) 이하이다. 따라서
+\[
+ 3-s+\frac{2s}{v}<\frac72,
+ \qquad v>\frac{2s}{s+1/2}.
+\]
+그러므로 열 번째 조각이 크면서도 합이 3을 넘으려면 기울기도 상당히 커야 한다. 기울어진 네 변 주변에는 빈 공간이 남는다. 다음 절에서 그 넓이의 하한을 구한다.
+
+\newpage
+\section{기울어진 네 변 주변의 빈 넓이}
+직각을 끼는 두 변 길이가 \(a,b\)인 직각삼각형 안에 축과 평행한 직사각형 \(n\)개를 놓으면 적어도 \(ab/(2(n+1))\)만큼의 빈 넓이가 남는다. 직각 꼭짓점을 원점에 둔다. 각 직사각형의 오른쪽 위 꼭짓점을 고정하고 원점 방향으로 넓힌다. 그다음 오른쪽 위 꼭짓점이 빗변에 닿을 때까지 위로 늘린다. 이렇게 하면 직사각형들이 덮는 영역은 줄어들지 않는다.
+
+\begin{center}
+\begin{tikzpicture}[scale=.74]
+\draw[fill=black!5] (0,0)--(0,3)--(6,0)--cycle;
+\draw[fill=black!27] (0,0)--(0,2)--(2,2)--(2,1)--(4,1)--(4,0)--cycle;
+\draw[dashed] (2,0)--(2,2) (4,0)--(4,1);
+\node[below] at (1,0) {\(\Delta_1\)};
+\node[below] at (3,0) {\(\Delta_2\)};
+\node[below] at (5,0) {\(\Delta_3\)};
+\end{tikzpicture}
+\end{center}
+
+직사각형 오른쪽 변의 \(x\)좌표를 \(0,a\)와 함께 정렬한다. 연속한 두 좌표가 만드는 폭 \(\Delta_i\)의 구간마다 빈 삼각형의 넓이는 \(b\Delta_i^2/(2a)\)다. 이를 더하고 \(\sum\Delta_i^2\ge a^2/(n+1)\)를 적용하면 원하는 하한을 얻는다.
+
+\(T\)를 꼭 맞게 감싸는 축 평행 상자 안에서 \(T\)를 빼면, 직각을 끼는 두 변 길이가 \(s\cos\theta,s\sin\theta\)인 삼각형이 네 개 남는다. 평행한 조각과 이 상자가 양의 넓이로 교차할 때 교차 영역은 하나의 직사각형이다. 내부가 연결되어 있고 \(T\)의 내부를 피하므로 한 삼각형 안에 들어간다. 각 삼각형에 들어간 직사각형의 수 \(n_j\)를 더하면 최대 9다. 이산 볼록성에 따라 \(\sum 1/(n_j+1)\)의 최솟값은 \(5/4\)이며 \(n_j\)가 \(2,2,2,3\)을 어떤 순서로 취할 때 달성한다. 따라서
+\[
+ E\ge\frac58s^2\sin\theta\cos\theta
+ =\frac5{16}s^2(v^2-1).
+\]
+\(s\ge573/1000\)이라면 3절에서 구한 \(v\)의 하한을 대입한다. 그 결과 얻는 빈 넓이의 하한은 \(s\)와 함께 증가하고, 빈 넓이의 상한은 감소한다. \(573/1000\)에서 이미 상한에서 하한을 뺀 값이
+\[
+ -\frac{2815782211}{92106320000000}<0
+\]
+이다. 따라서 \(s\)는 \(573/1000\)보다 작아야 한다. \hfill\(\square\)
+
+\newpage
+\section{기울어진 조각 하나가 있을 때의 공통 상한}
+\textbf{정리 2.} 단위 정사각형에 축과 평행한 아홉 조각과 임의의 각도로 놓인 한 조각이 있으면 열 조각의 변 길이 합 \(S\)는
+\[
+   S<\frac{37}{12}
+\]
+를 만족한다. 넓이만 이용하면 상한 \(\sqrt{10}\)을 쉽게 얻는다. 두 상한 모두 기울어진 조각 없이 달성할 수 있는 값 3보다 크다.
+
+\textbf{증명.} \(\delta=1/12\)라 하고 \(S\ge 3+\delta\)라 가정한다. [2]에 따라 네 조각 사슬이 존재한다. 정리 1로부터
+\[
+ s\ge 3+\delta-17/6=1/4
+\]
+이다. 기울어진 조각을 3절에서 구한 변 길이 \(s/v\)인 평행한 내접 정사각형 하나로 바꾼다. 평행한 정사각형 열 개의 상한 [1]에 따라 \(S-s+s/v\le3\)이므로
+\[
+ v\ge\frac{s}{s-\delta}.
+\]
+3절과 같이 넓이를 최소화하면 네 조각 사슬과 평행한 나머지 다섯 조각이 차지하는 넓이는 적어도 \(1/4+(2+\delta-s)^2/5\)이다. \(T\)의 넓이와 4절에서 구한, 반드시 비는 넓이를 더한다. 배치가 가능하려면
+\[
+ \frac{(2+\delta-s)^2}{5}+s^2+
+ \frac5{16}s^2\left[\left(\frac{s}{s-\delta}\right)^2-1\right]
+ \le\frac34
+\]
+이어야 한다. \(x=12s-4\ge-1\)이라 두자. 좌변에서 \(3/4\)를 빼고 \(1{,}658{,}880(s-\delta)^2\)를 곱해 전개하면
+\[
+ 96x^4+594x^3+943x^2+88x+64
+\]
+를 얻는다. \(x^3\ge-x^2\)이므로 이 값은 \(349x^2+88x+64\) 이상이다. 이차식의 판별식이 음수이므로 그 값은 양수다. 모순이므로 상한이 성립한다. \hfill\(\square\)
+
+\newpage
+\section{결과의 범위와 참고문헌}
+아홉 조각에 관한 상한은 사슬 조건 아래에서 달성된다. 기울어진 열 번째 조각의 변 길이 범위는 합이 3을 넘기 위한 필요조건이다. 이 논문은 열 조각으로 합이 3을 넘는 예를 제시하지 않으며, 그런 예에서 변 길이가 범위 양 끝에 한없이 가까워질 수 있다고 주장하지 않는다.
+
+순위를 매기는 논증과 투영 사슬은 널리 쓰이는 도구다. Badger [3]는 변 길이가 미리 정해진 다른 문제에 투영 사슬을 쓴다. 관련 기하 논증으로는 [4]의 모서리 삼각형과 [5]의 계단형 경계를 참고할 수 있다. 이 논문은 각 모서리에 들어가는 직사각형의 수를 세어 네 모서리를 한꺼번에 다룬다.
+
+\begingroup\raggedright
+\begin{thebibliography}{9}\setlength\itemsep{4pt}
+\bibitem{bku} J. Baek, J. Koizumi and T. Ueoro. \emph{A note on the Erd\H{o}s conjecture about square packing}. \href{https://arxiv.org/abs/2411.07274}{arXiv:2411.07274} (2024).
+\bibitem{grid} H. J. Yeo. \href{https://github.com/yeohj0710/packing-products/tree/edb00bbcc6b40ce8835979ecabc35ebe932051c4/side-sum/ten}{\emph{Ten squares with one tilt. A grid obstruction}}. 동료 심사 전 원고와 정확한 검증 인증서 (2026).
+\bibitem{badger} M. Badger. \emph{An exact formula for optimal axis-parallel packing of eight squares}. \href{https://arxiv.org/abs/2610.28504}{arXiv:2610.28504} (2026).
+\bibitem{five} RO-BURa. \href{https://github.com/RO-BURa/erdos106-f5-one-tilted-square/blob/main/PROOF.md}{\emph{Five squares in the unit square with exactly one tilted square}}. GitHub 연구 노트 (2026).
+\bibitem{kaba} kylekaba. \href{https://github.com/kylekaba/erdos-problem-106/blob/main/ERDOS_106_REPORT.md}{\emph{An attack on Erd\H{o}s problem 106}}, 4절의 계단형 경계 보조정리. GitHub 보고서 (2026).
+\end{thebibliography}
+\endgroup
+
+\textbf{연구 기여 공개.} H. J. Yeo가 프로젝트를 지휘했다. OpenAI Codex가 증명, 탐색, 검증 코드, 그림과 본문을 작성했다. 이 원고는 외부 동료 심사를 거치지 않았다. 연구의 우선권을 주장하지 않는다.
+\end{document}

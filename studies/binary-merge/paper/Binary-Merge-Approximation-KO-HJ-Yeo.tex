@@ -1,0 +1,411 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=182mm,paperheight=257mm,left=19mm,right=19mm,top=23mm,bottom=21mm,headheight=15pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,fontspec,hyperref}\usepackage{fix-cm}
+\IfFileExists{Pretendard-Regular.otf}{
+\setmainfont{Pretendard-Regular.otf}[Path=./,BoldFont=Pretendard-Bold.otf]
+\newfontfamily\titlefont{Pretendard-ExtraBold.otf}[Path=./]
+\newfontfamily\subfont{Pretendard-SemiBold.otf}[Path=./]
+}{
+\setmainfont{Pretendard}[ItalicFont={Pretendard}]
+\newfontfamily\titlefont{Pretendard ExtraBold}
+\newfontfamily\subfont{Pretendard SemiBold}
+}
+\XeTeXlinebreaklocale "ko"
+\XeTeXlinebreakskip=0pt plus .08em
+
+\hypersetup{hidelinks,pdftitle={이진 문자열 병합 후 토큰 수의 최적 근사율},pdfauthor={H. J. Yeo}}
+\raggedbottom
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+
+\newcommand{\fin}{\hfill$\square$}
+
+\newcommand{\opt}{\mathrm{OPT}}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\pc}{\operatorname{pc}}
+\newcommand{\sect}[1]{\head{#1}}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{2pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt}
+\allowdisplaybreaks[0]
+\newcommand{\Part}{\mathsf{P}}
+\newcommand{\Full}{\mathsf{F}}
+\newcommand{\Gr}{\mathsf{G}}
+\newcommand{\pcnt}{\operatorname{pop}}
+\newcommand{\sat}{\operatorname{sat}}
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\cost}{\operatorname{cost}}
+
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+
+% Manuscript typography
+\definecolor{printink}{HTML}{000000}
+\definecolor{ruleink}{HTML}{8A8A8A}
+
+\newfontfamily\paperDisplay{Pretendard}[BoldFont={Pretendard Bold}]
+\newfontfamily\paperMedium{Pretendard SemiBold}
+\newfontfamily\paperRoman{Cambria}
+\makeatletter
+{\paperRoman\xdef\paperFamily{\f@family}}
+\DeclareSymbolFont{paperdigits}{TU}{\paperFamily}{m}{n}
+\DeclareSymbolFont{paperletters}{TU}{\paperFamily}{m}{it}
+\newcommand{\paperRange}[3]{%
+  \@tempcnta=#1\relax
+  \loop\ifnum\@tempcnta<#2\relax
+    \global\Umathcode\@tempcnta=7 #3 \@tempcnta
+    \advance\@tempcnta by 1
+  \repeat}
+\AtBeginDocument{%
+  \paperRange{48}{58}{\sympaperdigits}%
+  \paperRange{65}{91}{\sympaperletters}%
+  \paperRange{97}{123}{\sympaperletters}}
+\makeatother
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-13pt plus -2pt minus -2pt}{5pt}{\normalfont\paperDisplay\bfseries\fontsize{14}{18}\selectfont\color{editorial}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt}{4pt}{\normalfont\paperMedium\fontsize{12}{16}\selectfont\color{editorial}}}
+\makeatother
+\newcommand{\head}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\hd}[1]{\head{#1}}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{{\color{ruleink}\hrule height\headrulewidth width\headwidth}}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=8000 \clubpenalty=8000
+\renewcommand{\arraystretch}{1.13}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}H. J. Yeo}
+\fancyhead[C]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}이진 문자열 병합 후 토큰 수의 최적 근사율}
+\fancyhead[R]{\paperMedium\fontsize{9}{11}\selectfont\color{editorial}\thepage}
+
+\AtBeginDocument{\fontsize{11.3}{16.8}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}}
+
+% Print hierarchy for standalone research manuscripts
+\definecolor{editorial}{HTML}{000000}
+\definecolor{editorialGray}{HTML}{333333}
+\definecolor{editorialLine}{HTML}{8A8A8A}
+\newfontfamily\displayFace{Pretendard Bold}[LetterSpace=-1.6]
+\newcommand{\leadtitle}[1]{\par\begingroup\raggedright\setlength{\parskip}{0pt}%
+\color{editorial}\displayFace\fontsize{24.5}{29.4}\selectfont #1\par\endgroup}
+\newcommand{\creditline}[2]{\vspace{10pt}\par\begingroup\paperDisplay\setlength{\parskip}{0pt}%
+\color{editorialGray}\fontsize{9.6}{13.5}\selectfont
+\noindent{\paperMedium\fontsize{11.5}{14}\selectfont\color{black}H. J. Yeo}\hspace{11pt}#1\par
+\vskip 2pt\noindent #2\par\endgroup}
+\newcommand{\titleline}{\par\vskip 11pt{\color{editorial}\hrule height 1.05pt}\vskip 10pt}
+\newcommand{\abstractlabel}[1]{{\paperMedium\fontsize{11.5}{14}\selectfont\color{editorial}#1}\hspace{3pt}}
+\begin{document}
+\thispagestyle{plain}
+\leadtitle{이진 문자열 병합 후\\ 토큰 수의 최적 근사율}
+\creditline{연세대학교 약학대학}{2026년 12월 22일 \hfill 연구 초안}\titleline
+
+{\fontsize{10.9}{15.5}\selectfont \abstractlabel{초록.} 길이 $n$인 이진 문자열 하나에 병합 규칙 $k$개를 쓸 수 있을 때 남는 토큰 수를 얼마나 잘 줄일 수 있을까? 지수 시간 가설(ETH) 아래 다항 시간 알고리즘이 최악의 경우에 보장할 수 있는 최적 근사율은 다음과 같다.
+\[
+                          \Theta(n/\log\log n).
+\]
+왼쪽부터 모든 위치에서 병합하는 모형, 위치를 고르는 부분 병합, 만들 수 있는 어휘로 최적 분할하는 모형에서 모두 성립한다. 이 결과는 Baliga, Xie, Byju [1]의 추측 38을 더 약한 가정에서 도출한다. 탐욕적 바이트 쌍 인코딩(BPE)은 동률을 어떻게 처리해도 이 상한을 달성한다.\par}
+
+\head{1. 주요 결과}
+2절의 세 모형 중 하나에서 최적값을 $\OPT(s,k)$로 쓴다. 모든 로그의 밑은 2다. 하한은 결정론적 알고리즘을 대상으로 한다. 첫 행에서는 문자열과 예산을 함께 골라 최악의 경우를 따진다. 예산을 하나씩 고정할 때마다 같은 하한이 성립한다는 뜻은 아니다. 근사율은 출력 길이를 최적값으로 나눈 값이다.
+
+\textbf{정리 1.} 표의 각 행에서 해당 차수의 근사율을 달성하는 다항 시간 알고리즘이 있다. 각 가정 아래 그 차수에 충분히 작은 양의 상수를 곱한 근사율은 보장할 수 없다. 아래 두 행에서는 예산을 표의 값으로 고정한다. $0<\alpha<1<\beta$는 고정한 유리수다.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+병합 예산 & 최악의 근사율 & 하한의 가정\\\midrule
+모든 입력과 예산 & $n/\log\log n$ & ETH\\
+$k=\lfloor n^\alpha\rfloor$ & $n/\log n$ & $\mathrm P\ne\mathrm{NP}$\\
+$k=\lfloor(\lfloor\log n\rfloor)^\beta\rfloor$ & $n/\log\log n$ & ETH\\
+\bottomrule
+\end{tabular}
+\end{center}
+어려운 입력에서는 최적값이 1인 경우와 긴 출력이 남는 경우를 구별해야 한다. 알고리즘에 예산을 일정 비율 더 줘도 하한이 유지된다. 13절에서는 예산 구간을 정하고 $\OPT\ge n^\nu$인 경우도 다룬다.
+
+핵심은 반복 문자열 $W^r$의 하한이다. 경계를 넘는 문법 규칙도 한 주기 내부의 분할점에서 세면 된다. 이 방법으로 부분 병합에서 모든 예산의 정확한 최적값도 구한다.
+
+\sect{2. 토큰 수와 문법 트리}
+토큰은 비어 있지 않은 문자열을 나타낸다. 처음에는 글자만 있다. 규칙 하나로 사용 가능한 토큰 둘을 순서대로 이어 새 토큰을 만든다. 같은 토큰을 두 번 써도 된다. 규칙을 최대 $k$개 쓰고 남은 토큰 수를 센다.
+
+\textbf{전체 병합}은 현재 토큰열을 왼쪽부터 훑으며 고른 쌍을 겹치지 않게 모두 바꾼다. 최소 길이를 $\Full(s,k)$로 쓴다. \textbf{부분 병합}은 겹치지 않는 위치 중 원하는 곳만 바꾼다. 최소 길이는 $\Part(s,k)$다. \textbf{도달 가능한 OPE-seg}에서는 기존 토큰을 잇는 규칙으로 어휘를 늘린 뒤 이 어휘로 최적 분할한다. 한 문자열에서는 부분 병합과 최적값이 같다. 임의의 부분문자열을 직접 고르는 모형은 이 결과의 범위 밖이다.
+
+\textbf{문법 트리의 열}은 순서가 있는 이진 분석 트리 여러 개로 이루어진다. 잎은 글자이고 모든 트리가 순환 없는 규칙 $X\to YZ$를 공유한다. 같은 이름의 노드는 항상 같은 규칙을 쓴다. 루트가 나타내는 문자열을 왼쪽부터 이으면 입력이 된다. 비용은 루트 수다. 루트가 하나인 트리에 필요한 서로 다른 규칙 수의 최솟값을 $g(s)$로 쓴다. 글자 하나의 문법 크기는 0이다. 루트 하나의 문법 크기를 셀 때는 이진 규칙마다 하나씩 센다. 반복 횟수 $r$은 항상 양의 정수다.
+
+\textbf{보조정리 2.} 규칙을 최대 $k$개 쓰는 문법 트리의 열에서 루트 수의 최솟값은 $\Part(s,k)$다. 따라서
+\[
+           \Full(s,k)\ge\Part(s,k)\ge\max\{1,g(s)-k+1\}.        \tag{1}
+\]
+
+\textit{증명.} 각 병합이나 분할에 사용한 토큰의 생성 과정을 추적하면 트리를 얻는다. 역으로 트리의 각 규칙을 의존 순서대로 적용한다. 같은 이름을 가진 노드들은 서로 겹치지 않고 이미 두 자식을 쓸 수 있다. 같은 규칙으로 도달 가능한 어휘도 만든다. 같은 문자열을 같은 토큰으로 다루면 첫 번째 생성 방식만 남기고 이후에는 그 토큰을 쓰면 된다. 루트를 이으면 식 (1)이 나온다.\fin
+
+따라서 $\Part(s,k)=1$이 처음 성립하는 예산은 $g(s)$다. 토큰이 둘 이상 남으면 규칙 하나를 더 써서 남은 쌍을 합칠 수 있다. 반대로 마지막 규칙을 빼도 토큰 수는 많아야 두 배가 된다. 전체 병합에서도 같다. 줄인 토큰 수에 관한 연구 [5, 6]와는 근사율을 계산할 때 분모가 다르다.
+
+\sect{3. 임의의 예산에서 탐욕적 병합}
+탐욕적 BPE는 전체 병합을 쓴다. 겹치는 위치까지 센 등장 횟수나 실제로 바꿀 수 있는 횟수가 가장 큰 쌍을 고른다. 출력 길이를 $\Gr(s,k)$로 쓰자. Re-Pair의 짧은 쌍에 관한 논증 [2, 3.2절]을 예산에 맞춰 정리한다.
+
+\textbf{보조정리 3.} 이진 문자열 $s$의 길이가 $n$이고 정수 $k,m\ge1$이면
+\[
+ \Gr(s,k)\le 1+\frac{2n}{m+1}+
+                   \frac{2n(2^{m+1}-4)}{k}.                  \tag{2}
+\]
+매 단계 두 집계 방식 중 어느 것을 써도 되고 동률 처리도 자유롭다.
+
+\textit{증명.} 현재 남아 있는 두 토큰 경계 사이의 구간을 생각하자. 그 구간만 떼어 지금까지의 규칙을 적용해도 같은 토큰열이 나온다. 어느 이전 단계에서도 양 끝의 경계를 넘은 적이 없기 때문이다. 각 단계에서 구간의 첫 토큰은 왼쪽 토큰과 합쳐지지 않았고 마지막 토큰도 밖으로 나가지 않았다. 왼쪽부터 훑는 과정을 단계별로 따라가면 된다.
+
+따라서 같은 시점에 서로 다른 인접 토큰 쌍은 서로 다른 문자열을 나타낸다. 실제로 작동한 두 규칙이 같은 문자열의 토큰을 따로 만들 수도 없다. 나중에 만들 구간도 앞 규칙의 적용 시점에 이미 단일 토큰이 되었어야 한다.
+
+$z=\Gr(s,k)>1$이면 $k$단계 모두 병합이 일어났다. 각 단계 직전에는 인접한 위치가 적어도 $z-1$개 있다. 각 쌍이 나타내는 원문 길이의 합은 $2n$ 이하이므로 길이가 $m$을 넘는 위치는 $2n/(m+1)$개 이하다. 나머지 위치에서 쌍의 종류는 $\sum_{i=2}^m 2^i=2^{m+1}-4$개 이하다. 실제 병합 횟수가 $n/k$ 이하인 단계가 있다. 선택한 쌍의 등장 횟수 중 절반 이상을 반드시 바꾸므로 그 단계에서 어떤 쌍도 $2n/k$번을 넘게 등장하지 않는다. $m=1$을 포함해 식 (2)가 성립한다.\fin
+
+충분히 큰 $k<n$에 대해 $m=\lfloor\log k-2\log\log k\rfloor$로 두면 출력 길이는 $1+(2+o(1))n/\log k$ 이하다. $k\ge n-1$이면 토큰 하나로 끝난다. 토큰 길이는 $2^k$ 이하이므로 근사율도 $2^k$ 이하다. $k=(\log n)/2$에서 두 경우를 나누면 전체 근사율은 $O(n/\log\log n)$이다. 전체 병합 결과는 부분 병합과 OPE-seg에서도 쓸 수 있다.
+
+\sect{4. 반복 문자열에서 한 주기만 남기는 방법}
+길이 $d\ge2$인 $W$의 마지막 글자와 첫 글자를 순서대로 이은 쌍이 $W$ 안에는 등장하지 않는다고 하자. 이를 \textbf{경계 조건}이라 하자. $W^r$에서 이 쌍은 $r-1$개의 경계에만 나타난다. 분할점은 그 왼쪽 마지막 글자의 위치로 표시하고 1부터 센다.
+
+\textbf{보조정리 4.} $W^r$의 문법 트리에서 한 주기 밖의 잎을 모두 지우고 빈 트리를 버린다. 자식이 하나인 노드는 그 자식으로 대체한다. 남은 분기 노드로 $W$의 문법 트리를 만들 수 있다. 분할점이 주기 내부에 있는 원래 노드의 이름마다 규칙 하나면 충분하다.
+
+\textit{증명.} 분할점이 해당 주기 안에 있을 때에만 노드가 분기 노드로 남는다. 이웃한 두 잎 사이는 두 루트의 경계이거나 정확히 한 노드의 분할점이다. 후자의 노드는 두 잎에서 가장 가까운 공통 조상이다.
+
+남은 노드의 원래 구간이 밖으로 뻗었다면 그 문자열에는 경계의 두 글자가 들어 있다. 그 문자열 속에서 이 쌍이 나타나는 위치 하나를 고정하면 전체에서의 시작 위치를 $d$로 나눈 나머지가 정해진다. 규칙이 왼쪽 자식의 길이도 정하므로 분할점의 나머지도 정해진다. 한 주기 내부의 서로 다른 분할점은 나머지가 다르다. 따라서 이 노드의 이름은 이 한 주기에 남은 분기 노드 중 한 번만 나타난다. 잘라낸 뒤의 두 자식을 그대로 규칙에 써도 된다.
+
+남은 노드들 중 여러 번 나타나는 이름은 모두 원래부터 그 주기 안에 온전히 들어 있었다. 이들의 부분 트리는 변하지 않는다. 새 자식은 원래 트리의 자손이므로 규칙 사이에 순환도 생기지 않는다.\fin
+
+\textbf{따름정리 5.} $k\le g(W)$이면
+\[
+                  \Part(W^r,k)=r\Part(W,k)
+                          \ge r\bigl(g(W)-k+1\bigr).            \tag{3}
+\]
+상한은 최적 트리의 열을 $r$번 반복하면 된다. 경계를 넘는 루트가 없으면 주기마다 $\Part(W,k)$ 이상이 든다. 경계를 넘으면 어떤 규칙의 분할점이 경계에 있다. 그 규칙의 분할점 양옆 글자는 고정되므로 주기 내부에는 쓸 수 없다. 보조정리 4에 따라 각 주기에 남는 규칙은 최대 $k-1$개라서 비용은 $\Part(W,k)+1$ 이상이다. 주기를 나누면서 늘어나는 루트는 전체에서 최대 $r-1$개다.\fin
+
+\sect{5. 문법 크기 이상의 예산에서 정확한 비용}
+한 글자만 쓸 때 $U(r,j)=\Part(a^r,j)$로 둔다. 1에서 출발해 덧셈 $j$번 안에 만든 길이들로 $r$을 나타내는 최소 항 수다.
+
+\textbf{정리 6.} 경계 조건 아래 $k\ge g(W)$이면
+\[
+                 \Part(W^r,k)=U(r,k-g(W)).                     \tag{4}
+\]
+특히 $g(W^r)=g(W)+\ell(r)$이다. 여기서 $\ell(r)$은 최단 덧셈 사슬의 길이다. $k=g(W)$에서 식 (3)과 (4)가 일치한다.
+
+\textit{증명.} $W$를 만드는 규칙을 한 번 마련하고 단항 트리의 기본 단위로 쓰면 상한이 나온다. 하한은 루트가 $r$개 이상이면 자명하므로 그보다 적다고 하자. 각 주기의 첫 글자에 표시한다. 두 자식 모두 표시를 포함한 노드를 활성 노드라 부르자. 그 문자열에는 경계의 두 글자가 있어 주기 안의 위치가 정해진다. 따라서 같은 이름의 노드는 어디서나 두 자식의 표시 개수가 같다. 표시만 남기고 자식 하나인 노드를 줄이고 빈 트리를 없앤다. 활성 노드의 이름이 $h$가지라면 규칙 $h$개 이내의 단항 트리가 된다. 자식의 표시 개수가 1보다 크면 아래쪽 활성 노드에서 이미 그 개수를 만들었다.
+
+루트 수가 $r$보다 작으므로 연속된 두 표시 중 적어도 한 쌍은 같은 트리에 있다. 그 사이 분할점 $d$개 중 하나는 경계에 있고 $d-1$개는 앞 주기 내부에 있다. 두 표시에 가장 가까운 공통 조상에서만 활성 분할이 일어난다. 앞 주기를 남기면 트리가 하나다. 보조정리 4에 따라 내부 분할에 쓰인 이름이 적어도 $g(W)$가지다. 경계에서 다른 이름 하나를 더 쓴다. 따라서 비활성 이름이 적어도 $g(W)$가지이고 $h\le k-g(W)$다.\fin
+
+\textbf{두 가지 한계.} 경계 조건을 어기는 $W=010000000$은 $g(W)=6$이다(14절). 하지만 $W^4$에서 0을 세 번 두 배로 만든 뒤 1과 0 여덟 개를 합치면 토큰이 8개만 남는다. 식 (3)을 적용하면 적어도 12개가 필요하다는 잘못된 결론이 나온다.
+
+전체 병합에서는 경계 조건을 만족하는 $W=01011011011010$을 보자. 규칙 4개로 얻는 최소 비용은 4다. $W^4$에 $00\to X$, $10\to A$, $A1\to B$, $BB\to C$를 적용하면 $0CCXCCXCCXCBAA$가 된다. 길이는 $14<16$이다. 전체 병합에는 부분 병합의 하한을 쓴다.
+
+\sect{6. 절 수에 비례하는 최적값 차이}
+이제 이진 문자열로 한 주기를 구성한다. 꼭짓점 덮개를 나타내는 문자열과 전체 병합 순서는 [1, 3절]을 따른다. 문자에 새 이름을 붙이고 이진 문자열을 해독하는 방법은 [1, 4절]에서 소개한 [4]의 접근을 응용한다. 문자를 세 부류로 나누고 입력 크기와 무관한 홀수를 법으로 쓴다. 두 가지 표지를 도입해 준비 규칙 수를 선형으로 제한한다. 이진 코드 자체가 경계 조건을 만족할 필요는 없다. 해독한 뒤의 주기가 이 조건을 만족한다.
+
+\textbf{출발점.} Dinur와 Manurangsi [3, 추측 5]에 적힌 절 수 기준의 ETH를 가정한다. 이는 절이 $M$개인 3-CNF의 만족 가능성을 $2^{o(M)}$ 시간에 판정할 수 없다는 가설이다. 별도로 준선형 크기의 PCP 정리 [3, 정리 6]를 적용해 주어진 논리식을 다항 시간에 다음 조건을 갖춘 식으로 바꾼다. 절 수는 $m=O(M\log^c M)$이고 변수마다 등장 횟수가 상수로 제한된다. 만족 가능한 식은 변환 뒤에도 만족 가능하다. 원래 식을 만족시킬 수 없다면 어떤 진릿값을 대입해도 변환한 식의 절 가운데 적어도 고정 비율 $\delta>0$만큼은 거짓이 된다. 필요하면 더 작은 유리수 $\delta<1$을 고른다.
+
+비어 있지 않은 짧은 절은 리터럴을 반복해 세 자리로 만든다. 빈 절은 새 변수와 그 부정을 각각 담은 두 절로 바꿀 수 있다. 이때 보장하는 비율은 적어도 원래의 절반이다. 필요하면 서로 다른 변수를 쓰는 복사본을 만들어 $m\ge M$으로 맞춘다. 절이 전혀 없으면 직접 판정한다.
+
+\textbf{그래프.} 리터럴이 놓인 자리마다 꼭짓점을 둔다. 절마다 삼각형을 만들고 서로 부정인 두 리터럴의 자리도 연결한다. 단순 그래프 $H$의 꼭짓점은 $v=3m$개, 간선은 $3m\le e=O(m)$개다. 독립집합은 각 절에서 많아야 한 자리를 고르며 선택한 리터럴은 동시에 참이 될 수 있다. 역으로 진릿값을 정하면 참인 절마다 참인 자리를 하나씩 고를 수 있다. 최소 꼭짓점 덮개 크기 $\tau$는 다음을 만족한다.
+\[
+       \text{만족 가능}\quad\tau=2m,\qquad
+       \text{만족 불가}\quad\tau\ge 2m+\delta m.              \tag{5}
+\]
+고립된 꼭짓점은 없다. 리터럴이 반복돼도 변수별 등장 횟수에 상한이 있어 간선 수는 선형이다. 그래프와 아래 문자 코드는 해를 몰라도 만들 수 있다.
+
+\sect{7. 전체 병합으로 문법 크기를 달성하는 문자열}
+기호 $\#$과 각 꼭짓점의 문자 $x_u$를 쓴다. 모든 꼭짓점에 대해 $\#x_u$를 나열하고, 그다음 $x_u\#$를 나열한다. 각 간선은 번호가 작은 끝점 $u$에서 큰 끝점 $z$로 향하게 하고 $\#x_u\#x_z\#$를 붙인다. 나열한 단어마다 끝에 서로 다른 새 구분 문자를 붙인다. 전체를 $w$라 하자. 구분 문자는 $2v+e$개, 서로 다른 문자는 $q=3v+e+1$개이고 길이는 $6v+6e$이다.
+
+\textbf{보조정리 7} [1, 보조정리 5, 6, 8]. 다음 등식이 성립한다.
+\[
+                g(w)=R(\tau),\qquad R(c)=6v+3e-1+c .           \tag{6}
+\]
+전체 병합으로도 이 크기를 달성한다.
+
+\textit{증명.} $N=2v+e$로 두자. 나열한 단어를 각각 만들려면 우선 서로 다른 $N$개 단어가 필요하다. 간선 단어에는 길이가 3이나 4인 자식도 필요하다. 길이가 3이면 한 끝점의 양옆에 $\#$이 있고 길이가 4이면 간선이 정해진다. 전자는 해당 끝점에, 후자는 그 간선의 작은 끝점에 대응시키면 꼭짓점 덮개가 된다. 따라서 적어도 $\tau$가지가 더 필요하다.
+
+$w$의 트리를 구분 문자 잎과 구분 문자가 없는 최대 부분 트리들로 나눈다. 나열한 단어들이 총 $b$조각으로 나뉘면 위쪽 트리에는 서로 다른 규칙이 $N+b-1$개 있다. 고유한 구분 문자를 포함하는 노드는 반복될 수 없기 때문이다. 나머지 규칙에 $b-N$번의 연결을 더하면 각 단어를 만들 수 있다. 따라서 적어도 $2N-1+N+\tau$개가 필요하다.
+
+최소 덮개 $S$를 택한다. $u\in S$에 대해 먼저 $A_u=\#x_u$를 만들고 그다음 $C_u=A_u\#$를 만든다. 모든 꼭짓점의 $B_u=x_u\#$를 만들고 아직 남은 꼭짓점의 $A_u$를 만든다. 각 간선 단어는 $z\in S$이면 $A_u C_z$, 아니면 $C_u B_z$가 된다. 두 끝점이 다 선택됐어도 $A_z$가 가운데 $\#$을 이미 가져갔다. 각 간선의 두 토큰을 합친 뒤 단어들과 구분 문자를 왼쪽부터 잇는다. 마지막 $2N-1$번은 구분 문자가 고유하므로 다른 위치에 영향을 주지 않는다. 모두 전체 병합이고 식 (6)의 횟수면 된다.\fin
+
+\sect{8. 적은 문자로 복사본을 구분하는 방법}
+충분히 큰 홀수 $p$를 고정하고 $t=p^2$로 둔다. $\#$은 0번, 꼭짓점 문자는 1번, 구분 문자는 2번 부류로 둔다. 문자 $x$의 부류 번호가 $c(x)$다. $0\le a,b<p$에서 다음과 같이 이름을 바꾼다.
+\[
+             \pi_{a,b}(x)=\bigl(x,\ b+a c(x)\bmod p\bigr).      \tag{7}
+\]
+$a$를 고정하고 $b$부터 차례로 늘리는 순서로 $\pi_{a,b}(w)$를 모두 이어 한 주기 $W$를 만든다. 서로 다른 문자는 $Q=pq$개다. 이웃한 두 문자의 부류가 달라서 $q$가 커져도 $p$는 고정할 수 있다.
+
+\textbf{보조정리 8.} 복사본 안의 인접 쌍을 알면 어느 복사본인지 정해진다. 복사본 경계를 지나는 인접 쌍은 마지막에서 처음으로 돌아가는 쌍까지 각각 한 번씩만 나온다. 따라서 $W$는 경계 조건을 만족하며
+\[
+                 g(W)=t\bigl(R(\tau)+1\bigr)-1.                \tag{8}
+\]
+전체 병합으로 식 (8)의 크기를 달성한다. 같은 규칙을 $W^r$에 적용하면 똑같은 토큰 $r$개가 남는다.
+
+\textit{증명.} $w$ 안에서 이웃한 부류 번호 차이는 $\pm1$ 또는 $\pm2$이므로 홀수 $p$를 법으로 역원이 있다. 식 (7)의 두 문자에서 두 번째 좌표를 읽으면 $a,b$를 복원한다. 마지막 구분 문자는 $w$ 안에서 뒤에 다른 문자가 올 수 없다. 복사본 사이에서 이 문자의 좌표는 $b+2a$이고 다음 복사본 첫 문자의 좌표는 $b+1$이다. 모두 $p$로 나눈 나머지다. 마지막에서 처음으로 돌아갈 때도 $(a,b)$가 정해진다.
+
+$W$의 트리에서 복사본 경계를 넘는 이름은 고유한 인접 쌍을 포함하므로 반복될 수 없다. 복사본 안에 온전히 든 최대 부분 트리가 $i$번째 복사본에 $f_i$개라면 위쪽 트리에는 서로 다른 규칙이 $\sum_i f_i-1$개 있다. 나머지 규칙은 각 복사본 안에서만 쓰이며 복사본마다 $g(w)-f_i+1$개 이상 필요하다. 합하면 식 (8)의 하한이 나온다.
+
+각 복사본에서 보조정리 7을 실행한다. 원래 문자의 인접 쌍은 복사본을 정하고 새 토큰은 매 주기의 그 복사본에만 있다. 결과 토큰 $t$개를 왼쪽부터 잇는다. 주기 사이의 쌍은 쓰지 않는다. 모든 주기가 같은 규칙으로 동시에 만들어진다.\fin
+
+\sect{9. 두 가지 표지를 쓰는 이진 코드}
+$Q$개 문자에 0부터 $Q-1$까지 번호를 매긴다. $d=\lceil\log Q\rceil$로 둔다. 번호 $i$를 나타내는 $d$비트의 각 비트 $x$를 $1x$로 바꾸고 끝에 1을 붙여 $z_i$를 만든다. 다음 고정 길이 코드를 쓴다.
+\[
+      \chi_i=00\,z_i\,0000\,z_i,\qquad D=4d+8.                 \tag{9}
+\]
+문자열의 각 코드워드를 이은 결과를 $\chi$로 나타내고 $F=\chi(W)$로 둔다. 0이 네 번 이어진 부분의 첫 비트를 기준점으로 삼는다. 0부터 세면 코드워드의 $2d+3$번째 위치다. 표지 길이로 앞뒤 절반을 구별한다.
+
+\textbf{보조정리 9.} 이 코드워드를 어떻게 이어 붙이든 전체 병합 규칙을 최대
+\[
+                           C=4+11Q                             \tag{10}
+\]
+개 쓰면 각 문자를 나타내는 토큰열이 나온다.
+
+\textit{증명.} 먼저 $00$을 $A$로, 그다음 $AA$를 $B$로 합친다. 표지에만 0이 연속해 나타나며 길이가 2 또는 4이므로 두 규칙으로 구별할 수 있다. 이어 $11$을 합치고 $10$을 합친다. 아직 합치지 않은 1의 연속 구간은 항상 두 비트짜리 부호의 첫 자리에서 시작한다. 숫자 0 앞에서 남은 1은 그 0과 함께 $10$이 된다. 끝에 이어진 1 중에서는 맨 끝 하나가 남는다. 따라서 각 절반에는 표지 토큰, 숫자 토큰 $d$개, 마지막 1이 차례로 남는다.
+
+각 표지에서 시작해 번호의 비어 있지 않은 각 접두사마다 규칙 하나를 쓴다. 접두사 토큰은 해당 절반의 시작에서만 나타난다. 다음 숫자가 어느 규칙을 쓸지 정한다. 접두사는 표지마다 $2^{d+1}-2<4Q$개 이하다. 마지막 1을 붙이는 데 표지마다 $Q$개, 두 절반을 잇는 데 $Q$개를 쓴다. 합하면 식 (10)이 나온다.\fin
+
+이 과정은 $r$에 무관하다. 문자 토큰에 보조정리 8을 적용한다. 똑같은 주기 토큰 $r$개는 맨 앞의 연속 구간을 두 배씩 합치고 이진 전개의 내림차순으로 남은 거듭제곱들을 왼쪽부터 잇는다. 추가 규칙 수는
+\[
+             b(r)=\lfloor\log r\rfloor+\pcnt(r)-1\le2\log r,   \tag{11}
+\]
+이고 $\pcnt(r)$은 $r$의 이진 전개에서 1의 개수다.
+
+\sect{10. 임의의 분석 트리 해독}
+\textbf{보조정리 10.} 인코딩할 알파벳의 임의의 문자열 $V$와 예산 $k$에 대해
+\[
+                      \Part(\chi(V),k)\ge\Part(V,k).           \tag{12}
+\]
+
+\textit{증명.} 기준점이 두 개 이상 들어 있는 이진 부분문자열에는 첫 기준점부터 $0000$ 전체가 들어 있다. 0이 네 개 이어지는 곳은 이 표지뿐이다. 따라서 같은 부분문자열은 시작 위치를 $D$로 나눈 나머지가 같다. 안에 있는 기준점의 수와 위치도 정해진다. 첫 기준점부터 다음 기준점 사이에는 첫 문자의 두 번째 번호가 온전히 보인다. 그다음부터는 각 기준점의 표지 바로 앞에 해당 문자의 첫 번째 번호가 온전히 보인다. 따라서 기준점에 해당하는 문자 목록이 순서대로 정해진다.
+
+이진 문법 트리에서 기준점만 잎으로 남기고 해독한 문자를 붙인다. 자식이 하나인 노드는 그 자식으로 대체하고 빈 트리는 버린다. 남은 분기 노드는 원래 두 개 이상의 기준점을 포함했다. 따라서 그 이름이 해독한 문자열과 비어 있지 않은 두 자식의 분할을 정한다. 기준점이 하나인 자식은 그 자체만으로 위치를 정할 수 없어도 부모를 통해 이미 문자를 안다. 기준점이 여러 개인 자식은 시작 위치의 나머지가 같으므로 내부 기준점의 상대 위치도 같다. 자식이 하나만 남는 단계마다 규칙이 분할점을 정하므로 기준점이 모두 들어 있는 쪽도 같다. 따라서 같은 이름이 어디에 등장하든 처음 만나는 분기 노드의 이름이 같다. 따라서 남은 원래 이름마다 일관된 규칙 하나가 생긴다. 순환은 없고 루트 수는 늘지 않았다.\fin
+
+\textbf{반복 입력의 최적값 차이.} 다음과 같이 둔다.
+\[
+     B=t(6v+3e+2m)-1,\qquad \Delta=\delta tm,\qquad S=F^r .
+\]
+식 (5)와 (8)에 따라 만족 가능하면 $g(W)=B$, 불가능하면 $g(W)\ge B+\Delta$다. 식 (3)과 (9)부터 (12)까지를 합치면
+\[
+ \begin{aligned}
+  \text{만족 가능}\quad&\Full(S,B+C+b(r))=1,\\
+  \text{만족 불가}\quad&\Part(S,j)\ge r(B+\Delta-j+1)
+                          &&(0\le j\le B+\Delta).
+ \end{aligned}                                                 \tag{13}
+\]
+두 번째 부등식은 주기들을 일찍 합치거나 이진 코드워드 경계를 넘는 경우를 포함해 모든 트리의 열에 적용된다. 주기별로 나누지 않고 $S$ 전체의 문법 규칙 수만 세면 곱해진 $r$이 사라진다.
+
+\sect{11. 입력 길이가 정하는 예산}
+정리 1의 마지막 두 행보다 일반적인 결과를 보이자. 정수 함수 $\kappa(n)$이 충분히 큰 $n$에서 감소하지 않고 $n$에 대한 다항 시간에 계산되며 아래 조건을 만족하면 이 절에서 정규 예산 함수라고 부른다.
+\[
+ \begin{gathered}
+    (\log n)^{1+\epsilon}\le\kappa(n)=o(n/\log n)
+           \quad\text{어떤 고정 }\epsilon>0,\\
+    \kappa(y)/\kappa(x)\to1
+           \quad\text{조건은 }x\to\infty,\quad y/x\to1 .
+ \end{gathered}                                                \tag{14}
+\]
+1절에서 예산을 지정한 두 함수 모두 여기에 해당한다.
+
+\textbf{정리 11.} $k=\kappa(n)$일 때 ETH 아래 다항 시간 알고리즘이 최악의 경우에 보장하는 최적 근사율은 $n/\log k$ 차수다. 충분히 큰 $n$에서 어떤 $\epsilon>0$에 대해 $\kappa(n)\ge n^\epsilon$이면 하한에는 $\mathrm P\ne\mathrm{NP}$만 필요하다. 두 경우 모두 어떤 고정 $\eta>0$이 있어 예산 $k$의 최적값과 비교할 때 알고리즘에 규칙을 $\lfloor(1+\eta)k\rfloor$개까지 허용해도 하한이 유지된다.
+
+\textit{증명.} $C\le\Delta/8$이 되도록 충분히 큰 홀수 $p$를 고른다. $q=O(m)$, $C=4+11pq$, $\Delta=\delta p^2m$이므로 가능하다. 이제 $B,\Delta$는 모두 $\Theta(m)$이고 한 주기 $F$의 비트 길이 $f$는 $\Theta(m\log m)$이다.
+
+$\lambda=B+\lceil\Delta/2\rceil$로 두고 $\kappa(x)\ge\lambda$인 첫 $x$를 찾는다. $r=\lceil x/f\rceil$로 정하고 $n=rf$에 대해 $S=F^r$과 예산 $k=\kappa(n)$을 출력한다. 충분히 큰 $m$에서
+\[
+       \kappa(x)=\lambda+o(m),\quad f=o(x),\quad
+       n/x\to1,\quad k=B+\Delta/2+o(m).                        \tag{15}
+\]
+첫 식은 $x-1,x$에 식 (14)를 적용하면 나온다. 두 번째 식은 $m=\Theta(\kappa(x))$와 $\kappa(x)\log x=o(x)$에서 나온다. $f$의 배수로 올림해도 식 (14)에 따라 점근 관계가 유지된다. 따라서 출력 길이에 따라 예산이 결정되는 조건까지 맞출 수 있다.
+
+\sect{12. 근사 불가능성과 일치하는 상한}
+식 (14)의 성장 조건에서 $\log n=O(m^{1/(1+\epsilon)})=o(m)$이다. 따라서 $b(r)=o(m)$이고 식 (13)과 (15)에 따라 $B+C+b(r)\le k$다. 충분히 큰 입력에서
+\[
+                 (1+\eta)k\le B+3\Delta/4
+\]
+가 되도록 작은 양의 상수 $\eta$를 고른다. $\Delta/k$의 하한은 고정된 구성 매개변수에만 의존하는 양수다. 만족 불가능한 경우에는 더 큰 예산을 써도 적어도
+\[
+                 r\Delta/4=\Omega(mr)=\Omega(n/\log k)          \tag{16}
+\]
+개의 토큰이 남는다. 만족 가능하면 원래 예산으로 토큰 하나면 된다. 따라서 $n/\log k$에 충분히 작은 상수를 곱한 근사율을 보장하면 출력과 $r\Delta/4$를 비교해 두 경우를 구별할 수 있다. 이때 쓰는 모든 상수는 개별 논리식과 무관하다.
+
+$x$를 순서대로 찾는 시간까지 포함해 환원은 $n+M$에 대한 다항 시간에 끝난다. 6절의 PCP 크기를 쓰면
+\[
+                \log n=O\bigl((M\log^c M)^{1/(1+\epsilon)}\bigr)
+                       =o(M).
+\]
+따라서 다항 시간 근사 알고리즘이 있으면 만족 가능성을 $2^{o(M)}$ 시간에 판정할 수 있다. 충분히 큰 $n$에서 $\kappa(n)\ge n^\epsilon$이면 $x$와 $n$ 모두 $M$의 다항식으로 제한되므로 통상적인 다항 시간 환원이 된다. 작은 입력은 직접 판정할 수 있다. 보조정리 3에서 일치하는 상한이 나온다. 정리 11의 증명을 마친다.\fin
+
+\textbf{정리 1의 증명.} 지정한 두 함수에서 $\log k$는 각각 $\log n$, $\log\log n$ 차수다. 두 번째 함수는 전체 예산에 대한 하한도 준다. 상한은 3절에서 보였다.\fin
+
+$n/\log\log n$ 하한은 준지수 시간 환원으로 얻는다. 이는 [1, 정리 37]의 다항 시간 다대일 환원에 대한 제약과 양립한다. Gap-ETH가 ETH를 함의하므로 [1, 추측 38]의 결론도 따른다. 전체 예산의 $n/\log\log n$ 하한을 $\mathrm P\ne\mathrm{NP}$만으로 도출한 것은 아니다.
+
+\sect{13. 최적값에 하한을 둔 경우}
+고정 유리수 $0<\nu<1$에 대해 $T=\lceil n^\nu\rceil$로 둔다. 입력 예산 $j$에서 $\OPT(s,j)\ge T$를 요구한다. 최적값은 근사하려는 모형의 값이다.
+
+\textbf{정리 12.} 정리 11의 가정 아래 위 조건과 $\lceil k/2\rceil\le j\le k=\kappa(n)$을 만족하는 입력에서 최악의 최적 근사율은
+\[
+                         \frac{n}{T\log k}                    \tag{17}
+\]
+차수다. 전체 예산에 대해서는 ETH 아래 $n/(T\log\log n)$ 차수다. 첫 하한에서 정리 11과 같은 비율로 규칙을 더 허용할 수 있다. 근사 알고리즘을 다항 횟수로 호출하며 모든 호출이 최적값 조건을 만족한다고 가정하지 않는다.
+
+\textit{증명.} $j_0=\lceil k/2\rceil$에서는 식 (5)의 두 경우 모두 같은 방식으로 만든 입력 $S$의 비용이 크다. 식 (8)에 따라 $g(W)\ge t(6v+3e)-1$이다. $v=3m$, $e\ge3m$, $\delta<1$이므로 식 (15)에서 $g(W)-j_0=\Omega(m)$이다. 식 (3)과 (12)에 따라 이 예산에서 세 최적값은 모두 $\Omega(rm)>2T$다. 만족 가능한 경우에는 예산 $k$에서 모두 1이 된다. 2절에 따라 한 단계에서 절반 미만으로 감소할 수 없다. 따라서 구간 안의 어떤 예산에서 최적값이 $[T,2T)$ 안에 있다.
+
+구간 안의 정수 예산마다 다항 시간 제한을 두고 알고리즘을 호출한다. 허용 규칙 수와 최종 비용을 포함해 반환한 해를 검증하고 잘못된 출력과 시간 초과는 무시한다. 어휘 규칙의 경우 길이는 $n+1$에서 계산을 멈추고 너무 긴 토큰을 버린 뒤 동적 계획법으로 최소 분할을 구한다. 만족 가능한 경우 식 (17)에 충분히 작은 상수를 곱한 근사율을 보장하면 위 조건을 만족하고 최적값이 $2T$ 미만인 호출에서 $r\Delta/4$ 미만의 유효한 출력을 얻는다. 만족 불가능하면 식 (16)에 따라 최적값 조건과 무관하게 그런 출력이 나올 수 없다. 모든 호출을 미리 정하는 환원이다. 이 절에서 예산을 정확히 $k$로 고정한 단일 입력의 하한까지 주장하지 않는다.
+
+탐욕 알고리즘의 출력 길이를 $G$라 하자. 2절과 3절에 따라 약속을 만족하는 입력의 근사율은 $\min(2^j,G/T)$ 이하다. 전체 예산은 $j=(1-\nu)(\log n)/2$에서 나누고 그 아래에는 $2^j$를 쓴다. 정리 1의 로그 거듭제곱 예산에서 전체 하한이 나온다.\fin
+
+\sect{14. 유한 검산과 반례}
+Python 3.10 이상에서 외부 패키지 없이 다음 두 명령을 실행한다. 두 프로그램 모두 이진 문자열을 직접 다룬다.
+
+{\small\ttfamily python -B -O check.py\\
+python -B -O construction.py\par}
+
+\textbf{주기별 검산.} 첫 프로그램은 표의 크기에서 경계 조건을 만족하는 문자열에 대해 순서를 고려한 모든 이진 분석 트리의 열을 검사한다. 모양과 잎이 같은 부분 트리에 같은 이름을 붙여 보조정리 4를 확인한다. 별도 탐색으로는 생성 순서를 제한하지 않고 도달 가능한 부분문자열 어휘를 열거한다. 동적 계획법으로 최소 분할 비용을 구한다. 두 알파벳에서 반복되는 문자열도 알파벳별로 각각 센다.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+검사 & 이진 / 삼진 주기 길이 & 반복 수\\\midrule
+트리의 열 & 2--4 / 2--3 & 2\\
+트리의 열 & 2--3 / 없음 & 3\\
+$g(W)$ 미만 & 2--7 / 2--5 & 2, 3, 5\\
+모든 예산 & 2--4 / 없음 & 2--5\\
+\bottomrule
+\end{tabular}
+\end{center}
+트리의 열 44,948개, 한 주기만 남긴 경우 119,332개, 경계를 넘었으나 남은 분기 노드 100,694개를 검사했다. 문법 크기 미만에서는 어휘 70,074개로 예산 3,282건을 비교했다. 모든 예산 검사는 반복 문자열 64개에서 토큰 하나가 처음 남을 때까지 344건을 다뤘다. 모두 식 (3), (4)와 일치했다.
+
+\textbf{5절의 두 예.} $010000000$에서 1은 한 번만 나온다. 이 잎에서 루트까지 0으로 된 구간을 양옆에 $h$번 잇는다면 같은 조각으로 양쪽 길이를 각각 만드는 데 추가로 $h-2$번이면 된다. 길이 7은 덧셈 4번이 필요하다. 세 번 중 한 번이라도 두 배로 늘리지 않으면 최대가 6이다. 따라서 $g\ge4+2=6$이다. 0 일곱 개를 만든 뒤 $01$을 만들고 두 토큰을 합치면 달성한다. $01011011011010$의 전체 병합 완전탐색에서 예산 0부터 7까지 비용은 $14,9,6,5,4,3,2,1$이었다.
+
+\textbf{탐욕적 병합.} 길이 2부터 10까지 모든 이진 문자열에서 모든 동률 처리와 두 집계 방식 사이의 전환을 허용했다. 문자열과 예산별 상태 91,906개에서 $1\le m\le n$에 대해 식 (2)를 849,804건 확인했다.
+
+\textbf{추가 검산.} \texttt{challenge.py}는 트리의 열 1,456개에서 규칙을 다시 쓴 104,525건과 연속된 두 표시를 포함한 구간 7,181개를 검사했다. 예시 매개변수로 두 예산 함수를 총 30건 대조했다. 이 값으로 PCP 상수를 추정하지 않았다.
+
+\sect{15. 재현 방법과 적용 범위}
+두 번째 프로그램은 꼭짓점이 2개부터 4개까지인 이름 붙은 단순 그래프 중 고립점이 없는 46개를 모두 검사한다. 법이 $1,3,5,9$일 때 순환 인접 쌍을 확인한다. 포함 관계에서 극소인 덮개 131개 모두에 $(p,r)=(1,2),(3,3),(3,5)$로 전체 병합을 실행했다. 간선 하나인 경우 12건을 더 확인했다. 작은 법은 구성의 조합적 성질을 검산하는 데 썼다. 점근 조건 $C\le\Delta/8$에 맞춰 고른 값은 아니다.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+전체 병합 순서 &405\\
+입력 비트 수 &15,731,904\\
+적용한 규칙 &207,346\\
+실제 병합 &15,731,499\\
+검사한 순환 인접 쌍 &235,248\\
+기준점이 두 개 이상인 이진 구간 &319,626\\
+코드별 서로 다른 구간의 개수 합 &97,268\\
+\bottomrule
+\end{tabular}
+\end{center}
+구간 검사는 $(d,Q,\text{문자열 길이})$가 $(1,2,5),(2,4,4),(3,5,3)$일 때 가능한 모든 $Q$진 문자열을 썼다. 같은 코드에서 동일한 구간의 시작 위치를 $D$로 나눈 나머지나 기준점 문자 목록이 다른 경우는 없었다. 점근 결과는 증명에 근거한다.
+
+이 결과는 학습 문자열에 남은 토큰 수에 관한 것이다. 새 텍스트에서의 성능이나 어휘를 자유롭게 고르는 문제의 복잡도는 다루지 않는다. [1]의 그래프 문자열을 쓰고 임의의 분석 트리를 주기별로 나눠 반복 입력의 하한을 얻었다.
+
+{\fontsize{10}{13.3}\selectfont\raggedright\setlength{\parskip}{4pt}
+\textbf{참고 문헌}\par
+[1] K. Baliga, A. Xie and A. Byju. \href{https://arxiv.org/pdf/2611.13568}{Pair-Merge Tokenisation Is Hard to Approximate on Binary Strings and Strongly NP-Hard on Unary Datasets}. arXiv:2611.13568, 2026. 3절, 4절, 6절, 8절.\par
+[2] M. Ga\'nczorz. \href{https://arxiv.org/pdf/1804.08547}{Entropy bounds for grammar compression}. arXiv:1804.08547v2, 2020. 3.2절.\par
+[3] I. Dinur and P. Manurangsi. \href{https://doi.org/10.4230/LIPIcs.ITCS.2018.36}{ETH-Hardness of Approximating 2-CSPs and Directed Steiner Network}. ITCS 2018, article 36. 정리 6.\par
+[4] M. Nowicki. \href{https://doi.org/10.5281/zenodo.22144930}{Binary Smallest Grammar Is NP-Complete: An Affine-Amplification and Anchored-Decoding Proof}. Zenodo, 2026. [1, 4.3절] 참조.\par
+[5] L. Kozma and J. Voderholzer. \href{https://arxiv.org/abs/2411.08671}{Theoretical Analysis of Byte-Pair Encoding}. arXiv:2411.08671v2, 2026.\par
+[6] K. Baliga, A. Xie and A. Byju. \href{https://arxiv.org/abs/2611.08671}{Greedy BPE with Replacement Counts Achieves the Tight Approximation Ratio $(1-e^{-2})/2$}. arXiv:2611.08671v3, 2026.\par
+OpenAI Codex와 함께 작성한 연구 초안이다. 외부 심사를 받지 않았으며 최초성을 주장하지 않는다.\par}
+\end{document}

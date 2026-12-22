@@ -1,0 +1,219 @@
+\RequirePackage{fix-cm}
+\documentclass[11pt]{article}
+\usepackage[paperwidth=182mm,paperheight=257mm,left=19mm,right=19mm,top=23mm,bottom=21mm,headheight=15pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,tikz,booktabs}
+\usepackage[no-math]{fontspec}
+\usepackage{hyperref}
+\setmainfont{Pretendard}[ItalicFont={Pretendard},BoldFont={Pretendard Bold}]
+
+\XeTeXlinebreaklocale "ko"
+\XeTeXlinebreakskip=0pt plus 0.08em
+
+\hypersetup{hidelinks,pdftitle={MKT01, MKT02, MKT04의 최적 2대 차량 일정},pdfauthor={H. J. Yeo}}
+\raggedbottom
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt}
+\setlength{\emergencystretch}{1.5em}
+
+\newcommand{\repo}{https://github.com/andrealbrechtl/agent-heuristics-jobshop-supplement}
+
+\usepackage{fancyhdr}
+
+% Manuscript typography
+\definecolor{printink}{HTML}{000000}
+\definecolor{ruleink}{HTML}{8A8A8A}
+
+\newfontfamily\paperDisplay{Pretendard}[BoldFont={Pretendard Bold}]
+\newfontfamily\paperMedium{Pretendard SemiBold}
+\newfontfamily\paperRoman{Cambria}
+\makeatletter
+{\paperRoman\xdef\paperFamily{\f@family}}
+\DeclareSymbolFont{paperdigits}{TU}{\paperFamily}{m}{n}
+\DeclareSymbolFont{paperletters}{TU}{\paperFamily}{m}{it}
+\newcommand{\paperRange}[3]{%
+  \@tempcnta=#1\relax
+  \loop\ifnum\@tempcnta<#2\relax
+    \global\Umathcode\@tempcnta=7 #3 \@tempcnta
+    \advance\@tempcnta by 1
+  \repeat}
+\AtBeginDocument{%
+  \paperRange{48}{58}{\sympaperdigits}%
+  \paperRange{65}{91}{\sympaperletters}%
+  \paperRange{97}{123}{\sympaperletters}}
+\makeatother
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-13pt plus -2pt minus -2pt}{5pt}{\normalfont\displayFace\fontsize{14.8}{18.5}\selectfont\color{editorial}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt}{4pt}{\normalfont\paperMedium\fontsize{12}{16}\selectfont\color{editorial}}}
+\makeatother
+\newcommand{\head}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\hd}[1]{\head{#1}}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{{\color{ruleink}\hrule height\headrulewidth width\headwidth}}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=8000 \clubpenalty=8000
+\renewcommand{\arraystretch}{1.13}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}H. J. Yeo}
+\fancyhead[C]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}MKT01, MKT02, MKT04의 최적 2대 차량 일정}
+\fancyhead[R]{\paperMedium\fontsize{9}{11}\selectfont\color{editorial}\thepage}
+
+\AtBeginDocument{\fontsize{11.4}{16.9}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}}
+
+% Print hierarchy for standalone research manuscripts
+\definecolor{editorial}{HTML}{000000}
+\definecolor{editorialGray}{HTML}{333333}
+\definecolor{editorialLine}{HTML}{8A8A8A}
+\newfontfamily\displayFace{Pretendard Bold}[LetterSpace=-1.6]
+\newcommand{\leadtitle}[1]{\par\begingroup\raggedright\setlength{\parskip}{0pt}%
+\color{editorial}\displayFace\fontsize{24.5}{29.4}\selectfont #1\par\endgroup}
+\newcommand{\creditline}[2]{\vspace{10pt}\par\begingroup\paperDisplay\setlength{\parskip}{0pt}%
+\color{editorialGray}\fontsize{9.6}{13.5}\selectfont
+\noindent{\paperMedium\fontsize{11.5}{14}\selectfont\color{black}H. J. Yeo}\hspace{11pt}#1\par
+\vskip 2pt\noindent #2\par\endgroup}
+\newcommand{\titleline}{\par\vskip 11pt{\color{editorial}\hrule height 1.05pt}\vskip 10pt}
+\newcommand{\abstractlabel}[1]{{\paperMedium\fontsize{11.5}{14}\selectfont\color{editorial}#1}\hspace{3pt}}
+\begin{document}
+\thispagestyle{plain}
+\leadtitle{MKT01, MKT02, MKT04의\\최적 2대 차량 일정}
+\creditline{연세대학교 약학대학}{2026년 12월 21일 \hfill 연구 초고}\titleline
+\textbf{정리.} 문헌 [1]이 배포한 세 인스턴스 파일의 최소 전체 완료 시간은 아래와 같다. 첫 두 수치 열은 문헌 [1]의 표 8에서 가져온 하한과 저자들이 찾은 실행 가능 일정의 완료 시간이다. 마지막 열은 최적 완료 시간을 달성하는 일정 중 적재 운행 횟수의 최솟값이다.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+파일 & 하한 [1] & 완료 시간 [1] & 최적값 & 적재 운행 횟수\\
+\midrule
+MKT01 &167&173&\textbf{173}&35\\
+MKT02 &120&124&\textbf{124}&19\\
+MKT04 &235&238&\textbf{236}&62\\
+\bottomrule
+\end{tabular}
+\end{center}
+MKT01의 최적 일정을 보이는 예는 문헌 [1]에서 가져왔다. MKT02는 문헌 [1]의 20회 운행 일정에 대한 대안 일정을 제시한다. MKT04는 238과 별도로 보고된 237보다 짧은 일정을 제시한다. 문헌 [1]은 MKT02의 완료 시간 122도 보고하지만 해당 일정은 제공하지 않는다. 여기서 122를 배제하는 증명은 배포된 데이터와 규칙에 한정하며, 수치 차이의 원인은 밝히지 않는다.
+
+\head{1. 모형}
+작업을 한 번에 하나씩 운반하는 동일한 차량 2대와 모든 작업은 지점 0에서 출발한다. 각 공정은 배정 가능한 기계 한 대에서 중단 없이 처리한다. 각 기계는 한 번에 최대 한 공정을 처리한다. 각 작업의 공정 순서는 정해져 있다. 위치를 바꾸려면 앞 공정을 마친 뒤 적재 운행을 해야 하며, 지점 0에서의 첫 운반도 포함한다. 차량은 운행 사이에 다음 적재 지점까지 이동해야 한다. 대기를 허용하며 대기 공간에는 한도가 없다. 작업은 마지막 기계에서 완료되며 복귀 운행은 없다.
+
+세 입력 파일의 시간은 모두 정수다. 기계 배정과 자원별 처리 순서를 고정하면 사건 시각의 차이를 아래에서 제한하는 정수 부등식을 얻는다. 모든 사건 시각을 내림해도 이 부등식과 정확한 소요 시간이 유지된다. 따라서 정수 최적값을 증명하려면 그보다 한 단위 앞선 정수 마감 시각을 배제하면 된다.
+\newpage
+\head{2. 두 차량의 마지막 하차에서 얻는 한계}
+$a$에서 $b$까지의 이동 시간을 $T_{ab}$, $a$의 퍼텐셜을 $\pi_a=T_{a0}$로 쓴다. 세 이동 시간 행렬에서 모두 $\pi_0=0$이고 다음 식이 성립한다.
+\[
+ w(a,b)=T_{ab}+\pi_b-\pi_a\ge0.
+\]
+$w$를 조정 이동 시간이라 한다. 지점 $v$, 시각 $e$에서 마지막 하차를 하는 차량의 경로를 그때까지 합산하면 퍼텐셜 차이가 상쇄된다. 이에 따라 조정 적재 시간과 조정 공차 시간에 대기 시간을 더한 값은 $e+\pi_v$다.
+
+각 작업의 공정별 기계 배정 조합을 모두 열거한다. 블록은 한 기계에서 연속으로 처리하는 공정들을 최대한 묶은 것이며, 블록당 진입 운행은 한 번이다. 블록의 출발지 $a$, 도착지 $b$, 다른 작업을 고려하지 않을 때 가장 빠른 하차 시각 $\ell$, 총 처리 시간 $p$, 누적 조정 적재 시간을 기록한다. 블록 안 공정 사이에는 대기가 있을 수 있다.
+
+$A_j$를 작업 $j$의 모든 경로 중 조정 적재 시간의 최솟값, $c_j$를 선택한 경로가 $A_j$를 초과하는 양으로 두고 $S=\sum_j A_j$라 하자. $E$가 두 차량의 마지막 하차까지 조정 공차 시간과 대기 시간을 합한 값이면, 마감 시각 $H$에서 다음 식이 성립해야 한다.
+\begin{equation}
+ 2H-S=\sum_j c_j+E+\sum_{k=1}^{2}(H-e_k-\pi_{v_k}).
+ \tag{1}
+\end{equation}
+검사하는 모든 경우에서 $S+1-\max_v\pi_v>H$이므로 차량을 2대 모두 써야 한다. 여기서 1은 마지막 하차 뒤 남은 처리 시간의 하한이다.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+파일 & 작업 경로 수 & $S$ & $H$ & $2H-S$\\
+\midrule
+MKT01 &474&356&172&$-12$\\
+MKT02 &34,972&261&123&$-15$\\
+MKT04 &1,244&490&235&$-20$\\
+\bottomrule
+\end{tabular}
+\end{center}
+경로 수는 작업마다 공정별 배정 가능 기계 수를 곱한 뒤 모두 합한 값이다. 블록 정보가 같은 경로를 합치기 전의 수다.
+
+차량의 마지막 하차가 작업 $j$의 최종 블록을 위한 지점 $v$에서 일어나면 해당 작업의 경로 초과량을 포함한 기여분은 $c_j+p-\pi_v$ 이상이다. 두 차량이 서로 다른 작업을 같은 기계에 마지막으로 내리면 두 점수의 합에 적어도 $\min(p,q)$를 더한다. 앞선 하차 뒤 두 블록의 공정을 모두 처리해야 하므로, 앞선 하차는 그 작업만 고려한 하차 기한보다 다른 블록의 처리 시간 이상 일찍 일어나야 한다.
+\newpage
+\head{3. 마지막 하차의 경우와 MKT04 증명}
+시간상 가장 늦은 하차는 반드시 그 작업의 최종 하차다. 다른 차량이 작업 $j$의 중간 블록을 위해 지점 $b$에서 마지막으로 내린다고 하자. $W$는 그 블록부터 작업이 끝날 때까지의 처리 시간과 이후 적재 이동 시간의 합이다. 이 하차의 점수는 $c_j+W-\pi_b$ 이상이다. 두 차량의 마지막 하차가 모두 작업 $j$를 위한 것이고 그 작업의 최종 블록이 $v$에서 처리 시간 $p$를 요구하면 $p-\pi_v$를 더한다. 이때 $c_j$는 한 번만 더한다.
+
+마지막 하차가 서로 다른 작업에 속하는 경우, 다른 차량의 마지막 운행을 작업 $h$의 $u\to z$ 운행이라 하고, 그 작업의 최종 블록 처리 시간을 $q$라 하자. 이 차량만 작업 $j$의 남은 운행을 모두 맡을 수 있다. $v$에서 그 운행을 마친 뒤 $h$를 실어야 한다. 따라서 중간 블록의 점수를 계산할 때 $W$를 다음 값으로 바꾼다.
+\[
+ W+\max\{0,\delta(v,u)+T_{uz}+q-p\},
+\]
+여기서 $\delta$는 방향을 고려한 최단 이동 시간이다. 작업 $j$의 최종 하차 이후에는 처리 시간 $p$와, $u$와 $z$를 차례로 거쳐 작업 $h$의 처리 시간 $q$까지 이어지는 일정이 모두 가능해야 한다. 여기에 작업 $h$의 최종 하차 점수를 더한다. 검증기는 이 경우들을 열거하되, 보정 전 하한부터 $2H-S$를 초과하는 쌍은 제외한다. 검사한 세 마감 시각 모두에서 (1)을 만족하는 중간 블록 하차의 경우는 없다.
+
+\textbf{MKT04.} $H=235$이면 한도는 $-20$이다. 최종 하차 점수의 최솟값 $-10$은 작업 2와 12가 기계 7에서 끝날 때만 나온다. 두 작업 모두 그곳에서 2단위의 처리 시간이 필요하다. 합산 점수는 $-18$ 이상이므로 235는 불가능하다. 제시한 일정에서는 이 두 작업을 기계 7에서 각각 $[232,234]$와 $[234,236]$에 처리한다.
+
+236에서 중간 블록 하차 점수의 최솟값은 3이므로 두 하차 모두 여전히 최종 하차여야 한다. 가능한 작업 쌍은 $(2,12),(2,14),(12,14)$뿐이다. 각 쌍은 같은 기계 사용에 따른 보정까지 포함해 한도 $-18$에 도달한다. 남은 모든 쌍의 두 경로에서 초과량이 0이다. 따라서 모든 작업은 비용이 최소인 경로를 따르며 $E=0$이다.
+
+비용이 최소인 경로 중 기계 3에서 끝나는 경로는 없다. 다른 지점에서 기계 3으로 공차 이동을 하면 조정 시간이 양수다. 기계 3에 작업을 내릴 때마다 이후 그곳에서 작업을 실어야 한다. 첫 차량은 도착 직후 작업을 싣고 갈 수 없으며, 그 뒤에는 차량이 도착할 때마다 최대 한 작업을 실을 수 있다. 따라서 모든 적재를 마칠 수 없다. 기계 3을 제외한 경로에서 작업별 최소 적재 운행 횟수의 합은 62이며, 제시한 일정이 이를 달성한다.
+\newpage
+\head{4. 일정 후반부의 하차 전수 탐색}
+MKT01과 MKT02에서는 실행 가능 일정에서 나타날 만큼 긴 일정 후반부의 하차열을 모두 배제한다. 탐색 내내 시간의 상한과 하한은 여유를 둘 수 있다.
+
+\textbf{초기 쌍.} 차량 간 대칭성을 이용해 서로 다른 두 최종 작업을 순서 없이 고르고, 각 작업의 경로를 모두 시도한다. $2H-S$에서 두 최종 하차 점수를 뺀 값을 $g$라 하자. $g<0$이면 제외한다. 두 작업이 같은 기계에서 끝나면 $g<\min(p,q)$인 경우도 제외한다. (1)에 따라 최종 하차 $a\to b$의 시각은 $[H-p-g,H-p]$에 속하며 $\ell$ 이상이어야 한다. 구간 $[H-p-g,H]$ 안에서 기계 $b$를 $p$단위 사용한다는 요구를 기록한다. 다음 적재 기한 $H-p-T_{ab}$는 해당 차량이 앞선 운행에서 $a$에 도착하는 시각과 이 작업의 선행 공정 완료 시각의 상한이다.
+
+\textbf{탐색 상태.} 차량마다 상태 $(u,d)$를 둔다. 다음에 확정한 적재를 위해 시각 $d$까지 지점 $u$에 도착해야 한다는 뜻이다. 아직 배치하지 않은 모든 하차 시각의 상한은 $C$이며, 초깃값은 $H$다. 처음 고른 두 하차가 두 차량을 통틀어 가장 늦은 두 하차일 필요는 없다. 이 상한에서 해당 차량이 아직 수행할 수 있는 조정 적재 시간은 다음 값을 넘지 않는다.
+\[
+ K(u,d,C)=\max\bigl(\{0\}\cup
+ \{\pi_v+\min(C,d-T_{vu}):v>0\}\bigr).
+\]
+아직 배치하지 않은 하차 중 마지막 하차는 $u$까지 이동할 시간을 남겨야 한다. 그 하차까지 조정 시간을 더하면 중간 퍼텐셜이 상쇄된다. 배치할 앞선 운행이 없는 경우는 0으로 처리한다.
+
+$R$을 아직 배치하지 않은 각 경로 앞부분의 조정 비용 합으로 두되, 한 번도 선택하지 않은 작업에는 $A_j$를 사용한다. $R>K_1+K_2$이면 제외한다. 남은 하차 중 가장 늦은 하차 하나를 선택한다. 각 차량과 블록이 남은 각 작업을 모두 시도한다. 선택한 작업에는 남은 블록 중 마지막 블록을 사용한다. 처음 선택하는 작업에서는 모든 경로를 시도하고 그 경로의 초과량을 $K_1+K_2-R$에서 차감한다. 처음 선택하는 작업의 초기 완료 기한 $D$는 $H$다.
+
+\textbf{갱신.} 상태가 $(u,d)$인 차량에 하차 후보 $a\to b$를 배치할 때, $R$에서 해당 작업의 항을 이 운행 전까지의 정확한 비용으로 바꿔 $R'$을 얻는다. 하차 시각 $e$는 다음 조건을 만족한다.
+\[
+ e\le U=\min(C,d-T_{bu},D-p).
+\]
+\newpage
+\head{5. 시간 구간과 검증}
+다른 차량의 하차 시각 상한을 $U$로 뒀을 때 그 차량의 용량을 $\bar K(U)$로 쓴다. 선택한 차량에서는 이번 적재 시점까지 조정 시간을 합하면 퍼텐셜이 상쇄되므로 이번 운행 전의 조정 적재 시간은 $e-T_{ab}+\pi_a$ 이하이다. 따라서 다음 식을 얻는다.
+\[
+ e\ge L=\max(\ell,R'-\bar K(U)-\pi_a+T_{ab}).
+\]
+$L>U$이면 제외한다. 그 외에는 기계 $b$에서 구간 $[L,D]$ 안에 $p$단위의 처리를 요구한다. 이 요구와, 이전에 $b$에 기록한 요구 중 시간 구간 전체가 $[L,D]$ 안에 들어가는 것의 처리 시간을 합한다. 그 합이 $D-L$을 초과하면 제외한다. 이 검사는 한 블록의 공정 사이에 대기를 허용한다.
+
+하차 시각 상한을 $U$로 바꾸고, 선택한 차량의 상태를 $(a,U-T_{ab})$, 해당 작업의 완료 기한을 $U-T_{ab}$로 바꾼 뒤 재귀 탐색한다. 해당 작업의 경로는 유지한다. 실행 가능 일정은 매 단계에서 아직 배치하지 않은 가장 늦은 하차 하나를 택하면 이 검사를 계속 통과한다. 이는 귀납적으로 성립한다. 시간 상한과 하한에 모두 등호를 허용하므로 하차 시각이 같아도 가능한 일정을 놓치지 않는다.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+파일 & 최소 운행 횟수 & 상태 수 & 도달 깊이 & 중단 깊이\\
+\midrule
+MKT01 &33&1,396,500&25&26\\
+MKT02 &19&7,482&4&6\\
+\bottomrule
+\end{tabular}
+\end{center}
+깊이는 초기 쌍을 포함해 확정한 하차 횟수다. 상태 수는 용량 검사를 통과한 뒤 방문한 횟수다. 용량 검사 전에라도 중단 깊이에 도달하면 증명에 실패한다. 어느 탐색도 중단 깊이에 도달하지 않았다. 반면 모든 일정에는 작업별 최소 운행 횟수의 합 이상이 필요하다. 따라서 두 마감 시각을 배제할 수 있다. MKT02의 19회 운행 일정은 마감 시각을 제한하지 않아도 적재 운행 횟수를 최소화한다.
+
+\textbf{재현 방법.} 압축을 푼 폴더에서 \texttt{python verify.py}를 실행한다. 입력 파일의 해시, 마감 시각 배제 결과, 공차 이동을 포함한 네 일정을 모두 검증한다. 전체 완료 시간의 최적성 증명에는 Python 표준 라이브러리만 필요하다. 6절의 MKT01 최소 운행 횟수에는 C++17 검사를 추가로 사용한다.
+
+\small
+[1] A. Albrecht, E. M. Frazzon, L. C. Coelho, B. Vieira, \emph{Agent-written heuristics versus commercial solvers on unsolved job-shop benchmark instances}.\\
+\href{https://arxiv.org/abs/2611.17682}{arXiv:2611.17682} (2026), 6.4절, 표 8, \href{\repo/tree/main/3_fjspt}{보충 자료}.
+
+\textit{OpenAI Codex를 활용했다. 외부 동료 심사를 받지 않았으며 연구 우선권을 주장하지 않는다.}
+\newpage
+\normalsize
+\head{6. 시각 173에서 MKT01의 최소 운행 횟수}
+\fontsize{10.6}{13}\selectfont
+작업별 최소 운행 횟수의 합은 33이다. 운행을 최대 34회 하는 일정은 한 작업만 운행 1회를 추가할 수 있고 나머지 작업은 최소 횟수로 제한하는 열 가지 경우 중 하나에 속한다. 제한한 경로에서 $A_j$를 다시 계산한다. 마지막 하차 검사로 모든 경우에서 중간 블록 하차를 제외한다. 작업 5에 추가 운행을 허용하는 경우를 빼면 시간 구간 탐색은 깊이 3에 이르지 못한다. 작업 5의 경우에는 다음 정수 시각 탐색을 쓴다.
+
+\textbf{남은 한도.} 최종 하차 경로 쌍마다 $2H-S$에서 두 점수를 뺀다. 한도 안에서 두 하차에 대해 음이 아닌 정수 $H-p-e$의 모든 조합을 시도하고 그 값을 차감한다. 이제 각 차량의 적재 지점과 시각은 $(u,t)$로 정해지고, 남은 한도를 $r$로 둔다. 4절처럼 남은 하차 중 가장 늦은 하차의 모든 후보를 시도한다. 각 작업의 경로를 처음 선택할 때만 초과량 $c$를 차감한다.
+
+운행 $a\to b$의 하차 시각 $e$로 $\ell$부터 $\min(C,D-p,t-T_{bu})$까지의 정수 중 다음을 만족하는 값을 모두 시도한다.
+\[
+ r'=r-c-(t-e+\pi_u-\pi_b)\ge0.
+\]
+마지막 괄호는 대기 시간과 조정 공차 시간을 나타낸다. 하차 시각 상한을 $e$, 다음 적재 시각과 작업 완료 기한을 $e-T_{ab}$, 한도를 $r'$로 바꿔 재귀 탐색한다. $[e,D]$와 $e$부터 이미 기록한 이후의 각 기한까지 기계 처리량을 검사한다. 각 구간에 완전히 포함되는 요구만 합산한다.
+
+\textbf{두 가지 가지치기 조건.} 남은 각 적재는 다음 부등식을 만족해야 한다.
+\[
+ t\le C+\max\bigl(\{0\}\cup
+ \{r+\pi_v-\pi_u:v>0,\ w(v,u)\le r\}\bigr).
+\]
+이 식은 선행 하차가 시각 $C$까지 일어나야 한다는 조건에서 얻는다. 선행 하차가 없으면 적재 위치는 0이어야 하고 $t\le r$이어야 한다. 우변은 $C$와 $r$ 각각에 대해 감소하지 않으므로 시각을 큰 값부터 검사하는 반복문을 일찍 끝낼 수 있다.
+
+한도 안에서 다른 작업이 끝날 수 없고 공차 진입도 불가능한 기계 1에서 차량 한 대만 마지막 하차를 한다고 하자. 운행 수를 세면 기계 1에서의 앞선 하차마다 그곳에서 적재가 필요하다. 아직 배치하지 않은 이런 하차가 있다면 그중 첫 하차에서 차량은 양의 시간만큼 대기해야 한다. 그곳에 이미 적재를 기다리는 작업이 있을 수 없기 때문이다. 하차 시각이 같아도 마찬가지다.
+
+작업 5의 경우 \texttt{trips.py}와 \texttt{trips.cpp}는 상태 73,193,334개를 방문해 깊이 26에 도달한다. 깊이 32에 도달하면 검사에 실패한다. 이로써 적재 운행 34회 이하를 배제하고 최솟값 35를 증명한다.
+\end{document}

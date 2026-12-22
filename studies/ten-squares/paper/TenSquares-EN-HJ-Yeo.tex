@@ -1,0 +1,247 @@
+\RequirePackage{fix-cm}
+\documentclass[11pt]{article}
+\usepackage[paperwidth=182mm,paperheight=257mm,left=19mm,right=19mm,top=23mm,bottom=21mm,headheight=15pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,tikz,booktabs,fontspec,hyperref}
+\setmainfont{Cambria}[RawFeature={-liga,-clig,-calt}]
+\widowpenalty=10000\clubpenalty=10000
+\hypersetup{hidelinks}
+\definecolor{ink}{gray}{0}
+\definecolor{sea}{gray}{0}
+\definecolor{largefill}{gray}{.91}
+\definecolor{smallfill}{gray}{.64}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{1em}
+
+\newfontfamily\paperDisplay{Pretendard}[BoldFont={Pretendard Bold}]
+\newfontfamily\paperMedium{Pretendard SemiBold}
+\newfontfamily\paperRoman{Cambria}
+\makeatletter
+{\paperRoman\xdef\paperFamily{\f@family}}
+\DeclareSymbolFont{paperdigits}{TU}{\paperFamily}{m}{n}
+\DeclareSymbolFont{paperletters}{TU}{\paperFamily}{m}{it}
+\newcommand{\paperRange}[3]{%
+  \@tempcnta=#1\relax
+  \loop\ifnum\@tempcnta<#2\relax
+    \global\Umathcode\@tempcnta=7 #3 \@tempcnta
+    \advance\@tempcnta by 1
+  \repeat}
+\AtBeginDocument{%
+  \paperRange{48}{58}{\sympaperdigits}%
+  \paperRange{65}{91}{\sympaperletters}%
+  \paperRange{97}{123}{\sympaperletters}}
+\makeatother
+\makeatletter
+
+\makeatother
+\setlength{\tabcolsep}{4pt}
+
+\raggedbottom
+
+\usepackage{fancyhdr}
+
+% Manuscript typography
+\definecolor{printink}{HTML}{000000}
+\definecolor{ruleink}{HTML}{8A8A8A}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-13pt plus -2pt minus -2pt}{5pt}{\normalfont\displayFace\fontsize{14.8}{18.5}\selectfont\color{editorial}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt}{4pt}{\normalfont\paperMedium\fontsize{12}{16}\selectfont\color{editorial}}}
+\makeatother
+\newcommand{\head}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\hd}[1]{\head{#1}}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{{\color{ruleink}\hrule height\headrulewidth width\headwidth}}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=8000 \clubpenalty=8000
+\renewcommand{\arraystretch}{1.13}
+\hypersetup{pdftitle={Ten squares with one tilt: a grid obstruction},pdfauthor={H. J. Yeo}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}H. J. Yeo}
+\fancyhead[C]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}Ten squares with one tilt: a grid obstruction}
+\fancyhead[R]{\paperMedium\fontsize{9}{11}\selectfont\color{editorial}\thepage}
+
+
+\AtBeginDocument{\fontsize{11.5}{15.8}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}}
+
+% Print hierarchy for standalone research manuscripts
+\definecolor{editorial}{HTML}{000000}
+\definecolor{editorialGray}{HTML}{333333}
+\definecolor{editorialLine}{HTML}{8A8A8A}
+\newfontfamily\displayFace{Pretendard Bold}[LetterSpace=-1.6]
+\newcommand{\leadtitle}[1]{\par\begingroup\raggedright\setlength{\parskip}{0pt}%
+\color{editorial}\displayFace\fontsize{25}{30.0}\selectfont #1\par\endgroup}
+\newcommand{\creditline}[2]{\vspace{10pt}\par\begingroup\paperDisplay\setlength{\parskip}{0pt}%
+\color{editorialGray}\fontsize{9.6}{13.5}\selectfont
+\noindent{\paperMedium\fontsize{11.5}{14}\selectfont\color{black}H. J. Yeo}\hspace{11pt}#1\par
+\vskip 2pt\noindent #2\par\endgroup}
+\newcommand{\titleline}{\par\vskip 11pt{\color{editorial}\hrule height 1.05pt}\vskip 10pt}
+\newcommand{\abstractlabel}[1]{{\paperMedium\fontsize{11.5}{14}\selectfont\color{editorial}#1}\hspace{3pt}}
+\begin{document}
+\thispagestyle{plain}
+\leadtitle{Ten squares with one tilt\\A grid obstruction}
+\creditline{College of Pharmacy, Yonsei University\quad Incheon, Republic of Korea}{21 December 2026 \hfill Preprint}\titleline
+
+Can rotating one small square improve on the total side length of a three-by-three tiling? We give a computer-assisted negative answer for a class of packings with variable sizes and gaps. It includes every placement with a sufficiently small tilted square.
+
+\textbf{A chain of four} means four squares with disjoint open projections on one coordinate axis. They need not meet a common line perpendicular to that axis.
+
+\begin{center}
+\begin{tikzpicture}[scale=.76]
+\foreach \x/\y in {0/0,1/0,2/0,0/1,2/1,0/2,1/2,2/2}{
+ \draw[fill=black!8] (\x,\y) rectangle ++(1,1);}
+\draw[fill=black!8] (1,1) rectangle (1.5,1.5);
+\draw[fill=black!50] (1.5,1.5) rectangle (2,2);
+\draw[thick] (0,0) rectangle (3,3);
+\node[below,font=\small] at (1.5,-.05) {Sum equals three};
+\begin{scope}[xshift=5cm]
+\draw[thick] (0,0) rectangle (3,3);
+\foreach \x/\y/\d in {0/0/.68,.74/1.43/.71,1.54/.75/.7,2.32/2.26/.68}{
+\draw[fill=black!17] (\x,\y) rectangle ++(\d,\d);
+\draw[dashed,thin] (\x,\y)--(\x,-.08) (\x+\d,\y)--(\x+\d,-.08);
+\draw[very thick] (\x,-.08)--(\x+\d,-.08);}
+\node[below,font=\small] at (1.5,-.11) {A horizontal chain};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\textbf{Theorem.} Pack nine axis-parallel squares and a square of side \(s>0\) at angle \(\theta\) into a unit square, allowing boundary contacts. By symmetry take \(0\le\theta\le\pi/4\). Write \(z=\tan\theta\), \(W=\sqrt{1+z^2}\). If the nine contain no chain of four, the total side length satisfies
+\[
+ S\le 3-s\left(\frac{1+z^2/2}{W}-1\right).
+\]
+This is strictly below three for every positive angle.
+
+\textbf{Consequence.} Any one-tilt improvement over three requires a longest chain of exactly four among the nine and
+\[
+ \frac{1}{12}<s<\frac{1+\sqrt{5/8}}{3}.
+\]
+Moreover, any two four-chains must share a square. We leave the intermediate range with a four-chain and the problem of several tilts open.
+
+\newpage
+\section{Why a grid appears}
+For a parallel square, let \(i\) be one less than the maximum length of a left-to-right chain ending there. Define \(j\) similarly from bottom to top. If two squares separate horizontally, the right one has strictly larger \(i\). The analogous fact holds vertically. Each pair separates on at least one axis.
+
+Under the hypothesis the nine rank pairs are therefore distinct and fill \(\{0,1,2\}^2\). In a column, the three open horizontal projections overlap pairwise, so they share an interior point. Choose such a mark for each column, and a corresponding vertical mark for each row. Column marks are strictly ordered because the three squares of any row separate horizontally in rank order. The same holds for rows. The marks need not be evenly spaced.
+
+\textbf{A forbidden strip.} Change units so the side of the tilted square \(T\) is \(W\). The tray side is then \(3L=W/s\). The bounding box of \(T\) has side \(U=1+z\) and the vertices relative to its lower left corner are
+\[
+ (z,0),\quad(U,z),\quad(1,U),\quad(0,1).
+\]
+Put \(R=9L-\sum d_{ij}\), where \(d_{ij}\) are the nine parallel sides in these units. We must prove \(R\ge 1+z^2/2\). Assume the strict reverse.
+
+Along any column mark the free length after placing the nine squares is at most \(R\). Indeed this column alone occupies its three side lengths, and the three column deficits are nonnegative and sum to \(R\). Likewise for rows. But every vertical chord of \(T\) at relative abscissa in \([z,1]\) has length \(1+z^2\), by subtracting the lines of slope \(z\). No column mark can lie there. The horizontal analogue follows by a quarter turn. For \(z=0\) choose marks avoiding box edges, possible because the common intervals are open.
+
+\newpage
+\section{The four neighbouring positions}
+Let \(a\) count column marks to the left of the forbidden strip and \(b\) count row marks below its horizontal counterpart. A quarter turn preserves the tilt and sends \((a,b)\) to \((3-b,a)\). Representatives are \(00,01,02,11\), writing \(ab\) for a pair of digits.
+
+\begin{center}
+\begin{tikzpicture}[scale=2.05]
+\fill[black!10] (.43,0) rectangle (1,1.43);
+\fill[black!10] (0,.43) rectangle (1.43,1);
+\draw[dashed] (0,0) rectangle (1.43,1.43);
+\draw[thick,fill=black!26] (.43,0)--(1.43,.43)--(1,1.43)--(0,1)--cycle;
+\draw[fill=white] (-.3449,-.16) rectangle (.2451,.43);
+\draw[dotted] (0,-.16)--(0,.43) (-.3449,0)--(.2451,0);
+\fill (.2451,.43) circle (.018);
+\node[left] at (-.3449,.215) {\(q\)};
+\node[below] at (.12255,-.16) {\(p\)};
+\node[above] at (1,1.43) {\(1\)};
+\node[below] at (.43,0) {\(z\)};
+\node at (.715,.715) {\(T\)};
+\node[right,align=left,font=\small] at (1.6,.70) {Southwest corner\\[2pt]\(p+zq\le z\)};
+\end{tikzpicture}
+\end{center}
+
+Keep the neighbours with \(i\in\{a-1,a\}\) and \(j\in\{b-1,b\}\) that exist. A western neighbour has its column mark strictly left of relative \(z\), and an eastern one strictly right of \(1\). The same dichotomy applies vertically.
+
+For each such neighbour measure inward from its assigned box corner. Let \(p\) and \(q\) be the signed horizontal and vertical reaches of its far edges into the box. At least one holds:
+\[
+ p\le0,\quad q\le0,\quad
+ \begin{cases}
+ p+zq\le z&\text{southwest or northeast},\\
+ zp+q\le z&\text{southeast or northwest}.
+ \end{cases}
+\]
+Indeed if both reaches are positive, the open intersection with the box is a rectangle avoiding \(T\). It lies in one corner triangle by connectedness. Its projections reach into the assigned outer strips by the mark inequalities, so only the assigned triangle is possible. Its inward tip satisfies the displayed line inequality by closure. At zero tilt the open intersection must be empty.
+
+\newpage
+\section{Linear inequalities for the grid}
+Write the lower left corner of a parallel square as \((iL+x_{ij},jL+y_{ij})\), its side as \(L+u_{ij}\), and the box origin as \((aL+X,bL+Y)\). Set \(r=x+u,\ v=y+u\) cell by cell. The common constraints are
+\[
+\begin{aligned}
+0&\le x_{0j},& r_{ij}&\le x_{i+1,j},&r_{2j}&\le0,\\
+0&\le y_{i0},& v_{ij}&\le y_{i,j+1},&v_{i2}&\le0.
+\end{aligned}
+\]
+Use only indices that exist. These come from rows, columns and walls. Also \(X\ge0\) if \(a=0\), and \(Y\ge0\) if \(b=0\).
+
+For \(i,j\in\{0,1\}\), the two diagonals of each block give two choices each. The rank rule excludes the reverse order.
+\[
+\begin{array}{lll}
+ A_{ij}:& r_{ij}\le x_{i+1,j+1}&\text{or }v_{ij}\le y_{i+1,j+1},\\
+ B_{ij}:& r_{i,j+1}\le x_{i+1,j}&\text{or }v_{i+1,j}\le y_{i,j+1}.
+\end{array}
+\]
+For the neighbours of Section 2 use the three alternatives \(T_{ij}\) with
+\[
+ p=\begin{cases}r_{ij}-X&i<a,\\X+U-x_{ij}&i=a,\end{cases}
+ \quad
+ q=\begin{cases}v_{ij}-Y&j<b,\\Y+U-y_{ij}&j=b.\end{cases}
+\]
+The last inequality is our strict assumption
+\[
+ R-1-z^2/2=-\sum u_{ij}-1-z^2/2<0.
+\]
+All are necessary conditions. Dropping other constraints can only make infeasibility harder to prove. There are 29 free variables. The length \(L\) cancels out.
+
+\newpage
+\section{A finite proof for a continuous interval}
+Move each right side to the left. In each branch write the resulting affine forms as \(F_i\le0\), with one strict row as above. Each coefficient has degree at most two in \(z\). For \(0\le z<1\) put \(z=h/(1+h)\) and form
+\[
+ G_i(h)=2(1+h)^2 F_i(h/(1+h)).
+\]
+A certificate assigns a polynomial \(P_i(h)\) with nonnegative integer coefficients to each row used. The strict row has positive constant and leading entries. In \(\sum P_i G_i\), every variable cancels identically and the remaining polynomial has only nonnegative coefficients. This contradicts strict negativity for \(h\ge0\). At \(z=1\) take the coefficient of degree \(D+2\) for common weight degree bound \(D\). It combines \(2F_i(1)\) with nonnegative weights and still gives positive weight to the strict row.
+
+\begin{center}\small
+\begin{tabular}{crrr}\toprule
+Position & Neighbours & Branches & Certificates\\\midrule
+00 & 1 & 768 & 3\\
+01 & 2 & 2,304 & 6\\
+02 & 2 & 2,304 & 6\\
+11 & 4 & 20,736 & 222\\\midrule
+Total && 26,112 & 237\\\bottomrule
+\end{tabular}\end{center}
+
+Each position has \(2^8 3^m\) branches for \(m\) neighbours. A certificate can omit choices, covering every compatible branch. Run \texttt{python verify.py} alongside \texttt{ten.json}. The checker reconstructs the rows, verifies every polynomial identity and checks coverage by exhaustive enumeration. A floating-point linear solver helped find the weights. Verification uses only exact arithmetic in the Python standard library. This completes the computer-assisted proof.
+
+\newpage
+\section{Which cases could still improve on three?}
+Scale to a tray of side three and write \(t=3s\). A strict improvement requires total length above nine. If five parallel pieces form a chain, their total \(c\) is at most three. By Cauchy--Schwarz the required area exceeds
+\[
+ c^2/5+(9-c)^2/5\ \ge\ 9.
+\]
+The grid result rules out chains of maximum length at most three. Thus the maximum length must be four.
+
+Remove the shortest parallel square, of side \(m\). The other eight have total at most eight by Baek, Koizumi and Ueoro, Theorem 1.1 with \(k=3,c=-1\). Hence \(t+m>1\). Since a four-chain gives \(m\le 3/4\), we obtain \(t>1/4\).
+
+Take a four-chain with sum \(c\le3\). The other five parallel squares have total greater than \(9-t-c\). Area gives
+\[
+ 9>t^2+c^2/4+(9-t-c)^2/5
+ \ge t^2+9/4+(6-t)^2/5.
+\]
+For the last inequality, the unconstrained minimum in \(c\) occurs at \(4(9-t)/9\), which exceeds three when \(t<9/4\). This holds since area applied to all nine parallel squares gives \(9>t^2+(9-t)^2/9\), hence \(t<9/5\). Rearrangement yields \((t-1)^2<5/8\), as claimed.
+
+Two disjoint four-chains contribute at most six. The remaining parallel square of side \(d\) and \(T\) contribute at most three. Indeed in a separating unit direction \(n\), put \(v=|n_x|+|n_y|\) and \(w=\cos\theta+\sin\theta\). The projected centre distance satisfies
+\[
+ (dv+t)/2\le \text{distance}\le (3-(d+tw)/2)v .
+\]
+One may take an axis or a normal of \(T\) by the separating axis theorem. Then \(v=1\) or \(v=w\), so \(w+1/v\ge2\). Hence \(d+t\le3\), a contradiction.
+
+\textbf{Context.} See \href{https://arxiv.org/abs/2411.07274}{Baek, Koizumi and Ueoro (2024)} for the parallel theorem. For \href{https://www.erdosproblems.com/106}{Erd\H{o}s problem 106}, \href{https://github.com/Sprite143/erdos-106-counterexample}{Silverstein with Claude Opus 5} gave a seventeen-piece counterexample. A \href{https://github.com/RO-BURa/erdos106-f5-one-tilted-square/blob/main/PROOF.md}{five-piece investigation by RO-BURa} also uses the four corner triangles. We make no claim of priority.
+
+\textbf{Disclosure.} H. J. Yeo directed the project. OpenAI Codex developed the argument, code, figures and text. This preprint has not undergone external peer review.
+\end{document}

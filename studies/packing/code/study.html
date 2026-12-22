@@ -1,0 +1,138 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정사각형 7개와 12개의 최적 배치</title>
+<style>
+*{box-sizing:border-box}body{background:#f7f6f0;color:#162b30;font:16px/1.65 Pretendard,'Malgun Gothic',sans-serif;margin:0;word-break:keep-all;letter-spacing:-.025em}
+main{margin:0 auto;width:min(1080px,91%);padding:24px 0 50px}header,.flex,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}header{border-bottom:2px solid #162b30;padding:0 0 15px;font-weight:bold;font-size:14px}a{color:#0f6360;text-underline-offset:4px}h1{font-size:clamp(29px,4.3vw,51px);letter-spacing:-.055em;line-height:1.2;margin:30px 0 10px}p{margin:6px 0 14px;color:#415555}section{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:start;margin:30px 0}h2{font-size:24px;margin:7px 0 4px;line-height:1.38}h3{font-size:17px;margin:17px 0 6px}button{background:#f7f6f0;border:1px solid #a3b2ab;border-radius:8px;font:inherit;font-size:15px;font-weight:bold;padding:9px 14px;color:#162b30;cursor:pointer}button:hover,button[aria-pressed=true],#check{background:#133c39;color:white}
+nav{margin:0 0 14px;flex-wrap:wrap}nav div{display:flex;gap:6px}svg{width:100%;display:block;outline:1px solid #162b30;background:white}.metric{font-size:clamp(40px,6vw,66px);font-weight:800;letter-spacing:-.055em;line-height:1.2;color:#067865;margin:2px 0 8px}.label{font-size:14px;color:#226663;font-weight:700}
+.row{border-top:1px solid #cdd5ce;padding:9px 0;font-size:15px;flex-wrap:wrap}.row b{font-variant-numeric:tabular-nums;letter-spacing:0}.note{font-size:14px;margin:10px 0}.sl{width:100%;accent-color:#0b7568;cursor:pointer}.ctrl{margin-top:16px;padding:14px 16px;background:#e9ece4;border-radius:12px}.ctrl button{padding:5px 12px;font-size:14px}.ctrl b{font-size:15px}.ctrl .flex{flex-wrap:wrap}.ctrl p{font-size:14px;margin:0}#check{width:100%;margin-top:13px;padding:12px}#status{font-size:14px;font-weight:700;color:#006055;margin-top:8px}.math{font:15px/1.6 Consolas,monospace;letter-spacing:0;padding:12px 14px;background:#e8eee9;overflow-wrap:anywhere;border-radius:6px}
+details{padding:16px 0;border-top:1px solid #bdcbc1}summary{font-size:19px;cursor:pointer;font-weight:700}article p{max-width:890px}article{border-bottom:2px solid #162b30}footer{font-size:14px;margin-top:14px}
+@media(max-width:760px){main{max-width:520px;padding-top:15px}section{display:block;margin:18px 0}header{font-size:12px}section>div+div{margin-top:20px}button{padding:8px 11px}p{font-size:15px}.row{font-size:14px}.metric{font-size:45px}h2{font-size:22px}.math{font-size:13px}} 
+</style>
+<main><header><span>■　기하학 연구 노트　/　02</span><a href="https://erich-friedman.github.io/mathmagic/1219.html" target="_blank" rel="noreferrer">Math Magic 원문 ↗</a></header>
+<h1>정사각형 안에 정사각형을 넣는 법</h1>
+<p>바깥 정사각형의 한 변은 1입니다. 안쪽 정사각형의 크기를 각각 조절해 변 길이의 곱을 키워 보세요. 서로 닿아도 되지만 겹치면 안 됩니다.</p>
+<section><div><nav><div><button id="seven">7개</button><button id="twelve">12개</button></div><button id="cuts">분할선 보기</button></nav>
+<svg id="stage" viewBox="0 0 600 600" aria-label="배치도"></svg>
+<div class="ctrl"><div class="flex"><b id="param"></b><button id="reset">최적 배치로</button></div><input id="x" class="sl" type="range" min="0" max="10000" step="1" aria-label="아래쪽 정사각형 한 변"><p id="feedback"></p></div></div>
+<div><div class="label" id="scope"></div><h2 id="title"></h2><div class="metric" id="gain"></div>
+<div class="flex row"><span>현재 변 길이의 곱</span><b id="prod"></b></div><div class="flex row"><span>공개표의 값</span><b id="ref"></b></div>
+<div class="flex row"><span>채운 넓이</span><b id="area"></b></div>
+<h3>어디까지 증명했나요?</h3><p id="theorem"></p><p class="note">두 배치는 회전을 허용하는 원래 문제에서도 유효합니다. 회전까지 허용한 전체 최댓값은 확인하지 못했습니다.</p>
+<h3>브라우저에서 직접 검증</h3>
+<p class="note">7개 배치의 순서 5,040가지와 12개 배치의 분할 구조 21,965가지를 다시 셉니다. 아래 증명에 필요한 경우 구분과 두 배치의 좌표를 정수로 확인합니다.</p>
+<button id="check">두 증명의 계산 확인하기</button><div id="status" role="status"></div></div></section>
+<article><details open><summary>7개에서 5,040가지만 보면 되는 이유</summary>
+<p>각 정사각형의 중심을 x+y가 작은 순서로 정렬합니다. 이때 x−y가 작은 순서대로 매긴 순위를 읽으면 1부터 7까지의 순열이 나옵니다. 값이 같으면 어느 쪽을 먼저 놓아도 됩니다.</p>
+<p>순위가 증가하는 두 점은 가로 거리가 세로 거리 이상입니다. 두 정사각형이 겹치지 않으려면 가로로 나란히 놓일 수 있어야 합니다. 순위가 감소하면 같은 설명이 세로로 성립합니다. 따라서 순위가 계속 증가하거나 계속 감소하는 부분을 고르면 그 변 길이의 합은 1 이하입니다.</p>
+<h3>4,158가지</h3><p>같은 방향으로 순위가 변하는 네 개가 있습니다. 이들의 곱은 최대 (1/4)⁴입니다. 남은 세 개는 어느 둘을 골라도 합이 1 이하라서 세 변의 합이 3/2 이하입니다. 전체 곱은 1/2,048 이하입니다.</p>
+<h3>882가지</h3><p>서로 겹치지 않는 세 개짜리 묶음 두 개를 고릅니다. 남은 한 개에서만 서로 만나는 세 개짜리 묶음 두 개를 더 찾을 수 있습니다. 네 묶음 각각에서 순위는 한 방향으로 변합니다. 처음 두 묶음을 두 번씩, 나머지를 한 번씩 더하면 세 변은 두 번씩, 네 변은 세 번씩 세고 합계는 6 이하입니다.</p>
+<div class="math">P ≤ (6/7)⁷ ÷ (2³ × 3⁴) = 432/823543</div>
+<p>산술평균과 기하평균의 관계를 적용했습니다. 등호가 성립하려면 한 변이 3/7인 정사각형 세 개와 2/7인 정사각형 네 개가 필요합니다. 그림이 이 조건을 만족합니다.</p></details>
+<details><summary>12개에서 가능한 모든 분할을 비교한 방법</summary>
+<p>현재 직사각형을 가로 또는 세로로 끝까지 잘라서 정사각형을 하나씩 분리할 수 있는 배치를 다룹니다. 같은 방향으로 연속해서 자르면 한 번에 여러 조각으로 나눈 것과 같습니다. 조각 순서를 바꾸거나 전체를 90도 돌려도 결과는 같습니다. 이 중복을 빼면 구조가 21,965개 남습니다.</p>
+<p>폭 W, 높이 H인 직사각형에 음이 아닌 정수 a, b로 aW+bH라는 값을 매깁니다. 세로로 자르면 각 조각에 a를 그대로 주고 b를 나눠 줍니다. 다음 단계에서 가로와 세로를 바꿉니다. 마지막에 한 변이 s인 정사각형을 담은 조각의 값은 (a+b)s 이상입니다.</p>
+<p>처음 a+b가 일정할 때 마지막 계수의 곱을 최대화합니다. 그 곱이 K라면 산술평균과 기하평균의 관계로 전체 곱은 ((a+b)/12)¹² ÷ K 이하입니다. 시작 합을 4, 8, 12, 18, 36으로 바꿔 가며 그림의 배치보다 나을 가능성이 있는 구조만 남깁니다.</p>
+<div class="math">21,965 → 133 → 60 → 28 → 5 → 3</div>
+<p>세 구조 모두 맨 아래 세 개의 평균 길이를 X, 왼쪽 위 여섯 개의 평균을 B, 오른쪽의 작은 두 개 평균을 E, 큰 한 개의 길이를 D라고 놓을 수 있습니다. 다음 세 조건이 성립합니다.</p>
+<div class="math">X + 3B ≤ 1　　2B + 2E ≤ 1　　X + E + D ≤ 1</div>
+<p>세 조건에 모두 등호를 넣고 곱을 최대화하면 아래 식의 1/4과 1/3 사이에 있는 유일한 해 r을 얻습니다. 이 값이 세 부등식 전체에서도 최적이라는 증명은 압축 파일의 proof.md에 있습니다.</p>
+<div class="math">64r³ − 42r² − 9r + 5 = 0<br>0.31487362238679 &lt; r &lt; 0.31487362238680</div></details>
+</article><footer>비교 기준은 Erich Friedman의 Math Magic 2019년 12월 표에 적힌 분수입니다. 그림과 슬라이더는 근삿값을 씁니다. 최초 발견 여부는 확인하지 못했습니다.</footer></main><script>
+function certify(){
+ const test=v=>{if(!v)throw Error('일치하지 않는 검증값')};
+ const layout=(d,squares,ref)=>{let p=1n;
+ for(let [i,[x,y,s]] of squares.entries()){
+  test(x>=0n&&y>=0n&&s>0n&&x+s<=d&&y+s<=d);p*=s;
+  for(let [a,b,t] of squares.slice(0,i))test(x+s<=a||a+t<=x||y+s<=b||b+t<=y)}
+ const den=d**BigInt(squares.length);test(p*ref[1]>den*ref[0]);return [p,den]};
+ const [p7,d7]=layout(7n,[[0,0,3],[3,0,3],[0,3,3],[3,3,2],[5,3,2],[3,5,2],[5,5,2]].map(r=>r.map(BigInt)),[1n,2048n]);
+ let n4=0,n3=0;
+ function visit(p,left){
+  if(left.length){for(let i of left)visit([...p,i],left.filter(x=>x!==i));return}
+  let triples=[];
+  for(let i=0;i<5;i++)for(let j=i+1;j<6;j++)for(let k=j+1;k<7;k++){
+    if((p[j]-p[i])*(p[k]-p[j])<=0)continue;
+    for(let h=k+1;h<7;h++)if((p[k]-p[j])*(p[h]-p[k])>0){n4++;return}
+    triples.push((1<<i)|(1<<j)|(1<<k))
+  }
+  let free=new Set(),meet=new Set();
+  for(let a of triples)for(let b of triples){if(!(a&b))free.add(127^(a|b));else meet.add(a&b)}
+  test([...free].some(r=>meet.has(r)));n3++
+ }
+ visit([],[0,1,2,3,4,5,6]);test(n4===4158&&n3===882&&p7*7n**7n*8n*81n===6n**7n*d7);
+ const m=100000000000000n,r=31487362238680n,L=6n*m,x=6n*r,b=2n*(m-r),e=m+2n*r,d=5n*m-8n*r;
+ const g=v=>64n*v**3n-42n*v*v*m-9n*v*m*m+5n*m**3n;test(g(r)<0n&&g(r-1n)>0n);
+ const sq=[[0n,0n,x],[x,0n,x],[2n*x,0n,x],[2n*b,x,e],[2n*b+e,x,e],[2n*b,x+e,d]];
+ for(let i=0n;i<2n;i++)for(let j=0n;j<3n;j++)sq.push([i*b,x+j*b,b]);
+ const [val,den]=layout(L,sq,[9n,2n**26n]);
+ test(val*10n**19n>1351203919214n*den&&x**3n*(b+2n)**6n*e**2n*(d+8n)*10n**19n<1351203919215n*den);
+ const children=[[]],names=new Map(),sets=[[],[0]];
+ function node(kids){let a=[...kids].sort((a,b)=>a-b),s=a.join(',');if(!names.has(s)){names.set(s,children.length);children.push(a)}return names.get(s)}
+ for(let n=2;n<=12;n++){
+  let ids=new Set();
+  for(let k=1;2*k<=n;k++)for(let a of sets[k])for(let b of sets[n-k]){
+   let A=a?[[a],children[a]]:[[0]],B=b?[[b],children[b]]:[[0]];
+   for(let i of A)for(let j of B)ids.add(node(i.concat(j)))
+  }sets.push([...ids])
+ }
+ test(sets[12].length===21965);
+ const memo=[];
+ function cost(t,a,b){
+  if(!t)return BigInt(a+b);
+  const key=a*64+b,cache=(memo[t]??=new Map());if(cache.has(key))return cache.get(key);
+  let best=0n;
+  const parts=children[t],k=parts[0],rem=parts.length===2?parts[1]:node(parts.slice(1));
+  for(let v=0;v<=b;v++){
+   let z=cost(k,v,a)*(parts.length===2?cost(rem,b-v,a):cost(rem,a,b-v));
+   if(z>best)best=z
+  }cache.set(key,best);return best
+ }
+ let keep=sets[12],counts=[];
+ for(let B of [4,8,12,18,36]){
+   const goal=BigInt(B)**12n*den,C=val*12n**12n;
+   keep=keep.filter(t=>{for(let i=0;i<=B;i++)if(cost(t,i,B-i)*C>=goal)return false;return true});
+   counts.push(keep.length)
+ }
+ const U=node([0,0]),V=node([0,0,0]),J=node([0,U]);
+ test(counts.join()==='133,60,28,5,3');
+ for(let k of [node([V,V,J]),node([J,node([U,U,U])]),node([J,node([U,node([U,U])])])])test(keep.includes(node([V,k])));
+ return {n3,n4,counts}
+}const $=id=>document.getElementById(id),pal=['#194d60','#137c70','#cf693c','#6b538d'];let n=7,lines=false;
+const optimal=()=>n===7?3/7:.3148736223867965;
+function render(x){
+ const small=n===7,b=small?(1-x)/2:(1-x)/3,e=(1+2*x)/6,d=1-x-e;
+ let squares=[],cuts=[];
+ const place=(a,b,c,k)=>squares.push([a,b,c,k]);
+ if(small){
+ place(0,0,x,0);place(x,0,x,0);place(0,x,x,0);
+ for(let i=0;i<2;i++)for(let j=0;j<2;j++)place(x+i*b,x+j*b,b,1);
+ cuts=[[0,x,1,x],[x,0,x,1],[x+b,x,x+b,1],[x,x+b,1,x+b]]
+ }else{
+ for(let i=0;i<3;i++)place(i*x,0,x,0);
+ for(let i=0;i<2;i++)for(let j=0;j<3;j++)place(i*b,x+j*b,b,1);
+ place(2*b,x,e,2);place(2*b+e,x,e,2);place(2*b,x+e,d,3);
+ cuts=[[0,x,1,x],[x,0,x,x],[2*x,0,2*x,x],[2*b,x,2*b,1],[b,x,b,1],[0,x+b,2*b,x+b],[0,x+2*b,2*b,x+2*b],[2*b,x+e,1,x+e],[2*b+e,x,2*b+e,x+e]]
+ }
+ $('stage').innerHTML=squares.map(([a,y,s,k])=>'<rect x="'+a*600+'" y="'+(1-y-s)*600+'" width="'+s*600+'" height="'+s*600+'" fill="'+pal[k]+'" stroke="white" stroke-width="1.8"/><text x="'+(a+s/2)*600+'" y="'+((1-y-s/2)*600+7)+'" fill="white" font-family="Consolas, monospace" text-anchor="middle" font-size="21">'+(small&&x===3/7?(k?'2/7':'3/7'):s.toFixed(4))+'</text>').join('')+(lines?cuts.map(([a,b,c,d])=>'<path d="M'+600*a+' '+600*(1-b)+' L'+600*c+' '+600*(1-d)+'" stroke="#ffdd57" stroke-width="5" stroke-dasharray="12 6"/>').join(''):'');
+ let P=squares.reduce((v,q)=>v*q[2],1),ref=small?1/2048:9/2**26,gain=(P/ref-1)*100;
+ $('gain').textContent=(gain>0?'+':'')+gain.toFixed(3)+'%';$('gain').style.color=gain>=0?'#067865':'#a53c17';
+ $('prod').textContent=small?P.toFixed(12):P.toFixed(16);$('ref').textContent=small?'1 / 2,048':'9 / 67,108,864';$('area').textContent=(squares.reduce((v,q)=>v+q[2]**2,0)*100).toFixed(3)+'%';
+ $('param').textContent='아래쪽 한 변　'+x.toFixed(8);
+ $('feedback').textContent=x===optimal()?'증명한 조건에서 가장 큰 곱입니다.':'손잡이를 움직여 곱이 어떻게 달라지는지 보세요.';
+ $('cuts').setAttribute('aria-pressed',lines);$('cuts').textContent=lines?'분할선 숨기기':'분할선 보기';
+}
+function select(k){
+ n=k;let small=n===7;$('seven').setAttribute('aria-pressed',small);$('twelve').setAttribute('aria-pressed',!small);
+ $('scope').textContent=small?'7개　/　변이 바깥 변과 평행한 모든 배치':'12개　/　가로와 세로로 끝까지 잘라 나눌 수 있는 배치';
+ $('title').textContent='공개표와 비교한 변 길이의 곱';
+ $('theorem').textContent=small?'7개를 모두 바깥 정사각형의 변과 평행하게 놓으면 곱의 최댓값은 정확히 432/823543입니다. 이렇게 놓는 방법은 여러 가지여도 최적의 크기 조합은 하나뿐입니다.':'12개를 모두 바깥 변과 평행하게 놓고, 정사각형 내부를 가로지르지 않게 각 영역을 직선으로 끝까지 잘라 하나씩 분리할 수 있다면 최댓값은 약 0.0000001351203919214입니다. 분리할 수 없는 배치는 이 증명에서 제외합니다.';
+ $('x').value=Math.round((optimal()-(small?.30:.25))/(small?.2:1/12)*10000);render(optimal())
+}
+$('x').oninput=()=>render((n===7?.30:.25)+(+$('x').value/10000)*(n===7?.20:1/12));
+$('seven').onclick=()=>select(7);$('twelve').onclick=()=>select(12);$('reset').onclick=()=>select(n);
+$('cuts').onclick=()=>{lines=!lines;if($('feedback').textContent.startsWith('증명'))render(optimal());else $('x').oninput()};
+$('check').onclick=async()=>{let el=$('status');$('check').disabled=true;el.textContent='순열과 분할 구조를 확인하고 있습니다.';await new Promise(r=>setTimeout(r,40));try{
+let {n4,n3,counts}=certify();el.textContent='검증 통과　순열 '+n4+' + '+n3+'가지, 분할 구조 21,965개에서 '+counts.join(' → ')+'개로 좁혔습니다.'
+}catch(e){el.textContent='검증에 실패했습니다. 압축 파일의 check.py로 확인해 주세요.';throw e}finally{$('check').disabled=false}};
+select(7)
+</script></html>

@@ -1,0 +1,77 @@
+# A sublogarithmic approximation for the smallest grammar
+
+**최소 문법 문제의 로그 미만 근사비**
+
+The task is to rewrite a long string as a few short rules. Let g be the size of the smallest set of rules. For a string of length n, the new algorithm quickly finds rules at most O(log(n/g) / log log(n/g)) times that size. To our knowledge, this is the first improvement on the general ratio O(log(n/g)). The draft has not been peer reviewed.
+
+긴 문자열을 짧은 규칙 몇 개로 바꿔 쓰는 문제입니다. 가장 작은 규칙 묶음의 크기를 g라고 할 때, 새 알고리즘은 길이가 n인 문자열에서 크기가 g의 O(log(n/g) / log log(n/g))배 안에 드는 규칙 묶음을 빠르게 만듭니다. 알려진 바로는 최초로 일반 근사비 O(log(n/g))를 더 낮춘 심사 전 초안입니다.
+
+![Figure](figure.svg)
+
+## Status
+
+| | |
+|---|---|
+| Result type | Improved upper bound |
+| Found by | GPT-6.3 Astra (OpenAI), run in Codex |
+| Human role | H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems. |
+| Computer checks | Tests only. The proof does not depend on them. Two separately written implementations compress and restore finite strings and test conditions used in the proof. |
+| Second AI review | Yes. Claude Opus 5.6 re-derived the size proofs, wrote its own implementation and found no gap. It read the running time sections without implementing them. It also prepared the published exposition. |
+| Lean proof | None. |
+| Human expert review | None yet. |
+| Novelty | To our knowledge, the first improvement on the general approximation ratio O(log(n/g)). This rests on a literature search run with AI. It does not prove priority. |
+
+**Scope and limits.** This is an asymptotic result for very long strings, not a practical compressor. Whether a fast algorithm can stay within a constant factor of the minimum remains open. The code checks compression, recovery and the conditions used in the proof on finite strings.
+
+## 상태
+
+| | |
+|---|---|
+| 결과의 종류 | 상한 개선 |
+| 증명을 찾은 AI | GPT-6.3 Astra (OpenAI), Codex에서 실행 |
+| 사람이 한 일 | 여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다. |
+| 컴퓨터 검산 | 보조 시험입니다. 증명은 이 계산에 기대지 않습니다. 따로 짠 두 프로그램이 유한한 문자열을 압축했다가 되돌리고, 증명에 쓴 조건을 확인합니다. |
+| 다른 AI의 검토 | 있음. Claude Opus 5.6이 크기 증명을 다시 유도하고 프로그램을 따로 짰으며, 빈틈을 찾지 못했습니다. 실행 시간 부분은 읽어서 확인했고 구현하지는 않았습니다. 공개한 원고의 설명도 이 AI가 다시 썼습니다. |
+| Lean 증명 | 없음. |
+| 사람 전문가의 검토 | 아직 없습니다. |
+| 최초 여부 | 알려진 바로는 최초로, 일반 근사비 O(log(n/g))를 더 낮췄습니다. AI로 한 문헌 조사에 근거한 말이며, 최초임을 확정하는 근거는 아닙니다. |
+
+**적용 범위와 한계.** 길이가 매우 길 때의 이론 결과이며 실용적인 압축기는 아닙니다. 최솟값의 상수배 안에 드는 빠른 알고리즘이 있는지는 여전히 모릅니다. 검산 코드는 유한한 문자열에서 압축과 복원, 증명에 쓰인 조건을 확인합니다.
+
+## Files / 자료
+
+| | |
+|---|---|
+| Paper / 논문 | [English](paper/Smallest-Grammar-EN-HJ-Yeo.pdf), [Korean](paper/Smallest-Grammar-KO-HJ-Yeo.pdf) |
+| Source / 원본 | `paper/paper-en.typ`, `paper/paper-ko.typ` |
+| Code and data / 코드와 자료 | [code](code/) |
+| Study page / 해설 | [English](https://hyeongjunyeo.vercel.app/en/math/smallest-grammar), [Korean](https://hyeongjunyeo.vercel.app/math/smallest-grammar) |
+| Videos / 영상 | In preparation. |
+
+## Run the checks / 검산
+
+```sh
+# in code/checks-1
+python -B audit.py
+python -B check_joint.py
+python -B check_slp.py
+python -B check_stride.py
+python -B verify.py
+# in code/checks-2
+python -B run2.py low 1
+python -B run3.py
+```
+
+Slower or compiled checks:
+
+```sh
+# in code/checks-2
+python -B run1.py 1 20
+python -B run2.py cover 1
+```
+
+The programs in `checks-2` need NumPy and, for `lp.py`, SciPy.
+
+Do not use `python -O`. Some programs rely on assertions.
+
+Papers, text and figures: CC BY 4.0. Code: MIT. Exceptions: [NOTICE](../../NOTICE.md). Found an error? [Open an issue](https://github.com/yeohj0710/ai-found-math/issues).

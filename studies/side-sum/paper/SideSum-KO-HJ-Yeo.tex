@@ -1,0 +1,325 @@
+\RequirePackage{fix-cm}
+\documentclass[11pt]{article}
+\usepackage[paperwidth=182mm,paperheight=257mm,left=19mm,right=19mm,top=23mm,bottom=21mm,headheight=15pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,tikz,booktabs,hyperref}
+\usepackage[no-math]{fontspec}
+\setmainfont{Pretendard}[ItalicFont={Pretendard},BoldFont={Pretendard Bold}]
+\setsansfont{Pretendard}[BoldFont={Pretendard Bold}]
+\XeTeXlinebreaklocale "ko"
+\XeTeXlinebreakskip=0pt plus 0.08em
+\renewcommand{\refname}{참고문헌}
+\widowpenalty=10000\clubpenalty=10000
+\hypersetup{hidelinks,pdftitle={정사각형 하나의 회전과 변 길이의 합},pdfauthor={H. J. Yeo}}
+\definecolor{ink}{gray}{0}
+\definecolor{sea}{gray}{0}
+\definecolor{largefill}{gray}{.91}
+\definecolor{smallfill}{gray}{.64}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{1em}
+
+\newfontfamily\paperDisplay{Pretendard}[BoldFont={Pretendard Bold}]
+\newfontfamily\paperMedium{Pretendard SemiBold}
+\newfontfamily\paperRoman{Cambria}
+\makeatletter
+{\paperRoman\xdef\paperFamily{\f@family}}
+\DeclareSymbolFont{paperdigits}{TU}{\paperFamily}{m}{n}
+\DeclareSymbolFont{paperletters}{TU}{\paperFamily}{m}{it}
+\newcommand{\paperRange}[3]{%
+  \@tempcnta=#1\relax
+  \loop\ifnum\@tempcnta<#2\relax
+    \global\Umathcode\@tempcnta=7 #3 \@tempcnta
+    \advance\@tempcnta by 1
+  \repeat}
+\AtBeginDocument{%
+  \paperRange{48}{58}{\sympaperdigits}%
+  \paperRange{65}{91}{\sympaperletters}%
+  \paperRange{97}{123}{\sympaperletters}}
+\makeatother
+\makeatletter
+
+\makeatother
+\setlength{\tabcolsep}{4pt}
+
+\raggedbottom
+
+\usepackage{fancyhdr}
+
+% Manuscript typography
+\definecolor{printink}{HTML}{000000}
+\definecolor{ruleink}{HTML}{8A8A8A}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-13pt plus -2pt minus -2pt}{5pt}{\normalfont\displayFace\fontsize{14.8}{18.5}\selectfont\color{editorial}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt}{4pt}{\normalfont\paperMedium\fontsize{12}{16}\selectfont\color{editorial}}}
+\makeatother
+\newcommand{\head}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\hd}[1]{\head{#1}}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{{\color{ruleink}\hrule height\headrulewidth width\headwidth}}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=8000 \clubpenalty=8000
+\renewcommand{\arraystretch}{1.13}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}H. J. Yeo}
+\fancyhead[C]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}정사각형 하나의 회전과 변 길이의 합}
+\fancyhead[R]{\paperMedium\fontsize{9}{11}\selectfont\color{editorial}\thepage}
+
+
+\AtBeginDocument{\fontsize{10.8}{15.7}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}}
+
+% Print hierarchy for standalone research manuscripts
+\definecolor{editorial}{HTML}{000000}
+\definecolor{editorialGray}{HTML}{333333}
+\definecolor{editorialLine}{HTML}{8A8A8A}
+\newfontfamily\displayFace{Pretendard Bold}[LetterSpace=-1.6]
+\newcommand{\leadtitle}[1]{\par\begingroup\raggedright\setlength{\parskip}{0pt}%
+\color{editorial}\displayFace\fontsize{24.5}{29.4}\selectfont #1\par\endgroup}
+\newcommand{\creditline}[2]{\vspace{10pt}\par\begingroup\paperDisplay\setlength{\parskip}{0pt}%
+\color{editorialGray}\fontsize{9.6}{13.5}\selectfont
+\noindent{\paperMedium\fontsize{11.5}{14}\selectfont\color{black}H. J. Yeo}\hspace{11pt}#1\par
+\vskip 2pt\noindent #2\par\endgroup}
+\newcommand{\titleline}{\par\vskip 11pt{\color{editorial}\hrule height 1.05pt}\vskip 10pt}
+\newcommand{\abstractlabel}[1]{{\paperMedium\fontsize{11.5}{14}\selectfont\color{editorial}#1}\hspace{3pt}}
+\begin{document}
+\thispagestyle{plain}
+\leadtitle{정사각형 하나의 회전과 변 길이의 합}
+\creditline{연세대학교 약학대학, 대한민국 인천}{2026년 12월 21일 \hfill 동료 심사 전 원고}\titleline
+\textbf{얼마나 돌리면 될까?} 단위 정사각형 안에 내부가 서로 겹치지 않게 정사각형 \(k^2+1\)개를 놓고, 각 정사각형에서 한 변씩 골라 길이를 더한다. 모든 조각의 변이 상자와 나란하면 합의 최댓값은 \(k\)다 [1]. 예를 들어 상자를 \(k\times k\) 격자로 나눈 뒤 한 칸을 변 길이가 절반인 정사각형 두 개로 바꾸면 된다.
+
+회전을 허용하는 문제는 에르되시와 그레이엄 [2], 에르되시와 소이퍼 [3]의 연구로 거슬러 올라간다. 코너 실버스타인 [4]은 열일곱 조각으로 합이 4를 넘는 배치를 보고했다. 시먼즈 [5]는 스물여섯 조각으로 다른 예를 제시했다. 여기서는 [4]의 예와 Ba\v{s}i\'c [6]의 두 줄 배치에서 회전각을 바꿔 본다.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{scope}[xshift=0cm]
+\draw[fill=white,line width=.45pt] (0.000000,0.000000)--(1.162500,0.000000)--(1.162500,1.162500)--(0.000000,1.162500)--cycle;
+\draw[fill=white,line width=.45pt] (0.000000,1.162500)--(1.162500,1.162500)--(1.162500,2.325000)--(0.000000,2.325000)--cycle;
+\draw[fill=white,line width=.45pt] (0.000000,2.325000)--(1.162500,2.325000)--(1.162500,3.487500)--(0.000000,3.487500)--cycle;
+\draw[fill=white,line width=.45pt] (0.000000,3.487500)--(1.162500,3.487500)--(1.162500,4.650000)--(0.000000,4.650000)--cycle;
+\draw[fill=black!13,line width=.45pt] (1.162500,0.000000)--(2.034375,0.000000)--(2.034375,0.871875)--(1.162500,0.871875)--cycle;
+\draw[fill=black!13,line width=.45pt] (1.162500,0.871875)--(2.034375,0.871875)--(2.034375,1.743750)--(1.162500,1.743750)--cycle;
+\draw[fill=black!13,line width=.45pt] (1.162500,1.743750)--(2.034375,1.743750)--(2.034375,2.615625)--(1.162500,2.615625)--cycle;
+\draw[fill=white,line width=.45pt] (2.034375,0.000000)--(3.342188,0.000000)--(3.342188,1.307813)--(2.034375,1.307813)--cycle;
+\draw[fill=white,line width=.45pt] (2.034375,1.307813)--(3.342188,1.307813)--(3.342188,2.615625)--(2.034375,2.615625)--cycle;
+\draw[fill=white,line width=.45pt] (3.342188,0.000000)--(4.650000,0.000000)--(4.650000,1.307813)--(3.342188,1.307813)--cycle;
+\draw[fill=white,line width=.45pt] (3.342188,1.307813)--(4.650000,1.307813)--(4.650000,2.615625)--(3.342188,2.615625)--cycle;
+\draw[fill=black!13,line width=.45pt] (1.162500,3.487500)--(2.325000,3.487500)--(2.325000,4.650000)--(1.162500,4.650000)--cycle;
+\draw[fill=white,line width=.45pt] (2.325000,3.487500)--(3.487500,3.487500)--(3.487500,4.650000)--(2.325000,4.650000)--cycle;
+\draw[fill=white,line width=.45pt] (3.487500,3.487500)--(4.650000,3.487500)--(4.650000,4.650000)--(3.487500,4.650000)--cycle;
+\draw[fill=white,line width=.45pt] (3.778125,2.615625)--(4.650000,2.615625)--(4.650000,3.487500)--(3.778125,3.487500)--cycle;
+\draw[fill=white,line width=.45pt] (2.906250,2.615625)--(3.778125,2.615625)--(3.778125,3.487500)--(2.906250,3.487500)--cycle;
+\draw[fill=black!55,line width=.45pt] (2.034375,2.615625)--(2.906250,2.615625)--(2.906250,3.487500)--(2.034375,3.487500)--cycle;
+\draw[line width=.75pt] (0,0) rectangle (4.65,4.65);\end{scope}
+\begin{scope}[xshift=5.45cm]
+\draw[fill=white,line width=.45pt] (0.000000,0.000000)--(1.162500,0.000000)--(1.162500,1.162500)--(0.000000,1.162500)--cycle;
+\draw[fill=white,line width=.45pt] (0.000000,1.162500)--(1.162500,1.162500)--(1.162500,2.325000)--(0.000000,2.325000)--cycle;
+\draw[fill=white,line width=.45pt] (0.000000,2.325000)--(1.162500,2.325000)--(1.162500,3.487500)--(0.000000,3.487500)--cycle;
+\draw[fill=white,line width=.45pt] (0.000000,3.487500)--(1.162500,3.487500)--(1.162500,4.650000)--(0.000000,4.650000)--cycle;
+\draw[fill=black!13,line width=.45pt] (1.162500,0.000000)--(2.045713,0.000000)--(2.045713,0.883213)--(1.162500,0.883213)--cycle;
+\draw[fill=black!13,line width=.45pt] (1.162500,0.883213)--(2.045713,0.883213)--(2.045713,1.766426)--(1.162500,1.766426)--cycle;
+\draw[fill=black!13,line width=.45pt] (1.162500,1.766426)--(2.045713,1.766426)--(2.045713,2.649639)--(1.162500,2.649639)--cycle;
+\draw[fill=white,line width=.45pt] (2.045713,0.000000)--(3.347856,0.000000)--(3.347856,1.302144)--(2.045713,1.302144)--cycle;
+\draw[fill=white,line width=.45pt] (2.045713,1.302144)--(3.347856,1.302144)--(3.347856,2.604287)--(2.045713,2.604287)--cycle;
+\draw[fill=white,line width=.45pt] (3.347856,0.000000)--(4.650000,0.000000)--(4.650000,1.302144)--(3.347856,1.302144)--cycle;
+\draw[fill=white,line width=.45pt] (3.347856,1.302144)--(4.650000,1.302144)--(4.650000,2.604287)--(3.347856,2.604287)--cycle;
+\draw[fill=black!13,line width=.45pt] (1.162500,3.454657)--(2.357843,3.454657)--(2.357843,4.650000)--(1.162500,4.650000)--cycle;
+\draw[fill=white,line width=.45pt] (2.357843,3.503922)--(3.503922,3.503922)--(3.503922,4.650000)--(2.357843,4.650000)--cycle;
+\draw[fill=white,line width=.45pt] (3.503922,3.503922)--(4.650000,3.503922)--(4.650000,4.650000)--(3.503922,4.650000)--cycle;
+\draw[fill=white,line width=.45pt] (3.750365,2.604287)--(4.650000,2.604287)--(4.650000,3.503922)--(3.750365,3.503922)--cycle;
+\draw[fill=white,line width=.45pt] (2.850731,2.604287)--(3.750365,2.604287)--(3.750365,3.503922)--(2.850731,3.503922)--cycle;
+\draw[fill=black!55,line width=.45pt] (2.051404,2.604287)--(2.850731,2.704595)--(2.750423,3.503922)--(1.951096,3.403614)--cycle;
+\draw[line width=.75pt] (0,0) rectangle (4.65,4.65);\end{scope}
+\node at (2.325,-.38){합 \(=4\)};
+\node at (7.775,-.38){합 \(>4\)};
+\end{tikzpicture}
+\end{center}
+\textbf{그림 1.} 짙은 조각을 돌리면 이웃 조각의 크기와 위치도 달라진다. 오른쪽 그림은 [4]의 배치를 재현한다. 이 축척에서는 약 \(0.0001243\)의 차이가 거의 보이지 않는다.
+
+\textbf{정리.} 모든 \(k\ge4\)에 대해, 충분히 작은 양의 각 \(\theta>0\)를 미리 정하면 조각 하나만 그 각도로 돌리고 나머지를 상자와 나란히 놓아 변 길이의 합을 \(k\)보다 크게 만들 수 있다. \(k\ge16\)이면 \(0<\theta\le\pi/4\)의 모든 각에서 이 배치를 만들 수 있다.
+\(k\ge4\)를 고정하고 \(\theta\)를 라디안으로 나타내면 이 배치의 변 길이의 합은
+\[
+ k+\frac{k-3}{2k^2}\theta^2+O_k(\theta^3)
+\]
+이다. 각 배치에서 얻은 합은 최댓값의 하한이다. 정확한 최댓값과 회전을 자유롭게 허용한 열 조각의 경우는 여기서 결정하지 못한다.
+\newpage
+\section{회전한 조각과 이웃 두 개}
+\(z=\tan\theta\), \(W=\sqrt{1+z^2}\), \(U=1+z\)로 둔다. 먼저 축척을 조정하기 전의 배치를 살핀다. 회전한 조각의 한 변은 \(W\)이고, 상자와 변이 나란한 한 변 \(U\)의 정사각형에 꼭 맞는다. 이 둘레 상자의 왼쪽 아래 꼭짓점을 원점으로 잡으면 회전한 조각의 꼭짓점은
+\[
+ (z,0),\quad (U,z),\quad (1,U),\quad (0,1)
+\]
+이다. 이 좌표를 \((\xi,\nu)\)라 하면 왼쪽에 있는 두 변은 직선 \(\xi+z\nu=z\), \(\nu-z\xi=1\) 위에 있다. 두 이웃 조각이 왼쪽에서 둘레 상자 안으로 들어오게 한다. 아래쪽 이웃에서 가장 가까운 꼭짓점은 \(A=(p,Y)\)이고 위쪽 이웃에서는 \(B=(X,U-D)\)다.
+
+\begin{center}
+\begin{tikzpicture}[x=3.35cm,y=3.35cm]
+\draw[dashed] (0,0) rectangle (1.6,1.6);
+\draw[fill=black!12] (-.51,-.12) rectangle (.42,.30);
+\draw[fill=black!12] (-.51,1.48) rectangle (.8,1.78);
+\draw[line width=.9pt,fill=black!29] (.6,0)--(1.6,.6)--(1,1.6)--(0,1)--cycle;
+\fill (.42,.3) circle (1.55pt) node[below left] {\(A\)};
+\fill (.8,1.48) circle (1.55pt) node[above left] {\(B\)};
+\node at (.8,.8) {한 변 \(W\)};
+\draw[<->] (0,-.23)--node[below]{\(U\)}(1.6,-.23);
+\node[anchor=west] at (1.67,1.29){\(D+zX=z\)};
+\node[anchor=west] at (1.67,.32){\(p+zY=z\)};
+\end{tikzpicture}
+\end{center}
+\textbf{그림 2.} 두 이웃 조각이 닿는 위치. 옅은 회색 조각은 그림 밖으로 이어진다. 각 조각에서 표시한 꼭짓점만 확인하면 된다.
+
+\(A\)의 왼쪽 아래에 놓인 이웃 조각에서는 첫 번째 일차식의 값이 \(A\)에서 가장 크다. \(B\)의 왼쪽 위에 놓인 조각에서는 두 번째 일차식의 값이 \(B\)에서 가장 작다. 따라서 그림 2의 두 등식을 만족하면 조각들의 내부가 겹치지 않는다. \(D=p-Y\)라는 조건도 둔다. \(Y=rz\)를 대입하면
+\[
+ p=z(1-rz),\qquad D=z(1-rU),\qquad X=rU
+\]
+이다. 이제 필요한 개수의 조각을 배치하면서 두 조각이 각각 회전한 조각에 닿도록 \(r\)을 고른다.
+\newpage
+\section{주변 조각의 배치}
+\(l=k-1\)로 두고 \(l\ge2\)라고 하자. 다음 두 식을 정의한다.
+\[
+ A_l=l^2+(2l^2-1)z+(2l^2-l-1)z^2,\quad
+ B_l=l+(2l^2-1)z .
+\]
+\(r=B_l/A_l\)로 둔다. \(r<1/(1+W)\)일 때만 이 배치를 사용한다. 이 경우 \(0<r<1/2\)이고 \(0<D<p<z\)다. 다음과 같이 둔다.
+\[
+ x=U-D/l,\quad L=x+lU-p,\quad h=L/l,\quad H=kh,
+\]
+\[
+ b=h+x-U,\qquad y=L-(l-1)b .
+\]
+그러면 \(x>1,\ h>U,\ b>0,\ y=b+D\)다. 한 변 \(H\)인 상자의 왼쪽 벽을 따라 한 변 \(h\)인 조각을 \(k\)개 쌓는다. 남은 직사각형의 폭은 \(L\), 높이는 \(H\)다. 그 직사각형의 왼쪽 아래를 원점으로 잡는다.
+
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item 왼쪽 벽을 따라 바닥부터 한 변 \(x\)인 조각을 \(l\)개 쌓는다. 오른쪽 아래의 한 변 \(L-x\)인 정사각형을 \((l-1)\times(l-1)\) 격자로 채운다.
+\item 천장을 따라 왼쪽에 한 변 \(y\)인 조각 하나를 놓고 그 오른쪽에 한 변 \(b\)인 조각 \(l-1\)개를 놓는다.
+\item 아래 격자 위에 한 변 \(U\)인 조각 \(l-1\)개를 오른쪽 벽부터 왼쪽으로 놓는다. 그다음 왼쪽 아래 꼭짓점이 \((x-p,L-x)\)인 둘레 상자에 회전한 조각을 넣는다.
+\end{itemize}
+가운데 띠의 높이는 \(H-b-(L-x)=U\)다. \(x-p>0\)이므로 둘레 상자는 직사각형의 왼쪽 벽보다 오른쪽에서 시작한다. 왼쪽에 쌓은 조각은 아래 격자보다 \(lx-(L-x)=Y\)만큼 위로 올라오고, 천장 왼쪽의 큰 조각은 가운데 띠에 \(D\)만큼 내려온다. \(Y+D=p<U\)이므로 두 조각은 서로 떨어져 있다. 둘레 상자 기준으로 두 조각의 오른쪽 변은 각각 \(p\)와
+\[
+ X=y-x+p=p+(U-p)/l+(1-1/l^2)D
+\]
+에 있다. \(p,D\)를 대입하면 \(X-rU=(B_l-rA_l)/l^2=0\)이다. \(p,X<U\)이므로 두 조각 모두 가운데 띠의 다른 조각에 닿기 전에 끝난다. 남은 두 곳에서만 겹칠 가능성이 있으며, 그림 2의 조건으로 두 곳 모두 겹치지 않음을 확인할 수 있다. 조각은 모두
+\(k+l+(l-1)^2+l+l=k^2+1\)개다.
+
+\(z=0\)을 같은 식에 넣으면 \(x=U=1,\ h=k/l\), \(p=D=Y=0\)이다. 두 이웃 조각은 회전하지 않은 조각의 경계에 닿는다. 따라서 각을 0으로 보내면 그림 1의 오른쪽 배치가 왼쪽 배치에 가까워진다.
+\newpage
+\section{합이 커지는 조건}
+축척을 조정하기 전의 변 길이의 합은
+\[
+ kh+lx+(l-1)(L-x)+L+(l-1)U+W
+\]
+이다. 여기서 \(kH\)를 빼면 \(p-U+W=W-1-rz^2\)가 남는다. 따라서 상자의 한 변을 1로 맞췄을 때 합에서 \(k\)를 뺀 값은 정확히
+\[
+ \boxed{\displaystyle E_k(z)=\frac{z^2}{kh}\left(\frac{1}{1+W}-\frac{B_l}{A_l}\right)}
+\]
+이다. 이 값이 양수일 조건은 2절에서 이 배치를 사용한 조건과 같다. \(z=0\)에서 \(r=1/l\), \(h=k/l\)이다. \(\tan\theta=\theta+O(\theta^3)\)를 써서 전개하면 정리의 계수를 얻는다. 특히 \(l\ge3\)이면 양의 각이 아무리 작아도 합을 키울 수 있다.
+
+\textbf{작은 기울기.} 부호는 다음 식의 부호와 같다.
+\[
+ A_l-(1+W)B_l=l^2(W-z)^2-lW(W+1)+z(W-z).
+\]
+\(0<z\le1/2\)에서 \(W-z=1/(W+z)>1/2\)이고 \(W(W+1)<3\)이다. 따라서 \(l\ge15\)이면 식은 양수다. 나머지 기울기는 4절에서 다룬다.
+
+\textbf{이 배치에서 얻는 극한.} \(z>0\)을 고정하면 \(h\to U\)이고 \(r\to 2z/(1+2z+2z^2)\)다. 조각의 회전을 자유롭게 허용할 때 \(n\)개로 얻을 수 있는 합의 최댓값을 \(f(n)\)이라 하자. \(z=36/77\)을 택하면 \(W=85/77\)이다. 따라서
+\[
+ \liminf_{k\to\infty} k\bigl(f(k^2+1)-k\bigr)
+ \ge\frac{W-1-2z^3/(1+2z+2z^2)}{1+z}
+ =\frac{19208}{1589345}.
+\]
+이 하한은 \(0.012\)보다 크다. 넓이 제약 \(\sum s_i^2\le1\)과 코시--슈바르츠 부등식을 쓰면 \(f(k^2+1)\le\sqrt{k^2+1}\)이므로 상극한은 \(1/2\) 이하다.
+
+\textbf{합이 \(k\)인 두 평행 배치.} \(k\ge4\)일 때 각이 0인 위의 배치는 합이 \(k\)이며, 이 배치에 임의로 가까우면서 합이 더 큰 배치가 있다. 다른 예로 한 변 \(1/k\)인 조각 \(k\)개씩으로 폭을 채운 줄을 \(k-1\)개 쌓고, 한 변 \(1/(k+1)\)인 조각 \(k+1\)개로 폭을 채운 줄을 하나 더 쌓자. 이 조각들도 상자에 들어가며 합은 \(k\)다. 위치, 크기, 각을 충분히 조금만 바꾸면 원래 각 줄의 가운데를 지나는 직선은 여전히 그 줄의 모든 조각에서 마주 보는 변을 하나씩 지난다. 바뀐 변 길이 \(s_i\)와 각 \(\alpha_i\)에 대해 이 직선이 잘라 내는 선분의 길이는 \(s_i/\cos\alpha_i\ge s_i\)다. 따라서 모든 조각을 돌릴 수 있어도 각 줄에서 변 길이의 합은 1 이하다.
+\newpage
+\begingroup
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt minus 1pt}
+\section{두 줄을 조정하는 큰 기울기 배치}
+\(1/2\le z\le1\)로 둔다. Ba\v{s}i\'c [6]가 제시한 \(45^\circ\) 배치를 변형한다. 한 변이 16인 상자에서 아래 열네 줄을 단위 정사각형 224개로 채운다. 다음과 같이 둔다.
+\[
+ w=\frac{1+8z/7}{1+z+z^2},\quad B=w(1+z),\quad
+ d=\frac{1}{14B+13},\quad g=14d .
+\]
+\(a=1+d,\ c=1-d,\ b=1-13d=Bg\)라 쓰자. 남은 띠의 바닥을 따라 왼쪽부터 한 변이 \(a\)인 조각 열네 개, 한 변이 \(b\)인 조각 하나, 한 변이 \(c\)인 조각 하나를 놓아 폭을 채운다. 천장에 붙여 왼쪽부터 한 변이 \(c\)인 조각 열다섯 개를 놓고, 오른쪽에서 한 변이 \(a\)인 조각 하나를 놓는다. 사이에 폭 \(g\)인 틈이 남는다. 지금까지 놓은 조각의 변 길이의 합은 \(256-g\)다.
+
+\begin{center}\begin{tikzpicture}[x=1.22cm,y=1.22cm]
+\begin{scope}[xshift=0cm]
+\clip (0,-.51) rectangle (3.7,2.02);
+\draw[fill=black!9] (-0.974709,0.0)--(0.056682,0.0)--(0.056682,1.03139)--(-0.974709,1.03139)--cycle;
+\draw[fill=black!9] (0.056682,0.0)--(1.088072,0.0)--(1.088072,1.03139)--(0.056682,1.03139)--cycle;
+\draw[fill=black!9] (1.088072,0.0)--(2.119462,0.0)--(2.119462,1.03139)--(1.088072,1.03139)--cycle;
+\draw[fill=black!9] (2.119462,0.0)--(2.71139,0.0)--(2.71139,0.591928)--(2.119462,0.591928)--cycle;
+\draw[fill=black!9] (2.71139,0.0)--(3.68,0.0)--(3.68,0.96861)--(2.71139,0.96861)--cycle;
+\draw[fill=black!9] (-0.696682,1.03139)--(0.271928,1.03139)--(0.271928,2.0)--(-0.696682,2.0)--cycle;
+\draw[fill=black!9] (0.271928,1.03139)--(1.240538,1.03139)--(1.240538,2.0)--(0.271928,2.0)--cycle;
+\draw[fill=black!9] (1.240538,1.03139)--(2.209148,1.03139)--(2.209148,2.0)--(1.240538,2.0)--cycle;
+\draw[fill=black!9] (2.64861,0.96861)--(3.68,0.96861)--(3.68,2.0)--(2.64861,2.0)--cycle;
+\draw[fill=black!52] (2.316771,0.591928)--(2.71139,0.789238)--(2.514081,1.183857)--(2.119462,0.986547)--cycle;
+\node at (1.85,-.26){\(z=1/2\)};
+\end{scope}
+\begin{scope}[xshift=5.1cm]
+\clip (0,-.51) rectangle (3.7,2.02);
+\draw[fill=black!9] (-0.986667,0.0)--(0.043636,0.0)--(0.043636,1.030303)--(-0.986667,1.030303)--cycle;
+\draw[fill=black!9] (0.043636,0.0)--(1.073939,0.0)--(1.073939,1.030303)--(0.043636,1.030303)--cycle;
+\draw[fill=black!9] (1.073939,0.0)--(2.104242,0.0)--(2.104242,1.030303)--(1.073939,1.030303)--cycle;
+\draw[fill=black!9] (2.104242,0.0)--(2.710303,0.0)--(2.710303,0.606061)--(2.104242,0.606061)--cycle;
+\draw[fill=black!9] (2.710303,0.0)--(3.68,0.0)--(3.68,0.969697)--(2.710303,0.969697)--cycle;
+\draw[fill=black!9] (-0.683636,1.030303)--(0.286061,1.030303)--(0.286061,2.0)--(-0.683636,2.0)--cycle;
+\draw[fill=black!9] (0.286061,1.030303)--(1.255758,1.030303)--(1.255758,2.0)--(0.286061,2.0)--cycle;
+\draw[fill=black!9] (1.255758,1.030303)--(2.225455,1.030303)--(2.225455,2.0)--(1.255758,2.0)--cycle;
+\draw[fill=black!9] (2.649697,0.969697)--(3.68,0.969697)--(3.68,2.0)--(2.649697,2.0)--cycle;
+\draw[fill=black!52] (2.407273,0.606061)--(2.710303,0.909091)--(2.407273,1.212121)--(2.104242,0.909091)--cycle;
+\node at (1.85,-.26){\(z=1\)};
+\end{scope}
+\end{tikzpicture}\end{center}
+\textbf{그림 3.} 기울기 구간의 양 끝에서 본 두 줄의 오른쪽 끝.
+
+\textbf{회전한 조각을 넣을 틈.} 한 변 \(b\)인 조각의 왼쪽 위 꼭짓점을 원점으로 잡고, 위와 오른쪽으로 \(g\)를 단위로 재자. 천장에 붙은 조각 가운데 틈을 향한 아래쪽 꼭짓점 두 개는
+\[
+ (B-1-1/7,1),\qquad (B-1/7,1-1/7)
+\]
+이다. \(a-b=g\)이고 \(a-c=g/7\)이기 때문이다. 1절에서 본 회전한 조각을 \(w\)배 하여 둘레 상자 \([0,B]^2\)에 넣는다. 이 조각의 바닥은 한 변 \(b\)인 조각 위에 얹히고, \(2b<2\)이므로 천장 아래에 머문다. 위쪽 이웃 두 조각이 회전한 조각과 겹치지 않으려면 다음 두 조건으로 충분하다.
+\[
+ 1-z(B-1-1/7)\ge w,\qquad
+ B-1/7+z(1-1/7)\ge w(1+z+z^2).
+\]
+이는 회전한 조각의 왼쪽 위 변과 오른쪽 위 변이 놓인 지지 직선에서 나온다. 첫 번째 식에서는 등호가 성립한다. 두 번째 식의 좌변에서 우변을 빼면 \((1-z)(2z^2+4z-1)/(7(1+z+z^2))\ge0\)이다.
+
+\textbf{합의 증가.} 변 길이 \(gwW\)를 더했다. \(wW>1\)임을 보이기 위해 \(w^2W^2-1\)에 \(49(1+z+z^2)^2\)를 곱하면 \(z(15z^3+14z^2-34z+14)\)를 얻는다. \(v=z-3/5\)로 두면 괄호 안의 삼차식은 \(15v^3+41v^2-v+47/25\)다. \(v\ge-1/10\)이고 \(39v^2-v+47/25>0\)이므로 이 삼차식은 양수다.
+
+\(z=1\)이면 [6]의 \(d=1/33\)을 얻는다. \(k>16\)일 때는 한 변 \(k\)인 정사각형의 모서리에 한 변 16인 이 상자를 놓고, 나머지를 단위 정사각형 \(k^2-256\)개로 채운 뒤 전체를 \(1/k\)배 한다. 정한 각에서 변 길이의 합이 \(k\)를 넘는다. \hfill\(\square\)
+\newpage
+\endgroup
+\section{열 조각 배치의 한계}
+둘레 상자와 각 줄의 정렬은 그대로 두되, 두 이웃의 꼭짓점이 회전한 조각에 닿지 않아도 되게 하자. 조각을 서로 가르는 직선은 앞의 두 직선을 그대로 쓴다. 이제 \(Y=p-D\)인 상태에서 \(p,D\)를 바꿀 수 있고, 2절의 \(X\) 식은 여전히 성립한다. 두 직선에서 다음 조건을 얻는다.
+\[
+ (1+z)p-zD\le z,\qquad
+ [1+z(1-1/l^2)]D\le z[1-U/l-(1-1/l)p].
+\]
+\(p\)가 커지면 \(D\)의 하한은 올라가고 상한은 내려간다. 따라서 \(p\)는 두 부등식에서 모두 등호가 성립할 때의 값 이하다. \(l=2\)에서는 \(2B_l-A_l=z(7-5z)>0\)이다. 위에서 구한 가장 큰 \(p\)를 넣어도 \(p-U+W<0\)이다. 합이 3을 넘으려면 배치나 조각을 가르는 방식을 바꿔야 한다.
+
+\textbf{정확한 검산.} \(t=\tan(\theta/2)\)가 유리수이면 \(z=2t/(1-t^2)\)와 \(W=(1+t^2)/(1-t^2)\)가 모두 유리수다. 함께 제공한 스크립트는 방향을 지정한 변을 이용해 모든 조각 쌍을 검사한다. \(k=4,\ t=1/16\)이면 [4]의 결과를 재현한다. \(t=10/161\)이면 조금 더 큰 합을 얻는다.
+\[
+  \frac{567440890532279}{141855813585676}
+  > \frac{2190452873}{547596200}>4.
+\]
+\textbf{선행 연구와 범위.} 열일곱 조각의 예를 모서리에 같은 방식으로 넣으면 모든 \(k\ge4\)에서 합을 키울 수 있다는 점은 이미 알려져 있다 [4,7]. 여기서는 미리 정한 각에서도 합을 키울 수 있는지 묻는다. \(k\ge16\)은 충분조건이며, 필요조건인지는 증명하지 못했다. 극한 계산은 이 글의 배치에 관한 것으로 다른 배치에서 얻을 수 있는 합의 상한을 주지 않는다.
+
+\textbf{연구 기여.} H. J. Yeo가 연구를 이끌었다. OpenAI Codex는 [4]와 [6]의 배치를 확장하고 증명과 검산을 수행했으며 원고를 작성했다. 이 작업 원고는 동료 심사 전이다. 연구의 우선권을 주장하지 않는다.
+\newpage\begingroup\raggedright
+\begin{thebibliography}{9}\setlength\itemsep{1pt}
+\bibitem{bku} J. Baek, J. Koizumi and T. Ueoro. \emph{A note on the Erd\H{o}s conjecture about square packing}. \href{https://arxiv.org/abs/2411.07274}{arXiv:2411.07274} (2024).
+\bibitem{eg} P. Erd\H{o}s and R. L. Graham. \emph{On packing squares with equal squares}. J. Combin. Theory A 19 (1975), 119--123.
+\bibitem{es} P. Erd\H{o}s and A. Soifer. \emph{Squares in a square}. Geombinatorics 4 (1995), 110--114.
+\bibitem{spr} C. Silverstein (Sprite143), Claude Opus 5와 공동 작업. \href{https://github.com/Sprite143/erdos-106-counterexample/blob/main/CONSTRUCTION.md}{\emph{How to build the Erd\H{o}s \#106 counterexample from scratch}}. GitHub, 2026.
+\bibitem{seam} J. W. G. Seamons. \emph{An exact rational counterexample to Erd\H{o}s's square-packing conjecture}. \href{https://doi.org/10.5281/zenodo.21938978}{Zenodo 21938978} (2026).
+\bibitem{basic} B. Ba\v{s}i\'c. \(k=16\)에서 정사각형 하나를 \(45^\circ\) 돌린 배치. S. Cambie가 2026년 8월 12일 \href{https://www.erdosproblems.com/forum/thread/106\#post-8433}{에르되시 문제 106번 토론}에 게시.
+\bibitem{singh} A. Raj Singh. \emph{On a square packing conjecture of Erd\H{o}s}. \href{https://arxiv.org/abs/2601.22163}{arXiv:2601.22163} (2026).
+\bibitem{bloom} T. F. Bloom. \href{https://www.erdosproblems.com/106}{Erd\H{o}s Problem 106}. 2026년 12월 21일 열람.
+\end{thebibliography}
+\textbf{재현 방법.} Python 3으로 \texttt{python check\_sum.py}를 실행한다. 예제 좌표는 유리수다. 기울기 \(z\)가 유리수이면 마지막 조각의 변 길이는 \(\sqrt{1+z^2}\)의 유리수배다. 비교할 양수가 두 개일 때 양쪽을 제곱하면 \(45^\circ\)인 경우에도 정확히 비교할 수 있다. 유한 개의 예제를 검사해 배치를 확인할 수 있다. 1절부터 4절까지의 논증은 각 절에서 명시한 구간 전체에 적용된다.
+
+\endgroup
+\end{document}

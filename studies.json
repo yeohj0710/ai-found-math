@@ -1,0 +1,1569 @@
+[
+ {
+  "id": "reachability",
+  "title": "Representing strings in space proportional to their smallest attractor",
+  "title_ko": "가장 작은 어트랙터에 비례하는 문자열 표현",
+  "date": "2026-12-22",
+  "kind": "Improved upper bound",
+  "summary": "In a repetitive text, a few marks are enough for every substring to pass through a mark at least once. Let γ be the smallest number of marks needed. To our knowledge, this draft gives the first proof that every string of length n can be stored in O(γ log n) bits and restored exactly. It has not been peer reviewed.",
+  "summary_ko": "반복이 많은 글은 몇 군데만 표시해도, 그 안의 모든 낱말이 적어도 한 번은 표시를 지납니다. 필요한 표시가 가장 적을 때의 개수를 γ라고 합니다. 알려진 바로는 최초로, 길이가 n인 모든 문자열을 O(γ log n)비트로 저장하고 그대로 되돌릴 수 있음을 증명한 심사 전 초안입니다.",
+  "scope": "This is a theoretical result about storage space. It does not give fast access to single letters. The hidden constants are large, so it is not a practical compressor. The code checks storage and recovery on short strings and tests the conditions used in the proof. The proof for all lengths is in the paper.",
+  "scope_ko": "저장 공간에 관한 이론 결과입니다. 원하는 글자 하나를 빠르게 꺼내는 기능은 없습니다. 식에 숨은 상수도 커서 실용적인 압축기로 쓰기는 어렵습니다. 검산 코드는 짧은 문자열에서 저장과 복원이 맞는지, 증명에 쓰인 조건이 지켜지는지 확인합니다. 모든 길이에 대한 증명은 논문에 있습니다.",
+  "status": {
+   "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
+   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "computer_checks": "Tests only. The proof does not depend on them. Two separately written implementations compress and restore finite strings and test conditions used in the proof.",
+   "second_ai_review": "Yes. Claude Opus 5.6 re-derived the proof step by step, wrote its own programs and found no gap. It also prepared the published exposition.",
+   "lean": "Partial. Only Lemmas 2.2, 4.1, 4.2 and 4.4 are fully proved in Lean 4. The main theorem is not.",
+   "human_expert_review": "None yet.",
+   "novelty": "To our knowledge, the first proof that every string can be stored in space proportional to its smallest attractor. This rests on a literature search run with AI. It does not prove priority."
+  },
+  "status_ko": {
+   "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
+   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "computer_checks": "보조 시험입니다. 증명은 이 계산에 기대지 않습니다. 따로 짠 두 프로그램이 유한한 문자열을 압축했다가 되돌리고, 증명에 쓴 조건을 확인합니다.",
+   "second_ai_review": "있음. Claude Opus 5.6이 증명을 단계마다 다시 유도하고 프로그램을 따로 짰으며, 빈틈을 찾지 못했습니다. 공개한 원고의 설명도 이 AI가 다시 썼습니다.",
+   "lean": "일부. 보조정리 2.2, 4.1, 4.2, 4.4만 Lean 4로 끝까지 증명했습니다. 핵심 정리는 아직 아닙니다.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "알려진 바로는 최초로, 모든 문자열을 가장 작은 어트랙터 크기에 비례하는 공간에 저장할 수 있음을 증명했습니다. AI로 한 문헌 조사에 근거한 말이며, 최초임을 확정하는 근거는 아닙니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/reachability",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/reachability",
+  "videos": {},
+  "checks": [
+   [
+    "code/checks-1",
+    "python",
+    "check_charges.py"
+   ],
+   [
+    "code/checks-1",
+    "python",
+    "check_entropy.py"
+   ],
+   [
+    "code/checks-1",
+    "python",
+    "check_layers.py"
+   ],
+   [
+    "code/checks-1",
+    "python",
+    "check_public.py"
+   ],
+   [
+    "code/checks-1",
+    "python",
+    "check_spectrum.py"
+   ],
+   [
+    "code/checks-2",
+    "python",
+    "lp.py"
+   ]
+  ],
+  "slow_checks": [
+   [
+    "code/checks-2",
+    "rust",
+    "t1.rs"
+   ]
+  ]
+ },
+ {
+  "id": "smallest-grammar",
+  "title": "A sublogarithmic approximation for the smallest grammar",
+  "title_ko": "최소 문법 문제의 로그 미만 근사비",
+  "date": "2026-12-22",
+  "kind": "Improved upper bound",
+  "summary": "The task is to rewrite a long string as a few short rules. Let g be the size of the smallest set of rules. For a string of length n, the new algorithm quickly finds rules at most O(log(n/g) / log log(n/g)) times that size. To our knowledge, this is the first improvement on the general ratio O(log(n/g)). The draft has not been peer reviewed.",
+  "summary_ko": "긴 문자열을 짧은 규칙 몇 개로 바꿔 쓰는 문제입니다. 가장 작은 규칙 묶음의 크기를 g라고 할 때, 새 알고리즘은 길이가 n인 문자열에서 크기가 g의 O(log(n/g) / log log(n/g))배 안에 드는 규칙 묶음을 빠르게 만듭니다. 알려진 바로는 최초로 일반 근사비 O(log(n/g))를 더 낮춘 심사 전 초안입니다.",
+  "scope": "This is an asymptotic result for very long strings, not a practical compressor. Whether a fast algorithm can stay within a constant factor of the minimum remains open. The code checks compression, recovery and the conditions used in the proof on finite strings.",
+  "scope_ko": "길이가 매우 길 때의 이론 결과이며 실용적인 압축기는 아닙니다. 최솟값의 상수배 안에 드는 빠른 알고리즘이 있는지는 여전히 모릅니다. 검산 코드는 유한한 문자열에서 압축과 복원, 증명에 쓰인 조건을 확인합니다.",
+  "status": {
+   "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
+   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "computer_checks": "Tests only. The proof does not depend on them. Two separately written implementations compress and restore finite strings and test conditions used in the proof.",
+   "second_ai_review": "Yes. Claude Opus 5.6 re-derived the size proofs, wrote its own implementation and found no gap. It read the running time sections without implementing them. It also prepared the published exposition.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "To our knowledge, the first improvement on the general approximation ratio O(log(n/g)). This rests on a literature search run with AI. It does not prove priority."
+  },
+  "status_ko": {
+   "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
+   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "computer_checks": "보조 시험입니다. 증명은 이 계산에 기대지 않습니다. 따로 짠 두 프로그램이 유한한 문자열을 압축했다가 되돌리고, 증명에 쓴 조건을 확인합니다.",
+   "second_ai_review": "있음. Claude Opus 5.6이 크기 증명을 다시 유도하고 프로그램을 따로 짰으며, 빈틈을 찾지 못했습니다. 실행 시간 부분은 읽어서 확인했고 구현하지는 않았습니다. 공개한 원고의 설명도 이 AI가 다시 썼습니다.",
+   "lean": "없음.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "알려진 바로는 최초로, 일반 근사비 O(log(n/g))를 더 낮췄습니다. AI로 한 문헌 조사에 근거한 말이며, 최초임을 확정하는 근거는 아닙니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/smallest-grammar",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/smallest-grammar",
+  "videos": {},
+  "checks": [
+   [
+    "code/checks-1",
+    "python",
+    "audit.py"
+   ],
+   [
+    "code/checks-1",
+    "python",
+    "check_joint.py"
+   ],
+   [
+    "code/checks-1",
+    "python",
+    "check_slp.py"
+   ],
+   [
+    "code/checks-1",
+    "python",
+    "check_stride.py"
+   ],
+   [
+    "code/checks-1",
+    "python",
+    "verify.py"
+   ],
+   [
+    "code/checks-2",
+    "python*",
+    "run2.py",
+    "low",
+    "1"
+   ],
+   [
+    "code/checks-2",
+    "python*",
+    "run3.py"
+   ]
+  ],
+  "slow_checks": [
+   [
+    "code/checks-2",
+    "python*",
+    "run1.py",
+    "1",
+    "20"
+   ],
+   [
+    "code/checks-2",
+    "python*",
+    "run2.py",
+    "cover",
+    "1"
+   ]
+  ]
+ },
+ {
+  "id": "string-attractor",
+  "title": "Tight doubly logarithmic bounds for weighted string attractors",
+  "title_ko": "가중 문자열 어트랙터의 이중 로그 근사 상한과 하한",
+  "date": "2026-12-22",
+  "kind": "Matching orders",
+  "summary": "When positions have different prices, more marks can cost less. Assuming P ≠ NP, this draft gives matching Θ(log log n) bounds on the best worst-case approximation ratio achievable in polynomial time.",
+  "summary_ko": "문자열에 표시를 남길 때, 위치마다 비용이 다르면 표시를 더 많이 해도 총비용이 줄 수 있습니다. 이 초안은 P ≠ NP를 가정할 때 다항 시간 알고리즘이 최악의 경우 보장할 수 있는 근사비의 차수가 Θ(log log n)임을 보입니다.",
+  "scope": "The hardness result allows different prices. With uniform prices and no length limit, the possibility of a constant approximation remains open here. The code checks finite examples and constructions used in the proofs.",
+  "scope_ko": "위치별 비용을 허용한 문제의 하한입니다. 모든 비용이 1이고 낱말의 길이에 제한이 없을 때 상수배 근사가 가능한지는 이 원고에서 해결하지 못했습니다. 검산 코드는 작은 입력의 해와 증명에 쓰인 구성을 확인합니다.",
+  "status": {
+   "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
+   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "computer_checks": "Tests only. The proof does not depend on them. Six programs solve small inputs and test the constructions used in the proofs.",
+   "second_ai_review": "Yes. Claude Opus 5.6 reviewed the manuscript and then the strengthened price bound, and found no fatal error. The text was edited afterwards.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "To our knowledge, the first proof that the upper and lower approximation bounds for the weighted problem have the same order. This rests on an AI-run screening of 443 records up to 22 December 2026. It does not prove priority."
+  },
+  "status_ko": {
+   "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
+   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "computer_checks": "보조 시험입니다. 증명은 이 계산에 기대지 않습니다. 프로그램 여섯 개가 작은 입력을 풀고 증명에 쓴 구성을 확인합니다.",
+   "second_ai_review": "있음. Claude Opus 5.6이 원고를 검토하고, 이어서 강화한 비용 하한도 검토했으며, 결론을 무너뜨리는 오류를 찾지 못했습니다. 그 뒤에 문장을 더 다듬었습니다.",
+   "lean": "없음.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "조사한 문헌을 기준으로, 비용이 다른 문제에서 근사비의 상한과 하한이 같은 차수임을 처음 증명했습니다. 2026년 12월 22일까지 AI로 443건을 훑은 조사에 근거한 말이며, 최초임을 확정하는 근거는 아닙니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/string-attractor",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/string-attractor",
+  "videos": {
+   "ko": "https://www.youtube.com/watch?v=rASPWz7MJaM",
+   "en": "https://www.youtube.com/watch?v=vJCne2S8Dt4"
+  },
+  "checks": [
+   [
+    "code",
+    "python",
+    "check_anchors.py"
+   ],
+   [
+    "code",
+    "python",
+    "check_attractor.py"
+   ],
+   [
+    "code",
+    "python",
+    "check_projection.py"
+   ],
+   [
+    "code",
+    "python",
+    "check_att_lower.py"
+   ],
+   [
+    "code",
+    "python",
+    "check_combined.py"
+   ],
+   [
+    "code",
+    "python",
+    "check_prices.py"
+   ]
+  ],
+  "slow_checks": []
+ },
+ {
+  "id": "binary-merge",
+  "title": "Tight approximation bounds for binary pair merges",
+  "title_ko": "이진 문자열 병합 후 토큰 수의 최적 근사율",
+  "date": "2026-12-22",
+  "kind": "Matching orders",
+  "summary": "We give matching bounds on the approximation ratio for the number of tokens left in both merge models of Conjecture 38. The lower bound assumes the Exponential Time Hypothesis (ETH).",
+  "summary_ko": "이진 문자열을 압축한 뒤 남는 토큰 수에 대해 추측 38의 두 병합 방식에서 최적 근사율의 상한과 하한을 제시합니다. 하한은 지수 시간 가설(ETH)을 가정합니다.",
+  "scope": "This covers both variants in Conjecture 38 of Baliga, Xie and Byju. Replace all nonoverlapping matches from left to right, or choose a subset. The lower bound need not hold separately for each fixed budget. The result does not measure language model speed.",
+  "scope_ko": "Baliga, Xie, Byju의 추측 38이 다룬 두 방식에 적용됩니다. 선택한 쌍을 왼쪽부터 겹치지 않게 모두 바꾸거나 일부만 바꿀 수 있습니다. 예산을 하나씩 고정해도 같은 하한이 성립한다는 뜻은 아닙니다. 실제 언어 모델의 처리 속도는 다루지 않습니다.",
+  "status": {
+   "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
+   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "computer_checks": "Tests only. The proof does not depend on them. Three programs test lemmas, counterexamples and the construction on small inputs.",
+   "second_ai_review": "Partial. Claude Opus 5.5 examined two questions about Lemmas 4 and 10 from an excerpt and found no counterexample. Its review of the full paper did not finish. The AI that found the proof also re-derived the lower bound in a shorter form.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "No claim of being first."
+  },
+  "status_ko": {
+   "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
+   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "computer_checks": "보조 시험입니다. 증명은 이 계산에 기대지 않습니다. 프로그램 세 개가 작은 입력에서 보조정리, 반례와 구성을 확인합니다.",
+   "second_ai_review": "일부. Claude Opus 5.5가 발췌본에서 보조정리 4와 10에 관한 두 질문을 검토했고 반례를 찾지 못했습니다. 논문 전체 검토는 끝내지 못했습니다. 증명을 찾은 AI가 하한을 더 짧게 다시 유도하기도 했습니다.",
+   "lean": "없음.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "최초라고 주장하지 않습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/binary-merge",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/binary-merge",
+  "videos": {
+   "ko": "https://www.youtube.com/watch?v=R8mNjZTycdo",
+   "en": "https://www.youtube.com/watch?v=d3f_KjsehdM"
+  },
+  "checks": [
+   [
+    "code",
+    "python",
+    "check.py"
+   ],
+   [
+    "code",
+    "python",
+    "construction.py"
+   ],
+   [
+    "code",
+    "python",
+    "challenge.py"
+   ]
+  ],
+  "slow_checks": []
+ },
+ {
+  "id": "plus",
+  "title": "Counting optimal layouts for ten and eleven squares",
+  "title_ko": "정사각형 10개와 11개의 최적 배치 수",
+  "date": "2026-12-20",
+  "kind": "Maximum proved",
+  "summary": "Infinitely many layouts maximize the product of side lengths for ten axis-aligned squares. For eleven squares, exactly eight layouts do.",
+  "summary_ko": "변이 상자와 평행할 때 변 길이의 곱을 최대로 만드는 배치는 정사각형이 10개면 무한히 많고, 11개면 정확히 8가지입니다.",
+  "scope": "All edges stay parallel to the box. We count distinct positions in a fixed box, ignoring labels on equal squares.",
+  "scope_ko": "모든 변이 상자와 평행해야 합니다. 상자를 돌리거나 뒤집어 위치가 달라지면 따로 세고, 같은 조각끼리 번호만 바꾸면 한 가지로 셉니다.",
+  "status": {
+   "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
+   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "computer_checks": "Tests only. The proof does not depend on them. They test the published examples, algebraic identities and small grids.",
+   "second_ai_review": "Yes. Claude Opus 5.5 read the original proof note and the checking code on 20 December 2026 and found no error that changes the result. It did not run the programs.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "No claim of being first."
+  },
+  "status_ko": {
+   "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
+   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "computer_checks": "보조 시험입니다. 증명은 이 계산에 기대지 않습니다. 공개한 예시, 항등식과 작은 격자를 확인합니다.",
+   "second_ai_review": "있음. Claude Opus 5.5가 2026년 12월 20일에 처음 쓴 증명 글과 검산 코드를 읽었고, 결과가 바뀔 오류를 찾지 못했습니다. 프로그램을 직접 돌리지는 않았습니다.",
+   "lean": "없음.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "최초라고 주장하지 않습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/plus",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/plus",
+  "videos": {
+   "ko": "https://www.youtube.com/watch?v=E3Gigv1pCUI",
+   "en": "https://www.youtube.com/watch?v=BeogouktTWo"
+  },
+  "checks": [
+   [
+    "code",
+    "python",
+    "check.py"
+   ],
+   [
+    "code",
+    "python",
+    "scan.py"
+   ]
+  ],
+  "slow_checks": []
+ },
+ {
+  "id": "peaks",
+  "title": "Peaks in the counts of independent sets by size",
+  "title_ko": "그래프의 독립집합 개수에 나타나는 극댓값",
+  "date": "2026-12-21",
+  "kind": "Matching orders",
+  "summary": "Count ways to select points without taking neighbours together. As the selection size grows, the count can fall and rise again. We bound how often deep dips can occur in a family of graphs.",
+  "summary_ko": "서로 연결된 점을 함께 고르지 않을 때, 고르는 점 수를 늘리면 선택 방법이 줄었다 다시 늘 수 있습니다. 특정 그래프에서 이런 깊은 굴곡이 얼마나 자주 나타날 수 있는지 밝혔습니다.",
+  "scope": "Between consecutive selected peaks the count must fall to at most half the smaller height. The best upper bound without a depth condition remains open here.",
+  "scope_ko": "두 봉우리 사이에서 낮은 쪽 높이의 절반 이하로 내려가야 따로 셉니다. 이 조건을 없앴을 때의 최적 상한은 남아 있습니다.",
+  "status": {
+   "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
+   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "computer_checks": "Tests only. The proof does not depend on them. They verify finite examples of separated peaks.",
+   "second_ai_review": "Partial. Claude Fable 5.2 answered targeted questions and contributed ideas while the proof was being developed. It did not review the finished paper.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "No claim of being first."
+  },
+  "status_ko": {
+   "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
+   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "computer_checks": "보조 시험입니다. 증명은 이 계산에 기대지 않습니다. 떨어진 봉우리가 나오는 유한한 예를 확인합니다.",
+   "second_ai_review": "일부. 증명을 만드는 동안 Claude Fable 5.2가 정해진 질문에 답하고 아이디어를 보탰습니다. 완성한 논문을 따로 검토하지는 않았습니다.",
+   "lean": "없음.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "최초라고 주장하지 않습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/peaks",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/peaks",
+  "videos": {
+   "ko": "https://www.youtube.com/watch?v=E3Gigv1pCUI&t=82s",
+   "en": "https://www.youtube.com/watch?v=BeogouktTWo&t=77s"
+  },
+  "checks": [
+   [
+    "code",
+    "python",
+    "check.py"
+   ],
+   [
+    "code",
+    "python",
+    "check_partial.py"
+   ]
+  ],
+  "slow_checks": []
+ },
+ {
+  "id": "common-angle",
+  "title": "The maximum side sum at a common orientation",
+  "title_ko": "같은 각도로 기울인 정사각형의 변 길이 합",
+  "date": "2026-12-21",
+  "kind": "Maximum proved",
+  "summary": "For any number of mutually parallel squares, the largest side sum requires alignment with the container. No nonzero common tilt can tie it, even if all sizes and positions change.",
+  "summary_ko": "정사각형끼리 서로 평행하면 몇 개를 놓든 상자의 변과 나란히 놓을 때 변 길이의 합이 가장 큽니다. 상자에 대해 함께 기울이면 크기와 위치를 다시 정해도 최댓값에 도달할 수 없습니다.",
+  "scope": "Even ten independently chosen signed angles between 9.75 and 10.25 degrees give a sum below 2.9991. The unrestricted ten-piece case remains open here. AI-assisted draft with no external review.",
+  "scope_ko": "각도가 서로 달라도 모두 같은 방향으로 9.75도에서 10.25도 사이로 기울인 10개는 합이 2.9991보다 작습니다. 열 조각의 각도를 아무렇게나 정할 때의 최댓값은 아직 모릅니다. AI와 함께 작성한 외부 심사 전 원고입니다.",
+  "status": {
+   "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
+   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "computer_checks": "Tests only. The proof does not depend on them. They test rational inequalities and sample shifts.",
+   "second_ai_review": "None on record.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "No claim of being first."
+  },
+  "status_ko": {
+   "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
+   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "computer_checks": "보조 시험입니다. 증명은 이 계산에 기대지 않습니다. 유리수 부등식과 표본 이동을 확인합니다.",
+   "second_ai_review": "기록 없음.",
+   "lean": "없음.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "최초라고 주장하지 않습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/common-angle",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/common-angle",
+  "videos": {},
+  "checks": [
+   [
+    "code",
+    "python",
+    "check_common.py"
+   ]
+  ],
+  "slow_checks": []
+ },
+ {
+  "id": "weak-sw-jr",
+  "title": "When popular winners leave voters unrepresented",
+  "title_ko": "모두 높은 지지율로 당선돼도 대표가 없는 유권자들",
+  "date": "2026-12-21",
+  "kind": "Complexity proved",
+  "summary": "Even when every winner has more than two thirds approval, checking weak span-wise justified representation is coNP-complete.",
+  "summary_ko": "모든 당선자가 유권자 3분의 2 넘게 지지를 받아도, 대표를 얻지 못한 집단이 있는지 확인하기는 여전히 어렵습니다. 약한 범부문 정당대표성 검사가 coNP 완전임을 증명했습니다.",
+  "scope": "This draft addresses Definition 4 and the conjecture on page 11 of Aziz and Lee. It concerns the verification of a given committee, not every election rule.",
+  "scope_ko": "Aziz와 Lee의 정의 4와 11쪽 추측을 다룬 연구 초안입니다. 이미 정해진 당선자 명단을 검사합니다. 선거 결과를 정하는 모든 방법에 관한 결론은 아닙니다.",
+  "status": {
+   "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
+   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "computer_checks": "Tests only. The proof does not depend on them. The program tests the reduction on every labelled graph with up to five vertices.",
+   "second_ai_review": "None on record.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "No claim of being first."
+  },
+  "status_ko": {
+   "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
+   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "computer_checks": "보조 시험입니다. 증명은 이 계산에 기대지 않습니다. 꼭짓점이 5개 이하인 모든 그래프에서 환원을 확인합니다.",
+   "second_ai_review": "기록 없음.",
+   "lean": "없음.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "최초라고 주장하지 않습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/weak-sw-jr",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/weak-sw-jr",
+  "videos": {},
+  "checks": [
+   [
+    "code",
+    "python",
+    "check_weak_jr.py"
+   ]
+  ],
+  "slow_checks": []
+ },
+ {
+  "id": "ejr",
+  "title": "Preserving representation one swap at a time",
+  "title_ko": "위원을 한 명씩 바꿔도 대표성을 지키는 조건",
+  "date": "2026-12-21",
+  "kind": "Improved upper bound",
+  "summary": "We reduced the sufficient group size multiplier during committee changes from 4 to about 2.618.",
+  "summary_ko": "위원 교체 중에 대표성을 보장할 집단의 최소 인원 기준을 기존 4배에서 약 2.618배로 낮췄습니다.",
+  "scope": "Compared with Theorem 3.9 of Dong et al. Whether 2 suffices remains open here. The swap bound does not guarantee an efficient algorithm for finding violations.",
+  "scope_ko": "Dong 등 정리 3.9와 비교했습니다. 계수 2로도 충분한지는 미해결입니다. 교체 횟수의 상한이 위반 집단을 빠르게 찾는 알고리즘을 보장하지는 않습니다.",
+  "status": {
+   "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
+   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "computer_checks": "Tests only. The proof does not depend on them. The program tests 3,273 small instances.",
+   "second_ai_review": "None on record.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "No claim of being first."
+  },
+  "status_ko": {
+   "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
+   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "computer_checks": "보조 시험입니다. 증명은 이 계산에 기대지 않습니다. 작은 사례 3,273건을 확인합니다.",
+   "second_ai_review": "기록 없음.",
+   "lean": "없음.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "최초라고 주장하지 않습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/ejr",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/ejr",
+  "videos": {},
+  "checks": [
+   [
+    "code",
+    "python",
+    "check.py"
+   ]
+  ],
+  "slow_checks": []
+ },
+ {
+  "id": "five-squares",
+  "title": "Five squares in a unit square have a maximum side product of 1/108, even with rotation",
+  "title_ko": "정사각형 5개를 자유롭게 돌려도 변 길이 곱은 최대 1/108",
+  "date": "2026-12-21",
+  "kind": "Maximum proved",
+  "summary": "Five squares in a unit square have a maximum side product of 1/108, even with independent rotations. Every optimal arrangement aligns all five with the box.",
+  "summary_ko": "한 변이 1인 정사각형 안에 정사각형 5개를 넣을 때, 변 길이의 곱은 최대 1/108입니다. 각 조각을 마음대로 돌릴 수 있어도 하나라도 기울이면 최댓값에 이르지 못합니다.",
+  "scope": "The proof establishes optimality of the 2019 Math Magic construction under arbitrary rotations. In a fixed box with equal pieces unlabelled, the four families correspond to the side occupied by the large pair. The paper gives the full range of motion in each family.",
+  "scope_ko": "2019년 Math Magic에 실린 배치가 자유 회전에서도 최적임을 증명했습니다. 상자를 고정하고 같은 크기의 조각을 구분하지 않으면 큰 두 조각이 놓인 변에 따라 최적 배치가 네 부류로 나뉩니다. 각 부류에서 조각을 움직일 수 있는 범위도 구했습니다.",
+  "status": {
+   "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
+   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "computer_checks": "Part of the proof. The checker verifies an integer certificate with 8,792 end cases.",
+   "second_ai_review": "None on record.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "No claim of being first."
+  },
+  "status_ko": {
+   "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
+   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "computer_checks": "계산이 증명의 일부입니다. 끝 갈래 8,792개로 된 정수 인증서를 검산합니다.",
+   "second_ai_review": "기록 없음.",
+   "lean": "없음.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "최초라고 주장하지 않습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/five-squares",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/five-squares",
+  "videos": {
+   "ko": "https://www.youtube.com/watch?v=qyPA5SuW61Y",
+   "en": "https://www.youtube.com/watch?v=qnBjStabJ4U"
+  },
+  "checks": [
+   [
+    "code",
+    "python",
+    "verify.py"
+   ],
+   [
+    "code",
+    "python",
+    "test_five.py"
+   ]
+  ],
+  "slow_checks": []
+ },
+ {
+  "id": "side-sum",
+  "title": "A tilted square and the sum of sides",
+  "title_ko": "한 조각의 회전과 변 길이의 합",
+  "date": "2026-12-21",
+  "kind": "Lower bound",
+  "summary": "For 17 parallel squares in a unit box the largest sum of side lengths is 4. One arbitrarily small tilt permits a layout with a sum above 4.",
+  "summary_ko": "한 변이 1인 상자에 정사각형 17개를 나란히 넣으면 변 길이의 합은 최대 4입니다. 한 조각만 아주 조금 기울여도 4를 넘는 배치를 만들 수 있습니다.",
+  "scope": "This supplies a lower bound. The exact maximum and the unrestricted ten-square problem remain open here. The least possible threshold is unknown here.",
+  "scope_ko": "실제로 가능한 합의 하한입니다. 회전을 허용한 최댓값이나 10개 문제 전체를 해결한 결과는 아닙니다. 16이 가능한 가장 작은 기준인지는 모릅니다.",
+  "status": {
+   "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
+   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "computer_checks": "Tests only. The proof does not depend on them. They verify the constructions at sample angles with exact arithmetic.",
+   "second_ai_review": "None on record.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "No claim of being first."
+  },
+  "status_ko": {
+   "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
+   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "computer_checks": "보조 시험입니다. 증명은 이 계산에 기대지 않습니다. 표본 각도에서 배치를 정확한 산술로 확인합니다.",
+   "second_ai_review": "기록 없음.",
+   "lean": "없음.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "최초라고 주장하지 않습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/side-sum",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/side-sum",
+  "videos": {
+   "ko": "https://www.youtube.com/watch?v=E3Gigv1pCUI&t=93s",
+   "en": "https://www.youtube.com/watch?v=BeogouktTWo&t=87s"
+  },
+  "checks": [
+   [
+    "code",
+    "python",
+    "check_sum.py"
+   ]
+  ],
+  "slow_checks": []
+ },
+ {
+  "id": "rotation",
+  "title": "Can a small tilt help?",
+  "title_ko": "조금 돌려도 유지되는 최고점",
+  "date": "2026-12-21",
+  "kind": "Local result",
+  "summary": "Starting at any of the eight winning eleven-square layouts, every sufficiently small change lowers the product, even if tiles may turn, move and resize.",
+  "summary_ko": "11개짜리 최적 배치에서는 조각을 조금씩 돌리고 옮기고 크기까지 바꿔도, 원래와 다른 배치라면 점수가 내려갑니다.",
+  "scope": "A better layout far away, or with larger rotations, is not ruled out.",
+  "scope_ko": "전혀 다른 배치나 큰 회전으로 더 높은 점수를 얻을 수 있는지는 남아 있습니다.",
+  "status": {
+   "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
+   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "computer_checks": "Tests only. The proof does not depend on them. They verify the weights for sample sizes and one six-square example.",
+   "second_ai_review": "Partial. Claude Fable 5.2 answered targeted questions and contributed ideas while the proof was being developed. It did not review the finished paper.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "No claim of being first."
+  },
+  "status_ko": {
+   "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
+   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "computer_checks": "보조 시험입니다. 증명은 이 계산에 기대지 않습니다. 여러 크기에서 가중치를 확인하고 정사각형 6개짜리 예 하나를 검산합니다.",
+   "second_ai_review": "일부. 증명을 만드는 동안 Claude Fable 5.2가 정해진 질문에 답하고 아이디어를 보탰습니다. 완성한 논문을 따로 검토하지는 않았습니다.",
+   "lean": "없음.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "최초라고 주장하지 않습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/rotation",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/rotation",
+  "videos": {
+   "ko": "https://www.youtube.com/watch?v=E3Gigv1pCUI&t=22s",
+   "en": "https://www.youtube.com/watch?v=BeogouktTWo&t=20s"
+  },
+  "checks": [
+   [
+    "code",
+    "python",
+    "check_rotation.py"
+   ]
+  ],
+  "slow_checks": []
+ },
+ {
+  "id": "target-probability",
+  "title": "Choosing Success Probabilities for Targets and Promises",
+  "title_ko": "목표 달성 확률의 선택과 최적 마감일",
+  "date": "2026-12-21",
+  "kind": "Optimality criterion",
+  "summary": "If a team has even odds of finishing by Friday, should it promise Friday delivery? We derive an exact test for when separating the dates lowers expected cost.",
+  "summary_ko": "팀이 금요일까지 끝낼 가능성이 50%라면 고객에게도 금요일을 약속해야 할까요? 두 날짜를 나눌 때 기대비용이 줄어드는 조건을 증명했습니다.",
+  "scope": "Completion responds affinely to the two dates. Early and late costs are each proportional to time. The numbers are illustrative. Run verify.py in the source archive to check 231 parameter combinations.",
+  "scope_ko": "일정 변경이 완료 시점에 선형으로 작용하고 조기 완료와 지연 비용이 각각 시간에 비례한다고 가정했습니다. 수치는 실제 기업의 기록이 아닙니다. 첨부 파일의 verify.py로 231가지 조건을 검산할 수 있습니다.",
+  "status": {
+   "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
+   "human_role": "H. J. Yeo proposed the question and the deadline example, ran the AI and publishes the result, without claiming credit for the proof.",
+   "computer_checks": "Tests only. The proof does not depend on them. The program checks 231 parameter combinations and two extreme cases.",
+   "second_ai_review": "None on record.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "No claim of being first."
+  },
+  "status_ko": {
+   "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
+   "human_role": "여형준은 질문과 마감일 사례를 제안하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다.",
+   "computer_checks": "보조 시험입니다. 증명은 이 계산에 기대지 않습니다. 매개변수 조합 231개와 극단 사례 두 개를 확인합니다.",
+   "second_ai_review": "기록 없음.",
+   "lean": "없음.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "최초라고 주장하지 않습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/target-probability",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/target-probability",
+  "videos": {},
+  "checks": [
+   [
+    "code",
+    "python",
+    "verify.py"
+   ]
+  ],
+  "slow_checks": []
+ },
+ {
+  "id": "nine",
+  "title": "Four ways to place nine disks",
+  "title_ko": "원 9개의 최적 배치 네 가지",
+  "date": "2026-12-20",
+  "kind": "Maximum proved",
+  "summary": "Nine disks maximize the product of radii in four positions in a fixed box. Each keeps just one diagonal mirror symmetry.",
+  "summary_ko": "반지름 곱이 가장 큰 원 9개의 배치는 고정된 상자에서 네 가지입니다. 각각 대각선 하나를 기준으로만 거울 대칭입니다.",
+  "scope": "Ignore disk labels. Identifying rotations and reflections of the box leaves one solution.",
+  "scope_ko": "원에 붙인 번호는 무시합니다. 상자 전체의 회전과 반사까지 같은 것으로 보면 한 가지입니다.",
+  "status": {
+   "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
+   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "computer_checks": "Part of the proof. The certificate covers 46,066 order classes with 242,606 end cases. Two implementations check it.",
+   "second_ai_review": "Yes. Claude Opus 5.5 read the original proof note and the checking code on 20 December 2026 and found no error that changes the result. It did not run the programs.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "No claim of being first."
+  },
+  "status_ko": {
+   "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
+   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "computer_checks": "계산이 증명의 일부입니다. 순서 유형 46,066개, 끝 갈래 242,606개로 된 인증서를 두 프로그램이 검산합니다.",
+   "second_ai_review": "있음. Claude Opus 5.5가 2026년 12월 20일에 처음 쓴 증명 글과 검산 코드를 읽었고, 결과가 바뀔 오류를 찾지 못했습니다. 프로그램을 직접 돌리지는 않았습니다.",
+   "lean": "없음.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "최초라고 주장하지 않습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/nine",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/nine",
+  "videos": {
+   "ko": "https://www.youtube.com/watch?v=E3Gigv1pCUI&t=61s",
+   "en": "https://www.youtube.com/watch?v=BeogouktTWo&t=60s"
+  },
+  "checks": [
+   [
+    "code",
+    "python",
+    "reconstruct.py"
+   ],
+   [
+    "code",
+    "python",
+    "flex.py"
+   ],
+   [
+    "code",
+    "node",
+    "independent.js"
+   ]
+  ],
+  "slow_checks": [
+   [
+    "code",
+    "python",
+    "check.py"
+   ]
+  ]
+ },
+ {
+  "id": "grid14",
+  "title": "Fourteen tiles and a missing square",
+  "title_ko": "14개로 채운 상자와 한 칸 빈 격자",
+  "date": "2026-12-20",
+  "kind": "Maximum proved",
+  "summary": "Fourteen squares have two winning patterns up to symmetry. With fifteen, all winners use equally sized tiles.",
+  "summary_ko": "14개의 변 길이 곱이 최대인 배치는 회전과 반사를 같은 것으로 보면 두 종류입니다. 15개는 모두 같은 크기여야 합니다.",
+  "scope": "All edges must be parallel to the box. Arbitrary rotations are outside the proof.",
+  "scope_ko": "변이 상자와 평행한 조건에서 증명했습니다. 자유롭게 기울이는 경우는 포함하지 않습니다.",
+  "status": {
+   "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
+   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "computer_checks": "Part of the proof. A C++ program covers all permutations for 14 squares.",
+   "second_ai_review": "Yes. Claude Opus 5.5 read the original proof note and the checking code on 20 December 2026 and found no error that changes the result. It did not run the programs.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "No claim of being first."
+  },
+  "status_ko": {
+   "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
+   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "computer_checks": "계산이 증명의 일부입니다. C++ 프로그램이 정사각형 14개의 모든 순열을 다룹니다.",
+   "second_ai_review": "있음. Claude Opus 5.5가 2026년 12월 20일에 처음 쓴 증명 글과 검산 코드를 읽었고, 결과가 바뀔 오류를 찾지 못했습니다. 프로그램을 직접 돌리지는 않았습니다.",
+   "lean": "없음.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "최초라고 주장하지 않습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/grid14",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/grid14",
+  "videos": {
+   "ko": "https://www.youtube.com/watch?v=E3Gigv1pCUI&t=34s",
+   "en": "https://www.youtube.com/watch?v=BeogouktTWo&t=32s"
+  },
+  "checks": [
+   [
+    "code",
+    "python",
+    "check.py"
+   ]
+  ],
+  "slow_checks": [
+   [
+    "code",
+    "c++",
+    "short.cpp"
+   ]
+  ]
+ },
+ {
+  "id": "four-chain",
+  "title": "Nine squares with four side by side",
+  "title_ko": "정사각형 9개 중 4개를 나란히 놓을 때의 최대 합",
+  "date": "2026-12-21",
+  "kind": "Maximum proved",
+  "summary": "Nine parallel squares in a unit box can reach a total side length of 3. If four must have non-overlapping projections on one axis, the exact maximum falls to 17/6.",
+  "summary_ko": "한 변이 1인 상자에 정사각형 9개를 평행하게 놓으면 변의 합은 최대 3입니다. 가로나 세로로 네 조각의 그림자가 겹치지 않아야 한다면 최댓값은 정확히 17/6입니다.",
+  "scope": "The sharp value 17/6 applies to nine squares under the projection condition. Add a tenth square and allow only that one to tilt, and the sum stays strictly below 37/12. The exact maximum for ten is still unknown here.",
+  "scope_ko": "17/6은 이 조건을 둔 9개의 정확한 최댓값입니다. 한 조각을 더 넣고 그 조각만 기울일 수 있으면 합은 항상 37/12 미만입니다. 10개에서 달성할 수 있는 정확한 최댓값은 아직 모릅니다.",
+  "status": {
+   "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
+   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "computer_checks": "Part of the proof. The checker verifies an integer certificate with 27,229 end cases.",
+   "second_ai_review": "None on record.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "No claim of being first."
+  },
+  "status_ko": {
+   "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
+   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "computer_checks": "계산이 증명의 일부입니다. 끝 갈래 27,229개로 된 정수 인증서를 검산합니다.",
+   "second_ai_review": "기록 없음.",
+   "lean": "없음.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "최초라고 주장하지 않습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/four-chain",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/four-chain",
+  "videos": {
+   "ko": "https://www.youtube.com/watch?v=E3Gigv1pCUI&t=104s",
+   "en": "https://www.youtube.com/watch?v=BeogouktTWo&t=98s"
+  },
+  "checks": [
+   [
+    "code",
+    "python",
+    "verify_four.py"
+   ]
+  ],
+  "slow_checks": []
+ },
+ {
+  "id": "ten-squares",
+  "title": "Can tilting one of ten squares push the sum above 3?",
+  "title_ko": "정사각형 10개 중 하나만 돌리면 합이 3을 넘을까?",
+  "date": "2026-12-21",
+  "kind": "Partial result",
+  "summary": "If the tilted square is at most 1/6 or at least 57.3% as wide as the box, the total cannot exceed 3. The gap between those sizes remains open.",
+  "summary_ko": "한 조각의 변이 상자 너비의 1/6 이하이거나 57.3% 이상이면 그 조각을 돌려도 합은 3을 넘지 못합니다. 그 사이에서는 아직 답을 모릅니다.",
+  "scope": "The first paper proves the projection condition. The follow-up narrows the possible side length s of a tilted square in a counterexample to 1/6 < s < 0.573. With at most one tilt, the sum is always below 37/12. Whether it can exceed 3, and what happens with multiple tilts, remain open here.",
+  "scope_ko": "아래 첫 원고는 배치 조건을 증명합니다. 후속 논문에서는 기울인 조각의 변을 s라 할 때 필요한 범위를 1/6 < s < 0.573으로 좁혔습니다. 한 조각만 회전할 수 있으면 언제나 합이 37/12 미만입니다. 합이 3을 넘는 배치의 존재 여부와 여러 조각을 회전하는 문제는 남아 있습니다.",
+  "status": {
+   "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
+   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "computer_checks": "Part of the proof. The checker verifies 237 polynomial identities and 26,112 combinations.",
+   "second_ai_review": "None on record.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "No claim of being first."
+  },
+  "status_ko": {
+   "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
+   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "computer_checks": "계산이 증명의 일부입니다. 다항식 항등식 237개와 조합 26,112개를 검산합니다.",
+   "second_ai_review": "기록 없음.",
+   "lean": "없음.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "최초라고 주장하지 않습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/ten-squares",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/ten-squares",
+  "videos": {
+   "ko": "https://www.youtube.com/watch?v=E3Gigv1pCUI&t=101s",
+   "en": "https://www.youtube.com/watch?v=BeogouktTWo&t=94s"
+  },
+  "checks": [
+   [
+    "code",
+    "python",
+    "verify.py"
+   ]
+  ],
+  "slow_checks": []
+ },
+ {
+  "id": "walls",
+  "title": "What if all ten squares tilt by at least 12°?",
+  "title_ko": "정사각형 10개를 모두 12도 이상 기울이면?",
+  "date": "2026-12-21",
+  "kind": "Partial result",
+  "summary": "Even with different sizes and orientations, the side lengths sum to at most 3. The gaps along the walls set the limit.",
+  "summary_ko": "각 조각의 크기와 방향을 다르게 정해도 변 길이의 합은 3을 넘지 못합니다. 상자 벽을 따라 남는 빈틈이 한계를 정합니다.",
+  "scope": "These conditions are necessary. Passing all four tests does not guarantee a sum above 3. With nine parallel pieces the tests hold automatically, so the one-tilt analysis instead bounds the size of the tenth square.",
+  "scope_ko": "네 조건을 모두 만족해도 합이 3을 넘는다는 보장은 없습니다. 9개를 평행하게 두고 하나만 기울이면 각도 조건을 자동으로 만족합니다. 이 경우는 열 번째 조각의 크기를 따로 살펴야 합니다.",
+  "status": {
+   "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
+   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "computer_checks": "Constant comparisons only. The program checks the numerical cutoffs with exact fractions. The geometric argument is in the paper.",
+   "second_ai_review": "None on record.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "No claim of being first."
+  },
+  "status_ko": {
+   "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
+   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "computer_checks": "상수 비교만 맡습니다. 프로그램이 기준 각도를 정확한 분수로 확인하고, 기하 논증은 논문에 있습니다.",
+   "second_ai_review": "기록 없음.",
+   "lean": "없음.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "최초라고 주장하지 않습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/walls",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/walls",
+  "videos": {
+   "ko": "https://www.youtube.com/watch?v=E3Gigv1pCUI&t=127s",
+   "en": "https://www.youtube.com/watch?v=BeogouktTWo&t=117s"
+  },
+  "checks": [
+   [
+    "code",
+    "python",
+    "verify_walls.py"
+   ]
+  ],
+  "slow_checks": []
+ },
+ {
+  "id": "nim-shifts",
+  "title": "When adding stones preserves the winner in seven-pile Nim",
+  "title_ko": "돌 7무더기 게임의 승패 보존 조건",
+  "date": "2026-12-21",
+  "kind": "Partial result",
+  "summary": "In exact slow 2-Nim with seven piles, any nonzero sorted addition that preserves the winner for every starting position must increase all seven piles.",
+  "summary_ko": "돌을 더해도 모든 시작 상황에서 승패가 그대로이려면, 돌을 하나라도 더하는 순간 일곱 무더기 모두에 더해야 합니다. 가장 작은 무더기를 그대로 두는 방법은 없습니다.",
+  "scope": "Increasing every pile is necessary. If the last two increments agree and the shift preserves outcomes, optimal play lasts half the total increment longer. The general duration question remains open here.",
+  "scope_ko": "모두 늘려야 한다는 필요조건입니다. 가장 큰 두 무더기에 같은 수를 더하면서 승패를 항상 보존하면 최적 수순은 추가한 돌 수의 절반만큼 길어집니다. 두 증가량이 다른 경우는 아직 일부만 해결했습니다.",
+  "status": {
+   "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
+   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "computer_checks": "Part of the proof. The program verifies the finite certificate in the paper.",
+   "second_ai_review": "None on record.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "No claim of being first."
+  },
+  "status_ko": {
+   "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
+   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "computer_checks": "계산이 증명의 일부입니다. 논문에 실린 유한한 인증서를 검산합니다.",
+   "second_ai_review": "기록 없음.",
+   "lean": "없음.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "최초라고 주장하지 않습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/nim-shifts",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/nim-shifts",
+  "videos": {},
+  "checks": [
+   [
+    "code",
+    "python",
+    "check_nim.py"
+   ]
+  ],
+  "slow_checks": []
+ },
+ {
+  "id": "seven",
+  "title": "Seven disks by ruler and compass",
+  "title_ko": "자와 컴퍼스로 그리는 원 7개의 최적 배치",
+  "date": "2026-12-20",
+  "kind": "Maximum proved",
+  "summary": "A ruler and compass suffice to construct the winning seven disks exactly. One sits at the centre.",
+  "summary_ko": "반지름 곱이 가장 큰 원 7개는 자와 컴퍼스만으로 정확히 그릴 수 있습니다. 한 원은 정중앙에 놓입니다.",
+  "scope": "The historical ZIP uses assertions that optimized Python can skip. Use the guarded checker without -O.",
+  "scope_ko": "원래 ZIP의 검산기는 Python 최적화 옵션을 켜면 일부 검사를 건너뜁니다. 수정한 검산기를 사용하고 -O 옵션을 끄세요.",
+  "status": {
+   "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
+   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "computer_checks": "Part of the proof. The certificate covers 694 order classes. Two implementations check it.",
+   "second_ai_review": "Yes. Claude Opus 5.5 read the original proof note and the checking code on 20 December 2026 and found no error that changes the result. It did not run the programs.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "No claim of being first."
+  },
+  "status_ko": {
+   "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
+   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "computer_checks": "계산이 증명의 일부입니다. 순서 유형 694개로 된 인증서를 두 프로그램이 검산합니다.",
+   "second_ai_review": "있음. Claude Opus 5.5가 2026년 12월 20일에 처음 쓴 증명 글과 검산 코드를 읽었고, 결과가 바뀔 오류를 찾지 못했습니다. 프로그램을 직접 돌리지는 않았습니다.",
+   "lean": "없음.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "최초라고 주장하지 않습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/seven",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/seven",
+  "videos": {
+   "ko": "https://www.youtube.com/watch?v=E3Gigv1pCUI&t=55s",
+   "en": "https://www.youtube.com/watch?v=BeogouktTWo&t=53s"
+  },
+  "checks": [
+   [
+    "code",
+    "python",
+    "check.py"
+   ],
+   [
+    "code",
+    "python",
+    "radicals.py"
+   ],
+   [
+    "code",
+    "node",
+    "verify.js"
+   ]
+  ],
+  "slow_checks": []
+ },
+ {
+  "id": "six",
+  "title": "Six disks and one mirror line",
+  "title_ko": "원 6개에 남는 대각선 대칭",
+  "date": "2026-12-20",
+  "kind": "Maximum proved",
+  "summary": "The best six-disk layout folds onto itself across one diagonal and no other line.",
+  "summary_ko": "원 6개의 반지름 곱이 가장 큰 배치는 대각선 하나를 따라 접으면 정확히 포개집니다. 다른 축으로는 포개지지 않습니다.",
+  "scope": "The solution is unique up to square symmetries and labels. The proof gives exact conditions beyond the rounded numbers.",
+  "scope_ko": "회전과 반사, 원의 번호를 무시하면 한 가지입니다. 원문은 소수 근삿값과 정확한 해의 조건을 구분합니다.",
+  "status": {
+   "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
+   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "computer_checks": "Part of the proof. The certificate covers 115 order classes. Two implementations check the global bound.",
+   "second_ai_review": "Yes. Claude Opus 5.5 read the original proof note and the checking code on 20 December 2026 and found no error that changes the result. It did not run the programs.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "No claim of being first."
+  },
+  "status_ko": {
+   "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
+   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "computer_checks": "계산이 증명의 일부입니다. 순서 유형 115개로 된 인증서를 검산합니다. 전체 상한은 두 프로그램이 확인합니다.",
+   "second_ai_review": "있음. Claude Opus 5.5가 2026년 12월 20일에 처음 쓴 증명 글과 검산 코드를 읽었고, 결과가 바뀔 오류를 찾지 못했습니다. 프로그램을 직접 돌리지는 않았습니다.",
+   "lean": "없음.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "최초라고 주장하지 않습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/six",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/six",
+  "videos": {
+   "ko": "https://www.youtube.com/watch?v=E3Gigv1pCUI&t=52s",
+   "en": "https://www.youtube.com/watch?v=BeogouktTWo&t=50s"
+  },
+  "checks": [
+   [
+    "code",
+    "python",
+    "check.py"
+   ],
+   [
+    "code",
+    "node",
+    "verify.js"
+   ]
+  ],
+  "slow_checks": []
+ },
+ {
+  "id": "all12",
+  "title": "Three sizes for twelve squares",
+  "title_ko": "정사각형 12개의 세 가지 크기",
+  "date": "2026-12-20",
+  "kind": "Maximum proved",
+  "summary": "The best side product beats the reference table by 9.16%. Every winner needs three sizes in counts of six, four and two.",
+  "summary_ko": "12개의 변 길이를 곱한 최고점은 당시 공개표보다 9.16% 높습니다. 최고점에 이르려면 세 크기의 조각이 각각 6개, 4개, 2개 필요합니다.",
+  "scope": "The maximum assumes parallel edges. With rotations this is a guaranteed lower bound.",
+  "scope_ko": "상자와 평행한 경우의 최댓값입니다. 기울여도 되는 문제에서는 이 점수 이상이 가능하다는 뜻입니다.",
+  "status": {
+   "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
+   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "computer_checks": "Part of the proof. A C++ program covers all 479,001,600 permutations.",
+   "second_ai_review": "Yes. Claude Opus 5.5 read the original proof note and the checking code on 20 December 2026 and found no error that changes the result. It did not run the programs.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "No claim of being first."
+  },
+  "status_ko": {
+   "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
+   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "computer_checks": "계산이 증명의 일부입니다. C++ 프로그램이 순열 479,001,600개를 모두 다룹니다.",
+   "second_ai_review": "있음. Claude Opus 5.5가 2026년 12월 20일에 처음 쓴 증명 글과 검산 코드를 읽었고, 결과가 바뀔 오류를 찾지 못했습니다. 프로그램을 직접 돌리지는 않았습니다.",
+   "lean": "없음.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "최초라고 주장하지 않습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/all12",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/all12",
+  "videos": {
+   "ko": "https://www.youtube.com/watch?v=PmDb07ZFyag",
+   "en": "https://www.youtube.com/watch?v=33rolxFb_mU"
+  },
+  "checks": [
+   [
+    "code",
+    "python",
+    "exact.py"
+   ],
+   [
+    "code",
+    "python",
+    "orders.py",
+    "sharp.txt"
+   ]
+  ],
+  "slow_checks": [
+   [
+    "code",
+    "c++",
+    "verify.cpp"
+   ],
+   [
+    "code",
+    "c++",
+    "residual.cpp"
+   ]
+  ]
+ },
+ {
+  "id": "lock",
+  "title": "Thirteen squares and five further bounds",
+  "title_ko": "13개의 최댓값과 다섯 가지 개선 사례",
+  "date": "2026-12-20",
+  "kind": "Maximum and bounds",
+  "summary": "For thirteen squares the maximum is about 2.51% above the reference. We also improve layouts for 19, 21, 22, 28 and 30 pieces.",
+  "summary_ko": "13개의 변 길이 곱은 당시 공개표보다 약 2.51% 높은 값이 최대입니다. 19개, 21개, 22개, 28개, 30개에서도 더 좋은 배치를 찾았습니다.",
+  "scope": "Only the thirteen-square parallel case has an optimality proof here. The other five are attainable examples.",
+  "scope_ko": "최댓값 증명은 13개를 평행하게 놓을 때만 적용됩니다. 다른 다섯 값은 실제로 만들 수 있는 예입니다.",
+  "status": {
+   "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
+   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "computer_checks": "Part of the proof. A C++ program covers all 6,227,020,800 permutations for 13 squares. The improved layouts for other counts are checked with exact coordinates.",
+   "second_ai_review": "Yes. Claude Opus 5.5 read the original proof note and the checking code on 20 December 2026 and found no error that changes the result. It did not run the programs.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "No claim of being first."
+  },
+  "status_ko": {
+   "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
+   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "computer_checks": "계산이 증명의 일부입니다. C++ 프로그램이 정사각형 13개의 순열 6,227,020,800개를 모두 다룹니다. 다른 개수의 개선 배치는 정확한 좌표로 확인합니다.",
+   "second_ai_review": "있음. Claude Opus 5.5가 2026년 12월 20일에 처음 쓴 증명 글과 검산 코드를 읽었고, 결과가 바뀔 오류를 찾지 못했습니다. 프로그램을 직접 돌리지는 않았습니다.",
+   "lean": "없음.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "최초라고 주장하지 않습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/lock",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/lock",
+  "videos": {
+   "ko": "https://www.youtube.com/watch?v=E3Gigv1pCUI&t=30s",
+   "en": "https://www.youtube.com/watch?v=BeogouktTWo&t=28s"
+  },
+  "checks": [
+   [
+    "code",
+    "python",
+    "grid.py"
+   ],
+   [
+    "code",
+    "python",
+    "check.py"
+   ],
+   [
+    "code",
+    "python",
+    "orbits.py"
+   ],
+   [
+    "code",
+    "python",
+    "shapes.py"
+   ]
+  ],
+  "slow_checks": [
+   [
+    "code",
+    "c++",
+    "verify.cpp"
+   ]
+  ]
+ },
+ {
+  "id": "eight",
+  "title": "Eight disks and a symmetry change",
+  "title_ko": "원 8개의 대칭과 아홉 번째 원",
+  "date": "2026-12-20",
+  "kind": "Maximum proved",
+  "summary": "Eight disks win with quarter-turn symmetry. With nine, keeping that symmetry rules out the best product of radii.",
+  "summary_ko": "원 8개는 90도 돌려도 똑같은 배치에서 반지름 곱이 가장 큽니다. 9개에서는 이 대칭을 지키면 최고점에 이르지 못합니다.",
+  "scope": "This comparison excludes quarter-turn symmetry. A separate nine-disk proof finds the unrestricted optimum.",
+  "scope_ko": "이 비교로 대칭의 한계를 보였습니다. 9개 전체의 최댓값은 다음 연구에서 따로 증명했습니다.",
+  "status": {
+   "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
+   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "computer_checks": "Part of the proof. The certificate covers 5,282 order classes. Two implementations check it.",
+   "second_ai_review": "Yes. Claude Opus 5.5 read the original proof note and the checking code on 20 December 2026 and found no error that changes the result. It did not run the programs.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "No claim of being first."
+  },
+  "status_ko": {
+   "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
+   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "computer_checks": "계산이 증명의 일부입니다. 순서 유형 5,282개로 된 인증서를 두 프로그램이 검산합니다.",
+   "second_ai_review": "있음. Claude Opus 5.5가 2026년 12월 20일에 처음 쓴 증명 글과 검산 코드를 읽었고, 결과가 바뀔 오류를 찾지 못했습니다. 프로그램을 직접 돌리지는 않았습니다.",
+   "lean": "없음.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "최초라고 주장하지 않습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/eight",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/eight",
+  "videos": {
+   "ko": "https://www.youtube.com/watch?v=E3Gigv1pCUI&t=58s",
+   "en": "https://www.youtube.com/watch?v=BeogouktTWo&t=56s"
+  },
+  "checks": [
+   [
+    "code",
+    "python",
+    "check.py"
+   ],
+   [
+    "code",
+    "python",
+    "quarter.py"
+   ],
+   [
+    "code",
+    "node",
+    "independent.js"
+   ],
+   [
+    "code",
+    "node",
+    "nine.js"
+   ]
+  ],
+  "slow_checks": []
+ },
+ {
+  "id": "five",
+  "title": "Five disks of unequal size",
+  "title_ko": "원 5개가 고른 서로 다른 반지름",
+  "date": "2026-12-20",
+  "kind": "Maximum proved",
+  "summary": "Five disks have a single winner up to symmetry. Even the four corner disks are not all the same size.",
+  "summary_ko": "반지름 곱을 가장 크게 만드는 원 5개의 배치는 대칭을 제외하면 한 가지입니다. 네 모서리의 원도 모두 같은 크기는 아닙니다.",
+  "scope": "Rotations, reflections and changes of labels are identified. The diagram and decimals are rounded.",
+  "scope_ko": "회전과 반사, 번호 교환은 같은 배치로 셉니다. 그림과 본문의 소수는 반올림했습니다.",
+  "status": {
+   "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
+   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "computer_checks": "Part of the proof. The certificate covers 23 order classes. Two implementations check it.",
+   "second_ai_review": "Yes. Claude Opus 5.5 read the original proof note and the checking code on 20 December 2026 and found no error that changes the result. It did not run the programs.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "No claim of being first."
+  },
+  "status_ko": {
+   "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
+   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "computer_checks": "계산이 증명의 일부입니다. 순서 유형 23개로 된 인증서를 두 프로그램이 검산합니다.",
+   "second_ai_review": "있음. Claude Opus 5.5가 2026년 12월 20일에 처음 쓴 증명 글과 검산 코드를 읽었고, 결과가 바뀔 오류를 찾지 못했습니다. 프로그램을 직접 돌리지는 않았습니다.",
+   "lean": "없음.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "최초라고 주장하지 않습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/five",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/five",
+  "videos": {
+   "ko": "https://www.youtube.com/watch?v=E3Gigv1pCUI&t=49s",
+   "en": "https://www.youtube.com/watch?v=BeogouktTWo&t=47s"
+  },
+  "checks": [
+   [
+    "code",
+    "python",
+    "check.py"
+   ],
+   [
+    "code",
+    "node",
+    "verify.js"
+   ]
+  ],
+  "slow_checks": []
+ },
+ {
+  "id": "strategies",
+  "title": "How many rules for nine squares?",
+  "title_ko": "아홉 정사각형에 필요한 계산 규칙의 수",
+  "date": "2026-12-20",
+  "kind": "Lower bound",
+  "summary": "One way to compute the smallest box for nine given squares needs at least 25 rules.",
+  "summary_ko": "크기가 주어진 정사각형 9개를 담는 가장 작은 상자를 특정 방식으로 계산하려면 적어도 25개의 규칙이 필요합니다.",
+  "scope": "The bound concerns parallel squares and exact minima of convex functions. Sufficiency of 25 is unknown here. The diagram simply illustrates nine tiles.",
+  "scope_ko": "변은 평행해야 합니다. 볼록함수의 최솟값으로 나타내는 경우에 한합니다. 25개면 충분한지는 모릅니다. 그림은 아홉 조각의 예입니다.",
+  "status": {
+   "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
+   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "computer_checks": "Part of the proof. The program tests 25 examples and all 300 pairs of them.",
+   "second_ai_review": "None on record.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "No claim of being first."
+  },
+  "status_ko": {
+   "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
+   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "computer_checks": "계산이 증명의 일부입니다. 예 25개와 그 쌍 300개를 모두 확인합니다.",
+   "second_ai_review": "기록 없음.",
+   "lean": "없음.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "최초라고 주장하지 않습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/strategies",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/strategies",
+  "videos": {
+   "ko": "https://www.youtube.com/watch?v=E3Gigv1pCUI&t=73s",
+   "en": "https://www.youtube.com/watch?v=BeogouktTWo&t=71s"
+  },
+  "checks": [],
+  "slow_checks": [
+   [
+    "code",
+    "rust",
+    "check.rs",
+    "verify.py"
+   ]
+  ]
+ },
+ {
+  "id": "tri",
+  "title": "From five to thirty equilateral triangles",
+  "title_ko": "정삼각형 5개부터 30개까지",
+  "date": "2026-12-20",
+  "kind": "Lower bound",
+  "summary": "For 5, 6 and 12 equilateral triangles the side products beat the reference table by 6.68%, 1.03% and 16.32%.",
+  "summary_ko": "정삼각형 5개, 6개, 12개의 변 길이 곱을 당시 공개표보다 각각 6.68%, 1.03%, 16.32% 높였습니다.",
+  "scope": "Upper bounds for 5, 6 and 12 fix orientations and separation constraints. Unrestricted maxima remain unresolved here.",
+  "scope_ko": "5개, 6개, 12개의 상한은 방향과 조각을 분리하는 조건을 고정할 때만 적용됩니다. 모든 방향을 허용한 최댓값은 모릅니다.",
+  "status": {
+   "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
+   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "computer_checks": "Part of the proof. Exact arithmetic checks 26 layouts and the bounds for fixed orientations.",
+   "second_ai_review": "Yes. Claude Opus 5.5 read the original proof note and the checking code on 20 December 2026 and found no error that changes the result. It did not run the programs.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "No claim of being first."
+  },
+  "status_ko": {
+   "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
+   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "computer_checks": "계산이 증명의 일부입니다. 정확한 산술로 배치 26개와 방향을 고정한 상한을 검산합니다.",
+   "second_ai_review": "있음. Claude Opus 5.5가 2026년 12월 20일에 처음 쓴 증명 글과 검산 코드를 읽었고, 결과가 바뀔 오류를 찾지 못했습니다. 프로그램을 직접 돌리지는 않았습니다.",
+   "lean": "없음.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "최초라고 주장하지 않습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/tri",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/tri",
+  "videos": {
+   "ko": "https://www.youtube.com/watch?v=E3Gigv1pCUI&t=66s",
+   "en": "https://www.youtube.com/watch?v=BeogouktTWo&t=63s"
+  },
+  "checks": [
+   [
+    "code",
+    "python",
+    "verify.py"
+   ],
+   [
+    "code",
+    "python",
+    "dual.py"
+   ],
+   [
+    "code",
+    "python",
+    "families.py"
+   ],
+   [
+    "code",
+    "python",
+    "test_negative.py"
+   ]
+  ],
+  "slow_checks": []
+ },
+ {
+  "id": "mkt",
+  "title": "Optimal schedules for MKT01, MKT02 and MKT04",
+  "title_ko": "로봇 두 대로 세 생산 일정을 최적화하는 법",
+  "date": "2026-12-21",
+  "kind": "Minimum proved",
+  "summary": "We cut the published MKT04 time from 238 to 236. We also proved that 173 and 124 are optimal for MKT01 and MKT02.",
+  "summary_ko": "MKT04의 완료 시간을 238에서 236으로 줄였습니다. MKT01과 MKT02의 기존 일정도 각각 173과 124보다 짧아질 수 없음을 증명했습니다.",
+  "scope": "These results concern the three instances distributed with Table 8 of Albrecht et al. The MKT01 schedule is theirs. A separate report of 122 for MKT02 did not provide a schedule, so the discrepancy remains unexplained.",
+  "scope_ko": "Albrecht 등의 논문 표 8과 함께 공개한 세 입력 파일에 한정합니다. MKT01 일정은 원저자의 것입니다. MKT02에서 별도로 보고된 122는 일정이 공개되지 않아 차이의 원인을 알 수 없습니다.",
+  "status": {
+   "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
+   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "computer_checks": "Part of the proof. The verifier enumerates machine routes and checks every schedule. The 35-trip minimum for MKT01 also needs a C++ program.",
+   "second_ai_review": "None on record.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "No claim of being first."
+  },
+  "status_ko": {
+   "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
+   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "computer_checks": "계산이 증명의 일부입니다. 운반 경로를 모두 세고 일정을 하나하나 확인합니다. MKT01의 최소 운반 35회에는 C++ 프로그램도 필요합니다.",
+   "second_ai_review": "기록 없음.",
+   "lean": "없음.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "최초라고 주장하지 않습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/mkt",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/mkt",
+  "videos": {},
+  "checks": [
+   [
+    "code",
+    "python",
+    "fetch_inputs.py"
+   ],
+   [
+    "code",
+    "python",
+    "verify.py"
+   ]
+  ],
+  "slow_checks": [
+   [
+    "code",
+    "c++py",
+    "trips.cpp",
+    "trips.py"
+   ]
+  ]
+ },
+ {
+  "id": "packing",
+  "title": "Seven squares in a box",
+  "title_ko": "정사각형 7개의 최고점",
+  "date": "2026-12-20",
+  "kind": "Maximum proved",
+  "summary": "Three tiles of side 3 and four of side 2 maximize the side product in a box of side 7.",
+  "summary_ko": "한 변이 7인 상자에 한 변이 3인 정사각형 3개와 2인 정사각형 4개를 넣으면 변 길이 곱이 가장 큽니다.",
+  "scope": "Edges are parallel. The same note treats twelve squares with a straight-cut restriction. A separate proof removes that restriction.",
+  "scope_ko": "변은 상자와 평행합니다. 함께 실린 12개 증명에는 직선으로 나누는 조건이 있습니다. 그 조건을 푼 결과는 별도 글에 있습니다.",
+  "status": {
+   "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
+   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "computer_checks": "Part of the proof. The program covers all 5,040 permutations and all slicing shapes for 12 squares.",
+   "second_ai_review": "Yes. Claude Opus 5.5 read the original proof note and the checking code on 20 December 2026 and found no error that changes the result. It did not run the programs.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "No claim of being first."
+  },
+  "status_ko": {
+   "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
+   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "computer_checks": "계산이 증명의 일부입니다. 순열 5,040개와 정사각형 12개의 절단 모양을 모두 다룹니다.",
+   "second_ai_review": "있음. Claude Opus 5.5가 2026년 12월 20일에 처음 쓴 증명 글과 검산 코드를 읽었고, 결과가 바뀔 오류를 찾지 못했습니다. 프로그램을 직접 돌리지는 않았습니다.",
+   "lean": "없음.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "최초라고 주장하지 않습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/packing",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/packing",
+  "videos": {
+   "ko": "https://www.youtube.com/watch?v=E3Gigv1pCUI&t=9s",
+   "en": "https://www.youtube.com/watch?v=BeogouktTWo&t=10s"
+  },
+  "checks": [
+   [
+    "code",
+    "python",
+    "check.py"
+   ]
+  ],
+  "slow_checks": []
+ },
+ {
+  "id": "mkt05",
+  "title": "An optimal two-vehicle schedule for MKT05",
+  "title_ko": "운반 로봇 두 대의 최단 생산 일정",
+  "date": "2026-12-21",
+  "kind": "Minimum proved",
+  "summary": "For MKT05 we improved the published schedule from 286 to 285 time units and independently proved that no schedule can finish sooner.",
+  "summary_ko": "생산 일정 문제 MKT05에서 기존 논문에 실린 완료 시간 286을 285로 줄였습니다. 285보다 빨리 끝낼 수 없다는 하한도 별도로 증명했습니다.",
+  "scope": "This result uses the MKT05 file distributed with Table 8 of Albrecht et al. Their schedule informed the search. No final return is required. The value applies only to this instance and model.",
+  "scope_ko": "Albrecht 등 논문 표 8과 함께 공개한 MKT05 입력 파일을 사용했습니다. 기존 일정의 일부를 출발점으로 삼았습니다. 마지막 공정이 끝난 뒤 출발지로 돌아갈 필요가 없는 조건입니다. 다른 입력이나 공장에는 같은 값이 적용되지 않습니다.",
+  "status": {
+   "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
+   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "computer_checks": "Part of the proof. The verifier enumerates 648 routes for the lower bound and checks the schedule.",
+   "second_ai_review": "None on record.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "No claim of being first."
+  },
+  "status_ko": {
+   "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
+   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "computer_checks": "계산이 증명의 일부입니다. 경로 648개를 세어 하한을 구하고 일정을 확인합니다.",
+   "second_ai_review": "기록 없음.",
+   "lean": "없음.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "최초라고 주장하지 않습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/mkt05",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/mkt05",
+  "videos": {},
+  "checks": [
+   [
+    "code",
+    "python",
+    "fetch_inputs.py"
+   ],
+   [
+    "code",
+    "python",
+    "verify_mkt05.py"
+   ]
+  ],
+  "slow_checks": []
+ },
+ {
+  "id": "circles",
+  "title": "Two sizes for three disks, one for four",
+  "title_ko": "세 원은 두 크기, 네 원은 한 크기",
+  "date": "2026-12-20",
+  "kind": "Maximum proved",
+  "summary": "In a unit square, three disks win with two large radii and one small one. Four must all have radius 1/4.",
+  "summary_ko": "단위 정사각형에서 원 3개의 반지름 곱은 큰 원 2개와 작은 원 1개일 때 최대입니다. 4개일 때는 반지름이 모두 1/4이어야 합니다.",
+  "scope": "Tangency is allowed. The objective is the product of radii, distinct from total area.",
+  "scope_ko": "서로 닿아도 되지만 내부는 겹치지 않습니다. 원이 덮은 넓이의 합은 다른 문제입니다.",
+  "status": {
+   "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
+   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "computer_checks": "Part of the proof for three disks. The case of four disks is proved by hand.",
+   "second_ai_review": "Yes. Claude Opus 5.5 read the original proof note and the checking code on 20 December 2026 and found no error that changes the result. It did not run the programs.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "No claim of being first."
+  },
+  "status_ko": {
+   "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
+   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "computer_checks": "원 3개에서는 계산이 증명의 일부입니다. 원 4개는 손으로 증명했습니다.",
+   "second_ai_review": "있음. Claude Opus 5.5가 2026년 12월 20일에 처음 쓴 증명 글과 검산 코드를 읽었고, 결과가 바뀔 오류를 찾지 못했습니다. 프로그램을 직접 돌리지는 않았습니다.",
+   "lean": "없음.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "최초라고 주장하지 않습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/circles",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/circles",
+  "videos": {
+   "ko": "https://www.youtube.com/watch?v=E3Gigv1pCUI&t=40s",
+   "en": "https://www.youtube.com/watch?v=BeogouktTWo&t=39s"
+  },
+  "checks": [
+   [
+    "code",
+    "python",
+    "check3.py"
+   ],
+   [
+    "code",
+    "python",
+    "constants.py"
+   ]
+  ],
+  "slow_checks": []
+ }
+]

@@ -1,0 +1,398 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=182mm,paperheight=257mm,left=19mm,right=19mm,top=23mm,bottom=21mm,headheight=15pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,fontspec,hyperref}\usepackage{fix-cm}
+\setmainfont{Cambria}[RawFeature={-liga,-clig,-calt}]
+\hypersetup{hidelinks,pdftitle={Tight approximation bounds for binary pair merges},pdfauthor={H. J. Yeo}}
+\raggedbottom
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+
+\newcommand{\fin}{\hfill$\square$}
+
+\newcommand{\opt}{\mathrm{OPT}}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\pc}{\operatorname{pc}}
+\newcommand{\sect}[1]{\head{#1}}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{2pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt}
+\allowdisplaybreaks[0]
+\newcommand{\Part}{\mathsf{P}}
+\newcommand{\Full}{\mathsf{F}}
+\newcommand{\Gr}{\mathsf{G}}
+\newcommand{\pcnt}{\operatorname{pop}}
+\newcommand{\sat}{\operatorname{sat}}
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\cost}{\operatorname{cost}}
+
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+
+% Manuscript typography
+\definecolor{printink}{HTML}{000000}
+\definecolor{ruleink}{HTML}{8A8A8A}
+
+\newfontfamily\paperDisplay{Pretendard}[BoldFont={Pretendard Bold}]
+\newfontfamily\paperMedium{Pretendard SemiBold}
+\newfontfamily\paperRoman{Cambria}
+\makeatletter
+{\paperRoman\xdef\paperFamily{\f@family}}
+\DeclareSymbolFont{paperdigits}{TU}{\paperFamily}{m}{n}
+\DeclareSymbolFont{paperletters}{TU}{\paperFamily}{m}{it}
+\newcommand{\paperRange}[3]{%
+  \@tempcnta=#1\relax
+  \loop\ifnum\@tempcnta<#2\relax
+    \global\Umathcode\@tempcnta=7 #3 \@tempcnta
+    \advance\@tempcnta by 1
+  \repeat}
+\AtBeginDocument{%
+  \paperRange{48}{58}{\sympaperdigits}%
+  \paperRange{65}{91}{\sympaperletters}%
+  \paperRange{97}{123}{\sympaperletters}}
+\makeatother
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-13pt plus -2pt minus -2pt}{5pt}{\normalfont\displayFace\fontsize{14.8}{18.5}\selectfont\color{editorial}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt}{4pt}{\normalfont\paperMedium\fontsize{12}{16}\selectfont\color{editorial}}}
+\makeatother
+\newcommand{\head}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\hd}[1]{\head{#1}}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{{\color{ruleink}\hrule height\headrulewidth width\headwidth}}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=8000 \clubpenalty=8000
+\renewcommand{\arraystretch}{1.13}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}H. J. Yeo}
+\fancyhead[C]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}Tight approximation bounds for binary pair merges}
+\fancyhead[R]{\paperMedium\fontsize{9}{11}\selectfont\color{editorial}\thepage}
+
+\AtBeginDocument{\fontsize{11.1}{14.8}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}}
+
+% Print hierarchy for standalone research manuscripts
+\definecolor{editorial}{HTML}{000000}
+\definecolor{editorialGray}{HTML}{333333}
+\definecolor{editorialLine}{HTML}{8A8A8A}
+\newfontfamily\displayFace{Pretendard Bold}[LetterSpace=-1.6]
+\newcommand{\leadtitle}[1]{\par\begingroup\raggedright\setlength{\parskip}{0pt}%
+\color{editorial}\displayFace\fontsize{25}{30.0}\selectfont #1\par\endgroup}
+\newcommand{\creditline}[2]{\vspace{10pt}\par\begingroup\paperDisplay\setlength{\parskip}{0pt}%
+\color{editorialGray}\fontsize{9.6}{13.5}\selectfont
+\noindent{\paperMedium\fontsize{11.5}{14}\selectfont\color{black}H. J. Yeo}\hspace{11pt}#1\par
+\vskip 2pt\noindent #2\par\endgroup}
+\newcommand{\titleline}{\par\vskip 11pt{\color{editorial}\hrule height 1.05pt}\vskip 10pt}
+\newcommand{\abstractlabel}[1]{{\paperMedium\fontsize{11.5}{14}\selectfont\color{editorial}#1}\hspace{3pt}}
+\begin{document}
+\thispagestyle{plain}
+\leadtitle{Tight approximation bounds for\\ binary pair merges}
+\creditline{College of Pharmacy, Yonsei University}{22 December 2026 \hfill Research draft}\titleline
+
+{\fontsize{10.9}{15.5}\selectfont \abstractlabel{Abstract.} How well can $k$ pair merges minimise the remaining length of one binary string of $n$ letters? Under the Exponential Time Hypothesis (ETH), the optimal polynomial-time worst-case approximation ratio is
+\[
+                          \Theta(n/\log\log n).
+\]
+This holds for mandatory left-to-right replacement, optional replacement, and optimal segmentation over a reachable vocabulary. The result implies Conjecture 38 of Baliga, Xie and Byju [1] under a weaker assumption. Greedy byte-pair encoding gives the upper bound with arbitrary tie breaking.\par}
+
+\head{1. Main results}
+Write $\OPT(s,k)$ for the optimum in any one of the three models of Section 2. All logarithms have base two. The lower bounds concern deterministic algorithms. The first row takes the worst case jointly over strings and budgets, not at every fixed budget. An approximation ratio is the output length divided by the optimum.
+
+\textbf{Theorem 1.} For each row, a polynomial-time algorithm attains the given order. Under the stated assumption some positive constant times that order is impossible. The last two rows hold at the prescribed budget itself. Here $0<\alpha<1<\beta$ are fixed rationals.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Budget & Worst-case ratio & Lower bound\\\midrule
+All inputs and budgets & $n/\log\log n$ & ETH\\
+$k=\lfloor n^\alpha\rfloor$ & $n/\log n$ & $\mathrm P\ne\mathrm{NP}$\\
+$k=\lfloor(\lfloor\log n\rfloor)^\beta\rfloor$ & $n/\log\log n$ & ETH\\
+\bottomrule
+\end{tabular}
+\end{center}
+The hard cases separate optimum one from a long output. The lower bounds survive a fixed fractional increase in the algorithm's rule budget. Section 13 treats the additional promise $\OPT\ge n^\nu$ using a range of budgets.
+
+The main step is a bound for powers $W^r$. A grammar node can cross a copy boundary. We count its split inside one copy and show when this costs at most one rule per distinct label. This also gives an exact formula at every budget for optional replacement.
+
+\sect{2. Token counts and grammar forests}
+A token spells a nonempty string of letters. A new token concatenates two available tokens in order. Start with letters, spend at most $k$ rules and count the tokens left. A rule can use the same token twice.
+
+\textbf{Full replacement} scans the current token sequence from left to right and replaces all disjoint occurrences of the selected pair. Write $\Full(s,k)$ for the minimum length. \textbf{Partial replacement} chooses any nonoverlapping occurrences. Its minimum is $\Part(s,k)$. In \textbf{reachable OPE-seg}, rules add concatenations of known tokens to the vocabulary. A final segmentation can use any vocabulary tokens. One string has the same optimum as partial replacement. Direct choice of arbitrary substrings is outside these results.
+
+A \emph{grammar forest} is an ordered sequence of binary parse trees with common acyclic rules $X\to YZ$ and letters at leaves. A repeated label has the same rule everywhere. The roots, read from left to right, spell the input. The cost is the number of roots. Write $g(s)$ for the fewest distinct rules in a one-root forest. A letter has grammar size zero. For a one-root derivation each binary rule contributes one to the grammar size. We use positive integers $r$ for all repetition counts.
+
+\textbf{Lemma 2.} $\Part(s,k)$ equals the fewest roots of a forest with at most $k$ rules. Consequently
+\[
+           \Full(s,k)\ge\Part(s,k)\ge\max\{1,g(s)-k+1\}.        \tag{1}
+\]
+
+\textit{Proof.} Trace each merge or each vocabulary derivation in a segmentation. Conversely, apply the forest rules in dependency order to exactly the nodes with the given label. These nodes are disjoint and their children are available. The same rules define a reachable vocabulary. When equal spellings must use the same token, retain the first derivation of each spelling and redirect later uses to it. Joining the roots proves (1).\fin
+
+Thus $g(s)$ is the first budget at which $\Part(s,k)=1$. Until one token remains, allowing one more rule strictly improves either optimum by joining a surviving pair. Deleting the last rule at most doubles the number of roots. This holds for full replacement as well. These observations concern the length left after compression. Results on the number of letters saved [5, 6] have a different denominator.
+
+\sect{3. Greedy replacement at any budget}
+Greedy byte-pair encoding (BPE) makes full replacements. It may maximise the number of adjacent occurrences, including overlaps, or the number actually replaced. Let $\Gr(s,k)$ be the output length. We give a budget form of the short-pair argument for Re-Pair [2, Section 3.2].
+
+\textbf{Lemma 3.} For binary $s$, $n=|s|$ and integers $k,m\ge1$,
+\[
+ \Gr(s,k)\le 1+\frac{2n}{m+1}+
+                   \frac{2n(2^{m+1}-4)}{k}.                  \tag{2}
+\]
+The choices between the two counting conventions and all ties can be arbitrary.
+
+\textit{Proof.} At any time an interval between surviving token boundaries has exactly the token sequence obtained by running the same rules on that interval alone. Neither endpoint was crossed at any earlier step. Each left-to-right scan therefore starts the interval with its first token available, and no replacement takes its last token outside. Induct on the scans. In particular distinct adjacent token pairs at a given time spell distinct strings. Also two productive rules cannot create different tokens of the same spelling. At the earlier creation time either surviving occurrence of that spelling would already be a single token.
+
+Put $z=\Gr(s,k)$. If $z>1$, all $k$ steps were productive. Before each step at least $z-1$ adjacent positions remain. The sum of their pair lengths in original letters, over all positions, is at most $2n$. At most $2n/(m+1)$ positions have length above $m$. The rest use at most $\sum_{i=2}^m 2^i=2^{m+1}-4$ distinct pairs. At some step at most $n/k$ occurrences are replaced. At that step no pair occurs more than $2n/k$ times, because the scan replaces at least half the occurrences of any chosen pair. This proves (2), including $m=1$.\fin
+
+For large $k<n$ take $m=\lfloor\log k-2\log\log k\rfloor$. The output is at most $1+(2+o(1))n/\log k$. For $k\ge n-1$ finish with one token. Every token has length at most $2^k$, so the ratio is at most $2^k$. Split at $k=(\log n)/2$ to get $O(n/\log\log n)$ over all budgets. A full schedule works for partial merges and gives a feasible OPE-seg vocabulary.
+
+\sect{4. A restriction lemma for repeated words}
+Let $W$ have length $d\ge2$. Assume the pair consisting of its last and first letters, in that order, does not occur inside $W$. Call this the \emph{boundary condition}. In $W^r$ the pair occurs exactly at the $r-1$ boundaries. Number split positions by the index of the last letter to the left, starting at 1.
+
+\textbf{Lemma 4.} Take any grammar forest for $W^r$. Restrict to one copy by deleting outside leaves, dropping empty trees and suppressing unary vertices. The branching nodes that remain give a forest for $W$ using at most one rule per original label that split strictly inside the copy.
+
+\textit{Proof.} A node survives as a branching node exactly when its split is internal to the copy. Every position between adjacent leaves is a root boundary or the split of exactly one node, their lowest common ancestor.
+
+If a surviving node extended outside, its original spelling contains the boundary pair. A fixed occurrence of this pair in that spelling determines the start position modulo $d$, hence also the split modulo $d$, since the rule fixes the left child's length. Distinct internal split positions in one copy have distinct residues. The label of this node can therefore occur only once among surviving nodes of this restricted copy. We can give it the clipped children as its rule.
+
+Every repeated surviving label has all its occurrences wholly inside the copy. Their subtrees are unchanged. The resulting rules are consistent and acyclic, since the new children are descendants in the old derivation. This proves the assertion.\fin
+
+\textbf{Corollary 5.} For $k\le g(W)$,
+\[
+                  \Part(W^r,k)=r\Part(W,k)
+                          \ge r\bigl(g(W)-k+1\bigr).            \tag{3}
+\]
+Indeed, concatenate $r$ copies of an optimal forest for the upper bound. If no root crosses a boundary, each copy costs at least $\Part(W,k)$. Otherwise some rule splits at a boundary. Its label can never split internally, since the split pair is fixed. By Lemma 4 each restriction uses at most $k-1$ rules, hence costs at least $\Part(W,k)+1$. Restricting all roots to the separate copies increases their total count by at most $r-1$.\fin
+
+\sect{5. Exact costs above the grammar threshold}
+Let $U(r,j)=\Part(a^r,j)$ on one letter. This is the least number of summands for $r$ from lengths reachable in $j$ additions starting with 1.
+
+\textbf{Theorem 6.} Under the boundary condition, for $k\ge g(W)$,
+\[
+                 \Part(W^r,k)=U(r,k-g(W)).                     \tag{4}
+\]
+In particular $g(W^r)=g(W)+\ell(r)$, where $\ell(r)$ is shortest addition-chain length. Equations (3) and (4) agree at equality.
+
+\textit{Proof.} Generate $W$ once as a rule system and use it as the unit for the unary forest. For the reverse direction take a forest with fewer than $r$ roots, since otherwise the bound is immediate. Mark the first letter of each copy. Call a node active if both children contain marks. An active label spells a string containing the boundary pair, so its phase is fixed. It has fixed mark counts in both children at every occurrence. Keeping only marks, suppressing unary vertices and discarding empty trees gives a unary forest using at most $h$ rules, where $h$ is the number of active labels. The child counts are legal operands because a count above one is produced by a lower active node.
+
+At least one pair of consecutive marks belongs to the same tree. Between them there are $d$ splits, one at the boundary and $d-1$ internal to the first copy. Exactly one split is active, at their lowest common ancestor. The first copy restricts to one tree. By Lemma 4 its internal split labels number at least $g(W)$. The boundary split contributes a different label. Thus at least $g(W)$ labels are inactive, so $h\le k-g(W)$.\fin
+
+\textbf{Two limits.} Without the boundary condition, $W=010000000$ has $g(W)=6$ (Section 14), yet $W^4$ takes eight tokens after doubling zeros three times and joining $1$ to eight zeros. Equation (3) would require at least twelve.
+
+For full replacement take $W=01011011011010$, which meets the condition. Its optimum at four steps is four. On $W^4$ apply $00\to X$, $10\to A$, $A1\to B$, $BB\to C$. The result $0CCXCCXCCXCBAA$ has length $14<16$. We use the partial lower bound for full replacement.
+
+\sect{6. A linear gap from sparse clauses}
+The rest of the proof constructs a binary period. We adapt the vertex-cover word and full schedule of [1, Section 3]. The relabelling and decoding follow the approach of [4] as presented in [1, Section 4]. We use three letter classes, an odd modulus independent of the instance size, and two distinct markers to keep the preparation budget linear. The binary code itself need not meet the boundary condition. Its decoded period will.
+
+\textbf{Starting assumption and theorem.} We assume the clause form of ETH [3, Conjecture 5]. It rules out $2^{o(M)}$ time for satisfiability of 3-CNF with $M$ clauses. Separately, the quasi-linear PCP theorem [3, Theorem 6] maps such a formula in polynomial time to a bounded-occurrence formula with $m=O(M\log^c M)$ clauses. Satisfiable inputs stay satisfiable. For unsatisfiable inputs a fixed fraction $\delta>0$ of the clauses must fail. Choose a smaller rational $\delta<1$ if necessary.
+
+We can take exactly three literal positions per clause by repeating a literal in a shorter nonempty clause. An empty clause can be replaced by conflicting unit clauses on a fresh variable, decreasing the guaranteed fraction by at most a factor of two. Repeat disjoint copies if needed to have $m\ge M$ while preserving the gap and bounded occurrences. A trivial output with no clauses can be decided directly.
+
+\textbf{The graph.} Make a vertex for each literal position. Add a triangle on each clause and edges between positions carrying opposite literals. Use a simple graph $H$ with $v=3m$ vertices and $3m\le e=O(m)$ edges. An independent set selects at most one position per clause, with consistent literals. Conversely a truth assignment selects one true position from each satisfied clause. Thus $\tau$, the minimum vertex cover size, satisfies
+\[
+       \text{yes}\quad\tau=2m,\qquad
+       \text{no}\quad\tau\ge 2m+\delta m.                         \tag{5}
+\]
+Every vertex has neighbours. The bounded occurrence constant gives the linear edge bound, even with repeated literals. The graph and all letter encodings below are formed without a satisfying assignment.
+
+\sect{7. A word with an exact full schedule}
+Use letters $\#$ and $x_u$ for vertices $u$. List $\#x_u$ for all vertices, then $x_u\#$ for all vertices, then $\#x_u\#x_z\#$ for each edge oriented from the smaller endpoint $u$ to the larger one $z$. Append a separate fresh letter after each listed word. Call the whole string $w$. It has $2v+e$ separators, $q=3v+e+1$ distinct letters and length $6v+6e$.
+
+\textbf{Lemma 7} \textup{[1, Lemmas 5, 6 and 8].} We have
+\[
+                g(w)=R(\tau),\qquad R(c)=6v+3e-1+c .           \tag{6}
+\]
+Full merges attain this size.
+
+\textit{Proof.} Put $N=2v+e$. A grammar for all listed words separately needs the $N$ word values. Every edge word also needs a child of length three or four. A length-three child names one endpoint with a $\#$ on each side. A length-four child determines the edge. Assign each such helper to the named endpoint or to the smaller endpoint of the determined edge. The helpers yield a cover, so at least $\tau$ additional values are required.
+
+Cut the tree for $w$ into separator leaves and maximal subtrees avoiding separators. If the listed words break into $b$ such pieces altogether, the upper tree uses $N+b-1$ distinct rules since a node containing a unique separator cannot repeat. With $b-N$ joins the remaining rules could produce all listed words. This gives at least $2N-1+N+\tau$ rules.
+
+Take a minimum cover $S$. First form $A_u=\#x_u$ for $u\in S$, then $C_u=A_u\#$ for those vertices. Next form $B_u=x_u\#$ for every vertex and $A_u$ for all remaining vertices. Each edge now reads $A_u C_z$ if $z\in S$ and $C_u B_z$ otherwise. This follows even with both endpoints selected, since $A_z$ has taken the middle $\#$. Join each edge pair, then join the resulting list and its separators from the left. The $2N-1$ final joins are isolated by the unique separators. All steps are full replacements and their count gives (6).\fin
+
+\sect{8. Many copies with a small alphabet}
+Choose a sufficiently large fixed odd integer $p$ and put $t=p^2$. Give $\#$ class 0, the vertex letters class 1 and the separators class 2. Denote the class of $x$ by $c(x)$. For $0\le a,b<p$ use the relabelling
+\[
+             \pi_{a,b}(x)=\bigl(x,\ b+a c(x)\bmod p\bigr).      \tag{7}
+\]
+Concatenate all $\pi_{a,b}(w)$ in row order, $b$ varying fastest. Denote this single period by $W$. It has $Q=pq$ letters in its alphabet. Distinct classes on adjacent letters are the reason $p$ need not grow with $q$.
+
+\textbf{Lemma 8.} Each internal adjacent pair identifies its copy. Pairs crossing copy boundaries occur once each, including the cyclic wrap. In particular $W$ meets the boundary condition, and
+\[
+                 g(W)=t\bigl(R(\tau)+1\bigr)-1.                \tag{8}
+\]
+Full merges attain (8) on $W$. On $W^r$ the same rules leave $r$ identical tokens.
+
+\textit{Proof.} Adjacent classes inside $w$ differ by $\pm1$ or $\pm2$, invertible modulo odd $p$. The two second coordinates in (7) recover $a$ and $b$. The last separator never has a successor inside $w$. Across copies its coordinate is $b+2a$ and the first letter of the next copy has coordinate $b+1$ modulo $p$. This determines $(a,b)$ also at the wrap.
+
+In a tree for $W$, a label crossing copies cannot repeat because it contains a unique boundary pair. If cutting out maximal within-copy subtrees produces $f_i$ pieces in copy $i$, the upper tree has $\sum_i f_i-1$ distinct rules. The remaining rules are confined to individual copies and need at least $g(w)-f_i+1$ per copy. Summing gives (8) as a lower bound.
+
+Run Lemma 7 in each relabelling. Raw adjacent pairs identify their copy, and any new token is confined to that copy in each period. Join the $t$ resulting tokens from the left. No step uses the wrap pair. Thus every period is built in parallel with exactly the stated budget.\fin
+
+\sect{9. Two markers for a binary alphabet}
+Number the $Q$ letters from $0$ to $Q-1$. Put $d=\lceil\log Q\rceil$. For the $d$-bit identifier of $i$, replace each bit $x$ by $1x$ and append a final 1. Denote the result by $z_i$. Use the fixed-length code
+\[
+      \chi_i=00\,z_i\,0000\,z_i,\qquad D=4d+8.                 \tag{9}
+\]
+Write $\chi$ for concatenated coding and $F=\chi(W)$. The anchor of a codeword is the first bit of its four-zero run, at offset $2d+3$ from zero. Marker lengths distinguish the two halves.
+
+\textbf{Lemma 9.} On any concatenation of these codewords, at most
+\[
+                           C=4+11Q                             \tag{10}
+\]
+full rules produce the corresponding sequence of letter tokens.
+
+\textit{Proof.} First merge $00$ into $A$, then $AA$ into $B$. Marker runs have length two or four, so these steps distinguish them. Next merge $11$ and then $10$. Every remaining run of raw ones starts at a digit boundary. Before a digit zero the unmatched one and that zero form the pair $10$. A terminal run has an unmatched final one. Thus each half consists of its own marker token, $d$ digit tokens and the raw final 1.
+
+Grow prefixes from each marker using one rule for each nonempty identifier prefix. A prefix token can occur only at the start of the corresponding half. Its next digit determines which rule applies. There are at most $2^{d+1}-2<4Q$ such prefixes per marker. Attach the terminal one with $Q$ rules per marker and join the matching halves with $Q$ rules. These counts give (10).\fin
+
+The construction works irrespective of $r$. Now apply Lemma 8 to the letter tokens. To reduce the $r$ equal period tokens to one, double the leading run until the binary expansion of $r$ remains in descending powers. Join those powers from the left. The extra count is
+\[
+             b(r)=\lfloor\log r\rfloor+\pcnt(r)-1\le2\log r,   \tag{11}
+\]
+where $\pcnt(r)$ counts binary ones.
+
+\sect{10. Decoding arbitrary parse forests}
+\textbf{Lemma 10.} For any word $V$ over the coded alphabet and any $k$,
+\[
+                      \Part(\chi(V),k)\ge\Part(V,k).           \tag{12}
+\]
+
+\textit{Proof.} Any binary factor containing two or more anchors contains a full run $0000$ starting at its first anchor. These are the only occurrences of four consecutive zeros. Equal factors therefore start at the same offset modulo $D$. This fixes the number and locations of anchors in them. From the first anchor to the next one the full second identifier of the first letter is visible. For every later anchor the full first identifier immediately preceding its marker is visible. Hence the ordered list of letters at the anchors is determined by the factor.
+
+Take a binary grammar forest. Keep only the anchors as leaves, labelled with their decoded letters. Suppress unary vertices and discard empty trees. Every retained branching node covered at least two anchors, so its original label fixes the decoded string and the split into two nonempty children. A child with one anchor is the known letter, even if the child alone would not determine its phase. For a child with several anchors, its phase fixes their offsets. At each unary step the rule fixes the split, so these offsets select the same descendant containing all the anchors. Every occurrence thus reaches the same first branching label. This gives one consistent decoded rule per retained original label. The rules are acyclic and the root count did not increase.\fin
+
+\textbf{The repeated-instance gap.} Let
+\[
+     B=t(6v+3e+2m)-1,\qquad \Delta=\delta tm,\qquad S=F^r .
+\]
+By (5) and (8), $g(W)=B$ in the yes case and $g(W)\ge B+\Delta$ in the no case. Combining (3) and (9)--(12) gives
+\[
+ \begin{aligned}
+  \text{yes}\quad&\Full(S,B+C+b(r))=1,\\
+  \text{no}\quad&\Part(S,j)\ge r(B+\Delta-j+1)
+                          &&(0\le j\le B+\Delta).
+ \end{aligned}                                                 \tag{13}
+\]
+The second inequality applies to any forest, including ones that join periods early or cross binary codeword boundaries. Counting the rules of one grammar for $S$ without restricting its copies would lose the multiplier $r$.
+
+\sect{11. Choosing a prescribed budget}
+We prove a more general statement than the last two rows of Theorem 1. Call an integer function $\kappa(n)$ regular here if it is eventually nondecreasing, computable in time polynomial in $n$, and
+\[
+ \begin{gathered}
+    (\log n)^{1+\epsilon}\le\kappa(n)=o(n/\log n)
+           \quad\text{for some fixed }\epsilon>0,\\
+    \kappa(y)/\kappa(x)\to1
+           \quad\text{whenever }x\to\infty,\quad y/x\to1 .
+ \end{gathered}                                                \tag{14}
+\]
+This includes both displayed budget functions in Section 1.
+
+\textbf{Theorem 11.} At $k=\kappa(n)$ the worst-case polynomial-time approximation ratio has order $n/\log k$ under ETH. If $\kappa(n)\ge n^\epsilon$ eventually for some $\epsilon>0$, the lower bound needs only $\mathrm P\ne\mathrm{NP}$. In either case the lower bound allows the algorithm $\lfloor(1+\eta)k\rfloor$ rules for a fixed $\eta>0$, comparing to the optimum at $k$.
+
+\textit{Proof.} Choose odd $p$ large enough that $C\le\Delta/8$. This is possible since $q=O(m)$, $C=4+11pq$ and $\Delta=\delta p^2m$. Now $B,\Delta=\Theta(m)$, and the bit length $f$ of one period $F$ is $\Theta(m\log m)$.
+
+Put $\lambda=B+\lceil\Delta/2\rceil$. Find the first $x$ with $\kappa(x)\ge\lambda$. Take $r=\lceil x/f\rceil$ and output $S=F^r$ at budget $k=\kappa(n)$ for $n=rf$. For large $m$,
+\[
+       \kappa(x)=\lambda+o(m),\quad f=o(x),\quad
+       n/x\to1,\quad k=B+\Delta/2+o(m).                        \tag{15}
+\]
+Indeed use (14) at $x-1,x$ for the first assertion, then $m=\Theta(\kappa(x))$ and $\kappa(x)\log x=o(x)$ for the second. Rounding up to a multiple of $f$ preserves asymptotics by (14). This avoids any assumption that the budget can be chosen independently of the output length.
+
+\sect{12. Hardness and the matching bound}
+By the growth condition in (14), $\log n=O(m^{1/(1+\epsilon)})=o(m)$. Thus $b(r)=o(m)$. Equations (13) and (15) allow $B+C+b(r)\le k$. Choose a fixed positive $\eta$ small enough that
+\[
+                 (1+\eta)k\le B+3\Delta/4
+\]
+for all large instances. The ratio $\Delta/k$ is bounded below by a positive constant depending only on the fixed construction parameters. In the no case even the larger budget leaves at least
+\[
+                 r\Delta/4=\Omega(mr)=\Omega(n/\log k)          \tag{16}
+\]
+tokens. In the yes case the original budget suffices for one token. A small enough constant times $n/\log k$ as approximation guarantee would distinguish the two cases by comparing the output with $r\Delta/4$. All constants in this argument are independent of the particular input formula.
+
+The reduction, including finding $x$ by scanning, takes polynomial time in $n+M$. By the size of the PCP in Section 6,
+\[
+                \log n=O\bigl((M\log^c M)^{1/(1+\epsilon)}\bigr)
+                       =o(M).
+\]
+Even a polynomial-time approximation would give a $2^{o(M)}$ satisfiability algorithm. If $\kappa(n)\ge n^\epsilon$ eventually, then $x$ and $n$ are polynomial in $M$, so this is an ordinary polynomial-time gap reduction. Bounded initial sizes can be decided directly. Lemma 3 gives the matching upper bound. This proves Theorem 11.\fin
+
+\textbf{Theorem 1.} For the two prescribed functions, $\log k$ has order $\log n$ and $\log\log n$, respectively. The second function gives the lower bound over unrestricted budgets as well. Section 3 gives the upper bounds.\fin
+
+The $n/\log\log n$ lower bound uses the subexponential reduction. It is consistent with the many-one reduction barrier in [1, Theorem 37]. No Gap-ETH assumption is needed. In particular the conclusion of [1, Conjecture 38] follows, since Gap-ETH implies ETH. This work does not derive the unrestricted $n/\log\log n$ lower bound from $\mathrm P\ne\mathrm{NP}$ alone.
+
+\sect{13. Requiring a large optimum}
+For fixed rational $0<\nu<1$, put $T=\lceil n^\nu\rceil$. Require $\OPT(s,j)\ge T$ on the input budget $j$. This promise concerns the model being approximated.
+
+\textbf{Theorem 12.} Under the assumptions of Theorem 11, on the promised inputs with $\lceil k/2\rceil\le j\le k=\kappa(n)$ the optimal worst-case ratio has order
+\[
+                         \frac{n}{T\log k}.                    \tag{17}
+\]
+Over all budgets it has order $n/(T\log\log n)$ under ETH. The first lower bound has the same allowance for extra rules as Theorem 11. We use polynomially many calls to an approximation algorithm, without assuming the promise for all calls.
+
+\textit{Proof.} At the smaller end $j_0=\lceil k/2\rceil$ the same instance $S$ has large cost in both cases of (5). Indeed (8) gives $g(W)\ge t(6v+3e)-1$. Since $v=3m$, $e\ge3m$ and $\delta<1$, (15) gives $g(W)-j_0=\Omega(m)$. By (3) and (12) all three optima are $\Omega(rm)>2T$ there. In the yes case each ends at one by $k$. A one-step decrease cannot exceed a factor of two, by Section 2. Some budget in the interval therefore has optimum in $[T,2T)$.
+
+Call the algorithm on every integer budget in the interval with a polynomial clock. Validate each returned solution, including its allowed rule count and final cost, ignoring invalid or late outputs. For vocabulary rules one may cap expansion lengths at $n+1$, discard oversized tokens and compute the shortest parse by dynamic programming. In the yes case the promised call with optimum below $2T$ gives a valid output below $r\Delta/4$ for a sufficiently small constant times (17). In the no case (16) forbids any valid output below that threshold, regardless of the promise. This proves the lower bound by a nonadaptive algorithmic reduction. We do not assert a single promised instance at exactly $k$ here.
+
+For greedy output length $G$ the ratio on promised inputs is at most $\min(2^j,G/T)$ by Sections 2 and 3. For arbitrary budgets split at $j=(1-\nu)(\log n)/2$ and use the $2^j$ guarantee below the split. The polylogarithmic choice in Theorem 1 gives the unrestricted lower bound.\fin
+
+\sect{14. Finite checks and counterexamples}
+Use Python 3.10 or later. The programs run on explicit binary strings and need no external packages.
+
+{\small\ttfamily python -B -O check.py\\
+python -B -O construction.py\par}
+
+\textbf{Restriction.} For the boundary condition, the first program checks all ordered forests of the indicated small sizes. It labels identical subtrees alike and tests each restriction in Lemma 4. A separate search enumerates reachable substring vocabularies with no ordering constraint on their creation. Dynamic programming finds the shortest segmentation. The totals count the two alphabets separately, including any repeated words across the tests.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Check & Binary / ternary period lengths & Repetitions\\\midrule
+Forests & 2--4 / 2--3 & 2\\
+Forests & 2--3 / none & 3\\
+Below $g(W)$ & 2--7 / 2--5 & 2, 3, 5\\
+All budgets & 2--4 / none & 2--5\\
+\bottomrule
+\end{tabular}
+\end{center}
+The tests covered 44,948 forests, 119,332 clipped periods and 100,694 retained nodes crossing boundaries. Below threshold 70,074 vocabularies gave 3,282 budget comparisons. The all-budget test covered 64 powers and 344 budgets through the first singleton. All agreed with (3) and (4).
+
+\textbf{The examples in Section 5.} In $010000000$ the unique 1 lies on a path of joins to zero runs on either side. If that path has $h$ joins, another $h-2$ joins suffice to form the two side lengths from their pieces. Length seven takes four additions: in three, a non-doubling step limits the maximum to six. Thus $g\ge4+2=6$, attained by building seven zeros, then $01$, then joining. For $01011011011010$ exhaustive full replacement gives costs $14,9,6,5,4,3,2,1$ at budgets zero through seven.
+
+\textbf{Greedy.} On all binary words of lengths 2 through 10, allowing every tie and switches between counting conventions, 91,906 states by input and depth gave 849,804 checks of (2) for $1\le m\le n$.
+
+\textbf{Additional checks.} On 1,456 further forests, \texttt{challenge.py} checked 104,525 reuses of rules inside restrictions and 7,181 windows spanning consecutive marks. It also checked 30 illustrative budget calculations. The examples do not estimate the PCP constants.
+
+\sect{15. Reproduction and scope}
+The second program tests all 46 simple labelled graphs without isolated vertices on two through four vertices. It checks cyclic pairs at moduli $1,3,5,9$. For all 131 inclusion-minimal covers it runs the full schedule at $(p,r)=(1,2),(3,3),(3,5)$, with twelve further runs on one edge. The small test moduli exercise the combinatorics. They do not represent the asymptotic choice $C\le\Delta/8$.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Full schedules &405\\
+Original bits &15,731,904\\
+Rules applied &207,346\\
+Replacements &15,731,499\\
+Cyclic pairs inspected &235,248\\
+Binary windows with two or more anchors &319,626\\
+Distinct windows, counted per code &97,268\\
+\bottomrule
+\end{tabular}
+\end{center}
+The window test takes each $(d,Q,\text{word length})$ in $(1,2,5),(2,4,4),(3,5,3)$ and all $Q$-ary words of that length. No equal windows in a code gave different phases or anchor lists. Finite checks do not establish the asymptotic conclusions.
+
+These results concern the final token count on a training string. They say nothing about performance on held-out text or the complexity of unconstrained direct vocabulary selection. The construction uses the graph word of [1]. The restriction of arbitrary parses to periods supplies the repeated-instance gap.
+
+{\fontsize{10}{13.3}\selectfont\raggedright\setlength{\parskip}{4pt}
+\textbf{References}\par
+[1] K. Baliga, A. Xie and A. Byju. \href{https://arxiv.org/pdf/2611.13568}{Pair-Merge Tokenisation Is Hard to Approximate on Binary Strings and Strongly NP-Hard on Unary Datasets}. arXiv:2611.13568, 2026. Sections 3, 4, 6, 8.\par
+[2] M. Ga\'nczorz. \href{https://arxiv.org/pdf/1804.08547}{Entropy bounds for grammar compression}. arXiv:1804.08547v2, 2020. Section 3.2.\par
+[3] I. Dinur and P. Manurangsi. \href{https://doi.org/10.4230/LIPIcs.ITCS.2018.36}{ETH-Hardness of Approximating 2-CSPs and Directed Steiner Network}. ITCS 2018, article 36. Theorem 6.\par
+[4] M. Nowicki. \href{https://doi.org/10.5281/zenodo.22144930}{Binary Smallest Grammar Is NP-Complete: An Affine-Amplification and Anchored-Decoding Proof}. Zenodo, 2026. See also [1, Section 4.3].\par
+[5] L. Kozma and J. Voderholzer. \href{https://arxiv.org/abs/2411.08671}{Theoretical Analysis of Byte-Pair Encoding}. arXiv:2411.08671v2, 2026.\par
+[6] K. Baliga, A. Xie and A. Byju. \href{https://arxiv.org/abs/2611.08671}{Greedy BPE with Replacement Counts Achieves the Tight Approximation Ratio $(1-e^{-2})/2$}. arXiv:2611.08671v3, 2026.\par
+Prepared with OpenAI Codex. No external review or claim of priority.\par}
+\end{document}

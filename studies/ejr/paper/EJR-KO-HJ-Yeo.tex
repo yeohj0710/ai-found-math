@@ -1,0 +1,159 @@
+\RequirePackage{fix-cm}
+\documentclass[11pt]{article}
+\usepackage[paperwidth=182mm,paperheight=257mm,left=19mm,right=19mm,top=23mm,bottom=21mm,headheight=15pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,tikz,booktabs,fontspec,hyperref}
+\IfFileExists{Pretendard-Regular.otf}{
+\setmainfont{Pretendard-Regular.otf}[Path=./,BoldFont=Pretendard-Bold.otf]
+\newfontfamily\titlefont{Pretendard-ExtraBold.otf}[Path=./]
+\newfontfamily\subfont{Pretendard-SemiBold.otf}[Path=./]
+}{
+\setmainfont{Pretendard}[ItalicFont={Pretendard}]
+\newfontfamily\titlefont{Pretendard ExtraBold}
+\newfontfamily\subfont{Pretendard SemiBold}
+}
+\XeTeXlinebreaklocale "ko"
+\XeTeXlinebreakskip=0pt plus .08em
+
+\hypersetup{hidelinks,pdftitle={위원을 한 명씩 교체할 때의 확장 정당대표성},pdfauthor={H. J. Yeo}}
+\raggedbottom
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+
+\newcommand{\fin}{\hfill$\square$}
+
+\usepackage{fancyhdr}
+
+% Manuscript typography
+\definecolor{printink}{HTML}{000000}
+\definecolor{ruleink}{HTML}{8A8A8A}
+
+\newfontfamily\paperDisplay{Pretendard}[BoldFont={Pretendard Bold}]
+\newfontfamily\paperMedium{Pretendard SemiBold}
+\newfontfamily\paperRoman{Cambria}
+\makeatletter
+{\paperRoman\xdef\paperFamily{\f@family}}
+\DeclareSymbolFont{paperdigits}{TU}{\paperFamily}{m}{n}
+\DeclareSymbolFont{paperletters}{TU}{\paperFamily}{m}{it}
+\newcommand{\paperRange}[3]{%
+  \@tempcnta=#1\relax
+  \loop\ifnum\@tempcnta<#2\relax
+    \global\Umathcode\@tempcnta=7 #3 \@tempcnta
+    \advance\@tempcnta by 1
+  \repeat}
+\AtBeginDocument{%
+  \paperRange{48}{58}{\sympaperdigits}%
+  \paperRange{65}{91}{\sympaperletters}%
+  \paperRange{97}{123}{\sympaperletters}}
+\makeatother
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-13pt plus -2pt minus -2pt}{5pt}{\normalfont\displayFace\fontsize{14.8}{18.5}\selectfont\color{editorial}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt}{4pt}{\normalfont\paperMedium\fontsize{12}{16}\selectfont\color{editorial}}}
+\makeatother
+\newcommand{\head}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\hd}[1]{\head{#1}}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{{\color{ruleink}\hrule height\headrulewidth width\headwidth}}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=8000 \clubpenalty=8000
+\renewcommand{\arraystretch}{1.13}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}H. J. Yeo}
+\fancyhead[C]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}위원을 한 명씩 교체할 때의 확장 정당대표성}
+\fancyhead[R]{\paperMedium\fontsize{9}{11}\selectfont\color{editorial}\thepage}
+
+\AtBeginDocument{\fontsize{11.4}{16.9}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}}
+
+% Print hierarchy for standalone research manuscripts
+\definecolor{editorial}{HTML}{000000}
+\definecolor{editorialGray}{HTML}{333333}
+\definecolor{editorialLine}{HTML}{8A8A8A}
+\newfontfamily\displayFace{Pretendard Bold}[LetterSpace=-1.6]
+\newcommand{\leadtitle}[1]{\par\begingroup\raggedright\setlength{\parskip}{0pt}%
+\color{editorial}\displayFace\fontsize{23.5}{28.2}\selectfont #1\par\endgroup}
+\newcommand{\creditline}[2]{\vspace{10pt}\par\begingroup\paperDisplay\setlength{\parskip}{0pt}%
+\color{editorialGray}\fontsize{9.6}{13.5}\selectfont
+\noindent{\paperMedium\fontsize{11.5}{14}\selectfont\color{black}H. J. Yeo}\hspace{11pt}#1\par
+\vskip 2pt\noindent #2\par\endgroup}
+\newcommand{\titleline}{\par\vskip 11pt{\color{editorial}\hrule height 1.05pt}\vskip 10pt}
+\newcommand{\abstractlabel}[1]{{\paperMedium\fontsize{11.5}{14}\selectfont\color{editorial}#1}\hspace{3pt}}
+\begin{document}
+\thispagestyle{plain}
+\leadtitle{위원을 한 명씩 교체할 때의 확장 정당대표성\\완화 계수 $(3+\sqrt5)/2$의 증명}
+\creditline{연세대학교 약학대학}{2026년 12월 21일 \hfill 연구 초안}\titleline
+
+\textbf{결과.} 확장 정당대표성(EJR)을 만족하는 두 위원회 사이에서 한 번에 한 명씩 위원을 교체할 수 있다. 이때 모든 중간 위원회에서 대표성을 보장받을 집단의 최소 인원만 $\alpha=(3+\sqrt5)/2\approx2.618$배로 높이면 충분하다. 동 등[1, 정리 3.9]이 제시한 계수 4를 낮췄다. 계수 2로도 충분한지는 여전히 미해결이다[1, 6절].
+
+\head{1. 유권자 수와 위원 정원}
+유권자 $n\ge1$명이 유한한 후보 집합 $C$에서 각자 지지하는 후보를 고른다. 유권자 $i$가 지지하는 후보 집합을 $A_i$라 하자. 위원 정원은 $k$명이고 $1\le k\le |C|$이다. 계산 도중 위원 수를 줄여도 기준 인원 $Q=n/k$는 바꾸지 않는다.
+
+$a\ge1$에 대해 다음 조건을 $R_a(S)$라 하자. 양의 정수 $\ell$과 유권자 집단 $X$가
+\[
+ |X|\ge a\ell Q,\qquad
+ \left|\bigcap_{i\in X} A_i\right|\ge\ell
+\]
+을 만족할 때마다, $X$에 속한 적어도 한 명의 유권자 $i$가 $S$의 위원 중 $\ell$명 이상을 지지한다. $R_1$이 EJR이다. [1]의 $a$-EJR은 공통 지지 후보 수의 기준도 높이므로 $R_a$가 성립하면 $a$-EJR도 성립한다. 위원을 추가해도 $R_a$는 유지된다.
+
+\textbf{정리.} $u=\lfloor k/\alpha\rfloor$, $h=k-u$라 하자. $R_1$을 만족하는 두 $k$인 위원회 사이에서 최대 $2u(h+1)+k$번의 교체로 모든 단계에서 $R_\alpha$를 지킬 수 있다. 매번 위원 한 명을 빼고 외부 후보 한 명을 넣는다.
+
+핵심은 대표성을 회복하려고 추가한 후보도 나중에 뺄 수 있다는 점이다. 처음 위원회를 기준으로 점수에 상한을 두어 추가 횟수를 제한한다. 계산 도중 대표성이 깨진 집합은 실제 교체 경로에 넣지 않는다.
+\newpage
+\head{2. 공통 집합과 점수의 상한}
+\textbf{공통 집합.} 모든 유권자를 대상으로 $T=\varnothing$에서 시작한다. 남아 있는 유권자 중 앞쪽의 두 부등식을 $a=\alpha$에서 만족하는 집단을 찾는다. 이 중 $\ell$이 가장 큰 집단을 고른다. 그 집단이 공통으로 지지하는 후보 $\ell$명을 $T$에 넣고 그 집단의 유권자들을 제외한다. 조건에 맞는 집단이 없을 때까지 반복한다.
+
+한 번에 적어도 $\alpha\ell Q$명을 제외하므로 $|T|\le u$이다. 처음에 조건을 충족한 임의의 집단을 생각하자. 이 집단의 구성원 중 누군가는 반드시 제외된다. 처음 누군가를 제외하는 시점까지 이 집단은 온전히 남아 있다. 따라서 그때 선택한 집단의 요구 인원은 이 집단의 요구 인원 이상이다. 두 집단에 함께 속한 유권자는 그때 고른 후보를 모두 지지한다. 따라서 $R_\alpha(T)$가 성립한다. 양쪽 출발점에 같은 $T$를 쓴다.
+
+\textbf{점수.} EJR을 만족하는 한쪽 출발점을 $W$로 고정한다. $s_i(S)=|A_i\cap S|$, $H_0=0$, $H_j=\sum_{t=1}^j1/t$로 놓고 [1]의 점수를 쓴다.
+\[
+ P(S)=\sum_i H_{\min(s_i(S),s_i(W))}\le P(W).
+\]
+$S$에서 각 위원을 한 명씩 따로 뺄 때 유권자 한 명이 잃는 점수를 합치면 최대 1이다. $0<s_i(S)\le s_i(W)$이면 정확히 $s_i(S)$가지 경우에 각각 $1/s_i(S)$를 잃는다. 그 밖에는 손실이 없다. 따라서 $|S|>h$일 때 손실이 가장 작은 위원을 빼면 최대 $n/(h+1)$점을 잃는다.
+
+\textbf{대표성 회복.} $X,\ell$이 $R_\alpha(S)$ 위반을 보인다고 하자. $X$에서 $s_i(W)<\ell$인 유권자는 $\ell Q$명 미만이다. 그렇지 않으면 이들만으로도 $W$의 EJR에 모순이다. 따라서 $(\alpha-1)\ell Q$명보다 많은 유권자가
+\[
+ s_i(S)<\ell\le s_i(W)
+\]
+을 만족한다. $X$가 공통으로 지지하는 후보 중 $S$ 밖에 있는 한 명을 넣는다. $X$의 모든 유권자가 $S$에서 $\ell$명 미만을 지지하므로 이런 후보가 있다. 위 부등식을 만족하는 각 유권자는 적어도 $1/\ell$점을 얻는다. 총 증가량은 $(\alpha-1)Q$보다 크다. $h\ge k(1-1/\alpha)=k/(\alpha-1)$이므로 $(\alpha-1)Q\ge n/h$이다.
+\newpage
+\head{3. 위원 수를 줄이는 계산과 실제 교체}
+$S=W$에서 시작한다. $|S|>h$인 동안, 현재 집합에서 점수 손실이 가장 작은 위원을 뺀다. 앞에서 대표성을 회복하려고 추가한 위원도 뺄 수 있다. 이어서 위반이 남아 있는 동안 앞쪽의 방법대로 후보를 한 명씩 추가한다. 이 과정을 한 차례로 센다. 점수 상한의 기준은 끝까지 처음 위원회 $W$이다.
+
+어느 시점까지 위원을 $D$번 빼고 $B$번 추가했다면 다음 부등식이 성립한다.
+\[
+ P(W)\ge P(S)\ge P(W)-D\,\frac{n}{h+1}+B\,\frac{n}{h}.
+\]
+따라서 $B\le Dh/(h+1)$이다. $D>0$이면 계산 중인 집합의 크기 $k-D+B$는 언제나 $k$보다 작다. $h$명보다 많을 때만 한 명을 빼므로 크기는 $h$ 이상이다. 이를 정리하면
+\[
+ D/(h+1)\le D-B\le u,\quad D\le u(h+1),\quad B\le uh.
+\]
+추가 횟수와 삭제 횟수가 모두 유한하므로 계산은 $R_\alpha$를 만족하는 $h$인 집합에서 끝난다. $u=0$이면 한 명도 뺄 필요가 없다.
+
+\textbf{한 차례의 실제 교체.} 한 차례의 시작과 끝에 얻은 집합을 각각 $S_0,S_1$이라 하자. 두 집합은 모두 $R_\alpha$를 만족한다. $S_0$에서 빠진 사람은 최대 한 명이므로
+\[
+ |S_0\cup S_1|\le |S_1|+1\le k.
+\]
+실제 위원회에는 $S_0$ 전원이 있다. $S_1$에서 아직 없는 사람을 한 명씩 넣으면서 두 집합의 합집합 밖에 있는 위원을 뺀다. 넣을 사람이 남아 있다면 위 부등식에 의해 뺄 사람도 있다. 이 과정 내내 $S_0$를 유지하므로 대표성이 보장된다. 끝나면 $S_1$ 전원이 들어 있다. 실제 교체 횟수는 그 차례에서 후보를 추가한 횟수 이하이다.
+
+\textbf{두 경로의 연결.} 마지막 $h$인 집합을 유지하면서 같은 방식으로 $T$에서 빠진 위원을 넣는다. $h+u=k$이므로 최대 $u$번이면 된다. 어느 쪽에서 시작해도 $u(h+1)$번 이내에 $T$를 포함하는 위원회에 도달한다. 두 위원회에서 서로 다른 위원만 교체하면 최대 $k$번으로 연결되며 $T$는 유지된다. 두 번째 경로를 거꾸로 이으면 증명이 끝난다.\fin
+\newpage
+\head{4. 두 명을 추가해야 하는 예}
+위원 정원이 16명이고 유권자가 32명이라고 하자. 처음 위원에게 0부터 15까지, 유권자에게 0부터 31까지 번호를 붙인다. 유권자 $i$는 $\lfloor i/2\rfloor$번 위원을 지지한다. 0번부터 11번 유권자는 짝수이면 외부 후보 $x$를, 홀수이면 외부 후보 $y$를 추가로 지지한다. 그 밖에 지지하는 후보는 없다.
+
+처음 위원회는 EJR을 만족한다. 모두가 지지하는 위원이 한 명씩 있고, 후보 두 명을 공통으로 지지하는 유권자 네 명은 없다. 아직 후보를 추가하지 않았다면 남은 처음 위원 중 누구를 빼도 손실은 2점이다. 동점이면 번호가 작은 사람부터 뺀다.
+
+이 예에서 $u=6$, $h=10$이다. 0번부터 4번 위원까지 빼면 외부 후보별로 아직 대표되지 않은 지지자가 최대 5명이다. 기준은 $\lceil2\alpha\rceil=6$명이다. 5번 위원까지 빼면 두 집단 모두 6명씩 대표되지 않는다. $x$를 넣어도 다른 집단은 여전히 대표되지 않는다. $y$까지 넣어야 대표성이 회복된다.
+
+직전 집합은 5번부터 15번까지다. 새 집합은 6번부터 15번까지와 외부 후보 두 명이다. 합집합은 13명으로 정원 16명 안에 들어간다. 따라서 실제로는 5번을 유지하면서 두 후보를 모두 넣을 수 있다. 대표성 위반은 계산에서만 나타난다.
+
+\head{5. 검산과 적용 범위}
+첨부한 \texttt{check.py}는 무리수 기준을 정수식으로 비교하고 점수는 유리수로 계산한다. 후보 4명과 유권자 3명에 대해 빈 표를 포함한 모든 투표 조합을 유권자 순서를 무시하고 열거했다. 각 조합에서 $k=1,2,3,4$를 검사했다. 위 예도 정원을 16명에서 24명까지 바꿔 검사했다.
+
+전체 3,273건에서 출발점별 경로 10,762개와 두 경로를 이은 결과 7,489개를 확인했다. 대표성 회복을 위해 후보를 총 18번 추가했고 한 차례에 최대 두 명을 넣었다. $1\le k\le10{,}000$에서 정수 처리도 확인했다. 검산은 증명을 보조한다. 정리는 모든 유한한 경우에 성립한다. 교체 횟수의 상한만으로 위반 집단을 다항 시간에 찾을 수 있다고 결론 내릴 수는 없다.
+
+{\fontsize{10}{13.3}\selectfont [1] C. Dong, F. Frank, J. Peters, W. Suksompong. \href{https://arxiv.org/pdf/2504.15157}{Reconfiguring Proportional Committees}, arXiv:2504.15157, 2절, 3절, 6절.\par
+OpenAI Codex와 함께 작성한 연구 초안이다. 외부 심사와 최초성 확인은 거치지 않았다.\par}
+\end{document}

@@ -1,0 +1,157 @@
+\RequirePackage{fix-cm}
+\documentclass[11pt]{article}
+\usepackage[paperwidth=182mm,paperheight=257mm,left=19mm,right=19mm,top=23mm,bottom=21mm,headheight=15pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,tikz,booktabs,fontspec,hyperref}
+\setmainfont{Cambria}[RawFeature={-liga,-clig,-calt}]
+\hypersetup{hidelinks,pdftitle={Reconfiguring EJR committees with factor 2.618...},pdfauthor={H. J. Yeo}}
+\raggedbottom
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+
+\newcommand{\fin}{\hfill$\square$}
+
+\usepackage{fancyhdr}
+
+% Manuscript typography
+\definecolor{printink}{HTML}{000000}
+\definecolor{ruleink}{HTML}{8A8A8A}
+
+\newfontfamily\paperDisplay{Pretendard}[BoldFont={Pretendard Bold}]
+\newfontfamily\paperMedium{Pretendard SemiBold}
+\newfontfamily\paperRoman{Cambria}
+\makeatletter
+{\paperRoman\xdef\paperFamily{\f@family}}
+\DeclareSymbolFont{paperdigits}{TU}{\paperFamily}{m}{n}
+\DeclareSymbolFont{paperletters}{TU}{\paperFamily}{m}{it}
+\newcommand{\paperRange}[3]{%
+  \@tempcnta=#1\relax
+  \loop\ifnum\@tempcnta<#2\relax
+    \global\Umathcode\@tempcnta=7 #3 \@tempcnta
+    \advance\@tempcnta by 1
+  \repeat}
+\AtBeginDocument{%
+  \paperRange{48}{58}{\sympaperdigits}%
+  \paperRange{65}{91}{\sympaperletters}%
+  \paperRange{97}{123}{\sympaperletters}}
+\makeatother
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-13pt plus -2pt minus -2pt}{5pt}{\normalfont\displayFace\fontsize{14.8}{18.5}\selectfont\color{editorial}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt}{4pt}{\normalfont\paperMedium\fontsize{12}{16}\selectfont\color{editorial}}}
+\makeatother
+\newcommand{\head}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\hd}[1]{\head{#1}}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{{\color{ruleink}\hrule height\headrulewidth width\headwidth}}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=8000 \clubpenalty=8000
+\renewcommand{\arraystretch}{1.13}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}H. J. Yeo}
+\fancyhead[C]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}Reconfiguring EJR committees}
+\fancyhead[R]{\paperMedium\fontsize{9}{11}\selectfont\color{editorial}\thepage}
+
+\AtBeginDocument{\fontsize{11.5}{15.8}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}}
+
+% Print hierarchy for standalone research manuscripts
+\definecolor{editorial}{HTML}{000000}
+\definecolor{editorialGray}{HTML}{333333}
+\definecolor{editorialLine}{HTML}{8A8A8A}
+\newfontfamily\displayFace{Pretendard Bold}[LetterSpace=-1.6]
+\newcommand{\leadtitle}[1]{\par\begingroup\raggedright\setlength{\parskip}{0pt}%
+\color{editorial}\displayFace\fontsize{24}{28.799999999999997}\selectfont #1\par\endgroup}
+\newcommand{\creditline}[2]{\vspace{10pt}\par\begingroup\paperDisplay\setlength{\parskip}{0pt}%
+\color{editorialGray}\fontsize{9.6}{13.5}\selectfont
+\noindent{\paperMedium\fontsize{11.5}{14}\selectfont\color{black}H. J. Yeo}\hspace{11pt}#1\par
+\vskip 2pt\noindent #2\par\endgroup}
+\newcommand{\titleline}{\par\vskip 11pt{\color{editorial}\hrule height 1.05pt}\vskip 10pt}
+\newcommand{\abstractlabel}[1]{{\paperMedium\fontsize{11.5}{14}\selectfont\color{editorial}#1}\hspace{3pt}}
+\begin{document}
+\thispagestyle{plain}
+\leadtitle{Reconfiguring EJR committees\\ with factor $(3+\sqrt5)/2$}
+\creditline{College of Pharmacy, Yonsei University}{21 December 2026 \hfill Research draft}\titleline
+\textbf{Result.} Any two committees satisfying extended justified representation (EJR) can be joined by single swaps with approximation factor $\alpha=(3+\sqrt5)/2\approx2.618$. This improves the factor 4 in Dong et al. [1, Theorem 3.9]. We relax the group size condition alone. The question of a factor of 2 in [1, Section 6] remains open here.
+
+\head{1. A fixed electorate and a fixed seat count}
+Let $n\ge1$ voters approve sets $A_i$ of candidates from a finite set $C$. A committee has $k$ members, $1\le k\le |C|$. Throughout, $Q=n/k$ stays fixed, even when testing smaller sets.
+
+For $a\ge1$, let $R_a(S)$ mean that for every positive integer $\ell$ and every voter group $X$ with
+\[
+ |X|\ge a\ell Q,\qquad
+ \left|\bigcap_{i\in X} A_i\right|\ge\ell,
+\]
+some $i\in X$ has $|A_i\cap S|\ge\ell$. Thus $R_1$ is EJR, and $R_a$ implies the $a$-EJR of [1], which also scales the common approval requirement. Adding members preserves $R_a$.
+
+\textbf{Theorem.} Set $u=\lfloor k/\alpha\rfloor$ and $h=k-u$. Any two size-$k$ sets satisfying $R_1$ are connected by at most
+\[
+ 2u(h+1)+k
+\]
+swaps through size-$k$ committees satisfying $R_\alpha$. Each swap replaces one member by one outsider.
+
+The key is to allow later deletions of candidates previously added to repair a violation. A score capped at the starting committee bounds all repairs together. Invalid working sets never enter the actual path.
+\newpage
+\head{2. A common set and a score bound}
+\textbf{Common set.} Start with all voters active and $T=\varnothing$. Among groups of active voters satisfying both inequalities on page 1 for $a=\alpha$, choose a group with the largest possible demand $\ell$. Add $\ell$ of its common candidates to $T$ and deactivate the group. Continue until no eligible group remains.
+
+Each round removes at least $\alpha\ell Q$ voters, so $|T|\le u$. Any initially eligible group meets a removed group at some first round. At that moment it was still entirely active, so the chosen demand was at least its own. A voter in the intersection approves all the candidates chosen that round. Hence $R_\alpha(T)$. Use this same $T$ for both endpoints.
+
+\textbf{Score.} Fix one EJR endpoint $W$. Write $s_i(S)=|A_i\cap S|$, $H_0=0$ and $H_j=\sum_{t=1}^j1/t$. Following [1], use
+\[
+ P(S)=\sum_i H_{\min(s_i(S),s_i(W))}\le P(W).
+\]
+For each voter, the losses from all single deletions from $S$ sum to at most one. If $0<s_i(S)\le s_i(W)$, exactly $s_i(S)$ deletions cost $1/s_i(S)$ each. Otherwise all cost zero. When $|S|>h$, a cheapest deletion therefore costs at most $n/(h+1)$.
+
+\textbf{Repair.} Suppose $X,\ell$ violate $R_\alpha(S)$. Fewer than $\ell Q$ voters of $X$ had $s_i(W)<\ell$, since otherwise those voters themselves would contradict EJR of $W$. More than $(\alpha-1)\ell Q$ voters of $X$ thus have
+\[
+ s_i(S)<\ell\le s_i(W).
+\]
+Choose any common candidate of $X$ outside $S$. Such a candidate exists because all voters in $X$ have fewer than $\ell$ approvals in $S$. Each displayed voter contributes at least $1/\ell$ to the gain. Thus a repair gains strictly more than
+\[
+ (\alpha-1)Q\ \ge\ n/h,
+\]
+since $h\ge k(1-1/\alpha)=k/(\alpha-1)$.
+\newpage
+\head{3. Compression and actual swaps}
+Start at $S=W$. While $|S|>h$, delete a cheapest member of the current set, including any earlier repair candidate among the options. Then repair violations one at a time until $R_\alpha$ holds again. Call this one round. The cap remains the original $W$ throughout.
+
+After any prefix with $D$ deletions and $B$ additions, the score bounds give
+\[
+ P(W)\ge P(S)\ge P(W)-D\,\frac{n}{h+1}+B\,\frac{n}{h}.
+\]
+Consequently $B\le Dh/(h+1)$. Once $D>0$ the working size $k-D+B$ is strictly less than $k$. A deletion only starts above $h$, so this size is also at least $h$. In particular
+\[
+ D/(h+1)\le D-B\le u,\quad D\le u(h+1),\quad B\le uh.
+\]
+Thus neither a repair loop nor the sequence of rounds can run forever. It terminates at a valid set of size $h$. If $u=0$, no deletion is needed.
+
+\textbf{Lifting a round.} Write $S_0,S_1$ for its valid initial and final sets. Only one member of $S_0$ could be missing from $S_1$, so
+\[
+ |S_0\cup S_1|\le |S_1|+1\le k.
+\]
+Maintain a full committee containing $S_0$. Insert each missing member of $S_1$, evicting someone outside the union. Such a member exists whenever an insertion remains. These swaps retain $S_0$ throughout and preserve $R_\alpha$. At the end the committee contains $S_1$. The number of swaps is at most the number of repairs in that round.
+
+\textbf{Joining.} At size $h$, insert the missing members of $T$ in the same way while keeping the last valid set, since $h+u=k$. This costs at most $u$ additional swaps. Each endpoint therefore reaches a committee containing $T$ in at most $u(h+1)$ swaps. Join those two committees by directly exchanging their differences, keeping $T$ throughout, then reverse the second endpoint's path. This proves the theorem.\fin
+\newpage
+\head{4. A round requiring two repairs}
+Take $k=16$ and $n=32$. Number the starting members $0,\ldots,15$ and the voters $0,\ldots,31$. Voter $i$ approves member $\lfloor i/2\rfloor$. The first twelve voters also approve outsider $x$ if even and outsider $y$ if odd. There are no other approvals.
+
+The initial committee satisfies EJR. Everyone has one representative, and no four voters have two common candidates. Each starting member has deletion cost 2 until removed, as long as no repairs have been made. Break ties by the smallest index.
+
+Here $u=6$ and $h=10$. After removing members 0 through 4, at most five unrepresented voters agree on either outsider, below the threshold $\lceil2\alpha\rceil=6$. Removing member 5 makes both groups of six unrepresented. Adding $x$ leaves the other group unrepresented. Adding $y$ completes the repair.
+
+The previous valid set contained members 5 through 15. The new one contains members 6 through 15 and both outsiders. Their union has 13 members, which fits within 16 seats. The path can insert both outsiders while keeping member 5. The temporary violation is only a calculation.
+
+\head{5. Checks and scope}
+The accompanying \texttt{check.py} uses integer comparisons for the irrational threshold and exact rational scores. It enumerates every multiset of three approval ballots over four candidates, including empty ballots, for each $k=1,2,3,4$. It also tests the example family for $16\le k\le24$.
+
+The 3,273 instances give 10,762 endpoint paths and 7,489 joined paths. There are 18 repairs, with up to two in a round. The script also checks rounding for $1\le k\le10{,}000$. These are consistency tests. The proof covers arbitrary finite instances. The swap bound does not give a polynomial-time algorithm for finding violation witnesses.
+
+\small
+[1] C. Dong, F. Frank, J. Peters and W. Suksompong. \href{https://arxiv.org/pdf/2504.15157}{\emph{Reconfiguring Proportional Committees}}, arXiv:2504.15157, Sections 2, 3 and 6.
+
+\textit{Developed with OpenAI Codex. No external peer review or priority claim.}
+\end{document}

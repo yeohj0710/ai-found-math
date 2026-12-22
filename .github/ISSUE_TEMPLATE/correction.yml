@@ -1,0 +1,26 @@
+name: Correction or verification
+description: Report a gap, an earlier result, or a check you did (틀린 곳, 먼저 나온 결과, 확인한 내용)
+body:
+  - type: input
+    attributes:
+      label: Study
+      placeholder: reachability
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: What is this about?
+      options:
+        - Gap or error
+        - Earlier result by someone else
+        - I verified something
+        - Code or files
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Details
+      description: Page, lemma or line, and the missing step, counterexample, link or what you checked.
+    validations:
+      required: true

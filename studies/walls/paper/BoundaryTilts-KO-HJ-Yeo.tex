@@ -1,0 +1,324 @@
+\RequirePackage{fix-cm}
+\documentclass[11pt]{article}
+\usepackage[paperwidth=182mm,paperheight=257mm,left=19mm,right=19mm,top=23mm,bottom=21mm,headheight=15pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,tikz,booktabs,hyperref}
+\usepackage[no-math]{fontspec}
+\setmainfont{Pretendard}[ItalicFont={Pretendard},BoldFont={Pretendard Bold}]
+\setsansfont{Pretendard}[BoldFont={Pretendard Bold}]
+\XeTeXlinebreaklocale "ko"
+\XeTeXlinebreakskip=0pt plus 0.08em
+\renewcommand{\refname}{참고문헌}
+\widowpenalty=10000\clubpenalty=10000
+
+\hypersetup{hidelinks,pdftitle={상자 변과 거의 나란한 정사각형은 몇 개나 필요한가?},pdfauthor={H. J. Yeo}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{1em}
+
+\newfontfamily\paperDisplay{Pretendard}[BoldFont={Pretendard Bold}]
+\newfontfamily\paperMedium{Pretendard SemiBold}
+\newfontfamily\paperRoman{Cambria}
+\makeatletter
+{\paperRoman\xdef\paperFamily{\f@family}}
+\DeclareSymbolFont{paperdigits}{TU}{\paperFamily}{m}{n}
+\DeclareSymbolFont{paperletters}{TU}{\paperFamily}{m}{it}
+\newcommand{\paperRange}[3]{%
+  \@tempcnta=#1\relax
+  \loop\ifnum\@tempcnta<#2\relax
+    \global\Umathcode\@tempcnta=7 #3 \@tempcnta
+    \advance\@tempcnta by 1
+  \repeat}
+\AtBeginDocument{%
+  \paperRange{48}{58}{\sympaperdigits}%
+  \paperRange{65}{91}{\sympaperletters}%
+  \paperRange{97}{123}{\sympaperletters}}
+\makeatother
+\makeatletter
+
+\makeatother
+\setlength{\tabcolsep}{4pt}
+
+\raggedbottom
+
+\usepackage{fancyhdr}
+
+% Manuscript typography
+\definecolor{printink}{HTML}{000000}
+\definecolor{ruleink}{HTML}{8A8A8A}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-13pt plus -2pt minus -2pt}{5pt}{\normalfont\displayFace\fontsize{14.8}{18.5}\selectfont\color{editorial}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt}{4pt}{\normalfont\paperMedium\fontsize{12}{16}\selectfont\color{editorial}}}
+\makeatother
+\newcommand{\head}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\hd}[1]{\head{#1}}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{{\color{ruleink}\hrule height\headrulewidth width\headwidth}}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=8000 \clubpenalty=8000
+\renewcommand{\arraystretch}{1.13}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}H. J. Yeo}
+\fancyhead[C]{\paperDisplay\fontsize{8.5}{11}\selectfont\color{editorialGray}상자 변과 거의 나란한 정사각형은 몇 개나 필요한가?}
+\fancyhead[R]{\paperMedium\fontsize{9}{11}\selectfont\color{editorial}\thepage}
+
+
+\AtBeginDocument{\fontsize{11.4}{16.9}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}}
+
+% Print hierarchy for standalone research manuscripts
+\definecolor{editorial}{HTML}{000000}
+\definecolor{editorialGray}{HTML}{333333}
+\definecolor{editorialLine}{HTML}{8A8A8A}
+\newfontfamily\displayFace{Pretendard Bold}[LetterSpace=-1.6]
+\newcommand{\leadtitle}[1]{\par\begingroup\raggedright\setlength{\parskip}{0pt}%
+\color{editorial}\displayFace\fontsize{24.5}{29.4}\selectfont #1\par\endgroup}
+\newcommand{\creditline}[2]{\vspace{10pt}\par\begingroup\paperDisplay\setlength{\parskip}{0pt}%
+\color{editorialGray}\fontsize{9.6}{13.5}\selectfont
+\noindent{\paperMedium\fontsize{11.5}{14}\selectfont\color{black}H. J. Yeo}\hspace{11pt}#1\par
+\vskip 2pt\noindent #2\par\endgroup}
+\newcommand{\titleline}{\par\vskip 11pt{\color{editorial}\hrule height 1.05pt}\vskip 10pt}
+\newcommand{\abstractlabel}[1]{{\paperMedium\fontsize{11.5}{14}\selectfont\color{editorial}#1}\hspace{3pt}}
+\begin{document}
+\thispagestyle{plain}
+\leadtitle{상자 변과 거의 나란한 정사각형은\\몇 개나 필요한가?}
+\creditline{연세대학교 약학대학\quad 대한민국 인천}{2026년 12월 21일 \hfill 동료 심사 전 원고}\titleline
+
+크기와 방향이 임의인 정사각형 열 개를 단위 정사각형 안에 내부가 서로 겹치지 않게 놓는다. 각 조각의 한 변과 두 좌표축이 이루는 각 중 작은 각을 기울기라 한다. 이 기울기를 작은 순서대로 \(\theta_1\le\cdots\le\theta_{10}\)이라 쓰고 다음과 같이 둔다.
+\[
+ q(\theta)=\sin\theta\cos\theta,\qquad 0\le\theta\le\pi/4.
+\]
+\textbf{정리 1.} 열 조각의 변 길이 합이 3을 넘으면 아래 네 조건이 모두 성립한다. 가운데 열은 정확한 부등식이다. 마지막 열의 각도는 이에 대응하는 경계값 \(\tfrac12\arcsin(2r)\)을 도 단위로 반올림한 값이다.
+\begin{center}
+\begin{tabular}{lcc}\toprule
+기울기 순위 & 필요한 부등식 & 경계 각도\\\midrule
+첫째 & \(q(\theta_1)<7/36\) & \(11.443^\circ\)\\
+둘째 & \(q(\theta_2)<6/25\) & \(14.343^\circ\)\\
+셋째 & \(q(\theta_3)<5/16\) & \(19.341^\circ\)\\
+넷째 & \(q(\theta_4)<40/89\) & \(32.005^\circ\)\\\bottomrule
+\end{tabular}
+\end{center}
+예를 들어 열 조각이 모두 \(12^\circ\) 이상 기울어져 있으면 변 길이 합은 3 이하이다. 조각의 기울기가 서로 달라도 이 결론은 성립한다. 이 정리를 만족하는 배치 가운데 여러 조각이 축과 거의 나란한 경우도 많다. 열 조각의 합이 실제로 3을 넘을 수 있는지는 이 논문에서 해결하지 않는다.
+
+\textbf{경계에 주목하는 이유.} 꼭짓점을 벽 쪽에 둔 조각은 벽을 따라 난 좁은 띠를 조금만 덮는다. 네 띠가 이루는 테두리를 충분히 덮어야 한다. 모서리 근처의 조각 하나는 두 벽의 띠를 덮을 수 있지만, 어떤 점이 두 조각의 내부에 동시에 속할 수는 없다. 정해진 네 점에 이 제약을 적용한다.
+
+\textbf{조각 수가 많은 배치.} \(k^2+1\)개 조각의 변 길이 합이 \(k\)를 넘을 때, 가장 작은 \(k+1\)개 기울기의 상한을 구한다. \(k\)가 크면 벽과 거의 나란하고 벽 가까이에 놓인 조각이 많아야 함도 보인다.
+
+\newpage
+\section{벽 근처의 넓이}
+조각의 변 길이를 \(d\)라 하고 \(q=q(\theta)\), \(u=\cos\theta+\sin\theta=\sqrt{1+2q}\)로 둔다. 이 조각을 꼭 맞게 감싸는 축 평행 상자의 한 변은 \(du\)다. 조각과 중심이 같고 변 길이가 \(d/u\)인 축 평행 정사각형은 조각 안에 들어간다. 각 변을 조각의 축에 투영하면 이를 확인할 수 있다.
+
+상자의 네 벽에 붙은 폭 \(h\)의 띠를 합한 영역을 \emph{테두리}라 한다. 조각이 테두리 안에 차지하는 넓이를 \(F\)라 쓰자. 조각을 감싸는 상자에서 한 벽까지의 간격이 \(e<h\)이고 \(q>0\)이면, 조각이 그 띠 안에 차지하는 넓이는 다음 값 이하이다.
+\[
+ \frac{(h-e)^2}{2q}.
+\]
+벽에 가장 가까운 꼭짓점에서 뻗은 두 변이 쐐기 모양을 이룬다. 높이 \(h-e\)에서 이 영역을 자르면 밑변이 \((h-e)(\tan\theta+\cot\theta)\)인 삼각형을 얻는다. 모든 기울기에 적용할 수 있는 다른 상한은 \(\sqrt2\,hd\)다. 조각을 가로지르는 선분은 대각선보다 길 수 없기 때문이다.
+
+\begin{center}
+\begin{tikzpicture}[scale=.92]
+\fill[black!10] (0,0) rectangle (5.3,.95);
+\draw[thick] (0,0)--(5.3,0);
+\draw[dashed] (0,.95)--(5.3,.95);
+\fill[black!40] (1.925,.95)--(2.3,.2)--(3.8,.95)--cycle;
+\draw[thick] (2.3,.2)--(4.5,1.3)--(3.4,3.5)--(1.2,2.4)--cycle;
+\draw[<->] (.36,0)--(.36,.95) node[midway,right]{\(h\)};
+\draw[thin] (2.3,.2)--(1,.2);
+\node[above] at (1.18,.2){\(e\)};
+\node[right] at (4.7,0){벽};
+\end{tikzpicture}
+\end{center}
+조각이 서로 이웃한 두 띠에만 걸치고 \(d\ge h\)이면 \(F\le2hd-h^2\)이다. 상자를 반사해 두 벽을 아래쪽과 왼쪽에 둔다. 조각을 감싸는 상자의 왼쪽 아래 꼭짓점을 기준으로 좌표가 \((d,d)\)인 점은 \(u+1/u\ge2\)이므로 내접한 축 평행 정사각형 안에 있다. 이 점을 중심으로 조각을 \(1-h/d\)배 축소한다. 축소한 정사각형은 넓이가 \((d-h)^2\)이고 경계를 제외하면 두 띠의 바깥에 놓인다.
+
+\newpage
+\section{모서리 근처의 네 점}
+표의 각 행을 따로 증명한다. 변 길이 합 \(S>3\)이라 하자. \(m=0,1,2,3\)번째 행에서 \(q<r\)인 조각이 최대 \(m\)개라고 가정한다. 이 조각을 모두 예외로 지정하고, 필요하면 다른 조각도 더해 예외를 \(m\)개로 맞춘다. 일반 조각은 모두 \(q\ge r\)이다. \(b=h^2/(2r)\)로 둔다.
+\begin{center}
+\begin{tabular}{ccccc}\toprule
+\(m\)&\(h\)&\(a\)&\(r\)&\(b\)\\\midrule
+0& \(1/20\)&\(3/10\)&\(7/36\)&\(9/1400\)\\
+1& \(1/17\)&\(5/17\)&\(6/25\)&\(25/3468\)\\
+2& \(1/14\)&\(2/7\)&\(5/16\)&\(2/245\)\\
+3& \(1/12\)&\(11/40\)&\(40/89\)&\(89/11520\)\\\bottomrule
+\end{tabular}
+\end{center}
+각 모서리에서 만나는 두 벽과의 거리가 모두 \(p=2/11\)인 점을 하나씩 둔다. 조각의 내부에 이 네 점 중 하나 이상이 있으면 \(I=1\), 그 외에는 \(I=0\)이라 하자. 다음을 보인다.
+\[
+ F-(d-a)^2\le
+ \begin{cases}
+ b+bI &\text{일반 조각},\\
+ 2ah-b+bI &\text{예외 조각}.
+ \end{cases} \tag{1}
+\]
+변 길이가 \(a\)에서 크게 벗어날수록 더 많이 뺀다. \(I=1\)인 조각은 최대 네 개다.
+
+\textbf{마주 보는 두 벽.} 모든 조각에서 \(1\ge d^2+(S-d)^2/9>d^2+(3-d)^2/9\)이므로 \(d<3/5\)이다. 조각을 감싸는 상자가 마주 보는 두 띠와 만나면 \(du\ge1-2h\ge5/6\)이므로 \(d>29/50\), \(q>2/5\)이다. 네 띠를 모두 더해도 \(F\le2h^2/q<5h^2<(d-a)^2\)이다. 따라서 이 경우 (1)이 성립한다.
+
+이제 조각이 최대 두 띠에 걸치고, 두 띠에 걸치면 서로 이웃한다고 가정할 수 있다. 두 벽이 만나는 모서리를 원점으로 두고, 조각을 감싸는 상자에서 각 벽까지 잰 간격 중 큰 쪽을 \(e\)라 하자. 조각에 내접한 축 평행 정사각형을 이용하면
+\[
+ d>p,\quad e+dq/u<p\quad\Longrightarrow\quad I=1 . \tag{2}
+\]
+이 정사각형의 가까운 두 변은 각 벽에서 최대 \(e+dq/u\) 떨어져 있고, 먼 두 변은 각 벽에서 적어도 \(d\) 떨어져 있다.
+
+\newpage
+\section{두 상한의 검증}
+\textbf{일반 조각.} 띠 하나에서 조각이 차지하는 넓이는 최대 \(b\)이므로 \(I=0\)이고 띠 두 개에 걸친 경우만 확인하면 된다. \(d\le p\)이면 \((d-a)^2\ge(a-p)^2\ge b\)를 빼면 충분하다. \(d>p\)이면 (2)에 따라 \(e+dq/u\ge p\)이다. \(q/u\le1/\sqrt8\)이고 표에 따라 \(p\ge h+a/\sqrt8\)이므로
+\[
+ h-e\le(d-a)/\sqrt8.
+\]
+간격이 \(e\)인 띠는 \(h-e>0\)인 경우만 확인하면 된다. \(r>1/16\)이므로 조각이 그 띠에서 차지하는 넓이는 \((d-a)^2/(16q)\le(d-a)^2\) 이하이다. 다른 띠에서는 최대 \(b\)다.
+
+\textbf{예외 조각.} 띠 하나에서 조각이 차지하는 넓이는 최대 \(\sqrt2\,hd\)다. 완전제곱을 만들면
+\[
+ F-(d-a)^2\le\sqrt2\,ha+h^2/2\le2ah-b .
+\]
+두 띠에 걸치면서 \(d<h\)이면 \(F\le h^2\le(d-a)^2\)를 쓴다. \(d\ge h\)이면 1절에 따라
+\[
+ F-(d-a)^2\le2ah-(d-a-h)^2.
+\]
+\(F-(d-a)^2>2ah-b\)인 경우만 남는다. 이 경우 \(|d-a-h|<\sqrt b\)이고, 표를 적용하면 \(p<d<9/20\)이다. 또한
+\[
+ q\le\frac{h^2}{2ah-b}<\frac{19}{100}
+\]
+이다. \(q>0\)이면 각 띠에 쐐기 넓이 상한을 적용해 얻고, \(q=0\)이면 바로 성립한다. 따라서
+\[
+ e+dq/u\le h+dq<1/12+(9/20)(19/100)<p.
+\]
+(2)에 따라 \(I=1\)이므로 마지막 경우에도 (1)이 성립한다.
+
+2절과 3절의 상수 비교는 모두 표의 네 행에서 확인할 수 있다. 첨부 프로그램은 정확한 분수 연산으로 이를 검증한다. 띠 한 개의 상한에는 \(\sqrt2<10/7\)을 사용한다.
+
+\newpage
+\section{테두리 전체의 넓이}
+빈 넓이의 합을 \(G=1-\sum d_i^2\)로 둔다. 테두리의 넓이가 \(4h-4h^2\)이므로 (1)과 \(\sum I_i\le4\)를 이용하면
+\[
+\begin{aligned}
+ G+\sum_i(d_i-a)^2
+ &\ge 4h-4h^2-\sum_i\big(F_i-(d_i-a)^2\big)\\
+ &\ge 4h-4h^2-(14-2m)b-2mah\\
+ &=1-6a+10a^2.
+\end{aligned}
+\]
+마지막 등식은 표의 각 행에서 성립한다. 그런데 좌변은 \(1-2aS+10a^2\)다. \(S>3\)이면 이 값은 \(1-6a+10a^2\)보다 작다. 이 모순으로 정리 1이 성립한다. \hfill\(\square\)
+
+\begin{center}
+\begin{tikzpicture}[scale=4.4]
+\fill[black!13] (0,0) rectangle (1,1);
+\fill[white] (.08333,.08333) rectangle (.91667,.91667);
+\draw[thick] (0,0) rectangle (1,1);
+\draw[dashed] (.08333,.08333) rectangle (.91667,.91667);
+\foreach \x in {.181818,.818182}{\foreach \y in {.181818,.818182}{\fill (\x,\y) circle (.012);}}
+\draw[<->] (0,.181818)--(.181818,.181818) node[midway,above]{\(p\)};
+\draw[<->] (.181818,0)--(.181818,.181818) node[midway,right]{\(p\)};
+\draw[<->] (.55,.91667)--(.55,1);
+\node[above] at (.55,1){\(h\)};
+\end{tikzpicture}
+\end{center}
+그림은 \(m=3\)일 때의 테두리와 상자 안의 네 점을 보여 준다. 이 점들은 두 벽 근처에서 넓은 영역을 차지할 수 있는 조각의 수를 제한한다. 띠의 폭이 달라져도 네 점은 같은 위치에 둔다.
+
+\textbf{결과의 범위.} 크기의 순서, 조각의 공통 방향, 특정한 접촉 조건을 가정하지 않았다. 기울기가 작은 조각 여러 개로 합이 3을 넘는 가능성은 남는다. 네 경계 각도가 최적이라는 주장도 하지 않는다.
+
+\newpage
+\section{일반적인 조각 수에서의 기울기 상한}
+\textbf{정리 2.} 정수 \(k\ge4\)에 대해 단위 정사각형에 놓인 \(k^2+1\)개 조각의 변 길이 합이 \(k\)보다 크다고 하자. 앞과 같이 기울기를 정렬한다. 그러면 모든 정수 \(0\le m\le k\)에 대해
+\[
+ q(\theta_{m+1})<\frac{k^2+5-2m}{2(2k-m)^2}.
+\]
+특히 모든 \(k\ge3\)에 대해 합이 \(k\)를 넘는 배치에는 \(q< (k^2+5)/(8k^2)\)인 조각이 있어야 한다. 마지막 명제에서 \(k=3\)인 경우는 정리 1의 첫째 행과 같다.
+
+\textbf{증명.} 상자의 한 변을 \(k\)로 확대한다. 확대 후 합 \(S>k^2\)이므로 \(G+\sum(d_i-1)^2=2k^2+1-2S<1\)이다. 여기서 \(G\)는 빈 넓이다. 따라서 \(d_i<2\)이다. 위 부등식의 경계값 \(r\)보다 작은 \(q\)를 가진 조각이 최대 \(m\)개라 가정하고, 2절과 같이 예외 조각을 \(m\)개 고른다. 다음과 같이 둔다.
+\[
+ t=2k-m,\enspace N=k^2+5-2m,\enspace h=\frac1{t+2/k},
+ \enspace a=th,\enspace b=\frac{a^2}{N},\enspace p=\frac35.
+\]
+그러면 \(b=h^2/(2r)\)이다. 또한 \(t\ge k\ge4,\ h\le2/9,\ 8/9\le a<1,\ N\ge13\)이다. \(k-2h>2\sqrt2\)이므로 어떤 조각도 마주 보는 두 띠에 걸칠 수 없다.
+
+이 상수들에 대해 (1)을 확인한다. 일반 조각의 경우 \(4N-t^2=20+m(4k-8-m)>0\)이므로 \(r>1/8\)이다. 또한 \(p>h+a/\sqrt8\)이고 \((a-p)^2>1/13\ge b\)이다. 따라서 3절의 논증을 적용할 수 있다. 예외 조각의 경우 \(N=k(k-4)+2t+5\ge2t+5\)이다. \(2t^2+26t-35>0\)이므로
+\[
+ b/h^2\le t^2/(2t+5)<4t/7-1/2.
+\]
+이 식과 \(\sqrt2<10/7\)을 이용하면 띠 한 개에 대한 상한을 얻는다. 두 띠에 걸쳐도 \(d<h\)이면 \(a\ge4h\)이므로 상한이 바로 성립한다. \(d\ge h\)일 때 \(F-(d-a)^2\)가 \(2ah-b\)보다 크면
+\[
+ |d-a-h|<\sqrt b,\quad q\le\frac1{2t-t^2/N}<1/6
+\]
+이다. 마지막 부등식은 \(t^2/N<t/2\)에서 따른다. 따라서 \(p<d<8/5\)이고 \(h+dq<p\)이므로 (2)를 적용할 수 있다. 이것으로 (1)을 얻는다. 4절과 같이 합을 구하고 \(a=th\)와 \(1/h=t+2/k\)를 대입하면
+\[
+ G+\sum(d_i-a)^2\ge 4kh-4h^2-Nb-2mah
+ = k^2-2ak^2+(k^2+1)a^2
+\]
+이다. 이는 \(S>k^2\)와 모순이다. \hfill\(\square\)
+
+\newpage
+\section{기울기가 작은 조각의 최소 개수}
+\textbf{정리 3.} \(c>1/2\)를 고정하자. 단위 정사각형에 \(k^2+1\)개 조각을 놓아 변 길이 합이 \(k\)를 넘으면, \(k\to\infty\)일 때 한 벽과의 간격이 \(c/k^2\) 이하이고 \(q<c/k\)인 서로 다른 조각이 적어도
+\[
+ (4-2/c)k-O_c(1)
+\]
+개 있다. 특히 \(c=1\)이면 그런 조각이 적어도 \(2k-O(1)\)개 있다.
+
+\textbf{증명.} 상자의 한 변을 \(k\)로 확대하고, 확대 후 조각들의 변 길이를 \(d_i\)라 한다. 빈 넓이를 \(G\)라 하면 정확한 항등식
+\[
+ G+\sum_i(d_i-1)^2=2k^2+1-2\sum_i d_i<1
+\]
+에서 \(d_i<2\)를 얻는다. \(k\)가 클 때 \(h=c/k<1/2\)로 둔다. 간격이 \(h\) 이하인 조각과 벽의 쌍을 하나씩 센다. 각 쌍에 \(q<h\)이면 가중치 \(w=1\), 그 외에는 \(w=h/q\)를 준다. 가중치 합은 \(W\), \(q<h\)인 쌍의 수는 \(J\)라 한다.
+
+\textbf{넓은 띠로 구하는 가중치 상한.} \(u_0=\sqrt{1+2h}\)라 하자. 각 쌍에서 조각은 그 벽을 따라 난 폭 \(h+u_0\)의 띠 안에 적어도 \(w\min(d,1)^2\)의 넓이를 차지한다. 그 벽에 가장 가까운 점을 중심으로 변 길이가 \(\min(d,1)\sqrt w\)가 되도록 축소하면 된다. \(w(1+2q)\le1+2h\)이므로 축소한 조각이 벽에 수직으로 차지하는 폭은 최대 \(u_0\)다. 각 벽의 띠에서 조각의 내부가 서로 겹치지 않으므로
+\[
+ \sum_{\text{조각과 벽의 쌍}} w\min(d,1)^2\le4k(h+u_0).
+\]
+\(V=\sum_i(d_i-1)^2<1-G\)로 둔다. \(k\ge4\)이면 \(k-2h>2\sqrt2\)이므로 어떤 조각도 마주 보는 두 띠에 걸칠 수 없다. 각 쌍에 대한 \(\sqrt w=\sqrt w\min(d,1)+\sqrt w(1-d)_+\)에 유클리드 삼각부등식을 적용한다. 조각 하나는 최대 두 쌍에 포함되므로
+\[
+ \sqrt W\le\sqrt{4k(h+u_0)}+\sqrt{2V}.
+\]
+\(u_0\le 1+h\)이므로 \(W\le4k+O_c(1+\sqrt{kV})\)이다. 이 상한에서 \(V\)를 남겨 두면 최종 개수의 오차를 제어할 수 있다.
+
+\newpage
+\section{좁은 띠에서 구하는 작은 기울기의 개수}
+\(q\ge h\)인 조각이 좁은 띠에서 차지하는 넓이는 최대 \(h^2/(2q)=hw/2\)이다. 이런 쌍이 차지하는 넓이의 합은 \(h(W-J)/2\) 이하이다.
+
+\(q<h\)인 조각은 벽에 평행한 단면의 길이가 모두 \(d/\cos\theta\) 이하이다. 이때 \(\theta<\tfrac12\arcsin(2h)=O_c(1/k)\)이다. 코시--슈바르츠 부등식에 따라 이 \(J\)개 쌍에 속한 조각의 변 길이를 쌍마다 더하면 최대 \(J+\sqrt{2JV}\)다. 따라서 이 조각들이 차지하는 넓이의 합은
+\[
+ h(1+O_c(k^{-2}))(J+\sqrt{2JV})
+   \le hJ+O_c(k^{-1}+\sqrt{V/k})
+\]
+이하이다. 여기서 \(J\le W=O_c(k)\)를 썼다. 여러 띠가 겹쳐도 이런 상한은 유효하다. 테두리의 넓이는 \(4kh-4h^2\)이다. 따라서 어떤 \(A=A(c)>0\)에 대해
+\[
+ 1>G+V\ge 2c-\frac{cJ}{2k}+V-A\sqrt{V/k}-A/k
+\]
+이다. 여기에 \(h=c/k\)와 \(W\)의 상한을 대입했다. \(V-A\sqrt{V/k}\ge-A^2/(4k)\)이므로 \(J\ge(4-2/c)k-O_c(1)\)을 얻는다.
+
+\textbf{서로 다른 조각의 수.} \(k\)가 크면 조각이 차지하는 폭이 \(2\sqrt2\)보다 작으므로 마주 보는 두 띠에 동시에 걸칠 수 없다. 서로 이웃한 두 띠에 걸친 조각은 모서리에 놓인 한 변 4의 상자 안에 들어간다. 이런 조각의 수는 일정한 상수 이하이다. \(d\ge1/2\)인 조각은 넓이가 적어도 \(1/4\)이고, \(d<1/2\)인 조각은 \(V\)의 상한에 따라 네 개 미만이다. 따라서 쌍의 수 \(J\)를 서로 다른 조각의 수로 바꿀 때 최대 \(O(1)\)개 줄어든다. 마지막으로 단위 정사각형 크기로 되돌린다. \hfill\(\square\)
+
+\textbf{따름결과.} 이런 배치의 수열에서 라디안으로 잰 최소 기울기는
+\[
+ \limsup_{k\to\infty} k\min_i\theta_i\le 1/2
+\]
+를 만족한다. \(c>1/2\)를 어떻게 고정하든 \(k\)가 충분히 크면 조건을 만족하는 조각이 적어도 하나 있고, \(\tfrac12\arcsin(2c/k)\sim c/k\)이기 때문이다.
+
+\textbf{구체적인 예.} \(k\ge8\)에서 \(h=1/k\)로 둔다. \(J=0\)이면 \(W\le(2\sqrt{k+2}+\sqrt{2V})^2\)이다. \(\sqrt V\)에 대해 완전제곱을 만들면
+\[
+ G+V\ge 4-\frac4{k^2}-\frac W{2k}+V
+ \ge 2-\frac4{k^2}-\frac4k-\frac{2(k+2)}{k(k-1)}>1
+\]
+이다. 마지막 하한은 \(k\)가 커질수록 증가하며 \(k=8\)에서 이미 1보다 크다. 따라서 단위 정사각형에서 어떤 벽과의 간격이 \(1/k^2\) 이하이고 \(q<1/k\)인 조각이 있다.
+
+\newpage
+\section{선행 연구와 검증 방법}
+\textbf{문제.} \href{https://www.erdosproblems.com/106}{에르되시 문제 106번}은 단위 정사각형에 놓인 \(k^2+1\)개 정사각형의 변 길이 합에 관한 문제다. 균일한 격자 타일 배치에서 한 칸을 대각선 방향으로 놓인 절반 크기의 정사각형 두 개로 바꾸고 나머지 두 사분면을 비워 두면 기준값 \(k\)를 달성한다.
+
+Baek, Koizumi, Ueoro [1]는 조각이 축과 평행하면 변 길이 합이 \(k\) 이하임을 증명했다. Claude Opus 5를 활용한 Silverstein의 구성 [2]은 열일곱 조각으로 4를 넘는다. 이 구성을 더 큰 격자의 모서리에 넣으면 모든 \(k\ge4\)에서 \(k\)를 넘길 수 있다. 이 논문의 부등식은 합이 기준값을 넘기 위한 필요조건이다. 기울기에 제약이 없는 열 조각 문제는 여전히 남는다.
+
+\textbf{기존 부등식과의 관계.} 넓이 항등식, 경계에서 생기는 손실을 이용하는 방법, 최소 기울기에 관한 초기 부등식은 공개 보고서 [3]에 나온다. 이 보고서의 4절은 \(k\)가 클 때 최소 각도의 선도 계수가 \(1/0.2745\)인 상한을 제시한다. 이 논문은 열 조각의 경우 고정된 네 점을 써서 여러 벽에서 동시에 생기는 제약을 다룬다. \(k\)가 크면 폭이 서로 다른 두 띠에서 각 조각의 기여에 가중치를 주어 서로 다른 조각의 수와 위의 계수 \(1/2\)를 얻는다.
+
+\textbf{검증 방법.} \texttt{python verify\_walls.py}를 실행한다. 프로그램은 정리 1의 네 행과 5절 및 7절의 일부 상수 부등식을 유리수 연산으로 검증한다. 표시용 각도만 반올림한다. 기하 논증과 일반적인 증명은 위에 제시했다.
+
+\begingroup\raggedright
+\begin{thebibliography}{9}\setlength\itemsep{3pt}
+\bibitem{bku} J. Baek, J. Koizumi and T. Ueoro. \href{https://arxiv.org/abs/2411.07274}{\emph{A note on the Erd\H{o}s conjecture about square packing}} (2024).
+\bibitem{silver} C. Silverstein with Claude Opus 5. \href{https://github.com/Sprite143/erdos-106-counterexample}{\emph{A candidate counterexample to Erd\H{o}s problem 106}} (2026).
+\bibitem{kaba} kylekaba. \href{https://github.com/kylekaba/erdos-problem-106/blob/main/ERDOS_106_REPORT.md}{\emph{An attack on Erd\H{o}s problem 106}}, 4절. GitHub 보고서 (2026).
+\end{thebibliography}
+\endgroup
+\textbf{연구 기여 공개.} H. J. Yeo가 프로젝트를 지휘했다. OpenAI Codex가 증명, 검증, 그림과 본문을 작성했다. 이 원고는 외부 동료 심사를 거치지 않았다. 연구의 우선권을 주장하지 않는다.
+\end{document}

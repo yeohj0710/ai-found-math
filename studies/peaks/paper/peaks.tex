@@ -1,0 +1,327 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,left=24mm,right=24mm,top=25mm,bottom=24mm,headheight=15pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,tikz,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{000000}
+\definecolor{sea}{HTML}{000000}
+\definecolor{aqua}{HTML}{C4C4C4}
+\definecolor{gold}{HTML}{777777}
+\hypersetup{colorlinks=true,allcolors=black,pdftitle={Deep peaks in clique corona independence sequences}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\paperDisplay\fontsize{8.6}{11}\selectfont\color{black}COMBINATORICS \quad / \quad RESEARCH NOTE}
+\fancyhead[R]{\paperDisplay\fontsize{8.6}{11}\selectfont\color{black}Deep peaks in clique coronas}
+\fancyfoot[L]{\paperDisplay\fontsize{8.6}{11}\selectfont\color{black}Working draft \quad 21 December 2026 \quad / \quad Not peer reviewed}
+\fancyfoot[R]{\small\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+
+\usepackage[no-math]{fontspec}
+\setmainfont{Cambria}[RawFeature={-liga,-clig,-calt}]
+
+% Manuscript typography
+\definecolor{printink}{HTML}{000000}
+\definecolor{ruleink}{HTML}{8A8A8A}
+
+\newfontfamily\paperDisplay{Pretendard}[BoldFont={Pretendard Bold}]
+\newfontfamily\paperMedium{Pretendard SemiBold}
+\newfontfamily\paperRoman{Cambria}
+\makeatletter
+{\paperRoman\xdef\paperFamily{\f@family}}
+\DeclareSymbolFont{paperdigits}{TU}{\paperFamily}{m}{n}
+\DeclareSymbolFont{paperletters}{TU}{\paperFamily}{m}{it}
+\newcommand{\paperRange}[3]{%
+  \@tempcnta=#1\relax
+  \loop\ifnum\@tempcnta<#2\relax
+    \global\Umathcode\@tempcnta=7 #3 \@tempcnta
+    \advance\@tempcnta by 1
+  \repeat}
+\AtBeginDocument{%
+  \paperRange{48}{58}{\sympaperdigits}%
+  \paperRange{65}{91}{\sympaperletters}%
+  \paperRange{97}{123}{\sympaperletters}}
+\makeatother
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-13pt plus -2pt minus -2pt}{5pt}{\normalfont\displayFace\fontsize{14.8}{18.5}\selectfont\color{editorial}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt}{4pt}{\normalfont\paperMedium\fontsize{12}{16}\selectfont\color{editorial}}}
+\makeatother
+\newcommand{\head}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\hd}[1]{\head{#1}}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{{\color{ruleink}\hrule height\headrulewidth width\headwidth}}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=8000 \clubpenalty=8000
+\renewcommand{\arraystretch}{1.13}
+\AtBeginDocument{\fontsize{11}{14.3}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}}
+\pdfstringdefDisableCommands{\def\quad{ }}
+
+% Print hierarchy for standalone research manuscripts
+\definecolor{editorial}{HTML}{000000}
+\definecolor{editorialGray}{HTML}{333333}
+\definecolor{editorialLine}{HTML}{8A8A8A}
+\newfontfamily\displayFace{Pretendard Bold}[LetterSpace=-1.6]
+\newcommand{\leadtitle}[1]{\par\begingroup\raggedright\setlength{\parskip}{0pt}%
+\color{editorial}\displayFace\fontsize{24}{28.799999999999997}\selectfont #1\par\endgroup}
+\newcommand{\creditline}[2]{\vspace{10pt}\par\begingroup\paperDisplay\setlength{\parskip}{0pt}%
+\color{editorialGray}\fontsize{9.6}{13.5}\selectfont
+\noindent{\paperMedium\fontsize{11.5}{14}\selectfont\color{black}H. J. Yeo}\hspace{11pt}#1\par
+\vskip 2pt\noindent #2\par\endgroup}
+\newcommand{\titleline}{\par\vskip 11pt{\color{editorial}\hrule height 1.05pt}\vskip 10pt}
+\newcommand{\abstractlabel}[1]{{\paperMedium\fontsize{11.5}{14}\selectfont\color{editorial}#1}\hspace{3pt}}
+\begin{document}
+\leadtitle{How many deep peaks can a clique\\corona have?}\titleline
+Choose vertices of a graph so that no two chosen vertices are adjacent. Count how many choices there are for each possible size. How often can these counts rise, fall to half their height, and rise again? For large $N/R$ we match the upper and lower orders, even for connected bipartite bases.
+
+\hd{1 \quad Question and result}
+Begin with a simple graph $G$ on $m$ vertices. At each vertex attach $p\ge1$ new vertices making a clique with it, with no other outside neighbours. This is the clique corona $G\circ K_p$. Let $s_k$ count independent sets of size $k$. Give each selected vertex weight $x>0$, so the sequence of interest is $w_k=s_k x^k$, $0\le k\le m$. Ordinary counts correspond to $x=1$.
+
+For real $R\ge1$, select strict interior local maxima $k_1<\dots<k_L$ of $w$. Require that between each consecutive selected pair some index $b$ satisfy
+\[
+ w_b\le 2^{-R}\min(w_{k_i},w_{k_{i+1}}).
+\]
+Other peaks may intervene. Write $M$ for the largest possible $L$ over all bases and $M_{\rm bip}$ for the maximum over connected bipartite bases. Put
+\[
+ H=\frac{p(1+px)^2}{x},\qquad N=\frac mH,\qquad C=2^{40}.
+\]
+\hd{Theorem}
+For $N\ge256 C R$,
+\[
+ \boxed{\displaystyle
+   \frac{1}{16\sqrt C}\sqrt{\frac NR}
+    \ \le\ M_{\rm bip}\ \le\ M\ \le\ 25+8\sqrt{\frac NR}.}
+\]
+The upper bound always holds. The appendix allows private sizes from $p$ to $2p$ in this upper bound. For fixed $p$ and $x=1$, the scale is $\sqrt{m/R}$ in the stated range. In particular, $R=1$ gives half-height separation. When $p=1$, even the resulting corona is bipartite.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\footnotesize]
+\fill[aqua!40](0,0) -- plot coordinates {(0.0000,0.03259) (0.0833,0.03960) (0.1667,0.04791) (0.2500,0.05770) (0.3333,0.06919) (0.4167,0.08260) (0.5000,0.09817) (0.5833,0.11616) (0.6667,0.13683) (0.7500,0.16047) (0.8333,0.18736) (0.9167,0.21779) (1.0000,0.25204) (1.0833,0.29039) (1.1667,0.33308) (1.2500,0.38036) (1.3333,0.43242) (1.4167,0.48942) (1.5000,0.55149) (1.5833,0.61867) (1.6667,0.69096) (1.7500,0.76826) (1.8333,0.85043) (1.9167,0.93721) (2.0000,1.02826) (2.0833,1.12315) (2.1667,1.22135) (2.2500,1.32224) (2.3333,1.42511) (2.4167,1.52916) (2.5000,1.63352) (2.5833,1.73726) (2.6667,1.83939) (2.7500,1.93888) (2.8333,2.03468) (2.9167,2.12575) (3.0000,2.21105) (3.0833,2.28958) (3.1667,2.36041) (3.2500,2.42267) (3.3333,2.47559) (3.4167,2.51853) (3.5000,2.55096) (3.5833,2.57249) (3.6667,2.58288) (3.6944,2.58385) (3.7500,2.58207) (3.8333,2.57013) (3.9167,2.54731) (4.0000,2.51404) (4.0833,2.47085) (4.1667,2.41847) (4.2500,2.35774) (4.3333,2.28960) (4.4167,2.21513) (4.5000,2.13546) (4.5833,2.05180) (4.6667,1.96542) (4.7500,1.87759) (4.8333,1.78961) (4.9167,1.70273) (5.0000,1.61822) (5.0833,1.53726) (5.1667,1.46100) (5.2500,1.39049) (5.3333,1.32670) (5.4167,1.27051) (5.5000,1.22267) (5.5833,1.18385) (5.6667,1.15456) (5.7500,1.13522) (5.8333,1.12609) (5.8611,1.12535) (5.9167,1.12733) (6.0000,1.13895) (6.0833,1.16082) (6.1667,1.19270) (6.2500,1.23422) (6.3333,1.28486) (6.4167,1.34401) (6.5000,1.41092) (6.5833,1.48475) (6.6667,1.56454) (6.7500,1.64926) (6.8333,1.73778) (6.9167,1.82892) (7.0000,1.92143) (7.0833,2.01405) (7.1667,2.10548) (7.2500,2.19442) (7.3333,2.27961) (7.4167,2.35979) (7.5000,2.43379) (7.5833,2.50051) (7.6667,2.55894) (7.7500,2.60818) (7.8333,2.64746) (7.9167,2.67615) (8.0000,2.69377) (8.0833,2.70000) (8.1667,2.69468) (8.2500,2.67782) (8.3333,2.64959) (8.4167,2.61029) (8.5000,2.56042) (8.5833,2.50056) (8.6667,2.43146) (8.7500,2.35394) (8.8333,2.26893) (8.9167,2.17741) (9.0000,2.08043) (9.0833,1.97906) (9.1667,1.87436) (9.2500,1.76741) (9.3333,1.65925) (9.4167,1.55085) (9.5000,1.44317) (9.5833,1.33705) (9.6667,1.23329) (9.7500,1.13258) (9.8333,1.03550) (9.9167,0.94258) (10.0000,0.85422) (10.0833,0.77073) (10.1667,0.69233) (10.2500,0.61917) (10.3333,0.55129) (10.4167,0.48869) (10.5000,0.43128) (10.5833,0.37894) (10.6667,0.33148) (10.7500,0.28868) (10.8333,0.25030) (10.9167,0.21606) (11.0000,0.18568) (11.0833,0.15887) (11.1667,0.13532) (11.2500,0.11476) (11.3333,0.09689) (11.4167,0.08144) (11.5000,0.06815) (11.5833,0.05677) (11.6667,0.04709)} -- (11.67,0) -- cycle;
+\draw[ink!40](0,0)--(11.67,0);
+\draw[sea,very thick] plot coordinates {(0.0000,0.03259) (0.0833,0.03960) (0.1667,0.04791) (0.2500,0.05770) (0.3333,0.06919) (0.4167,0.08260) (0.5000,0.09817) (0.5833,0.11616) (0.6667,0.13683) (0.7500,0.16047) (0.8333,0.18736) (0.9167,0.21779) (1.0000,0.25204) (1.0833,0.29039) (1.1667,0.33308) (1.2500,0.38036) (1.3333,0.43242) (1.4167,0.48942) (1.5000,0.55149) (1.5833,0.61867) (1.6667,0.69096) (1.7500,0.76826) (1.8333,0.85043) (1.9167,0.93721) (2.0000,1.02826) (2.0833,1.12315) (2.1667,1.22135) (2.2500,1.32224) (2.3333,1.42511) (2.4167,1.52916) (2.5000,1.63352) (2.5833,1.73726) (2.6667,1.83939) (2.7500,1.93888) (2.8333,2.03468) (2.9167,2.12575) (3.0000,2.21105) (3.0833,2.28958) (3.1667,2.36041) (3.2500,2.42267) (3.3333,2.47559) (3.4167,2.51853) (3.5000,2.55096) (3.5833,2.57249) (3.6667,2.58288) (3.6944,2.58385) (3.7500,2.58207) (3.8333,2.57013) (3.9167,2.54731) (4.0000,2.51404) (4.0833,2.47085) (4.1667,2.41847) (4.2500,2.35774) (4.3333,2.28960) (4.4167,2.21513) (4.5000,2.13546) (4.5833,2.05180) (4.6667,1.96542) (4.7500,1.87759) (4.8333,1.78961) (4.9167,1.70273) (5.0000,1.61822) (5.0833,1.53726) (5.1667,1.46100) (5.2500,1.39049) (5.3333,1.32670) (5.4167,1.27051) (5.5000,1.22267) (5.5833,1.18385) (5.6667,1.15456) (5.7500,1.13522) (5.8333,1.12609) (5.8611,1.12535) (5.9167,1.12733) (6.0000,1.13895) (6.0833,1.16082) (6.1667,1.19270) (6.2500,1.23422) (6.3333,1.28486) (6.4167,1.34401) (6.5000,1.41092) (6.5833,1.48475) (6.6667,1.56454) (6.7500,1.64926) (6.8333,1.73778) (6.9167,1.82892) (7.0000,1.92143) (7.0833,2.01405) (7.1667,2.10548) (7.2500,2.19442) (7.3333,2.27961) (7.4167,2.35979) (7.5000,2.43379) (7.5833,2.50051) (7.6667,2.55894) (7.7500,2.60818) (7.8333,2.64746) (7.9167,2.67615) (8.0000,2.69377) (8.0833,2.70000) (8.1667,2.69468) (8.2500,2.67782) (8.3333,2.64959) (8.4167,2.61029) (8.5000,2.56042) (8.5833,2.50056) (8.6667,2.43146) (8.7500,2.35394) (8.8333,2.26893) (8.9167,2.17741) (9.0000,2.08043) (9.0833,1.97906) (9.1667,1.87436) (9.2500,1.76741) (9.3333,1.65925) (9.4167,1.55085) (9.5000,1.44317) (9.5833,1.33705) (9.6667,1.23329) (9.7500,1.13258) (9.8333,1.03550) (9.9167,0.94258) (10.0000,0.85422) (10.0833,0.77073) (10.1667,0.69233) (10.2500,0.61917) (10.3333,0.55129) (10.4167,0.48869) (10.5000,0.43128) (10.5833,0.37894) (10.6667,0.33148) (10.7500,0.28868) (10.8333,0.25030) (10.9167,0.21606) (11.0000,0.18568) (11.0833,0.15887) (11.1667,0.13532) (11.2500,0.11476) (11.3333,0.09689) (11.4167,0.08144) (11.5000,0.06815) (11.5833,0.05677) (11.6667,0.04709)};
+\draw[gold,dashed](3.6944,1.2919)--(8.0833,1.2919);
+\fill[sea](3.6944,2.5839) circle(2pt);
+\node[below,ink] at (3.6944,0) {5,093};
+\fill[gold](5.8611,1.1254) circle(2pt);
+\node[below,ink] at (5.8611,0) {5,171};
+\fill[sea](8.0833,2.7000) circle(2pt);
+\node[below,ink] at (8.0833,0) {5,251};
+\end{tikzpicture}\\[-1pt]
+{\footnotesize\color{ink}Figure 1. Rescaled counts by set size. The dip is 43.55\% of the smaller peak. Dashes mark 50\%.}
+\end{center}
+\hd{What changes from previous work}
+McBee [1] gives arbitrarily many strict modes. The candidate release [2] identifies the scale $H$, gives a peak window, constructs separated peaks for fixed counts, and asks how many peaks are possible. Here we require a specified depth. The upper bound uses a local binomial comparison. For the lower bound we combine blocks of different sizes, controlling the effect of rounding by the carries in binary addition. This also yields a lower bound for the unrestricted problem, whose upper order remains open here.
+\newpage
+\hd{2 \quad A local bound on the depth of a dip}
+Write $\theta=px/(1+px)$, $r=1-\theta$, $z=xr$, and $v=m\theta r=p^2N$. Thus $mz r=v/p$. An independent $k$-set extends in at least $p(m-k)$ and at most $(p+1)(m-k)$ ways. Double counting extensions gives
+\[
+ px(m-k)w_k\le(k+1)w_{k+1}\le(p+1)x(m-k)w_k.
+\]
+Consequently every interior peak lies in
+\[
+ \theta m-1<k<\frac{(p+1)x m}{1+(p+1)x}+1
+ =\theta m+\frac{mzr}{1+z}+1.
+\]
+The width is at most $v/p+2$. If $v<4$ this already suffices. Otherwise at a peak $k$, $u=m-k>mr/(1+z)-1\ge mr/4$, since $z<1$ and $mr\ge4$.
+
+\hd{A one-sided comparison}
+Let $h_j$ count independent $j$-sets of the base and $I_G(z)=\sum_jh_jz^j$. Choosing the base vertices first gives
+\[
+ \sum_k w_k=(1+px)^m I_G(z),\qquad
+ w_k=\sum_{j\le k} h_j x^j\binom{m-j}{k-j}(px)^{k-j}.
+\]
+At the peak use the summands divided by $w_k$ as the probabilities for a variable $J$. Put $Y=k-J$. Comparing each summand with its successor and allowing a new nonnegative term gives
+\[
+ 1>\frac{w_{k+1}}{w_k}\ge pxu\,\mathbb E\frac1{Y+1}
+ \ge \frac{pxu}{\mathbb E Y+1}.
+\]
+For $1\le d\le k$ with $d\le\theta u/2$, compare instead with the preceding terms. A product with $Y<d$ vanishes. By convexity of $a\mapsto(a_+)^d$,
+\[
+ \frac{w_{k-d}}{w_k}
+ =\mathbb E\prod_{i=0}^{d-1}\frac{Y-i}{px(u+1+i)}
+ \ge\frac{\mathbb E[(Y-d+1)_+^d]}{[px(u+d)]^d}
+ \ge\left(\frac{pxu-d}{px(u+d)}\right)^d
+ \ge e^{-2d^2/(\theta u)} .
+\]
+The fraction in parentheses is at least $1-d/(\theta u)$, and $\log(1-t)\ge-2t$ for $0\le t\le1/2$.
+
+Thus a preceding dip of relative height at most $2^{-R}$ requires $d\ge\sqrt{Rv}/8$ in this range. For larger $d$ we have $d>v/8$. Hence selected peaks are separated by at least $\min(v,\sqrt{Rv})/8$. Dividing the window width by this and adding one gives the upper bound, considering $R\le v$ and $R>v$ separately.
+\hd{A second bound for very deep dips}
+For any two selected peaks with a dip $b$ between them, write their indices as $b-a,b+d$. The adjacent ratios $w_{i+1}/w_i$ lie between $p g_i$ and $(p+1)g_i$ for $g_i=x(m-i)/(i+1)$. This strictly decreasing sequence gives
+\[
+ (p g_b)^a< w_b/w_{b-a}\le 2^{-R},\qquad
+ ((p+1)g_b)^d\ge w_{b+d}/w_b\ge 2^R .
+\]
+Consequently $\log_2(1+1/p)>R(1/a+1/d)\ge4R/(a+d)$. Combining this with the peak window gives, for all parameters,
+\[
+ M\le1+\frac{(pN+2)\log_2(1+1/p)}{4R}.
+\]
+
+
+\newpage
+\hd{3 \quad A bipartite block with two typical sizes}
+Let $L$ be the largest power of two, written $L=2^q$, with $m\ge64 C H R L^2$. Then $L\ge2$ and $m<256 C H R L^2$, giving the desired lower bound on $L$. Set
+\[
+ A=\lceil C p R L/r\rceil,\quad a_i=2^i A\ (0\le i<q),\quad
+ d=\lceil1/z\rceil,\quad U=1+z,\quad \ell=d\log U.
+\]
+Here $1\le dz\le U$ and $\log 2\le\ell\le\log4$. Indeed $\log(1+z)/z$ decreases to $\log2$ on $(0,1]$, while $(1+1/z)\log(1+z)$ increases to $\log4$. Put
+\[
+ g=2-U^{-d},\qquad c=\frac{\log g}{\ell},\qquad
+ B_i=\left\lfloor cd\sum_{h=0}^i a_h+\tfrac12\right\rfloor,\quad
+ b_i=B_i-B_{i-1},\qquad B_{-1}=0.
+\]
+The function $\log(2-e^{-t})$ is concave, vanishes at zero and has derivative one there. Hence $1>c\ge\log(7/4)/\log4>2/5$. Each error $e_i=b_i-cda_i$ has absolute value at most one, and each prefix sum of errors has absolute value at most $1/2$.
+
+\hd{One block}
+Use $a_i$ disjoint complete bipartite graphs $K_{d,d}$. Join every left vertex to each of $b_i$ extra right vertices. If the extra vertices are avoided, each copy allows choices on one side or the other. If an extra vertex is chosen, all left vertices are excluded. At a variable $y$, writing $U_y=1+y$, the independence polynomial is
+\[
+ P_i(y)+Q_i(y)-E_i(y)
+ =(2U_y^d-1)^{a_i}+U_y^{da_i+b_i}-U_y^{da_i}.
+\]
+At $y=z$, $Q_i/P_i=U^{e_i}$ and $E_i/P_i=g^{-a_i}$. The two main terms therefore have comparable values, even though they favour different sizes.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\footnotesize]
+\foreach \a in {0,3.1} {
+ \foreach \i in {0,1} {
+  \foreach \j in {0,1} {
+    \draw[ink!65,thick](\a+\i,1)--(\a+\j,2);
+    \draw[gold!65](\a+\i,1)--(1.55+\j,0);
+  }
+ }
+}
+\foreach \a in {0,3.1} {
+ \foreach \i in {0,1} {
+  \fill[sea](\a+\i,1)circle(3pt);
+  \fill[ink](\a+\i,2)circle(3pt);
+ }
+}
+\foreach \j in {0,1}{\fill[gold](1.55+\j,0)circle(3pt);}
+\node[right,ink] at (4.6,2){Right vertices of two copies};
+\node[right,sea] at (4.6,1){Left vertices};
+\node[right,gold] at (4.6,0){Extra right vertices};
+\end{tikzpicture}
+\end{center}
+\hd{The base and its adjustable edges}
+Take the disjoint union of the blocks. Set $s=\lceil\sqrt{mzr+4}\rceil$ and add $f$ isolated vertices to reach $m-2s$, splitting them as evenly as possible between the two sides. Indeed $\sum(2da_i+b_i)\le3dAL+1\le12 C H R L^2+1$ and $2s\le m/8$, so $f\ge m/2$. This graph is the core.
+
+Add $s$ new vertices to each side with all edges to the opposite side. Fix an ordering of the $s^2$ new-to-new edges and omit the first $t$, for $0\le t\le s^2$. The resulting $G_t$ is connected even at $t=s^2$, since a core edge links the two sides through the new vertices.
+\newpage
+\hd{4 \quad An almost equally spaced mixture}
+Write $B(X)=1+pX$ and $y=X/B(X)$. Approximate the corona polynomial of $G_t$ by
+\[
+ \mathcal P(X)=B(X)^m U_y^f\prod_i (P_i(y)+Q_i(y)).
+\]
+Select $Q_i$ for the set bits of $j$, $0\le j<L$, and $P_i$ otherwise. Write $W_j$ for the value of this component at $X=x$. For consecutive $j$, binary addition clears a prefix and sets the next bit. The prefix error bound gives
+\[
+ U^{-3/2}\le W_{j+1}/W_j\le U^{3/2}<3,\qquad
+ \sum_j W_j\le L^2\min_j W_j .
+\]
+The second estimate uses $|e_i|\le1$ and $2^q=L$.
+
+\hd{Error budget}
+Use the sum of absolute coefficient differences weighted by $x^k$. The error relative to $\sum W_j$ is at most
+\[
+ q(2/3)^A+U^{2s-\lfloor f/2\rfloor}.
+\]
+Indeed, subtracting each $E_i$ in turn gives a nonnegative loss bounded in relative mass by $g^{-a_i}$. The other terms have nonnegative coefficients in $y$, and degrees before substitution are at most $m$, so clearing denominators preserves this property. For the extra sets meeting the new vertices, each nonempty choice among them excludes at least half the filler up to rounding. Summing its weight over choices costs at most $U^{2s}$. No other core restriction can increase the mass.
+Since $\lfloor f/2\rfloor-2s\ge m/10$, $\log U\ge z/2$, $mz\ge64 C R L^2$ and $A\ge C R L$, the absolute error is at most
+\[
+ L^2(q+1)e^{-CRL/4}\min_j W_j<e^{-12R}\min_j W_j.
+\]
+
+\hd{Centres}
+Within a component, sample a base independent set with probabilities proportional to $z^J$, where $J$ is its size. Forbidden vertices must be omitted. Each remaining unoccupied group independently contributes a private vertex with probability $\theta$. The total size $K$ thus has mean $\theta m+r\mathbb E J$.
+A $K_{d,d}$ contributes $2dzU^{d-1}/(2U^d-1)$ to $\mathbb E J$. Switching a bit from $P_i$ to $Q_i$ changes that expectation by
+\[
+ \frac{dz}{U}\left(c-\frac1{2U^d-1}\right)a_i+\frac zU e_i.
+\]
+Thus $\mu_j=\mathbb E_j K$ is within $qrz$ of $\nu_j=\mu_0+jD$, where
+\[
+ D= Ar\frac{dz}{U}\left(c-\frac1{2U^d-1}\right)\ge Ar/30,\qquad
+ D^2/v\ge CR/(900\cdot256).
+\]
+\newpage
+\hd{5 \quad Concentration and strictness}
+Change activity to $xe^t$ with $|t|\le1$, using primes for the resulting parameters. Each component still has independent base blocks, each either a single vertex or $K_{d,d}$, together with some forbidden vertices. For $K_{d,d}$ the second moment of its chosen size is at most $2dz'(1+dz')$, by summing over both sides and using $2(1+z')^d-1\ge(1+z')^d$. Hence
+\[
+ \operatorname{Var} J\le m z'(1+dz'),\qquad
+ \operatorname{Var} K\le m\theta'r'+(r')^2\operatorname{Var} J\le 50v .
+\]
+Here $dz'\le 2e$, $z'=\theta'/p$ and $\theta'r'\le e\theta r$. The second derivative of the log moment generating function of $K$ is this tilted variance. Integration twice and Markov's inequality at $t=\pm64R/D$ give, on either side separately,
+\[
+ \Pr_j(\pm(K-\mu_j)\ge hD)
+ \le\exp\{-64Rh+25v(64R/D)^2\}\le e^{-64Rh+R/10}.
+\]
+Indeed $D\ge CpRL/30$ and $D^2/v\ge CR/230400$.
+
+\hd{Comparing equal-length windows}
+At each centre $a$ use the $\lfloor D/4\rfloor$ consecutive integers starting at $\lfloor a-D/8\rfloor+1$. Use high windows at $\nu_j$ and low windows at $\nu_0-D/2$ and all $\nu_j+D/2$. They alternate. They lie strictly above $\theta m+2sr+2$ and below $m$: the filler gives $\mu_0\ge\theta m+mzr/4$, and $\mu_{L-1}\le\theta m+mzr/U$ since any allowed vertex has occupancy at most $z/U$. Indeed $m-\theta m-mzr/U=mr/U\ge mr/2$, $mzr\ge64CpRL^2$, and $D\le Ar\le 2CpRL$ since $dz/U\le1$ and $c<1$. Also $qrz+2\le L+2<D/100$ by $D\ge CpRL/30$.
+
+The high window at $\nu_j$ captures at least $(1-2e^{-6.3R})W_j$, before correction, using $h=1/10$. In either adjacent low window the distances from the means on each side are at least $(n+1/3)D$, indexed outwards from $n=0$. The corresponding weights are at most $3^{n+1}W_j$. Thus the actual low mass divided by $W_j$ is at most
+\[
+ e^{-12R}+2\sum_{n\ge0}3^{n+1}e^{-64R(n+1/3)+R/10}<2^{-R}/4.
+\]
+The actual high mass exceeds $W_j/2$. Equal lengths now give the desired pointwise comparison of a low minimum with either neighbouring high maximum.
+
+\hd{An absolute depth limit}
+The two-sided argument on page 2 gives more when we retain the change of $g_i$. Between peaks $b-a$ and $b+d$, the parameters $(i+1)/(m+1)$ for $b-a\le i<b+d$ lie in $[\theta,\beta]$, where $\beta=(p+1)x/(1+(p+1)x)$. This follows directly from the strict ratio tests at the two peaks. For $\theta\le u\le\beta$ we have $u(1-u)\le(1+1/p)\theta r=:J$. Thus $-(\log g_i)'\ge 1/((m+1)J)$ on the intervening real interval.
+
+The average of $\log g_i$ over the $a$ left steps exceeds the average over the $d$ right steps by at least $(a+d)/(2(m+1)J)$, by comparing average indices. Taking logs of the ratio bounds on each step gives, with $l=a+d$,
+\[
+ \frac{4R\log2}{l}+\frac{l}{2(m+1)J}\le\log(1+1/p).
+\]
+By AM--GM and $[\log(1+1/p)]^2\le1/[p(p+1)]$ (apply Cauchy--Schwarz to $\int_p^{p+1}dt/t$), any such dip satisfies $R\log2\le(m+1)/(8H)$. This uses equal private sizes and is a necessary condition, not an attainment claim.
+
+\newpage
+\hd{6 \quad Avoiding ties without leaving the bipartite class}
+Increasing $t$ by one deletes one edge. Newly admitted independent sets of the base must contain its two endpoints. Both are new, on opposite sides, so no core vertex can occur. In particular the change in the corona polynomial is a nonzero sum with nonnegative multiplicities of terms
+\[
+ X^h (1+pX)^{m-h},\qquad 2\le h\le2s.
+\]
+The weighted coefficients of each such term strictly decrease from index $k-1$ to $k$ when $k>\theta m+2sr+2$ and $k\le m$. In fact their ratio is $px(m-k+1)/(k-h)$, which is below one for $k>\theta(m+1)+rh$. Hence at a fixed such $k$ the difference $w_k-w_{k-1}$ strictly decreases with $t$. Each $k$ can exclude at most one value of $t$.
+
+For $k>\theta m+mzr+2$ the difference is already negative by the extension bound on page 2. Thus there are fewer than $s^2+1$ indices to check, and some choice of $t$ avoids all ties in the required range. The mass bounds hold uniformly in $t$. Now choose a minimum in each low window. Between two successive chosen minima a maximum occurs in the interior, dominates the intervening high window and is strict. These $L$ maxima have the required separating dips. \hfill$\square$
+
+\hd{An example with ordinary counts}
+For Figure 1 on the opening page take one block as on page 3, with $p=x=1$, $d=3$, $a=1200$ copies and $b=1577$ extra right vertices. No filler or other vertices are added to the base. It is connected and bipartite, of order $2da+b=8777$. Writing $B=1+X$ and $T=1+2X$, its corona polynomial is
+\[
+ (2T^3-B^3)^{1200}B^{5177}+T^{5177}B^{3600}-T^{3600}B^{5177}.
+\]
+The accompanying \texttt{check.py} computes all coefficients by integer recurrence. The only strict peaks are at $5093$ and $5251$, with a minimum at $5171$ between them. This finite example illustrates the definition. It does not rely on the large size threshold.
+
+\hd{Sources and status}
+{\small
+[1] J. McBee, \href{https://hexagonmath.org/pdf/2611.01250v1}{\emph{Smaller, Bipartite, and Lean 4-Verified Counterexamples to the Levit--Mandrescu Conjectures for Very Well-Covered Graphs}}, Hexagon 2611.01250v1 (2026), Theorem 1.3 and Section 4.
+
+[2] Evidence Press, \href{https://evidencepress.org/releases/clique-corona-unimodality-thresholds/}{\emph{How large must the private cliques be?}}, candidate release, 2 December 2026, Proposition 3 and Corollary 4.
+
+This is an AI-assisted working note. OpenAI Codex developed and checked the arguments with targeted input from Claude Fable 5.2. No external referee, priority determination or formal proof is implied.}
+\newpage
+\hd{Appendix \quad Unequal private cliques}
+The upper bound $25+8\sqrt{N/R}$ still holds when each private size $p_i$ lies in $[p,2p]$. Keep $H,N,v,\theta,r$ defined using $p$ and put $n_*=\sum_i(1+p_i)\le3pm$. We give a second proof for this setting.
+
+\hd{Locating the peak}
+Let $E_k(a)$ be the elementary symmetric polynomial of degree $k$ in the entries $a_i$. The ratios $s_{k+1}/s_k$ lie between the corresponding ratios for $E_k((p_i))$ and $E_k((p_i+1))$. Here is an injection. Compare a donor of size $k+1$ with a receiver of size $k$. For the lower bound donors choose at most one private vertex per group and receivers are independent sets. For the upper bound donors are independent sets and receivers choose at most one arbitrary vertex per group.
+
+The groups occupied by exactly one set form a set $X$ of size $2h+1$, with $h$ receiver-only groups. Fix a perfect matching by inclusion from $h$-sets to $(h+1)$-sets of $X$ (the bipartite incidence graph is regular). Transfer the donor vertex in the unique added group to the receiver. Both families allow this. The image recovers $X$, the matched pair and the transferred vertex, proving the ratio claims by counting.
+
+After weighting by $x^k$ and normalising, the two bounding sequences are log-concave Poisson-binomial laws. By \href{https://doi.org/10.1214/aoms/1177703287}{Darroch's mode theorem}, a strict peak lies between $\sum_i p_ix/(1+p_ix)-1$ and $\sum_i (p_i+1)x/(1+(p_i+1)x)+1$. Thus $k>\theta m-1$ and the width is at most $mx/(1+px)^2+2=v/p+2$.
+
+\hd{Bounding the descent}
+For $\rho_j=w_{j+1}/w_j$, the Moon--Moser clique inequality on the complement gives $j^2\rho_{j-1}\le(j^2-1)\rho_j+xn_*$. Indeed let $e(I)$ count extensions. For an independent $j$-set $I$, summing $e(I-u)$ over $u\in I$ gives at most $(j-1)e(I)+n_*$ by counting vertices with zero or one neighbour in $I$. Summing over $I$ gives $\sum_{|J|=j-1}e(J)^2$ on the left, at least $j^2 s_j^2/s_{j-1}$ by Cauchy--Schwarz.
+
+If $v\ge4$, at a peak $k\ge3m\theta/4$. Iterating from $\rho_k<1$ gives $\rho_{k-t}\le1+xn_*t/[k(k-d)]$ for $1\le t\le d\le k/2$, by summing $1/j^2\le1/[j(j-1)]$. Hence
+\[
+ \log(w_k/w_{k-d})\le \frac{xn_*d(d+1)}{2k(k-d)}\le 11d^2/v.
+\]
+A dip requires $d\ge\sqrt{Rv}/8$ or $d>k/2\ge v/8$. The same spacing argument applies. For $v<4$ the width alone suffices. \hfill$\square$
+\end{document}
+
