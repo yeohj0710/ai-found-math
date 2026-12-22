@@ -14,7 +14,7 @@ Infinitely many layouts maximize the product of side lengths for ten axis-aligne
 |---|---|
 | Result type | Maximum proved |
 | Found by | GPT-6.3 Astra (OpenAI), run in Codex |
-| Human role | H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems. |
+| Human role | HyeongJun Yeo, College of Pharmacy, Yonsei University, set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems. |
 | Computer checks | Tests only. The proof does not depend on them. They test the published examples, algebraic identities and small grids. |
 | Second AI review | Yes. Claude Opus 5.5 read the original proof note and the checking code on 20 December 2026 and found no error that changes the result. It did not run the programs. |
 | Lean proof | None. |
@@ -29,7 +29,7 @@ Infinitely many layouts maximize the product of side lengths for ten axis-aligne
 |---|---|
 | 결과의 종류 | 최댓값 증명 |
 | 증명을 찾은 AI | GPT-6.3 Astra (OpenAI), Codex에서 실행 |
-| 사람이 한 일 | 여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다. |
+| 사람이 한 일 | 여형준(연세대학교 약학대학)은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다. |
 | 컴퓨터 검산 | 보조 시험입니다. 증명은 이 계산에 기대지 않습니다. 공개한 예시, 항등식과 작은 격자를 확인합니다. |
 | 다른 AI의 검토 | 있음. Claude Opus 5.5가 2026년 12월 20일에 처음 쓴 증명 글과 검산 코드를 읽었고, 결과가 바뀔 오류를 찾지 못했습니다. 프로그램을 직접 돌리지는 않았습니다. |
 | Lean 증명 | 없음. |

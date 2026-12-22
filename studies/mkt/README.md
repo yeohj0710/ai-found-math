@@ -14,7 +14,7 @@ MKT04의 완료 시간을 238에서 236으로 줄였습니다. MKT01과 MKT02의
 |---|---|
 | Result type | Minimum proved |
 | Found by | GPT-6.3 Astra (OpenAI), run in Codex |
-| Human role | H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems. |
+| Human role | HyeongJun Yeo, College of Pharmacy, Yonsei University, set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems. |
 | Computer checks | Part of the proof. The verifier enumerates machine routes and checks every schedule. The 35-trip minimum for MKT01 also needs a C++ program. |
 | Second AI review | None on record. |
 | Lean proof | None. |
@@ -29,7 +29,7 @@ MKT04의 완료 시간을 238에서 236으로 줄였습니다. MKT01과 MKT02의
 |---|---|
 | 결과의 종류 | 최솟값 증명 |
 | 증명을 찾은 AI | GPT-6.3 Astra (OpenAI), Codex에서 실행 |
-| 사람이 한 일 | 여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다. |
+| 사람이 한 일 | 여형준(연세대학교 약학대학)은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다. |
 | 컴퓨터 검산 | 계산이 증명의 일부입니다. 운반 경로를 모두 세고 일정을 하나하나 확인합니다. MKT01의 최소 운반 35회에는 C++ 프로그램도 필요합니다. |
 | 다른 AI의 검토 | 기록 없음. |
 | Lean 증명 | 없음. |

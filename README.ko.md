@@ -2,7 +2,7 @@
 
 [English](README.md) | [웹사이트](https://hyeongjunyeo.vercel.app/math) | [기계가 읽는 목록](studies.json)
 
-이 저장소에는 AI(GPT-6.3 Astra)가 증명이나 배치를 찾은 연구 31건이 있습니다. 여형준은 목표를 정하고 AI를 돌린 뒤, 연구자가 확인하고 쓸 수 있도록 결과를 공개합니다. 이 분야의 전문가가 아닌 약학대학 학생이며, 증명 자체의 공로는 주장하지 않습니다.
+이 저장소에는 AI(GPT-6.3 Astra)가 증명이나 배치를 찾은 연구 33건이 있습니다. 여형준은 목표를 정하고 AI를 돌린 뒤, 연구자가 확인하고 쓸 수 있도록 결과를 공개합니다. 이 분야의 전문가가 아닌 약학대학 학생이며, 증명 자체의 공로는 주장하지 않습니다.
 
 **아직 어떤 결과도 사람 전문가가 검토하지 않았습니다.** 확인이 필요한 심사 전 원고로 읽어 주세요. 무엇을 무엇으로 확인했고 무엇을 확인하지 않았는지 연구마다 적었습니다.
 
@@ -43,10 +43,12 @@
 - 다른 AI의 검토: 일부. Claude Opus 5.5가 발췌본에서 보조정리 4와 10에 관한 두 질문을 검토했고 반례를 찾지 못했습니다. 논문 전체 검토는 끝내지 못했습니다. 증명을 찾은 AI가 하한을 더 짧게 다시 유도하기도 했습니다.
 - 논문: [한국어](studies/binary-merge/paper/Binary-Merge-Approximation-KO-HJ-Yeo.pdf), [영어](studies/binary-merge/paper/Binary-Merge-Approximation-EN-HJ-Yeo.pdf). [해설](https://hyeongjunyeo.vercel.app/math/binary-merge). 영상: [한국어](https://www.youtube.com/watch?v=R8mNjZTycdo), [영어](https://www.youtube.com/watch?v=d3f_KjsehdM)
 
-## 나머지 연구 27건
+## 나머지 연구 29건
 
 | 연구 | 결과의 종류 | 컴퓨터 검산 | 다른 AI의 검토 | Lean | 사람 전문가 | 본문 |
 |---|---|---|---|---|---|---|
+| [반복 규칙 문법과 단일문자 출력](studies/grammar-reduction/README.md) | 근사 알고리즘과 두 문제 사이의 환원 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/grammar-reduction/paper/Grammar-Reduction-KO-HJ-Yeo.pdf) |
+| [양방향 복사 압축의 문구 수와 참조 깊이](studies/copy-depth/README.md) | 상한과 하한의 차수 일치 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/copy-depth/paper/Copy-Depth-KO-HJ-Yeo.pdf) |
 | [정사각형 10개와 11개의 최적 배치 수](studies/plus/README.md) | 최댓값 증명 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/plus/paper/packing-ko.pdf) |
 | [그래프의 독립집합 개수에 나타나는 극댓값](studies/peaks/README.md) | 상한과 하한 | 보조 시험 | 일부 | 없음 | 없음 | [PDF](studies/peaks/paper/Peaks-KO-HJ-Yeo.pdf) |
 | [같은 각도로 기울인 정사각형의 변 길이 합](studies/common-angle/README.md) | 최댓값 증명 | 보조 시험 | 없음 | 없음 | 없음 | [PDF](studies/common-angle/paper/CommonAngle-KO-HJ-Yeo.pdf) |
@@ -82,7 +84,7 @@
 - **Lean.** 증명 보조기 Lean으로 형식 증명을 했는지 적었습니다.
 - **사람 전문가.** 그 분야 연구자가 확인했는지 적었습니다.
 
-나머지 27건은 최초라고 주장하지 않습니다. 공개된 표의 값을 높인 연구에는 어느 표를 언제 보고 비교했는지 적어 두었습니다.
+나머지 29건은 최초라고 주장하지 않습니다. 공개된 표의 값을 높인 연구에는 어느 표를 언제 보고 비교했는지 적어 두었습니다.
 
 ## 직접 검산하기
 
@@ -103,10 +105,6 @@ python run_checks.py --slow       # 오래 걸리거나 컴파일이 필요한 �
 `studies/<이름>/` 안에 상태를 적은 README, 영어와 한국어 PDF와 TeX 또는 Typst 원본이 있는 `paper/`, 프로그램과 인증서가 있는 `code/`, 그림 `figure.svg`가 있습니다. 초기 연구 11건은 조판한 논문 대신 증명 글(`code/proof.md`)이나 예전 형식의 글을 실었습니다. 영상은 유튜브에 두고 링크만 겁니다. 재생목록: [한국어](https://www.youtube.com/playlist?list=PLS1S0xOo9-oE), [영어](https://www.youtube.com/playlist?list=PLeaQWW7UsNqo).
 
 정사각형, 원, 정삼각형 배치 연구는 [packing-products](https://github.com/yeohj0710/packing-products)에 먼저 공개했습니다. 처음 만든 압축 파일과 시각 증명은 그곳에 그대로 있습니다.
-
-## 영구 보관본
-
-2026년 12월 22일 판을 Software Heritage에 보관했습니다. 식별번호는 [`swh:1:dir:257b00d69c0bfce7f6933653a7546f498b83d757`](https://archive.softwareheritage.org/swh:1:dir:257b00d69c0bfce7f6933653a7546f498b83d757;origin=https://github.com/yeohj0710/ai-found-math;visit=swh:1:snp:8c8c12b0ff000c125ddaa0e60f307018fe6c6d6b;anchor=swh:1:rev:0526e151e37ebf2ccadbf68d61d5fb1b7ccd7123)입니다. 보관했다고 해서 심사를 받은 것은 아닙니다. 그 뒤에 고친 내용은 다시 보관하기 전까지 이 저장소에만 있습니다.
 
 ## 오류 제보
 

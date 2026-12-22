@@ -14,7 +14,7 @@ When positions have different prices, more marks can cost less. Assuming P ≠ N
 |---|---|
 | Result type | Matching orders |
 | Found by | GPT-6.3 Astra (OpenAI), run in Codex |
-| Human role | H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems. |
+| Human role | HyeongJun Yeo, College of Pharmacy, Yonsei University, set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems. |
 | Computer checks | Tests only. The proof does not depend on them. Six programs solve small inputs and test the constructions used in the proofs. |
 | Second AI review | Yes. Claude Opus 5.6 reviewed the manuscript and then the strengthened price bound, and found no fatal error. The text was edited afterwards. |
 | Lean proof | None. |
@@ -29,7 +29,7 @@ When positions have different prices, more marks can cost less. Assuming P ≠ N
 |---|---|
 | 결과의 종류 | 상한과 하한 |
 | 증명을 찾은 AI | GPT-6.3 Astra (OpenAI), Codex에서 실행 |
-| 사람이 한 일 | 여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다. |
+| 사람이 한 일 | 여형준(연세대학교 약학대학)은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다. |
 | 컴퓨터 검산 | 보조 시험입니다. 증명은 이 계산에 기대지 않습니다. 프로그램 여섯 개가 작은 입력을 풀고 증명에 쓴 구성을 확인합니다. |
 | 다른 AI의 검토 | 있음. Claude Opus 5.6이 원고를 검토하고, 이어서 강화한 비용 하한도 검토했으며, 결론을 무너뜨리는 오류를 찾지 못했습니다. 그 뒤에 문장을 더 다듬었습니다. |
 | Lean 증명 | 없음. |

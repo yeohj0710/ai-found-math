@@ -2,7 +2,7 @@
 
 [한국어](README.ko.md) | [Website](https://hyeongjunyeo.vercel.app/en/math) | [Machine-readable index](studies.json)
 
-This repository holds 31 studies whose proofs or constructions were found by an AI system, GPT-6.3 Astra. H. J. Yeo set the goals, ran the AI and publishes the results so that researchers can check and use them. Yeo is a pharmacy student, not a specialist in these fields, and does not claim credit for the proofs.
+This repository holds 33 studies whose proofs or constructions were found by an AI system, GPT-6.3 Astra. H. J. Yeo set the goals, ran the AI and publishes the results so that researchers can check and use them. Yeo is a pharmacy student, not a specialist in these fields, and does not claim credit for the proofs.
 
 **No human expert has reviewed any of these results yet.** Read them as preprints that need checking. Each study states what was checked, by what, and what was not.
 
@@ -43,10 +43,12 @@ We give matching bounds on the approximation ratio for the number of tokens left
 - Second AI review: Partial. Claude Opus 5.5 examined two questions about Lemmas 4 and 10 from an excerpt and found no counterexample. Its review of the full paper did not finish. The AI that found the proof also re-derived the lower bound in a shorter form.
 - Paper: [English](studies/binary-merge/paper/Binary-Merge-Approximation-EN-HJ-Yeo.pdf), [Korean](studies/binary-merge/paper/Binary-Merge-Approximation-KO-HJ-Yeo.pdf). [Study page](https://hyeongjunyeo.vercel.app/en/math/binary-merge). Videos: [Korean](https://www.youtube.com/watch?v=R8mNjZTycdo), [English](https://www.youtube.com/watch?v=d3f_KjsehdM)
 
-## The other 27 studies
+## The other 29 studies
 
 | Study | Result type | Computer checks | Second AI | Lean | Human expert | Text |
 |---|---|---|---|---|---|---|
+| [Run-length grammars and unary outputs](studies/grammar-reduction/README.md) | Approximation algorithm and a reduction between two problems | tests | yes | none | none | [PDF](studies/grammar-reduction/paper/Grammar-Reduction-EN-HJ-Yeo.pdf) |
+| [Size and depth in bidirectional copying](studies/copy-depth/README.md) | Matching orders | tests | yes | none | none | [PDF](studies/copy-depth/paper/Copy-Depth-EN-HJ-Yeo.pdf) |
 | [Counting optimal layouts for ten and eleven squares](studies/plus/README.md) | Maximum proved | tests | yes | none | none | [PDF](studies/plus/paper/packing.pdf) |
 | [Peaks in the counts of independent sets by size](studies/peaks/README.md) | Matching orders | tests | partial | none | none | [PDF](studies/peaks/paper/peaks.pdf) |
 | [The maximum side sum at a common orientation](studies/common-angle/README.md) | Maximum proved | tests | none | none | none | [PDF](studies/common-angle/paper/CommonAngle-EN-HJ-Yeo.pdf) |
@@ -82,7 +84,7 @@ How to read the columns:
 - **Lean.** Whether the result is formalized in the Lean proof assistant.
 - **Human expert.** Whether a specialist has checked it.
 
-None of these 27 studies claims to be first. Several improve values in published tables, and each study page says which table and when it was read.
+None of these 29 studies claims to be first. Several improve values in published tables, and each study page says which table and when it was read.
 
 ## Check the results yourself
 
@@ -103,10 +105,6 @@ On 22 December 2026 all checks, including the slow ones, passed on a clean copy 
 `studies/<name>/` contains a README with the status, `paper/` with the English and Korean PDFs and their TeX or Typst source, `code/` with programs and certificates, and `figure.svg`. Eleven early studies have a plain proof note (`code/proof.md`) or an older note format instead of a typeset paper. Videos stay on YouTube and are linked. Playlists: [Korean](https://www.youtube.com/playlist?list=PLS1S0xOo9-oE), [English](https://www.youtube.com/playlist?list=PLeaQWW7UsNqo).
 
 The square, disk and triangle packing results first appeared in [packing-products](https://github.com/yeohj0710/packing-products), which keeps the original archives byte for byte with a timestamp.
-
-## Permanent copy
-
-The version of 22 December 2026 is archived at Software Heritage as [`swh:1:dir:257b00d69c0bfce7f6933653a7546f498b83d757`](https://archive.softwareheritage.org/swh:1:dir:257b00d69c0bfce7f6933653a7546f498b83d757;origin=https://github.com/yeohj0710/ai-found-math;visit=swh:1:snp:8c8c12b0ff000c125ddaa0e60f307018fe6c6d6b;anchor=swh:1:rev:0526e151e37ebf2ccadbf68d61d5fb1b7ccd7123). Archiving is not a review. Later corrections appear only in this repository until it is archived again.
 
 ## Corrections
 

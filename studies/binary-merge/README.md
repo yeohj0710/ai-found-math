@@ -14,7 +14,7 @@ We give matching bounds on the approximation ratio for the number of tokens left
 |---|---|
 | Result type | Matching orders |
 | Found by | GPT-6.3 Astra (OpenAI), run in Codex |
-| Human role | H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems. |
+| Human role | HyeongJun Yeo, College of Pharmacy, Yonsei University, set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems. |
 | Computer checks | Tests only. The proof does not depend on them. Three programs test lemmas, counterexamples and the construction on small inputs. |
 | Second AI review | Partial. Claude Opus 5.5 examined two questions about Lemmas 4 and 10 from an excerpt and found no counterexample. Its review of the full paper did not finish. The AI that found the proof also re-derived the lower bound in a shorter form. |
 | Lean proof | None. |
@@ -29,7 +29,7 @@ We give matching bounds on the approximation ratio for the number of tokens left
 |---|---|
 | 결과의 종류 | 상한과 하한 |
 | 증명을 찾은 AI | GPT-6.3 Astra (OpenAI), Codex에서 실행 |
-| 사람이 한 일 | 여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다. |
+| 사람이 한 일 | 여형준(연세대학교 약학대학)은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다. |
 | 컴퓨터 검산 | 보조 시험입니다. 증명은 이 계산에 기대지 않습니다. 프로그램 세 개가 작은 입력에서 보조정리, 반례와 구성을 확인합니다. |
 | 다른 AI의 검토 | 일부. Claude Opus 5.5가 발췌본에서 보조정리 4와 10에 관한 두 질문을 검토했고 반례를 찾지 못했습니다. 논문 전체 검토는 끝내지 못했습니다. 증명을 찾은 AI가 하한을 더 짧게 다시 유도하기도 했습니다. |
 | Lean 증명 | 없음. |

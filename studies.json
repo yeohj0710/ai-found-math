@@ -11,7 +11,7 @@
   "scope_ko": "저장 공간에 관한 이론 결과입니다. 원하는 글자 하나를 빠르게 꺼내는 기능은 없습니다. 식에 숨은 상수도 커서 실용적인 압축기로 쓰기는 어렵습니다. 검산 코드는 짧은 문자열에서 저장과 복원이 맞는지, 증명에 쓰인 조건이 지켜지는지 확인합니다. 모든 길이에 대한 증명은 논문에 있습니다.",
   "status": {
    "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
-   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
    "computer_checks": "Tests only. The proof does not depend on them. Two separately written implementations compress and restore finite strings and test conditions used in the proof.",
    "second_ai_review": "Yes. Claude Opus 5.6 re-derived the proof step by step, wrote its own programs and found no gap. It also prepared the published exposition.",
    "lean": "Size bound only. The size bound (Theorem 4.12) is fully proved in Lean 4, so the space bound and the reachability of γ are machine-checked. The running time of the algorithms (Section 5) and the counting theorem (Theorem 1.2, Section 6) are not formalized. Whether the Lean statement matches the paper still has to be read by a person.",
@@ -20,7 +20,7 @@
   },
   "status_ko": {
    "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
-   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "human_role": "여형준(연세대학교 약학대학)은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
    "computer_checks": "보조 시험입니다. 증명은 이 계산에 기대지 않습니다. 따로 짠 두 프로그램이 유한한 문자열을 압축했다가 되돌리고, 증명에 쓴 조건을 확인합니다.",
    "second_ai_review": "있음. Claude Opus 5.6이 증명을 단계마다 다시 유도하고 프로그램을 따로 짰으며, 빈틈을 찾지 못했습니다. 공개한 원고의 설명도 이 AI가 다시 썼습니다.",
    "lean": "크기 증명만 완료. 크기 증명(정리 4.12)을 Lean 4로 끝까지 증명했습니다. 그래서 저장 공간의 상한과 γ의 도달 가능성은 컴퓨터가 확인했습니다. 알고리즘의 속도(5절)와 문자열 개수 정리(정리 1.2, 6절)는 Lean으로 옮기지 않았습니다. Lean에 적은 문장이 논문과 같은 뜻인지는 사람이 읽어 봐야 합니다.",
@@ -85,7 +85,7 @@
   "scope_ko": "길이가 매우 길 때의 이론 결과이며 실용적인 압축기는 아닙니다. 최솟값의 상수배 안에 드는 빠른 알고리즘이 있는지는 여전히 모릅니다. 검산 코드는 유한한 문자열에서 압축과 복원, 증명에 쓰인 조건을 확인합니다.",
   "status": {
    "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
-   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
    "computer_checks": "Tests only. The proof does not depend on them. Two separately written implementations compress and restore finite strings and test conditions used in the proof.",
    "second_ai_review": "Yes. Claude Opus 5.6 re-derived the size proofs, wrote its own implementation and found no gap. It read the running time sections without implementing them. A later AI check (GPT-6.3 Astra, 22 December 2026) found one missing case in Section 5.1, on choosing the orders. It is corrected here. The theorems and bounds did not change. Claude Opus 5.6 also prepared the published exposition.",
    "lean": "None.",
@@ -94,7 +94,7 @@
   },
   "status_ko": {
    "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
-   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "human_role": "여형준(연세대학교 약학대학)은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
    "computer_checks": "보조 시험입니다. 증명은 이 계산에 기대지 않습니다. 따로 짠 두 프로그램이 유한한 문자열을 압축했다가 되돌리고, 증명에 쓴 조건을 확인합니다.",
    "second_ai_review": "있음. Claude Opus 5.6이 크기 증명을 다시 유도하고 프로그램을 따로 짰으며, 빈틈을 찾지 못했습니다. 실행 시간 부분은 읽어서 확인했고 구현하지는 않았습니다. 그 뒤 다른 AI 점검(GPT-6.3 Astra, 2026년 12월 22일)에서 순서를 고르는 5.1절에 빠진 경우 하나를 찾아 고쳤습니다. 정리와 상한은 바뀌지 않았습니다. 공개한 원고의 설명은 Claude Opus 5.6이 다시 썼습니다.",
    "lean": "없음.",
@@ -175,7 +175,7 @@
   "scope_ko": "위치별 비용을 허용한 문제의 하한입니다. 모든 비용이 1이고 낱말의 길이에 제한이 없을 때 상수배 근사가 가능한지는 이 원고에서 해결하지 못했습니다. 검산 코드는 작은 입력의 해와 증명에 쓰인 구성을 확인합니다.",
   "status": {
    "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
-   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
    "computer_checks": "Tests only. The proof does not depend on them. Six programs solve small inputs and test the constructions used in the proofs.",
    "second_ai_review": "Yes. Claude Opus 5.6 reviewed the manuscript and then the strengthened price bound, and found no fatal error. The text was edited afterwards.",
    "lean": "None.",
@@ -184,7 +184,7 @@
   },
   "status_ko": {
    "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
-   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "human_role": "여형준(연세대학교 약학대학)은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
    "computer_checks": "보조 시험입니다. 증명은 이 계산에 기대지 않습니다. 프로그램 여섯 개가 작은 입력을 풀고 증명에 쓴 구성을 확인합니다.",
    "second_ai_review": "있음. Claude Opus 5.6이 원고를 검토하고, 이어서 강화한 비용 하한도 검토했으며, 결론을 무너뜨리는 오류를 찾지 못했습니다. 그 뒤에 문장을 더 다듬었습니다.",
    "lean": "없음.",
@@ -243,7 +243,7 @@
   "scope_ko": "Baliga, Xie, Byju의 추측 38이 다룬 두 방식에 적용됩니다. 선택한 쌍을 왼쪽부터 겹치지 않게 모두 바꾸거나 일부만 바꿀 수 있습니다. 예산을 하나씩 고정해도 같은 하한이 성립한다는 뜻은 아닙니다. 실제 언어 모델의 처리 속도는 다루지 않습니다.",
   "status": {
    "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
-   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
    "computer_checks": "Tests only. The proof does not depend on them. Three programs test lemmas, counterexamples and the construction on small inputs.",
    "second_ai_review": "Partial. Claude Opus 5.5 examined two questions about Lemmas 4 and 10 from an excerpt and found no counterexample. Its review of the full paper did not finish. The AI that found the proof also re-derived the lower bound in a shorter form.",
    "lean": "None.",
@@ -252,7 +252,7 @@
   },
   "status_ko": {
    "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
-   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "human_role": "여형준(연세대학교 약학대학)은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
    "computer_checks": "보조 시험입니다. 증명은 이 계산에 기대지 않습니다. 프로그램 세 개가 작은 입력에서 보조정리, 반례와 구성을 확인합니다.",
    "second_ai_review": "일부. Claude Opus 5.5가 발췌본에서 보조정리 4와 10에 관한 두 질문을 검토했고 반례를 찾지 못했습니다. 논문 전체 검토는 끝내지 못했습니다. 증명을 찾은 AI가 하한을 더 짧게 다시 유도하기도 했습니다.",
    "lean": "없음.",
@@ -285,6 +285,176 @@
   "slow_checks": []
  },
  {
+  "id": "grammar-reduction",
+  "title": "Run-length grammars and unary outputs",
+  "title_ko": "반복 규칙 문법과 단일문자 출력",
+  "date": "2026-12-22",
+  "kind": "Approximation algorithm and a reduction between two problems",
+  "summary": "A long text can be rewritten as short rules that rebuild it. Let G be the smallest total size of such rules when one rule may repeat a block many times, and let L = 1 + ln(n/G) for a text of length n. This draft gives a polynomial-time algorithm that finds rules of total size O(G √L ln(2 + L)). When repeat rules are not allowed, it shows that an approximation ratio below the order of log n / log log n can be reached for all texts exactly when it can be reached for the simpler task of building several runs of one letter.",
+  "summary_ko": "긴 글은 그 글을 다시 만들어 내는 짧은 규칙 묶음으로 바꿔 쓸 수 있습니다. 규칙 하나로 같은 토막을 여러 번 반복해도 될 때 가장 작은 규칙 묶음의 크기를 G, 글의 길이를 n이라 하고 L = 1 + ln(n/G)로 둡니다. 이 초안은 크기가 O(G √L ln(2 + L))인 규칙 묶음을 다항 시간에 찾는 알고리즘을 제시합니다. 반복 규칙을 쓸 수 없을 때는, 모든 글에서 근사비를 log n / log log n보다 낮은 차수로 내릴 수 있는지가 한 글자를 여러 길이로 늘어놓는 더 단순한 문제에서 그럴 수 있는지와 같다는 것도 보입니다.",
+  "scope": "This is a theoretical result for very long texts. The running time is polynomial but far too slow for real compression. It does not lower the ratio for ordinary grammars by itself, and whether a constant ratio is possible stays open in both models. The separate smallest-grammar study gives a better ratio for ordinary grammars directly. This one treats grammars with repeat rules, and shows that lowering the ordinary ratio further comes down to one-letter texts. The draft has not been peer reviewed.",
+  "scope_ko": "아주 긴 글에 대한 이론 결과입니다. 다항 시간이지만 실제 압축에 쓰기에는 너무 느립니다. 이 결과만으로 일반 문법의 근사비가 낮아지지는 않으며, 두 방식 모두 상수배 근사가 가능한지는 아직 모릅니다. 따로 공개한 최소 문법 연구는 일반 문법의 근사비를 직접 낮췄습니다. 이 연구는 반복 규칙이 있는 문법을 다루고, 일반 문법의 근사비를 거기서 더 낮추는 문제가 한 글자 문제로 바뀐다는 것을 보입니다. 심사를 받지 않은 초안입니다.",
+  "status": {
+   "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI found the proof and picked the specific problem.",
+   "computer_checks": "Tests only. The proof does not depend on them. The programs build and decode grammars for finite texts and test the conditions used in the proof.",
+   "second_ai_review": "Yes. Claude Opus 5.6 re-derived both theorems step by step. It found one missing case in Section 17 of the proof and in the code, and repaired both. It wrote its own programs for the partitions, the periodic part and the covering step, but did not reimplement the full construction. No other AI has checked the repair.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "No claim of being first. One direction of the comparison with one-letter texts is due to Charikar et al. (2005). A literature search run with AI up to 22 December 2026 found no earlier proof of Theorem 1 or of the other direction. It does not prove priority."
+  },
+  "status_ko": {
+   "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
+   "human_role": "여형준(연세대학교 약학대학)은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 증명을 찾고 구체적인 문제를 고른 것은 AI입니다.",
+   "computer_checks": "보조 시험입니다. 증명은 이 계산에 기대지 않습니다. 프로그램이 유한한 문자열의 문법을 만들었다가 되돌리고, 증명에 쓴 조건을 시험합니다.",
+   "second_ai_review": "있음. Claude Opus 5.6이 두 정리를 단계마다 다시 유도했습니다. 증명 17절과 코드에서 빠진 경우 하나를 찾아 둘 다 보충했습니다. 분할, 주기, 묶음 선택 단계는 프로그램을 따로 짰지만 전체 구성을 새로 구현하지는 않았습니다. 보충한 부분을 또 다른 AI가 확인하지는 않았습니다.",
+   "lean": "없음.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "최초라고 주장하지 않습니다. 한 글자 문제와 비교하는 두 방향 중 하나는 Charikar 등(2005)의 결과입니다. 2026년 12월 22일까지 AI로 문헌을 찾아보았으나 정리 1이나 나머지 방향을 먼저 증명한 글은 나오지 않았습니다. 이 조사로 최초임을 확정할 수는 없습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/grammar-reduction",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/grammar-reduction",
+  "videos": {},
+  "checks": [
+   [
+    "code/checks-1",
+    "python",
+    "check_periods.py"
+   ],
+   [
+    "code/checks-1",
+    "python",
+    "check_marks.py"
+   ],
+   [
+    "code/checks-1",
+    "python",
+    "check_groups.py"
+   ],
+   [
+    "code/checks-1",
+    "python",
+    "check_generator.py"
+   ],
+   [
+    "code/checks-1",
+    "python",
+    "check_cover.py"
+   ],
+   [
+    "code/checks-1",
+    "python",
+    "check_reduction.py"
+   ],
+   [
+    "code/checks-1",
+    "python",
+    "check_short.py"
+   ],
+   [
+    "code/checks-2",
+    "python",
+    "own_check.py",
+    "cover"
+   ]
+  ],
+  "slow_checks": [
+   [
+    "code/checks-2",
+    "python",
+    "own_check.py",
+    "partition"
+   ],
+   [
+    "code/checks-2",
+    "python",
+    "own_check.py",
+    "periods"
+   ]
+  ]
+ },
+ {
+  "id": "copy-depth",
+  "title": "Size and depth in bidirectional copying",
+  "title_ko": "양방향 복사 압축의 문구 수와 참조 깊이",
+  "date": "2026-12-22",
+  "kind": "Matching orders",
+  "summary": "A text can be stored as phrases that either spell one letter or copy an equal stretch from elsewhere in the text. Reading one letter may then mean following many copies in a row. For every limit on that number of steps, this draft determines the worst-case number of phrases up to a constant factor. For example, some two-letter texts of length n that need at most five phrases need about √n phrases, up to a constant factor, once only one step is allowed.",
+  "summary_ko": "글을 저장할 때 글자를 직접 적거나, 같은 내용이 나오는 다른 곳을 가리키는 문구로 나눌 수 있습니다. 그러면 글자 하나를 읽으려고 가리키는 곳을 여러 번 따라가야 할 때가 있습니다. 이 초안은 따라가는 횟수를 제한할 때 최악의 경우 문구가 몇 개 필요한지를 모든 제한값에서 상수배 안으로 구했습니다. 예를 들어 문구 다섯 개 이내로 쓸 수 있는 길이 n의 두 글자짜리 글도, 한 번만 따라가게 하면 √n에 비례하는 수의 문구가 필요할 수 있습니다.",
+  "scope": "This is a theoretical result about reading by following copies. An index that computes letters in other ways is not covered. It holds when the phrase budget is above a fixed constant, and the hidden constants are not evaluated. The section on running time is a sketch. The draft has not been peer reviewed.",
+  "scope_ko": "복사 원본을 따라가며 글자를 읽는 방식에 대한 이론 결과입니다. 다른 계산으로 글자를 찾는 색인에는 적용되지 않습니다. 문구 예산이 정해진 상수보다 클 때 성립하고, 숨은 상수는 계산하지 않았습니다. 실행 시간을 다룬 절은 개요만 적었습니다. 심사를 받지 않은 초안입니다.",
+  "status": {
+   "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI found the proof and picked the specific problem.",
+   "computer_checks": "Tests only. The proof does not depend on them. Two separately written sets of programs test the steps of the construction and the lower bound on finite texts.",
+   "second_ai_review": "Yes. Claude Opus 5.6 re-derived both theorems step by step, wrote its own programs and found no gap. It corrected the account of prior work. It checked the running-time section only in outline.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "No claim of being first. Shibata and Fujie (arXiv 2608.03351, August 2026) had proved bounds of the same form for LZ77 with large depth limits. A literature search run with AI up to 22 December 2026 found no earlier result for bidirectional copying at every depth. It does not prove priority."
+  },
+  "status_ko": {
+   "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
+   "human_role": "여형준(연세대학교 약학대학)은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 증명을 찾고 구체적인 문제를 고른 것은 AI입니다.",
+   "computer_checks": "보조 시험입니다. 증명은 이 계산에 기대지 않습니다. 따로 짠 두 벌의 프로그램이 유한한 문자열에서 구성 단계와 하한의 조건을 시험합니다.",
+   "second_ai_review": "있음. Claude Opus 5.6이 두 정리를 단계마다 다시 유도하고 프로그램을 따로 짰으며, 빈틈을 찾지 못했습니다. 선행 연구에 대한 서술도 바로잡았습니다. 실행 시간을 다룬 절은 큰 흐름만 확인했습니다.",
+   "lean": "없음.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "최초라고 주장하지 않습니다. LZ77에서 깊이 제한이 클 때의 같은 꼴 결과는 Shibata와 Fujie(arXiv 2608.03351, 2026년 8월)가 먼저 증명했습니다. 2026년 12월 22일까지 AI로 문헌을 찾아보았으나 양방향 복사에서 모든 깊이를 다룬 앞선 결과는 나오지 않았습니다. 이 조사로 최초임을 확정할 수는 없습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/copy-depth",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/copy-depth",
+  "videos": {},
+  "checks": [
+   [
+    "code/checks-1",
+    "python",
+    "demo.py"
+   ],
+   [
+    "code/checks-1",
+    "python",
+    "contour.py"
+   ],
+   [
+    "code/checks-1",
+    "python",
+    "check_balance.py"
+   ],
+   [
+    "code/checks-1",
+    "python",
+    "check_phase.py"
+   ],
+   [
+    "code/checks-1",
+    "python",
+    "check_rules.py"
+   ],
+   [
+    "code/checks-1",
+    "python",
+    "check_entropy_line.py"
+   ],
+   [
+    "code/checks-1",
+    "python",
+    "check_budget.py"
+   ],
+   [
+    "code/checks-2",
+    "python",
+    "own_check.py"
+   ]
+  ],
+  "slow_checks": [
+   [
+    "code/checks-2",
+    "python",
+    "shortcut_check.py"
+   ]
+  ]
+ },
+ {
   "id": "plus",
   "title": "Counting optimal layouts for ten and eleven squares",
   "title_ko": "정사각형 10개와 11개의 최적 배치 수",
@@ -296,7 +466,7 @@
   "scope_ko": "모든 변이 상자와 평행해야 합니다. 상자를 돌리거나 뒤집어 위치가 달라지면 따로 세고, 같은 조각끼리 번호만 바꾸면 한 가지로 셉니다.",
   "status": {
    "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
-   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
    "computer_checks": "Tests only. The proof does not depend on them. They test the published examples, algebraic identities and small grids.",
    "second_ai_review": "Yes. Claude Opus 5.5 read the original proof note and the checking code on 20 December 2026 and found no error that changes the result. It did not run the programs.",
    "lean": "None.",
@@ -305,7 +475,7 @@
   },
   "status_ko": {
    "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
-   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "human_role": "여형준(연세대학교 약학대학)은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
    "computer_checks": "보조 시험입니다. 증명은 이 계산에 기대지 않습니다. 공개한 예시, 항등식과 작은 격자를 확인합니다.",
    "second_ai_review": "있음. Claude Opus 5.5가 2026년 12월 20일에 처음 쓴 증명 글과 검산 코드를 읽었고, 결과가 바뀔 오류를 찾지 못했습니다. 프로그램을 직접 돌리지는 않았습니다.",
    "lean": "없음.",
@@ -344,7 +514,7 @@
   "scope_ko": "두 봉우리 사이에서 낮은 쪽 높이의 절반 이하로 내려가야 따로 셉니다. 이 조건을 없앴을 때의 최적 상한은 남아 있습니다.",
   "status": {
    "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
-   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
    "computer_checks": "Tests only. The proof does not depend on them. They verify finite examples of separated peaks.",
    "second_ai_review": "Partial. Claude Fable 5.2 answered targeted questions and contributed ideas while the proof was being developed. It did not review the finished paper.",
    "lean": "None.",
@@ -353,7 +523,7 @@
   },
   "status_ko": {
    "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
-   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "human_role": "여형준(연세대학교 약학대학)은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
    "computer_checks": "보조 시험입니다. 증명은 이 계산에 기대지 않습니다. 떨어진 봉우리가 나오는 유한한 예를 확인합니다.",
    "second_ai_review": "일부. 증명을 만드는 동안 Claude Fable 5.2가 정해진 질문에 답하고 아이디어를 보탰습니다. 완성한 논문을 따로 검토하지는 않았습니다.",
    "lean": "없음.",
@@ -392,7 +562,7 @@
   "scope_ko": "각도가 서로 달라도 모두 같은 방향으로 9.75도에서 10.25도 사이로 기울인 10개는 합이 2.9991보다 작습니다. 열 조각의 각도를 아무렇게나 정할 때의 최댓값은 아직 모릅니다. AI와 함께 작성한 외부 심사 전 원고입니다.",
   "status": {
    "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
-   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
    "computer_checks": "Tests only. The proof does not depend on them. They test rational inequalities and sample shifts.",
    "second_ai_review": "None on record.",
    "lean": "None.",
@@ -401,7 +571,7 @@
   },
   "status_ko": {
    "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
-   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "human_role": "여형준(연세대학교 약학대학)은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
    "computer_checks": "보조 시험입니다. 증명은 이 계산에 기대지 않습니다. 유리수 부등식과 표본 이동을 확인합니다.",
    "second_ai_review": "기록 없음.",
    "lean": "없음.",
@@ -432,7 +602,7 @@
   "scope_ko": "Aziz와 Lee의 정의 4와 11쪽 추측을 다룬 연구 초안입니다. 이미 정해진 당선자 명단을 검사합니다. 선거 결과를 정하는 모든 방법에 관한 결론은 아닙니다.",
   "status": {
    "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
-   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
    "computer_checks": "Tests only. The proof does not depend on them. The program tests the reduction on every labelled graph with up to five vertices.",
    "second_ai_review": "None on record.",
    "lean": "None.",
@@ -441,7 +611,7 @@
   },
   "status_ko": {
    "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
-   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "human_role": "여형준(연세대학교 약학대학)은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
    "computer_checks": "보조 시험입니다. 증명은 이 계산에 기대지 않습니다. 꼭짓점이 5개 이하인 모든 그래프에서 환원을 확인합니다.",
    "second_ai_review": "기록 없음.",
    "lean": "없음.",
@@ -472,7 +642,7 @@
   "scope_ko": "Dong 등 정리 3.9와 비교했습니다. 계수 2로도 충분한지는 미해결입니다. 교체 횟수의 상한이 위반 집단을 빠르게 찾는 알고리즘을 보장하지는 않습니다.",
   "status": {
    "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
-   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
    "computer_checks": "Tests only. The proof does not depend on them. The program tests 3,273 small instances.",
    "second_ai_review": "None on record.",
    "lean": "None.",
@@ -481,7 +651,7 @@
   },
   "status_ko": {
    "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
-   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "human_role": "여형준(연세대학교 약학대학)은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
    "computer_checks": "보조 시험입니다. 증명은 이 계산에 기대지 않습니다. 작은 사례 3,273건을 확인합니다.",
    "second_ai_review": "기록 없음.",
    "lean": "없음.",
@@ -512,7 +682,7 @@
   "scope_ko": "2019년 Math Magic에 실린 배치가 자유 회전에서도 최적임을 증명했습니다. 상자를 고정하고 같은 크기의 조각을 구분하지 않으면 큰 두 조각이 놓인 변에 따라 최적 배치가 네 부류로 나뉩니다. 각 부류에서 조각을 움직일 수 있는 범위도 구했습니다.",
   "status": {
    "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
-   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
    "computer_checks": "Part of the proof. The checker verifies an integer certificate with 8,792 end cases.",
    "second_ai_review": "None on record.",
    "lean": "None.",
@@ -521,7 +691,7 @@
   },
   "status_ko": {
    "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
-   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "human_role": "여형준(연세대학교 약학대학)은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
    "computer_checks": "계산이 증명의 일부입니다. 끝 갈래 8,792개로 된 정수 인증서를 검산합니다.",
    "second_ai_review": "기록 없음.",
    "lean": "없음.",
@@ -560,7 +730,7 @@
   "scope_ko": "실제로 가능한 합의 하한입니다. 회전을 허용한 최댓값이나 10개 문제 전체를 해결한 결과는 아닙니다. 16이 가능한 가장 작은 기준인지는 모릅니다.",
   "status": {
    "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
-   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
    "computer_checks": "Tests only. The proof does not depend on them. They verify the constructions at sample angles with exact arithmetic.",
    "second_ai_review": "None on record.",
    "lean": "None.",
@@ -569,7 +739,7 @@
   },
   "status_ko": {
    "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
-   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "human_role": "여형준(연세대학교 약학대학)은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
    "computer_checks": "보조 시험입니다. 증명은 이 계산에 기대지 않습니다. 표본 각도에서 배치를 정확한 산술로 확인합니다.",
    "second_ai_review": "기록 없음.",
    "lean": "없음.",
@@ -603,7 +773,7 @@
   "scope_ko": "전혀 다른 배치나 큰 회전으로 더 높은 점수를 얻을 수 있는지는 남아 있습니다.",
   "status": {
    "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
-   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
    "computer_checks": "Tests only. The proof does not depend on them. They verify the weights for sample sizes and one six-square example.",
    "second_ai_review": "Partial. Claude Fable 5.2 answered targeted questions and contributed ideas while the proof was being developed. It did not review the finished paper.",
    "lean": "None.",
@@ -612,7 +782,7 @@
   },
   "status_ko": {
    "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
-   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "human_role": "여형준(연세대학교 약학대학)은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
    "computer_checks": "보조 시험입니다. 증명은 이 계산에 기대지 않습니다. 여러 크기에서 가중치를 확인하고 정사각형 6개짜리 예 하나를 검산합니다.",
    "second_ai_review": "일부. 증명을 만드는 동안 Claude Fable 5.2가 정해진 질문에 답하고 아이디어를 보탰습니다. 완성한 논문을 따로 검토하지는 않았습니다.",
    "lean": "없음.",
@@ -646,7 +816,7 @@
   "scope_ko": "일정 변경이 완료 시점에 선형으로 작용하고 조기 완료와 지연 비용이 각각 시간에 비례한다고 가정했습니다. 수치는 실제 기업의 기록이 아닙니다. 첨부 파일의 verify.py로 231가지 조건을 검산할 수 있습니다.",
   "status": {
    "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
-   "human_role": "H. J. Yeo proposed the question and the deadline example, ran the AI and publishes the result, without claiming credit for the proof.",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, proposed the question and the deadline example, ran the AI and publishes the result, without claiming credit for the proof.",
    "computer_checks": "Tests only. The proof does not depend on them. The program checks 231 parameter combinations and two extreme cases.",
    "second_ai_review": "None on record.",
    "lean": "None.",
@@ -655,7 +825,7 @@
   },
   "status_ko": {
    "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
-   "human_role": "여형준은 질문과 마감일 사례를 제안하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다.",
+   "human_role": "여형준(연세대학교 약학대학)은 질문과 마감일 사례를 제안하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다.",
    "computer_checks": "보조 시험입니다. 증명은 이 계산에 기대지 않습니다. 매개변수 조합 231개와 극단 사례 두 개를 확인합니다.",
    "second_ai_review": "기록 없음.",
    "lean": "없음.",
@@ -686,7 +856,7 @@
   "scope_ko": "원에 붙인 번호는 무시합니다. 상자 전체의 회전과 반사까지 같은 것으로 보면 한 가지입니다.",
   "status": {
    "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
-   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
    "computer_checks": "Part of the proof. The certificate covers 46,066 order classes with 242,606 end cases. Two implementations check it.",
    "second_ai_review": "Yes. Claude Opus 5.5 read the original proof note and the checking code on 20 December 2026 and found no error that changes the result. It did not run the programs.",
    "lean": "None.",
@@ -695,7 +865,7 @@
   },
   "status_ko": {
    "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
-   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "human_role": "여형준(연세대학교 약학대학)은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
    "computer_checks": "계산이 증명의 일부입니다. 순서 유형 46,066개, 끝 갈래 242,606개로 된 인증서를 두 프로그램이 검산합니다.",
    "second_ai_review": "있음. Claude Opus 5.5가 2026년 12월 20일에 처음 쓴 증명 글과 검산 코드를 읽었고, 결과가 바뀔 오류를 찾지 못했습니다. 프로그램을 직접 돌리지는 않았습니다.",
    "lean": "없음.",
@@ -745,7 +915,7 @@
   "scope_ko": "변이 상자와 평행한 조건에서 증명했습니다. 자유롭게 기울이는 경우는 포함하지 않습니다.",
   "status": {
    "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
-   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
    "computer_checks": "Part of the proof. A C++ program covers all permutations for 14 squares.",
    "second_ai_review": "Yes. Claude Opus 5.5 read the original proof note and the checking code on 20 December 2026 and found no error that changes the result. It did not run the programs.",
    "lean": "None.",
@@ -754,7 +924,7 @@
   },
   "status_ko": {
    "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
-   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "human_role": "여형준(연세대학교 약학대학)은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
    "computer_checks": "계산이 증명의 일부입니다. C++ 프로그램이 정사각형 14개의 모든 순열을 다룹니다.",
    "second_ai_review": "있음. Claude Opus 5.5가 2026년 12월 20일에 처음 쓴 증명 글과 검산 코드를 읽었고, 결과가 바뀔 오류를 찾지 못했습니다. 프로그램을 직접 돌리지는 않았습니다.",
    "lean": "없음.",
@@ -794,7 +964,7 @@
   "scope_ko": "17/6은 이 조건을 둔 9개의 정확한 최댓값입니다. 한 조각을 더 넣고 그 조각만 기울일 수 있으면 합은 항상 37/12 미만입니다. 10개에서 달성할 수 있는 정확한 최댓값은 아직 모릅니다.",
   "status": {
    "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
-   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
    "computer_checks": "Part of the proof. The checker verifies an integer certificate with 27,229 end cases.",
    "second_ai_review": "None on record.",
    "lean": "None.",
@@ -803,7 +973,7 @@
   },
   "status_ko": {
    "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
-   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "human_role": "여형준(연세대학교 약학대학)은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
    "computer_checks": "계산이 증명의 일부입니다. 끝 갈래 27,229개로 된 정수 인증서를 검산합니다.",
    "second_ai_review": "기록 없음.",
    "lean": "없음.",
@@ -837,7 +1007,7 @@
   "scope_ko": "아래 첫 원고는 배치 조건을 증명합니다. 후속 논문에서는 기울인 조각의 변을 s라 할 때 필요한 범위를 1/6 < s < 0.573으로 좁혔습니다. 한 조각만 회전할 수 있으면 언제나 합이 37/12 미만입니다. 합이 3을 넘는 배치의 존재 여부와 여러 조각을 회전하는 문제는 남아 있습니다.",
   "status": {
    "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
-   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
    "computer_checks": "Part of the proof. The checker verifies 237 polynomial identities and 26,112 combinations.",
    "second_ai_review": "None on record.",
    "lean": "None.",
@@ -846,7 +1016,7 @@
   },
   "status_ko": {
    "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
-   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "human_role": "여형준(연세대학교 약학대학)은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
    "computer_checks": "계산이 증명의 일부입니다. 다항식 항등식 237개와 조합 26,112개를 검산합니다.",
    "second_ai_review": "기록 없음.",
    "lean": "없음.",
@@ -880,7 +1050,7 @@
   "scope_ko": "네 조건을 모두 만족해도 합이 3을 넘는다는 보장은 없습니다. 9개를 평행하게 두고 하나만 기울이면 각도 조건을 자동으로 만족합니다. 이 경우는 열 번째 조각의 크기를 따로 살펴야 합니다.",
   "status": {
    "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
-   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
    "computer_checks": "Constant comparisons only. The program checks the numerical cutoffs with exact fractions. The geometric argument is in the paper.",
    "second_ai_review": "None on record.",
    "lean": "None.",
@@ -889,7 +1059,7 @@
   },
   "status_ko": {
    "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
-   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "human_role": "여형준(연세대학교 약학대학)은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
    "computer_checks": "상수 비교만 맡습니다. 프로그램이 기준 각도를 정확한 분수로 확인하고, 기하 논증은 논문에 있습니다.",
    "second_ai_review": "기록 없음.",
    "lean": "없음.",
@@ -923,7 +1093,7 @@
   "scope_ko": "모두 늘려야 한다는 필요조건입니다. 가장 큰 두 무더기에 같은 수를 더하면서 승패를 항상 보존하면 최적 수순은 추가한 돌 수의 절반만큼 길어집니다. 두 증가량이 다른 경우는 아직 일부만 해결했습니다.",
   "status": {
    "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
-   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
    "computer_checks": "Part of the proof. The program verifies the finite certificate in the paper.",
    "second_ai_review": "None on record.",
    "lean": "None.",
@@ -932,7 +1102,7 @@
   },
   "status_ko": {
    "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
-   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "human_role": "여형준(연세대학교 약학대학)은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
    "computer_checks": "계산이 증명의 일부입니다. 논문에 실린 유한한 인증서를 검산합니다.",
    "second_ai_review": "기록 없음.",
    "lean": "없음.",
@@ -963,7 +1133,7 @@
   "scope_ko": "원래 ZIP의 검산기는 Python 최적화 옵션을 켜면 일부 검사를 건너뜁니다. 수정한 검산기를 사용하고 -O 옵션을 끄세요.",
   "status": {
    "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
-   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
    "computer_checks": "Part of the proof. The certificate covers 694 order classes. Two implementations check it.",
    "second_ai_review": "Yes. Claude Opus 5.5 read the original proof note and the checking code on 20 December 2026 and found no error that changes the result. It did not run the programs.",
    "lean": "None.",
@@ -972,7 +1142,7 @@
   },
   "status_ko": {
    "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
-   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "human_role": "여형준(연세대학교 약학대학)은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
    "computer_checks": "계산이 증명의 일부입니다. 순서 유형 694개로 된 인증서를 두 프로그램이 검산합니다.",
    "second_ai_review": "있음. Claude Opus 5.5가 2026년 12월 20일에 처음 쓴 증명 글과 검산 코드를 읽었고, 결과가 바뀔 오류를 찾지 못했습니다. 프로그램을 직접 돌리지는 않았습니다.",
    "lean": "없음.",
@@ -1016,7 +1186,7 @@
   "scope_ko": "회전과 반사, 원의 번호를 무시하면 한 가지입니다. 원문은 소수 근삿값과 정확한 해의 조건을 구분합니다.",
   "status": {
    "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
-   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
    "computer_checks": "Part of the proof. The certificate covers 115 order classes. Two implementations check the global bound.",
    "second_ai_review": "Yes. Claude Opus 5.5 read the original proof note and the checking code on 20 December 2026 and found no error that changes the result. It did not run the programs.",
    "lean": "None.",
@@ -1025,7 +1195,7 @@
   },
   "status_ko": {
    "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
-   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "human_role": "여형준(연세대학교 약학대학)은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
    "computer_checks": "계산이 증명의 일부입니다. 순서 유형 115개로 된 인증서를 검산합니다. 전체 상한은 두 프로그램이 확인합니다.",
    "second_ai_review": "있음. Claude Opus 5.5가 2026년 12월 20일에 처음 쓴 증명 글과 검산 코드를 읽었고, 결과가 바뀔 오류를 찾지 못했습니다. 프로그램을 직접 돌리지는 않았습니다.",
    "lean": "없음.",
@@ -1064,7 +1234,7 @@
   "scope_ko": "상자와 평행한 경우의 최댓값입니다. 기울여도 되는 문제에서는 이 점수 이상이 가능하다는 뜻입니다.",
   "status": {
    "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
-   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
    "computer_checks": "Part of the proof. A C++ program covers all 479,001,600 permutations.",
    "second_ai_review": "Yes. Claude Opus 5.5 read the original proof note and the checking code on 20 December 2026 and found no error that changes the result. It did not run the programs.",
    "lean": "None.",
@@ -1073,7 +1243,7 @@
   },
   "status_ko": {
    "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
-   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "human_role": "여형준(연세대학교 약학대학)은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
    "computer_checks": "계산이 증명의 일부입니다. C++ 프로그램이 순열 479,001,600개를 모두 다룹니다.",
    "second_ai_review": "있음. Claude Opus 5.5가 2026년 12월 20일에 처음 쓴 증명 글과 검산 코드를 읽었고, 결과가 바뀔 오류를 찾지 못했습니다. 프로그램을 직접 돌리지는 않았습니다.",
    "lean": "없음.",
@@ -1124,7 +1294,7 @@
   "scope_ko": "최댓값 증명은 13개를 평행하게 놓을 때만 적용됩니다. 다른 다섯 값은 실제로 만들 수 있는 예입니다.",
   "status": {
    "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
-   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
    "computer_checks": "Part of the proof. A C++ program covers all 6,227,020,800 permutations for 13 squares. The improved layouts for other counts are checked with exact coordinates.",
    "second_ai_review": "Yes. Claude Opus 5.5 read the original proof note and the checking code on 20 December 2026 and found no error that changes the result. It did not run the programs.",
    "lean": "None.",
@@ -1133,7 +1303,7 @@
   },
   "status_ko": {
    "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
-   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "human_role": "여형준(연세대학교 약학대학)은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
    "computer_checks": "계산이 증명의 일부입니다. C++ 프로그램이 정사각형 13개의 순열 6,227,020,800개를 모두 다룹니다. 다른 개수의 개선 배치는 정확한 좌표로 확인합니다.",
    "second_ai_review": "있음. Claude Opus 5.5가 2026년 12월 20일에 처음 쓴 증명 글과 검산 코드를 읽었고, 결과가 바뀔 오류를 찾지 못했습니다. 프로그램을 직접 돌리지는 않았습니다.",
    "lean": "없음.",
@@ -1188,7 +1358,7 @@
   "scope_ko": "이 비교로 대칭의 한계를 보였습니다. 9개 전체의 최댓값은 다음 연구에서 따로 증명했습니다.",
   "status": {
    "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
-   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
    "computer_checks": "Part of the proof. The certificate covers 5,282 order classes. Two implementations check it.",
    "second_ai_review": "Yes. Claude Opus 5.5 read the original proof note and the checking code on 20 December 2026 and found no error that changes the result. It did not run the programs.",
    "lean": "None.",
@@ -1197,7 +1367,7 @@
   },
   "status_ko": {
    "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
-   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "human_role": "여형준(연세대학교 약학대학)은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
    "computer_checks": "계산이 증명의 일부입니다. 순서 유형 5,282개로 된 인증서를 두 프로그램이 검산합니다.",
    "second_ai_review": "있음. Claude Opus 5.5가 2026년 12월 20일에 처음 쓴 증명 글과 검산 코드를 읽었고, 결과가 바뀔 오류를 찾지 못했습니다. 프로그램을 직접 돌리지는 않았습니다.",
    "lean": "없음.",
@@ -1246,7 +1416,7 @@
   "scope_ko": "회전과 반사, 번호 교환은 같은 배치로 셉니다. 그림과 본문의 소수는 반올림했습니다.",
   "status": {
    "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
-   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
    "computer_checks": "Part of the proof. The certificate covers 23 order classes. Two implementations check it.",
    "second_ai_review": "Yes. Claude Opus 5.5 read the original proof note and the checking code on 20 December 2026 and found no error that changes the result. It did not run the programs.",
    "lean": "None.",
@@ -1255,7 +1425,7 @@
   },
   "status_ko": {
    "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
-   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "human_role": "여형준(연세대학교 약학대학)은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
    "computer_checks": "계산이 증명의 일부입니다. 순서 유형 23개로 된 인증서를 두 프로그램이 검산합니다.",
    "second_ai_review": "있음. Claude Opus 5.5가 2026년 12월 20일에 처음 쓴 증명 글과 검산 코드를 읽었고, 결과가 바뀔 오류를 찾지 못했습니다. 프로그램을 직접 돌리지는 않았습니다.",
    "lean": "없음.",
@@ -1294,7 +1464,7 @@
   "scope_ko": "변은 평행해야 합니다. 볼록함수의 최솟값으로 나타내는 경우에 한합니다. 25개면 충분한지는 모릅니다. 그림은 아홉 조각의 예입니다.",
   "status": {
    "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
-   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
    "computer_checks": "Part of the proof. The program tests 25 examples and all 300 pairs of them.",
    "second_ai_review": "None on record.",
    "lean": "None.",
@@ -1303,7 +1473,7 @@
   },
   "status_ko": {
    "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
-   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "human_role": "여형준(연세대학교 약학대학)은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
    "computer_checks": "계산이 증명의 일부입니다. 예 25개와 그 쌍 300개를 모두 확인합니다.",
    "second_ai_review": "기록 없음.",
    "lean": "없음.",
@@ -1338,7 +1508,7 @@
   "scope_ko": "5개, 6개, 12개의 상한은 방향과 조각을 분리하는 조건을 고정할 때만 적용됩니다. 모든 방향을 허용한 최댓값은 모릅니다.",
   "status": {
    "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
-   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
    "computer_checks": "Part of the proof. Exact arithmetic checks 26 layouts and the bounds for fixed orientations.",
    "second_ai_review": "Yes. Claude Opus 5.5 read the original proof note and the checking code on 20 December 2026 and found no error that changes the result. It did not run the programs.",
    "lean": "None.",
@@ -1347,7 +1517,7 @@
   },
   "status_ko": {
    "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
-   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "human_role": "여형준(연세대학교 약학대학)은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
    "computer_checks": "계산이 증명의 일부입니다. 정확한 산술로 배치 26개와 방향을 고정한 상한을 검산합니다.",
    "second_ai_review": "있음. Claude Opus 5.5가 2026년 12월 20일에 처음 쓴 증명 글과 검산 코드를 읽었고, 결과가 바뀔 오류를 찾지 못했습니다. 프로그램을 직접 돌리지는 않았습니다.",
    "lean": "없음.",
@@ -1396,7 +1566,7 @@
   "scope_ko": "Albrecht 등의 논문 표 8과 함께 공개한 세 입력 파일에 한정합니다. MKT01 일정은 원저자의 것입니다. MKT02에서 별도로 보고된 122는 일정이 공개되지 않아 차이의 원인을 알 수 없습니다.",
   "status": {
    "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
-   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
    "computer_checks": "Part of the proof. The verifier enumerates machine routes and checks every schedule. The 35-trip minimum for MKT01 also needs a C++ program.",
    "second_ai_review": "None on record.",
    "lean": "None.",
@@ -1405,7 +1575,7 @@
   },
   "status_ko": {
    "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
-   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "human_role": "여형준(연세대학교 약학대학)은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
    "computer_checks": "계산이 증명의 일부입니다. 운반 경로를 모두 세고 일정을 하나하나 확인합니다. MKT01의 최소 운반 35회에는 C++ 프로그램도 필요합니다.",
    "second_ai_review": "기록 없음.",
    "lean": "없음.",
@@ -1448,7 +1618,7 @@
   "scope_ko": "변은 상자와 평행합니다. 함께 실린 12개 증명에는 직선으로 나누는 조건이 있습니다. 그 조건을 푼 결과는 별도 글에 있습니다.",
   "status": {
    "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
-   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
    "computer_checks": "Part of the proof. The program covers all 5,040 permutations and all slicing shapes for 12 squares.",
    "second_ai_review": "Yes. Claude Opus 5.5 read the original proof note and the checking code on 20 December 2026 and found no error that changes the result. It did not run the programs.",
    "lean": "None.",
@@ -1457,7 +1627,7 @@
   },
   "status_ko": {
    "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
-   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "human_role": "여형준(연세대학교 약학대학)은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
    "computer_checks": "계산이 증명의 일부입니다. 순열 5,040개와 정사각형 12개의 절단 모양을 모두 다룹니다.",
    "second_ai_review": "있음. Claude Opus 5.5가 2026년 12월 20일에 처음 쓴 증명 글과 검산 코드를 읽었고, 결과가 바뀔 오류를 찾지 못했습니다. 프로그램을 직접 돌리지는 않았습니다.",
    "lean": "없음.",
@@ -1491,7 +1661,7 @@
   "scope_ko": "Albrecht 등 논문 표 8과 함께 공개한 MKT05 입력 파일을 사용했습니다. 기존 일정의 일부를 출발점으로 삼았습니다. 마지막 공정이 끝난 뒤 출발지로 돌아갈 필요가 없는 조건입니다. 다른 입력이나 공장에는 같은 값이 적용되지 않습니다.",
   "status": {
    "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
-   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
    "computer_checks": "Part of the proof. The verifier enumerates 648 routes for the lower bound and checks the schedule.",
    "second_ai_review": "None on record.",
    "lean": "None.",
@@ -1500,7 +1670,7 @@
   },
   "status_ko": {
    "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
-   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "human_role": "여형준(연세대학교 약학대학)은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
    "computer_checks": "계산이 증명의 일부입니다. 경로 648개를 세어 하한을 구하고 일정을 확인합니다.",
    "second_ai_review": "기록 없음.",
    "lean": "없음.",
@@ -1536,7 +1706,7 @@
   "scope_ko": "서로 닿아도 되지만 내부는 겹치지 않습니다. 원이 덮은 넓이의 합은 다른 문제입니다.",
   "status": {
    "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
-   "human_role": "H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems.",
    "computer_checks": "Part of the proof for three disks. The case of four disks is proved by hand.",
    "second_ai_review": "Yes. Claude Opus 5.5 read the original proof note and the checking code on 20 December 2026 and found no error that changes the result. It did not run the programs.",
    "lean": "None.",
@@ -1545,7 +1715,7 @@
   },
   "status_ko": {
    "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
-   "human_role": "여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
+   "human_role": "여형준(연세대학교 약학대학)은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다.",
    "computer_checks": "원 3개에서는 계산이 증명의 일부입니다. 원 4개는 손으로 증명했습니다.",
    "second_ai_review": "있음. Claude Opus 5.5가 2026년 12월 20일에 처음 쓴 증명 글과 검산 코드를 읽었고, 결과가 바뀔 오류를 찾지 못했습니다. 프로그램을 직접 돌리지는 않았습니다.",
    "lean": "없음.",

@@ -2,17 +2,13 @@ cff-version: 1.2.0
 message: "Please credit the author with the affiliation, link to this repository and name the study you used."
 type: dataset
 title: "AI-found results in mathematics and computer science"
-abstract: "Papers, code and certificates for 31 studies whose proofs or constructions were found by the AI system GPT-6.3 Astra. H. J. Yeo set the goals, ran the AI and publishes the results. No human expert has reviewed them yet."
+abstract: "Papers, code and certificates for 33 studies whose proofs or constructions were found by the AI system GPT-6.3 Astra. H. J. Yeo set the goals, ran the AI and publishes the results. No human expert has reviewed them yet."
 authors:
   - family-names: "Yeo"
     given-names: "HyeongJun"
     affiliation: "College of Pharmacy, Yonsei University"
 version: "1.0.0"
 date-released: 2026-12-22
-identifiers:
-  - type: swh
-    value: "swh:1:dir:257b00d69c0bfce7f6933653a7546f498b83d757"
-    description: "Archived copy of 22 December 2026 at Software Heritage, with the Lean proof"
 repository-code: "https://github.com/yeohj0710/ai-found-math"
 url: "https://hyeongjunyeo.vercel.app/en/math"
 license:

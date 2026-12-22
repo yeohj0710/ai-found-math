@@ -14,7 +14,7 @@ Starting at any of the eight winning eleven-square layouts, every sufficiently s
 |---|---|
 | Result type | Local result |
 | Found by | GPT-6.3 Astra (OpenAI), run in Codex |
-| Human role | H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems. |
+| Human role | HyeongJun Yeo, College of Pharmacy, Yonsei University, set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems. |
 | Computer checks | Tests only. The proof does not depend on them. They verify the weights for sample sizes and one six-square example. |
 | Second AI review | Partial. Claude Fable 5.2 answered targeted questions and contributed ideas while the proof was being developed. It did not review the finished paper. |
 | Lean proof | None. |
@@ -29,7 +29,7 @@ Starting at any of the eight winning eleven-square layouts, every sufficiently s
 |---|---|
 | 결과의 종류 | 작은 변화에서 증명 |
 | 증명을 찾은 AI | GPT-6.3 Astra (OpenAI), Codex에서 실행 |
-| 사람이 한 일 | 여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다. |
+| 사람이 한 일 | 여형준(연세대학교 약학대학)은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다. |
 | 컴퓨터 검산 | 보조 시험입니다. 증명은 이 계산에 기대지 않습니다. 여러 크기에서 가중치를 확인하고 정사각형 6개짜리 예 하나를 검산합니다. |
 | 다른 AI의 검토 | 일부. 증명을 만드는 동안 Claude Fable 5.2가 정해진 질문에 답하고 아이디어를 보탰습니다. 완성한 논문을 따로 검토하지는 않았습니다. |
 | Lean 증명 | 없음. |

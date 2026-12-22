@@ -14,7 +14,7 @@ If a team has even odds of finishing by Friday, should it promise Friday deliver
 |---|---|
 | Result type | Optimality criterion |
 | Found by | GPT-6.3 Astra (OpenAI), run in Codex |
-| Human role | H. J. Yeo proposed the question and the deadline example, ran the AI and publishes the result, without claiming credit for the proof. |
+| Human role | HyeongJun Yeo, College of Pharmacy, Yonsei University, proposed the question and the deadline example, ran the AI and publishes the result, without claiming credit for the proof. |
 | Computer checks | Tests only. The proof does not depend on them. The program checks 231 parameter combinations and two extreme cases. |
 | Second AI review | None on record. |
 | Lean proof | None. |
@@ -29,7 +29,7 @@ If a team has even odds of finishing by Friday, should it promise Friday deliver
 |---|---|
 | 결과의 종류 | 최적 조건 증명 |
 | 증명을 찾은 AI | GPT-6.3 Astra (OpenAI), Codex에서 실행 |
-| 사람이 한 일 | 여형준은 질문과 마감일 사례를 제안하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. |
+| 사람이 한 일 | 여형준(연세대학교 약학대학)은 질문과 마감일 사례를 제안하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. |
 | 컴퓨터 검산 | 보조 시험입니다. 증명은 이 계산에 기대지 않습니다. 매개변수 조합 231개와 극단 사례 두 개를 확인합니다. |
 | 다른 AI의 검토 | 기록 없음. |
 | Lean 증명 | 없음. |
