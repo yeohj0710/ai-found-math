@@ -17,7 +17,7 @@ In a repetitive text, a few marks are enough for every substring to pass through
 | Human role | H. J. Yeo set the goals, ran the AI and publishes the result, without claiming credit for the proof. The AI picked most of the specific problems. |
 | Computer checks | Tests only. The proof does not depend on them. Two separately written implementations compress and restore finite strings and test conditions used in the proof. |
 | Second AI review | Yes. Claude Opus 5.6 re-derived the proof step by step, wrote its own programs and found no gap. It also prepared the published exposition. |
-| Lean proof | Partial. Only Lemmas 2.2, 4.1, 4.2 and 4.4 are fully proved in Lean 4. The main theorem is not. |
+| Lean proof | Partial. Only Lemmas 2.2, 4.1, 4.2 and 4.4 are fully proved in Lean 4. The main theorem is not. The Lean files are not public yet. |
 | Human expert review | None yet. |
 | Novelty | To our knowledge, the first proof that every string can be stored in space proportional to its smallest attractor. This rests on a literature search run with AI. It does not prove priority. |
 
@@ -32,7 +32,7 @@ In a repetitive text, a few marks are enough for every substring to pass through
 | 사람이 한 일 | 여형준은 목표를 정하고 AI를 돌려 결과를 공개합니다. 증명 자체의 공로는 주장하지 않습니다. 구체적인 문제는 대부분 AI가 골랐습니다. |
 | 컴퓨터 검산 | 보조 시험입니다. 증명은 이 계산에 기대지 않습니다. 따로 짠 두 프로그램이 유한한 문자열을 압축했다가 되돌리고, 증명에 쓴 조건을 확인합니다. |
 | 다른 AI의 검토 | 있음. Claude Opus 5.6이 증명을 단계마다 다시 유도하고 프로그램을 따로 짰으며, 빈틈을 찾지 못했습니다. 공개한 원고의 설명도 이 AI가 다시 썼습니다. |
-| Lean 증명 | 일부. 보조정리 2.2, 4.1, 4.2, 4.4만 Lean 4로 끝까지 증명했습니다. 핵심 정리는 아직 아닙니다. |
+| Lean 증명 | 일부. 보조정리 2.2, 4.1, 4.2, 4.4만 Lean 4로 끝까지 증명했습니다. 핵심 정리는 아직 아닙니다. Lean 파일은 아직 공개하지 않았습니다. |
 | 사람 전문가의 검토 | 아직 없습니다. |
 | 최초 여부 | 알려진 바로는 최초로, 모든 문자열을 가장 작은 어트랙터 크기에 비례하는 공간에 저장할 수 있음을 증명했습니다. AI로 한 문헌 조사에 근거한 말이며, 최초임을 확정하는 근거는 아닙니다. |
 
