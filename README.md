@@ -107,6 +107,10 @@ On 22 December 2026 all checks, including the slow ones, passed on a clean copy 
 
 The square, disk and triangle packing results first appeared in [packing-products](https://github.com/yeohj0710/packing-products), which keeps the original archives byte for byte with a timestamp.
 
+## Permanent copy
+
+The version of 22 December 2026 with all 33 studies is archived at Software Heritage as [`swh:1:dir:11709e8a3da3f6a09cc5b79bddc0b97a6b55776e`](https://archive.softwareheritage.org/swh:1:dir:11709e8a3da3f6a09cc5b79bddc0b97a6b55776e;origin=https://github.com/yeohj0710/ai-found-math;visit=swh:1:snp:4a62e07e958468901fa7031c33c30b03b461c2af;anchor=swh:1:rev:85ce9a52cb1671ac78b5012f6cbb0fab98e5d1b1). Archiving is not a review. Later corrections appear only in this repository until it is archived again.
+
 ## Corrections
 
 Please [open an issue](https://github.com/yeohj0710/ai-found-math/issues) with the study, the page or line, and the missing step or counterexample. Confirmed gaps will be marked in the status of that study. If you verify a result, that is just as useful to know. See [CONTRIBUTING](CONTRIBUTING.md).

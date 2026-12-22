@@ -9,6 +9,10 @@ authors:
     affiliation: "College of Pharmacy, Yonsei University"
 version: "1.0.0"
 date-released: 2026-12-22
+identifiers:
+  - type: swh
+    value: "swh:1:dir:11709e8a3da3f6a09cc5b79bddc0b97a6b55776e"
+    description: "Archived copy of 22 December 2026 at Software Heritage, with all 33 studies and both Lean proofs"
 repository-code: "https://github.com/yeohj0710/ai-found-math"
 url: "https://hyeongjunyeo.vercel.app/en/math"
 license:
