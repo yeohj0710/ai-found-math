@@ -6,7 +6,7 @@ This repository holds 31 studies whose proofs or constructions were found by an 
 
 **No human expert has reviewed any of these results yet.** Read them as preprints that need checking. Each study states what was checked, by what, and what was not.
 
-**You may rewrite, correct, extend and publish any of this, including a verified version under your own name.** No permission is needed. Please cite this repository as the source ([how to cite](CITATION.cff)).
+**You may use, rewrite, correct, extend and publish any of this, as long as you credit HyeongJun Yeo (H. J. Yeo), College of Pharmacy, Yonsei University, and link to this repository or the original paper.** With that credit, no permission is needed ([how to cite](CITATION.cff)).
 
 ## Four results to look at first
 
