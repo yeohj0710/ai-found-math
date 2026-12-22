@@ -8,6 +8,10 @@ authors:
     given-names: "H. J."
 version: "1.0.0"
 date-released: 2026-12-22
+identifiers:
+  - type: swh
+    value: "swh:1:dir:fbe91d129965bc1ce59d32f75101ccd15d98b042"
+    description: "Archived copy of 22 December 2026 at Software Heritage"
 repository-code: "https://github.com/yeohj0710/ai-found-math"
 url: "https://hyeongjunyeo.vercel.app/en/math"
 license:

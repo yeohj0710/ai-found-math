@@ -104,6 +104,10 @@ python run_checks.py --slow       # 오래 걸리거나 컴파일이 필요한 �
 
 정사각형, 원, 정삼각형 배치 연구는 [packing-products](https://github.com/yeohj0710/packing-products)에 먼저 공개했습니다. 처음 만든 압축 파일과 시각 증명은 그곳에 그대로 있습니다.
 
+## 영구 보관본
+
+2026년 12월 22일 판을 Software Heritage에 보관했습니다. 식별번호는 [`swh:1:dir:fbe91d129965bc1ce59d32f75101ccd15d98b042`](https://archive.softwareheritage.org/swh:1:dir:fbe91d129965bc1ce59d32f75101ccd15d98b042;origin=https://github.com/yeohj0710/ai-found-math;visit=swh:1:snp:e5fa4f3d210d1e096c27e727bb1b93e32c489720;anchor=swh:1:rev:ab98498efd34a99c0e3deda262e749f51d2641a3)입니다. 보관했다고 해서 심사를 받은 것은 아닙니다. 그 뒤에 고친 내용은 다시 보관하기 전까지 이 저장소에만 있습니다.
+
 ## 오류 제보
 
 연구 이름, 쪽이나 줄 번호, 빠진 단계나 반례를 적어 [이슈](https://github.com/yeohj0710/ai-found-math/issues)로 알려 주세요. 확인한 빈틈은 그 연구의 상태에 표시합니다. 맞다고 확인한 경우에도 알려 주시면 큰 도움이 됩니다. [자세한 안내](CONTRIBUTING.md)
