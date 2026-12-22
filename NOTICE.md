@@ -11,7 +11,7 @@ Most of this material was written by AI. Where the law gives no copyright in it,
 
 > HyeongJun Yeo (H. J. Yeo), College of Pharmacy, Yonsei University. AI-found results in mathematics and computer science, 2026. https://github.com/yeohj0710/ai-found-math
 
-When you use or adapt this material, please give this credit, link to the original and say what you changed.
+When you use or adapt this material, please give this credit, link to the original, say what you changed and say that an AI found the proof.
 
 ## Not covered
 
@@ -28,7 +28,7 @@ When you use or adapt this material, please give this credit, link to the origin
 
 논문, 글, 그림은 CC BY 4.0이고, 프로그램과 프로그램이 읽는 인증서는 MIT입니다. 대부분 AI가 쓴 자료입니다. 법이 저작권을 인정하지 않는 부분은 허락 없이 써도 됩니다.
 
-**출처 표시.** 이 자료를 쓰거나 고쳐서 낼 때는 아래처럼 적고, 원문 주소와 바꾼 내용을 밝혀 주세요.
+**출처 표시.** 이 자료를 쓰거나 고쳐서 낼 때는 아래처럼 적고, 원문 주소, 바꾼 내용, 증명은 AI가 찾았다는 점을 밝혀 주세요.
 
 > 여형준(H. J. Yeo), 연세대학교 약학대학. AI가 찾은 수학, 컴퓨터과학 연구 결과, 2026. https://github.com/yeohj0710/ai-found-math
 

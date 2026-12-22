@@ -6,7 +6,7 @@
 
 **아직 어떤 결과도 사람 전문가가 검토하지 않았습니다.** 확인이 필요한 심사 전 원고로 읽어 주세요. 무엇을 무엇으로 확인했고 무엇을 확인하지 않았는지 연구마다 적었습니다.
 
-**출처로 여형준(H. J. Yeo), 연세대학교 약학대학과 이 저장소나 원문 주소를 밝히면 누구든지 이 자료를 쓰고, 고치고, 넓혀서 발표할 수 있습니다.** 출처만 밝히면 따로 허락을 받을 필요는 없습니다([인용 방법](CITATION.cff)).
+**출처로 여형준(H. J. Yeo), 연세대학교 약학대학과 이 저장소나 원문 주소를 밝히면 누구든지 이 자료를 쓰고, 고치고, 넓혀서 발표할 수 있습니다.** 증명은 AI가 찾았다는 점도 함께 적어 주세요. 이렇게 출처를 밝히면 CC BY 4.0(코드는 MIT)에 따라 따로 허락을 받을 필요는 없습니다([인용 방법](CITATION.cff)).
 
 ## 먼저 볼 연구 4건
 
@@ -103,10 +103,6 @@ python run_checks.py --slow       # 오래 걸리거나 컴파일이 필요한 �
 `studies/<이름>/` 안에 상태를 적은 README, 영어와 한국어 PDF와 TeX 또는 Typst 원본이 있는 `paper/`, 프로그램과 인증서가 있는 `code/`, 그림 `figure.svg`가 있습니다. 초기 연구 11건은 조판한 논문 대신 증명 글(`code/proof.md`)이나 예전 형식의 글을 실었습니다. 영상은 유튜브에 두고 링크만 겁니다.
 
 정사각형, 원, 정삼각형 배치 연구는 [packing-products](https://github.com/yeohj0710/packing-products)에 먼저 공개했습니다. 처음 만든 압축 파일과 시각 증명은 그곳에 그대로 있습니다.
-
-## 영구 보관본
-
-2026년 12월 22일 판을 Software Heritage에 보관했습니다. 식별번호는 [`swh:1:dir:fbe91d129965bc1ce59d32f75101ccd15d98b042`](https://archive.softwareheritage.org/swh:1:dir:fbe91d129965bc1ce59d32f75101ccd15d98b042;origin=https://github.com/yeohj0710/ai-found-math;visit=swh:1:snp:e5fa4f3d210d1e096c27e727bb1b93e32c489720;anchor=swh:1:rev:ab98498efd34a99c0e3deda262e749f51d2641a3)입니다. 보관했다고 해서 심사를 받은 것은 아닙니다. 그 뒤에 고친 내용은 다시 보관하기 전까지 이 저장소에만 있습니다.
 
 ## 오류 제보
 

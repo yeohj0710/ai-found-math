@@ -6,7 +6,7 @@ This repository holds 31 studies whose proofs or constructions were found by an 
 
 **No human expert has reviewed any of these results yet.** Read them as preprints that need checking. Each study states what was checked, by what, and what was not.
 
-**You may use, rewrite, correct, extend and publish any of this, as long as you credit HyeongJun Yeo (H. J. Yeo), College of Pharmacy, Yonsei University, and link to this repository or the original paper.** With that credit, no permission is needed ([how to cite](CITATION.cff)).
+**You may use, rewrite, correct, extend and publish any of this, as long as you credit HyeongJun Yeo (H. J. Yeo), College of Pharmacy, Yonsei University, and link to this repository or the original paper.** Please also say that an AI found the proof. With that credit, no permission is needed under CC BY 4.0 (code: MIT) ([how to cite](CITATION.cff)).
 
 ## Four results to look at first
 
@@ -103,10 +103,6 @@ On 22 December 2026 all checks, including the slow ones, passed on a clean copy 
 `studies/<name>/` contains a README with the status, `paper/` with the English and Korean PDFs and their TeX or Typst source, `code/` with programs and certificates, and `figure.svg`. Eleven early studies have a plain proof note (`code/proof.md`) or an older note format instead of a typeset paper. Videos stay on YouTube and are linked.
 
 The square, disk and triangle packing results first appeared in [packing-products](https://github.com/yeohj0710/packing-products), which keeps the original archives byte for byte with a timestamp.
-
-## Permanent copy
-
-The version of 22 December 2026 is archived at Software Heritage as [`swh:1:dir:fbe91d129965bc1ce59d32f75101ccd15d98b042`](https://archive.softwareheritage.org/swh:1:dir:fbe91d129965bc1ce59d32f75101ccd15d98b042;origin=https://github.com/yeohj0710/ai-found-math;visit=swh:1:snp:e5fa4f3d210d1e096c27e727bb1b93e32c489720;anchor=swh:1:rev:ab98498efd34a99c0e3deda262e749f51d2641a3). Archiving is not a review. Later corrections appear only in this repository until it is archived again.
 
 ## Corrections
 
