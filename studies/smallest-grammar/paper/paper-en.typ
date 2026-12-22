@@ -267,7 +267,7 @@ on the same partitions and keeps the smallest grammar. #h(1fr) $square$
 
 == Choosing the orders
 
-At each step of #R("lem:groups") build the order from the smallest label to the largest. The score is the conditional expectation of the weight. For an increasing event with $r$ labels not yet chosen, the conditional probability is $1\/r!$ if the chosen labels are exactly its first ones in the right order, and $0$ otherwise. Decreasing events are read backwards. If the next label is the first missing one of an event with current value $q$, the value grows by $(r-1)q$. If it is another missing label, the value drops by $q$. These changes sum to zero over all candidates, so there is always a label that does not increase the score. We store the change for each label and a stack of labels with nonpositive change.
+At each step of #R("lem:groups") build the order from the smallest label to the largest. The score is the conditional expectation of the weight. An event whose monotone half contains a label twice cannot happen, so we discard it. This is decided for each half separately. For any other increasing event with $r$ labels not yet chosen, the conditional probability is $1\/r!$ if the chosen labels are exactly its first ones in the right order, and $0$ otherwise. Decreasing events are read backwards. If the next label is the first missing one of an event with current value $q$, the value grows by $(r-1)q$. If it is another missing label, the value drops by $q$. These changes sum to zero over all candidates, so there is always a label that does not increase the score. We store the change for each label and a stack of labels with nonpositive change.
 
 == Linear time
 
