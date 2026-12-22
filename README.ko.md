@@ -25,7 +25,7 @@
 
 - 최초 여부: 알려진 바로는 최초로, 일반 근사비 O(log(n/g))를 더 낮췄습니다. AI로 한 문헌 조사에 근거한 말이며, 최초임을 확정하는 근거는 아닙니다.
 - 다른 AI의 검토: 있음. Claude Opus 5.6이 크기 증명을 다시 유도하고 프로그램을 따로 짰으며, 빈틈을 찾지 못했습니다. 실행 시간 부분은 읽어서 확인했고 구현하지는 않았습니다. 그 뒤 다른 AI 점검(GPT-6.3 Astra, 2026년 12월 22일)에서 순서를 고르는 5.1절에 빠진 경우 하나를 찾아 고쳤습니다. 정리와 상한은 바뀌지 않았습니다. 공개한 원고의 설명은 Claude Opus 5.6이 다시 썼습니다.
-- Lean 증명: 크기 증명만 완료. 가장 작은 문법의 크기에 대한 정리 1.2의 상한 두 개와 이에 맞는 하한을 Lean 4로 끝까지 증명했습니다. 근사 알고리즘과 그 근사비, 실행 시간(정리 1.1), 알고리즘이 만든 문법도 정리 1.2의 상한을 지킨다는 점, 압축된 입력을 다루는 부분은 Lean으로 옮기지 않았습니다. Lean에 적은 문장이 논문과 같은 뜻인지는 사람이 읽어 봐야 합니다.
+- Lean 증명: 크기와 다항 시간까지 증명했습니다. 비어 있지 않은 모든 자연수 문자열을 그 문자열을 만드는 문법으로 바꾸는 프로그램 하나가 있고, 다항 시간 안에 정리 1.1의 근사비와 정리 1.2의 두 상한을 지킨다는 것을 Lean 4로 증명했습니다. 정리 1.2의 맞는 하한도 증명했습니다. 여기서 시간은 문자열의 길이와 글자 값의 합에 대한 다항식입니다. 선형 실행 시간, 압축된 입력을 다루는 부분, 논문에 적은 알고리즘 자체는 Lean으로 옮기지 않았습니다. Lean에 적은 프로그램은 같은 생각으로 만든 더 단순한 다항 시간 알고리즘입니다. Lean에 적은 문장이 논문과 같은 뜻인지는 사람이 읽어 봐야 합니다.
 - 논문: [한국어](studies/smallest-grammar/paper/Smallest-Grammar-KO-HJ-Yeo.pdf), [영어](studies/smallest-grammar/paper/Smallest-Grammar-EN-HJ-Yeo.pdf). [해설](https://hyeongjunyeo.vercel.app/math/smallest-grammar). 영상: [한국어](https://www.youtube.com/watch?v=5hV4oWWqlw4), [영어](https://www.youtube.com/watch?v=yMMZvL2wlcE)
 
 ### 3. [가중 문자열 어트랙터의 이중 로그 근사 상한과 하한](studies/string-attractor/README.md)
@@ -106,10 +106,6 @@ python run_checks.py --slow       # 오래 걸리거나 컴파일이 필요한 �
 `studies/<이름>/` 안에 상태를 적은 README, 영어와 한국어 PDF와 TeX 또는 Typst 원본이 있는 `paper/`, 프로그램과 인증서가 있는 `code/`, 그림 `figure.svg`가 있습니다. 초기 연구 11건은 조판한 논문 대신 증명 글(`code/proof.md`)이나 예전 형식의 글을 실었습니다. 영상은 유튜브에 두고 링크만 겁니다. 재생목록: [한국어](https://www.youtube.com/playlist?list=PLS1S0xOo9-oE), [영어](https://www.youtube.com/playlist?list=PLeaQWW7UsNqo).
 
 정사각형, 원, 정삼각형 배치 연구는 [packing-products](https://github.com/yeohj0710/packing-products)에 먼저 공개했습니다. 처음 만든 압축 파일과 시각 증명은 그곳에 그대로 있습니다.
-
-## 영구 보관본
-
-연구 33건이 모두 든 2026년 12월 22일 판을 Software Heritage에 보관했습니다. 식별번호는 [`swh:1:dir:fbe2a5b3a3663335fd7c9932af55cadbd7b7de63`](https://archive.softwareheritage.org/swh:1:dir:fbe2a5b3a3663335fd7c9932af55cadbd7b7de63;origin=https://github.com/yeohj0710/ai-found-math;visit=swh:1:snp:3dc04b559dc67e67a8925f60f93d0874d4891bcb;anchor=swh:1:rev:72fe01bbd7936c4f6b5e71c9e631e9035f5ab417)입니다. 보관했다고 해서 심사를 받은 것은 아닙니다. 그 뒤에 고친 내용은 다시 보관하기 전까지 이 저장소에만 있습니다.
 
 ## 오류 제보
 

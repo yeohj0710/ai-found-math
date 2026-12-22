@@ -1,6 +1,12 @@
 name = "Grammar"
 version = "0.1.0"
 defaultTargets = ["Grammar"]
+# only for quiet logs: Lake 4.37.1 repeats the log of every import, which grows too fast here
+allowNonModules = true
+
+[leanOptions]
+linter.all = false
+linter.deprecated = false
 
 [[require]]
 name = "mathlib"

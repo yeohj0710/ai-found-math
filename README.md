@@ -25,7 +25,7 @@ The task is to rewrite a long string as a few short rules. Let g be the size of 
 
 - Novelty: To our knowledge, the first improvement on the general approximation ratio O(log(n/g)). This rests on a literature search run with AI. It does not prove priority.
 - Second AI review: Yes. Claude Opus 5.6 re-derived the size proofs, wrote its own implementation and found no gap. It read the running time sections without implementing them. A later AI check (GPT-6.3 Astra, 22 December 2026) found one missing case in Section 5.1, on choosing the orders. It is corrected here. The theorems and bounds did not change. Claude Opus 5.6 also prepared the published exposition.
-- Lean: Size bounds only. For the smallest grammar, both upper bounds of Theorem 1.2 and the matching lower bound are fully proved in Lean 4. Not formalized: the approximation algorithm, its ratio and running time (Theorem 1.1), the fact that the grammar it builds also meets the bounds of Theorem 1.2, and the version for compressed input. Whether the Lean statement matches the paper still has to be read by a person.
+- Lean: Size bounds and polynomial time. Lean 4 proves that one fixed program turns every nonempty string of natural numbers into a grammar that generates it, in polynomial time, with the approximation ratio of Theorem 1.1 and within both upper bounds of Theorem 1.2. The matching lower bound of Theorem 1.2 is proved too. The time is polynomial in the length plus the sum of the letters. Not formalized: the linear running time, the version for compressed input, and the paper's own algorithm. The program in Lean is a simpler polynomial-time algorithm built on the same ideas. Whether the Lean statement matches the paper still has to be read by a person.
 - Paper: [English](studies/smallest-grammar/paper/Smallest-Grammar-EN-HJ-Yeo.pdf), [Korean](studies/smallest-grammar/paper/Smallest-Grammar-KO-HJ-Yeo.pdf). [Study page](https://hyeongjunyeo.vercel.app/en/math/smallest-grammar). Videos: [Korean](https://www.youtube.com/watch?v=5hV4oWWqlw4), [English](https://www.youtube.com/watch?v=yMMZvL2wlcE)
 
 ### 3. [Tight doubly logarithmic bounds for weighted string attractors](studies/string-attractor/README.md)
@@ -106,10 +106,6 @@ On 22 December 2026 all checks, including the slow ones, passed on a clean copy 
 `studies/<name>/` contains a README with the status, `paper/` with the English and Korean PDFs and their TeX or Typst source, `code/` with programs and certificates, and `figure.svg`. Eleven early studies have a plain proof note (`code/proof.md`) or an older note format instead of a typeset paper. Videos stay on YouTube and are linked. Playlists: [Korean](https://www.youtube.com/playlist?list=PLS1S0xOo9-oE), [English](https://www.youtube.com/playlist?list=PLeaQWW7UsNqo).
 
 The square, disk and triangle packing results first appeared in [packing-products](https://github.com/yeohj0710/packing-products), which keeps the original archives byte for byte with a timestamp.
-
-## Permanent copy
-
-The version of 22 December 2026 with all 33 studies is archived at Software Heritage as [`swh:1:dir:fbe2a5b3a3663335fd7c9932af55cadbd7b7de63`](https://archive.softwareheritage.org/swh:1:dir:fbe2a5b3a3663335fd7c9932af55cadbd7b7de63;origin=https://github.com/yeohj0710/ai-found-math;visit=swh:1:snp:3dc04b559dc67e67a8925f60f93d0874d4891bcb;anchor=swh:1:rev:72fe01bbd7936c4f6b5e71c9e631e9035f5ab417). Archiving is not a review. Later corrections appear only in this repository until it is archived again.
 
 ## Corrections
 

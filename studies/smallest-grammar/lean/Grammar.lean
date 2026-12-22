@@ -1,2 +1,2 @@
-import Grammar.Joint
+import Grammar.Main
 import Grammar.Lower

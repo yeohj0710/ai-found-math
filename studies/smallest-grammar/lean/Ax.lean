@@ -1,5 +1,8 @@
 import Grammar
 open Lean Elab Command
+#print Grammar.MainPoly
+#check @Grammar.main_poly
+#print axioms Grammar.main_poly
 #print Grammar.JointUpper
 #check @Grammar.joint_upper
 #print axioms Grammar.joint_upper
