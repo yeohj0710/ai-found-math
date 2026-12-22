@@ -19,8 +19,10 @@ This project proves Theorem 4.12 of *Representing strings in space proportional 
 Install [elan](https://github.com/leanprover/elan), then run in this folder:
 
     lake exe cache get
-    lake build
+    lake build --log-level=error
     lake env lean Ax.lean
+
+Keep `--log-level=error`: without it Lake repeats one harmless warning so often that the log grows to several gigabytes. The build needs about 10 GB of free memory. If it runs out, set the environment variable `LEAN_NUM_THREADS=3`.
 
 The last command prints the definitions and the axioms. Only `propext`, `Classical.choice` and `Quot.sound`, the standard axioms of Lean, may appear.
 

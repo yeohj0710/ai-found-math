@@ -70,7 +70,7 @@ rustc -O t1.rs -o check && ./check
 
 `checks-2/lp.py` needs NumPy and SciPy.
 
-The Lean 4 proof of the size bound is in [lean](lean/README.md). `lake exe cache get && lake build` checks it. The statement to compare with the paper is in [Statement.lean](lean/Attractor/Statement.lean).
+The Lean 4 proof of the size bound is in [lean](lean/README.md). `lake exe cache get && lake build --log-level=error` checks it. The statement to compare with the paper is in [Statement.lean](lean/Attractor/Statement.lean).
 
 크기 증명의 Lean 4 원본은 [lean](lean/README.md)에 있습니다. 논문과 견주어 볼 문장은 [Statement.lean](lean/Attractor/Statement.lean)에 있습니다.
 
