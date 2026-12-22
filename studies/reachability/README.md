@@ -2,9 +2,9 @@
 
 **가장 작은 어트랙터에 비례하는 문자열 표현**
 
-In a repetitive text, a few marks are enough for every substring to pass through a mark at least once. Let γ be the smallest number of marks needed. To our knowledge, this draft gives the first proof that every string of length n can be stored in O(γ log n) bits and restored exactly. It has not been peer reviewed.
+In a repetitive text, a few marks are enough for every substring to pass through a mark at least once. Let γ be the smallest number of marks needed. This draft proves that every string of length n can be stored in O(γ log n) bits and restored exactly. It has not been peer reviewed.
 
-반복이 많은 글은 몇 군데만 표시해도, 그 안의 모든 낱말이 적어도 한 번은 표시를 지납니다. 필요한 표시가 가장 적을 때의 개수를 γ라고 합니다. 알려진 바로는 최초로, 길이가 n인 모든 문자열을 O(γ log n)비트로 저장하고 그대로 되돌릴 수 있음을 증명한 심사 전 초안입니다.
+반복이 많은 글은 몇 군데만 표시해도, 그 안의 모든 낱말이 적어도 한 번은 표시를 지납니다. 필요한 표시가 가장 적을 때의 개수를 γ라고 합니다. 길이가 n인 모든 문자열을 O(γ log n)비트로 저장하고 그대로 되돌릴 수 있음을 증명한 심사 전 초안입니다.
 
 ![Figure](figure.svg)
 
@@ -19,7 +19,7 @@ In a repetitive text, a few marks are enough for every substring to pass through
 | Second AI review | Yes. Claude Opus 5.6 re-derived the proof step by step, wrote its own programs and found no gap. It also prepared the published exposition. |
 | Lean proof | Size bound only. The size bound (Theorem 4.12) is fully proved in Lean 4, so the space bound and the reachability of γ are machine-checked. The running time of the algorithms (Section 5) and the counting theorem (Theorem 1.2, Section 6) are not formalized. Whether the Lean statement matches the paper still has to be read by a person. |
 | Human expert review | None yet. |
-| Novelty | To our knowledge, the first proof that every string can be stored in space proportional to its smallest attractor. This rests on a literature search run with AI. It does not prove priority. |
+| Novelty | No claim of being first. |
 
 **Scope and limits.** This is a theoretical result about storage space. It does not give fast access to single letters. The hidden constants are large, so it is not a practical compressor. The code checks storage and recovery on short strings and tests the conditions used in the proof. The proof for all lengths is in the paper.
 
@@ -34,7 +34,7 @@ In a repetitive text, a few marks are enough for every substring to pass through
 | 다른 AI의 검토 | 있음. Claude Opus 5.6이 증명을 단계마다 다시 유도하고 프로그램을 따로 짰으며, 빈틈을 찾지 못했습니다. 공개한 원고의 설명도 이 AI가 다시 썼습니다. |
 | Lean 증명 | 크기 증명만 완료. 크기 증명(정리 4.12)을 Lean 4로 끝까지 증명했습니다. 그래서 저장 공간의 상한과 γ의 도달 가능성은 컴퓨터가 확인했습니다. 알고리즘의 속도(5절)와 문자열 개수 정리(정리 1.2, 6절)는 Lean으로 옮기지 않았습니다. Lean에 적은 문장이 논문과 같은 뜻인지는 사람이 읽어 봐야 합니다. |
 | 사람 전문가의 검토 | 아직 없습니다. |
-| 최초 여부 | 알려진 바로는 최초로, 모든 문자열을 가장 작은 어트랙터 크기에 비례하는 공간에 저장할 수 있음을 증명했습니다. AI로 한 문헌 조사에 근거한 말이며, 최초임을 확정하는 근거는 아닙니다. |
+| 최초 여부 | 최초라고 주장하지 않습니다. |
 
 **적용 범위와 한계.** 저장 공간에 관한 이론 결과입니다. 원하는 글자 하나를 빠르게 꺼내는 기능은 없습니다. 식에 숨은 상수도 커서 실용적인 압축기로 쓰기는 어렵습니다. 검산 코드는 짧은 문자열에서 저장과 복원이 맞는지, 증명에 쓰인 조건이 지켜지는지 확인합니다. 모든 길이에 대한 증명은 논문에 있습니다.
 

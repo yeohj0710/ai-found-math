@@ -12,9 +12,9 @@ This repository holds 33 studies whose proofs or constructions were found by an 
 
 ### 1. [Representing strings in space proportional to their smallest attractor](studies/reachability/README.md)
 
-In a repetitive text, a few marks are enough for every substring to pass through a mark at least once. Let γ be the smallest number of marks needed. To our knowledge, this draft gives the first proof that every string of length n can be stored in O(γ log n) bits and restored exactly. It has not been peer reviewed.
+In a repetitive text, a few marks are enough for every substring to pass through a mark at least once. Let γ be the smallest number of marks needed. This draft proves that every string of length n can be stored in O(γ log n) bits and restored exactly. It has not been peer reviewed.
 
-- Novelty: To our knowledge, the first proof that every string can be stored in space proportional to its smallest attractor. This rests on a literature search run with AI. It does not prove priority.
+- Novelty: No claim of being first.
 - Second AI review: Yes. Claude Opus 5.6 re-derived the proof step by step, wrote its own programs and found no gap. It also prepared the published exposition.
 - Lean: Size bound only. The size bound (Theorem 4.12) is fully proved in Lean 4, so the space bound and the reachability of γ are machine-checked. The running time of the algorithms (Section 5) and the counting theorem (Theorem 1.2, Section 6) are not formalized. Whether the Lean statement matches the paper still has to be read by a person.
 - Paper: [English](studies/reachability/paper/String-Attractor-Representation-EN-HJ-Yeo.pdf), [Korean](studies/reachability/paper/String-Attractor-Representation-KO-HJ-Yeo.pdf). [Study page](https://hyeongjunyeo.vercel.app/en/math/reachability). Videos: [Korean](https://www.youtube.com/watch?v=a3gPUAalTQo), [English](https://www.youtube.com/watch?v=goQWXY2qe6U)
