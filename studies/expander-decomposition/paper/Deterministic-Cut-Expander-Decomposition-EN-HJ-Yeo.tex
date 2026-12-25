@@ -1,0 +1,380 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{162E42}
+\definecolor{accent}{HTML}{006C68}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+pdfauthor={HyeongJun Yeo, College of Pharmacy, Yonsei University},pdftitle={Deterministic cut-expander decomposition with near-optimal overhead}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{accent} GRAPH ALGORITHMS}
+\fancyhead[R]{\small\color{ink} Priced paths and expander decomposition}
+\fancyfoot[L]{\footnotesize\color{ink} Graph algorithms \quad / \quad December 2026}
+\fancyfoot[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlist{nosep,leftmargin=1.6em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\bd}{\partial}
+\newcommand{\polylog}{\operatorname{polylog}}
+\newcommand{\soft}{\widetilde O}
+\newcommand{\cut}{\operatorname{cut}}
+\newcommand{\cross}{\operatorname{cross}}
+\newcommand{\loss}{\operatorname{loss}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\KK}{\mathcal K}
+\raggedbottom\setlength{\emergencystretch}{2.5em}\allowdisplaybreaks[1]
+\begin{document}
+
+\color{ink}
+{\huge\bfseries Deterministic cut-expander decomposition\\[2pt] with near-optimal overhead\par}
+\vspace{5pt}
+{\large\color{accent} A time tradeoff from short paths, monotone lengths and growing sets\par}
+\par\vspace{3pt}{\normalsize HyeongJun Yeo, College of Pharmacy, Yonsei University\par}
+\medskip
+\textbf{Result and scope.}
+We give a deterministic almost-linear algorithm with logarithmic overhead up to subpolynomial factors in the logarithm. The overhead is the ratio of the allowed fraction of edges cut to the guaranteed internal expansion. For general sparse graphs the time bound still exceeds input size times a fixed power of the logarithm. The proof has received an independent AI review. Human expert review and priority remain open.
+
+\begin{theorem}\label{thm:main}
+Fix an integer $c\ge1$. In an undirected multigraph $G$ on $n$ vertices with $m\ge1$ explicitly listed edges, write
+$\ell=\lceil\log_2(4(n+m))\rceil$ and let $\ell^{-c}\le\xi\le1$.
+For every integer $h$ with
+\[
+ 1\le h\le\lceil\log_2\ell\rceil,\qquad h\log_2(h+1)\le 4\log_2\ell ,
+\]
+a deterministic algorithm cuts at most $\xi m$ edges between parts and guarantees for every part $Y$ and $S\subseteq Y$
+\[
+ |\bd_{G[Y]}S|\ \ge\ \frac{\xi}{\ell\,(\log_2\ell)^3\,2^{O(h\log_2(h+1))}}
+            \min\{\deg_G(S),\deg_G(Y\setminus S)\}.
+\]
+Its time is
+$\big(m+n^{1+O_c(1/h)}\big)\ell^{O_c(1)}$.
+The degree includes both incidences of a loop. Bounds on fixed factors can depend on $c$.
+\end{theorem}
+
+For instance, take $u=\log_2\ell$ and choose $h$ of order $u/(\log_2(2u))^2$, at least one. The expansion is then $\xi/\ell^{1+o(1)}$, with time $(m+n^{1+o(1)})\ell^{O_c(1)}$. For each fixed $\varepsilon>0$ we can instead get expansion $\Omega_{\varepsilon,c}(\xi/\ell^{1+\varepsilon})$ with excess exponent $O_{\varepsilon,c}(\log(2u)/u)$, by using a sufficiently small constant times $\varepsilon u/\log(2u)$ for $0<\varepsilon\le1$. These conclusions concern cut expansion. We do not claim routing of every multicommodity demand inside an output part.
+
+\section{Plan and two imported lemmas}
+The construction draws on Chuzhoy's distanced matching game, path peeling and hierarchical support \cite[Sections 3--9]{Chu}. We keep one family of large matchings between sibling groups, record their paths all the way to the host and allow an entire node to be lost when a bundle fails. We only use this structure to serve a short batch. To count matchings we use the parallel-greedy phenomenon of \cite{BHHT} and include an elementary version. The analysis charges all the children of a node together.
+
+On the actual host, each block of uses of an edge doubles its price. A failure produces disjoint far pairs after a few temporary deletions. We permanently buy those deletions by raising lengths, keeping the failed pairs far in a \emph{single final metric}. We remove demand endpoints from consideration while keeping all their vertices in the host. This distinction matters for the metric argument.
+
+We use the entropy budget of spreading-metric decompositions \cite{BJS,Anand}. We grow \emph{entire previous sets} in the residual graph, allowing their intrinsic distances to be large. Weak diameter in the original metric increases additively. A successful partition pays for its own loss of mass entropy. We need only a constant fraction of far pairs, and avoid solving the product-demand linear program.
+
+We use two results from the companion paper \cite{Density}. Neither application needs its decomposition theorem.
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item \emph{Compression} \cite[Theorem 2]{Density}. Let $\ell\ge2$, $2\le p\le 2^\ell$, $z_0\le 2^\ell$ and $1\le h\le\lceil\log_2\ell\rceil$ with $h$ integral. An unweighted graph $J$ on $p$ vertices with $z_0$ explicitly listed unit edges (total weight at most $2^\ell$) can be replaced in $(p+z_0)\ell^{O(1)}$ deterministic time by an integer-weighted graph $A$ with at most $p^{1+1/h}\ell^{O(1)}$ distinct pairs. For $P=2048^h$, every cut satisfies
+\begin{equation}\label{eq:compression}
+ P^{-1}|\bd_J S|\le A(\bd S)\le P|\bd_J S|.
+\end{equation}
+Apply the quadratic-form inequality to indicators, aggregating parallel edges and dropping loops. The parameter $\ell$ may be the global upper bound. The replacement may add pairs.
+\item \emph{Trimming} \cite[Lemma 7]{Density}. Assume $w$, $K$ and the entries of $b$ have polylogarithmic bit length. On $J$ suppose positive integer masses $w\ge d_J$ have sum $W\le2m$. If an integer $K\ge1$ and integral $b\ge0$ of total at most $W/64$ satisfy
+\begin{equation}\label{eq:deficit}
+ w(S)\le K|\bd_J S|+b(S)\quad\text{whenever }w(S)\le W/2 ,
+\end{equation}
+a bounded-height flow in $KW\ell^{O(1)}$ time finds $U$ with
+$w(U)\le W/8$ and $w(U)/8+K|\bd_J U|\le b(U)$.
+The complement has induced expansion $1/(4K)$ relative to $w$. See also \cite{Vau} for the flow method.
+\end{enumerate}
+The estimate proportional to $W$ in the second item will be used on the original graph only. The high-cost path construction will be run on much smaller integer instances. All logarithms denoted by $\log$ below have base two.
+
+\section{Short matchings}
+We give the path tools explicitly. Positive integer lengths let us use elementary bounded-distance searches. Parallel copies always have distinct identities. Terminals are distinct tokens placed at vertices, possibly several per vertex. Distances between tokens are distances between locations, possibly zero or infinite. An auxiliary simple graph on tokens has one vertex per token.
+
+\begin{lemma}[Sequential peeling]\label{lem:peel}
+In a host with $v$ vertices and $e$ edges, take $k$ requests $(A_i,B_i)$ with equal side sizes and total size $X=\sum_i |A_i|$. For bounds $d_0,C\ge1$ we can greedily match within each request, recording paths of length at most $d_0$ and total congestion at most $C$. In the graph with the set $Z$ of saturated edges removed, each remaining left side is at distance $>d_0$ from its remaining right side. We have $|Z|\le Xd_0/C$. The time is $O(((k+1)(v+e)+X)(1+d_0)^2\log(2+v+e+X))$.
+\end{lemma}
+\begin{proof}
+Handle requests one by one with a common load counter. Delete edges with length exceeding $d_0$ for the search. Subdivide remaining integer lengths into chains of unit edges. For the current request attach a common source by a unit edge to each active left token's location, using a separate edge per token. Maintain distances up to $d_0+1$ from the source. Scan right tokens once. For a reachable one, trace a decreasing path, remove the left token used and delete the chains of newly saturated host edges. Skipped right tokens can only get farther. Auxiliary source edges disappear at the end of the request.
+
+For completeness, use a label capped at $d_0+2$ at each vertex. Maintain the incidences to neighbors of label exactly one lower at every finite positive label. When the last such incidence disappears, increment the label, rescan its list and update the opposite lists. Queue all affected vertices, checking again before an increment. In particular, matching a left token deletes just its own unit edge from the source, even when tokens share a vertex. Remove both incidences of this edge, update the predecessor list at its other end and queue that vertex if it has lost its last predecessor. Process the queue after the deletions and before the next query. Labels never exceed true capped distances, since an increment occurs only in the absence of a possible lower predecessor. After the queue empties every uncapped label has a descending witness. This is the bounded Even--Shiloach method as used in \cite[Lemma 3.12]{Chu}. Each incidence is scanned $O(1+d_0)$ times per request after subdivision. Tracing costs $O(1+d_0)$ per routed token. The bound on $Z$ follows by counting uses of host edges.
+\end{proof}
+
+\begin{lemma}[Counting]\label{lem:count}
+On $s$ vertices add edges in batches, each a matching. Immediately before a batch, the endpoints of each of its edges are at distance greater than $2r$ in the union of all earlier batches, where $r\ge1$. Distances exclude the current batch. The total number of edges is $O(s(2s)^{1/r}\log(2rs))$.
+\end{lemma}
+\begin{proof}
+This is a slightly weaker form of the parallel-greedy bound in \cite[Theorem 1.3 and Section 3]{BHHT}. An increasing walk uses strictly increasing matching indices. Its endpoints determine it if it has at most $r$ edges. Indeed, if the largest final index differs between two walks, the earlier edges connect the endpoints of the later last edge in at most $2r-1$ steps. The same argument includes the empty walk. If final indices agree, the final edges agree by the matching property and can be stripped.
+
+Assign weight $y^j$ to each increasing walk with $j$ edges for $y=(2s)^{-1/r}$. The total weights $z_v$ of walks ending at $v$ start at one. Adding a matching edge $uv$ replaces its two totals simultaneously by $z_u+yz_v,z_v+yz_u$. Their product increases by a factor at least $(1+y)^2$. If $M$ edges are added, the final arithmetic mean is at least $(1+y)^{2M/s}$. On the other hand, from a fixed start the number of walks with $j=qr+b$ edges, $0\le b<r$, is at most $s^{q+1}$ by recording consecutive block endpoints. The mean is at most $\sum_{q\ge0}\sum_{b<r}s^{q+1}y^{qr+b}\le 2rs$. Taking logarithms proves the estimate.
+\end{proof}
+
+\section{A hierarchy for a short batch}\label{sec:hier}
+
+Use a common upper bound $N$ on the number of tokens, vertices and edges of the physical instance. Auxiliary graphs on $s$ tokens have at most $s^2$ edges. Take $N\ge 16$, $1\le h\le \log N$ and a physical target distance $D\ge1$. Put
+\[
+\begin{split}
+ r&=h^2,\quad d=2r+1,\quad \tau=4h^3,\quad L=(6\tau+4)d,\quad
+ F=D(2L)^h,\\
+ a&=2^{\lceil(\log N)/h^3\rceil}
+     (2^{16}\lceil\log N\rceil h F)^4,\qquad B=a^{h^2},\qquad
+ \delta=1/(1000h).
+\end{split}
+\]
+Thus $B^h\ge N$. Parameters are deliberately loose. For our choices later $F$ is polylogarithmic and the exact bound on $B$ is handled in Section~\ref{sec:return}. Use threshold $D$ for peeling in the physical host, $L$ in each auxiliary host. Recursive subcalls use auxiliary hosts. They never use the physical length bound as a factor at every level.
+
+\subsection{Collecting failed requests}
+\begin{lemma}\label{lem:separate}
+In a simple auxiliary graph on at most $N$ vertices let $T$ be the endpoints of a matching whose pairs have distance $>L$. In time $O(a(s+e))$ on $s$ vertices and $e$ edges we can find two equal sets of size at least $|T|/(3a)$ in $T$ at mutual distance $>2r$.
+\end{lemma}
+\begin{proof}
+The statement for empty $T$ is vacuous. Start with all terminals active. Throughout, each active terminal has its original closed $d$-ball still in the current residual graph. Choose an active center and in that graph consider balls at radii $3id$, $i=0,\ldots,\tau$. Measure their active counts and their volume using fixed vertex weights one plus the original vertex degree. Simplicity gives total volume $s+2e\le s^2$, and there are at most $s$ active terminals. The product of the measures starts at least one and never exceeds $N^3$. There is a consecutive step of growth at most $a$ since $a^\tau>N^3$. At its inner radius $x$, retain the active terminals in the inner ball as one group, deactivate all active terminals out to $x+3d$, and remove vertices only out to $x+d$. A still active terminal keeps its original $d$-ball, by the preceding invariant and the triangle inequality. Retained groups are mutually farther than $d$ in the original graph. Indeed a later retained terminal's entire original $d$-ball was present after the earlier removal.
+
+Each deactivated group, counted before retaining its inner subset, has size at most $|T|/2$, since its diameter is at most $6\tau d<L$ and it contains at most one end of each pair. At least a $1/a$ fraction of it was retained. Partition these group counts into two sums each at least $|T|/3$ by taking a single sufficiently large group or accumulating smaller ones. Take the corresponding retained subsets and equalize by truncation. A breadth-first search can stop at the outer radius of the first successful step. Both measures have growth at most $a$ there, so the scanned volume is at most $a$ times the removed volume. Scans of deleted neighbors are included in the fixed weights.
+\end{proof}
+
+\subsection{What is stored}
+A node of height at most $j$ holds $s\le B^j$ tokens. If $s=1$ it is a leaf. Otherwise it splits them into $b=\min(B,s)$ children of sizes $\lfloor s/b\rfloor$ or $\lceil s/b\rceil$. Children may be omitted with total size at most $\delta s$. Each other child has its own hierarchy. For each pair of retained children of sizes $s_i,s_k$, keep a bundle of at least $\min(s_i,s_k)/2$ paths between their tokens, with distinct endpoints within this bundle. Endpoints may lie at tokens later omitted within a child. Paths are stored as host walks. For the physical hierarchy all paths, including those at descendants, are expanded to physical edges.
+
+\begin{proposition}\label{prop:build}
+Given $s\ge2$ tokens in a physical host with $v$ vertices and $e$ edges of positive integral lengths, a deterministic algorithm returns one of the following.
+\begin{enumerate}[leftmargin=*]
+\item A matching of $q\ge s/a^{3h}$ token pairs and a set $Z$ of edges with $(D+1)|Z|\le q$. All these pairs have distance greater than $D$ after the removal of $Z$.
+\item A hierarchy of height at most $h$ with bundle lengths at most $DL^{h-1}$ and total edge congestion over all bundles at most $B^{O(1)}$.
+\end{enumerate}
+The cost is $(v+e+s)B^{O(1)}$ including the expanded paths.
+\end{proposition}
+\begin{proof}
+In an auxiliary call of height $j$ the failure output is instead a pair of disjoint equal sets $A,A'$ of size $q\ge s/a^{3j}$ and $|Z|\le q/16$ such that the sets have distance $>2r$ after deleting $Z$. The auxiliary path bound on success is $L^j$. A leaf always succeeds. We first describe the construction common to both types.
+
+\paragraph{Building the child graphs.}
+Start with an empty graph $H_i$ on the tokens of each child. Call the height-$(j-1)$ algorithm on the auxiliary graphs. Save successes permanently. If failing children have total size at most $\delta s/2$, omit them and finish this phase. Otherwise request the two sets from each failing child. Write $x_i$ for the common side size and $X=\sum_i x_i$. Thus
+\begin{equation}\label{eq:mass}
+             X>\delta s/(2a^{3(j-1)}).
+\end{equation}
+Apply Lemma~\ref{lem:peel} to these requests together in the current host with capacity $a^4$ and length threshold $d_0\in\{D,L\}$ as appropriate. Both thresholds are at most $F$. Saturations are local to this invocation.
+
+If fewer than $X/2$ pairs are routed, arbitrarily match the unused endpoints of each request. Together they form more than $X/2$ far pairs after deletion of the local saturated set $Z$. Use the pairs directly in the physical call. In an auxiliary call apply Lemma~\ref{lem:separate} after these deletions. Either result has size $q\ge X/(3a)$, so \eqref{eq:mass} implies $q\ge s/a^{3j}$. The bound $|Z|\le XF/a^4$ gives both required deletion bounds. This ends the call with failure.
+
+If at least $X/2$ pairs are routed, add their edges to the corresponding child graphs, but skip a pair in child $i$ if its endpoints are already joined by an edge in its own failure set $Z_i$. This keeps the child graph simple. All kept edges are new by the distance condition in $H_i\setminus Z_i$. At least $X/2-X/16$ edges are kept overall. Store their host paths. Repeat on the failing children.
+
+\paragraph{Counting invocations.}
+For any prefix of successful rounds, in each $H_i$ mark the union of all the sets $Z_i$ used in that prefix. Erase these edges from the history, including the rounds in which they were first added. The remaining matchings obey Lemma~\ref{lem:count}, since before each addition the remaining earlier graph is a subgraph of the one certifying distance. Erasures total at most $\sum X/16$ over those rounds, and at least $3\sum X/8$ edges remain across the children. Lemma~\ref{lem:count} gives
+\[
+ \sum X=O\big(s(2N)^{1/h^2}\log(2h^2 N)\big)\le s a^{O(h)} .
+\]
+Together with \eqref{eq:mass} this bounds the number of rounds by $a^{O(h)}$. In particular the paths embedding the union of the child graphs have total congestion at most $a^{O(h)}$. This counts progress across children even if a particular one receives no new edge in a round.
+
+\paragraph{Joining retained children.}
+For each unordered pair of remaining children request a matching between equally many tokens, taking the whole smaller side and an arbitrary equally large subset of the other. Use a common peeling call with capacity $B^2a^4$ and the same convention $d_0\in\{D,L\}$, $d_0\le F$. The total requested is at most $Bs$, so $|Z|\le sF/(Ba^4)$. Call a pair bad if fewer than half the requested pairs were routed. In the graph of bad pairs on child indices take a maximal matching. If its endpoints have total child size at most $\delta s/2$, omit those children. The remaining pairs have their required bundles.
+
+Otherwise, the unmatched tokens in the requests of this maximal matching give at least $\delta s/12$ far pairs after deleting $Z$. Indeed child sizes differ by a factor at most two and more than half the smaller size is left in each bad request. These pairs are disjoint. Again use the pairs directly in the physical case and Lemma~\ref{lem:separate} in the auxiliary case. We get $q\ge\delta s/(18a)$, hence $q\ge s/a^{3j}$, and the bound on $|Z|$ is sufficient. This proves the alternatives.
+
+\paragraph{Expansion of paths and time.}
+On success substitute the paths for the child edges. A bundle at any depth has one direct step, at most $h-1$ higher substitutions and at most one physical level. A congestion bound accumulates one factor $B^2a^4$ at its direct step and at most $h-1$ factors $a^{O(h)}$ above it. Summing over possible depths gives $B^{O(1)}$. The large capacity for joining children is never multiplied by another copy of itself.
+
+There are at most $a^{O(h)}$ waves of child calls per node. Within one wave the children have total size at most $s$ and the sum of their edge counts is at most $s a^{O(h)}$ by the prefix bound. Thus over the full tree of invocations, including repeated unsuccessful trials, the sum of vertex counts is at most $s a^{O(h^2)}$. The sum of edge counts adds at most another $a^{O(h)}$ factor apart from the starting host. Local work per vertex or edge is $B^{O(1)}$ by the two search lemmas, since there are at most $B^2$ requests per call, the radius is at most $F$, and a leaf needs no searches. Explicit expansions and bookkeeping fit the same bound. This proves the proposition.
+\end{proof}
+
+\subsection{Failed edges}
+\begin{lemma}\label{lem:support}
+On a successful physical hierarchy, after $f$ distinct physical edges fail, maintain supported tokens, losing at most
+\[
+                         2h\delta s+B^{O(1)} f
+\]
+tokens in all. Every supported pair has a path of length at most $F$ using the original physical lengths and avoiding the failed edges. Total initialization and update cost is $(v+e+s)B^{O(1)}$, with $B^{O(1)}$ time per requested path.
+\end{lemma}
+\begin{proof}
+Treat a recorded path that uses a failed edge as broken. Keep all leaves alive. A nonleaf at height parameter $j$ dies permanently if some bundle there has at least one quarter of its paths broken, or if more than $2j\delta$ of its token fraction is missing, counting omitted children and everything unsupported in retained children. An alive node supports the union of its children's supported sets. A dead one supports nothing. Immediately after construction every node is alive. No path has broken, and at each nonleaf of size $s_0$ the omissions over its levels account for at most $j\delta s_0<2j\delta s_0$ missing tokens. Thus a living child misses at most $2h\delta$ of its own size. The size ratio of siblings is at most two, so after discounting unsupported endpoints, any bundle between two living children at a living parent still has a usable path. Indeed at most $6h\delta$ times the smaller size is lost to endpoints, and more than $3/8$ times this size survived breakage. Route recursively within one child or use one such bundle path and two recursive routes. This uses at most $2^h-1$ recorded walks, so has length at most $F$. Erase loops from the result.
+
+For a node of size $s_0$, let $z$ count broken paths in all bundles below or at that node. Its missing count is at most
+\[
+                2j\delta s_0+16B\delta^{-j} z .
+\]
+This holds for leaves and living nodes. A death caused by breakage directly at the node needs at least $s_0/(16B)$ broken paths, by the lower bound on child sizes. For a death by missing children, inductive bounds and the omitted fraction give at most
+$(2j-1)\delta s_0+16B\delta^{-(j-1)}z$ missing just before the death. Thus the second term here exceeds $\delta s_0$. This pays for the whole node with the claimed factor. At the root $z\le B^{O(1)}f$ and $\delta^{-h}\le B^{O(1)}$.
+
+Store inverted lists at physical edges and, for each bundle, a list of still usable paths with pointers at both endpoints. Loss of support within a child also invalidates the incident entries at its parent. Use separate breakage counters, including broken paths whose endpoints were already unusable. Maintain membership and child counts on the chains from tokens to the root. A node that dies may enumerate all its tokens once. Each token, node and bundle entry is thus processed at most a height factor times, apart from tracing routes. Bundle paths may have physical length zero, but even counting all empty entries there are at most $hsB$ entries. Query descent can use the stored child index at each height. These bounds prove the implementation claims.
+\end{proof}
+
+\section{A single metric for the failed pairs}\label{sec:price}
+Consider a physical graph $H$ with at most $M$ unweighted edge copies and $M\ge1$ tokens distributed as $u(v)$ at its vertices, where $M\le N$. Edges will receive positive integer lengths. The graph still has unit \emph{capacities}. Assume $|V(H)|\le N$. We use $\alpha=2^{-22}$.
+
+\begin{proposition}\label{prop:priced}
+In deterministic $(|V(H)|+M)B^{O(1)}$ time one can obtain either
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item lengths $\lambda$ of total at most $64M$, and at least $\alpha M$ disjoint pairs of tokens at distance $>D$ in these lengths, or
+\item a nonnegative integral allowance $b_0$ of total at most $M/1024$ such that for every vertex set $S$
+\begin{equation}\label{eq:token}
+ \min(u(S),u(\overline S))\le K_0 |\bd_H S|+b_0(S),
+ \qquad K_0=4F(1+\lceil\log(2F)\rceil).
+\end{equation}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Use the degree-eight Margulis--Gabber--Galil graph on $\lceil\sqrt M\rceil^2$ positions. Map positions cyclically onto tokens, so that each token has between one and four copies. Drop loops and retain multiplicities. This demand graph has maximum degree at most 32 and at most $16M$ edges. Its number of edges crossing any token subset is at least a quarter of the smaller token cardinality. Indeed the unnormalized gap before mapping is $8-5\sqrt 2$ or larger \cite[Theorem 8.2]{HLW}. Test the indicator and use that both preimage sizes dominate the respective token counts. The case $M=1$ needs no demands. Greedily partition the demand edges into at most 63 matchings. Process one matching at a time.
+
+\paragraph{Prices.}
+Start each edge at base length one and bonus zero. Its length $\lambda$ is their sum. When the cumulative number of \emph{actual routed demand paths} using the edge reaches a positive multiple of $F$, double its base. Only simple paths of current length at most $F$ will be used. Auxiliary paths have no effect on prices. A failure will sometimes add a bonus, specified below. Both terms only increase.
+
+\paragraph{One matching.}
+If fewer than $\alpha M$ requests remain, discard them and end this matching. Otherwise use the $s=2k$ endpoints of the $k$ remaining requests for Proposition~\ref{prop:build} on the \emph{entire} current physical host.
+
+In the failure case add $D+1$ to each length in $Z$ as a bonus. The new far pairs now have distance greater than $D$ even without deletions. Record the pairs, and discard every pending request incident to one of their endpoints. At least $q$ and at most $2q$ requests are discarded. Recorded pairs are disjoint within this matching, and stay far thereafter. If their number reaches $\alpha M$, stop with the first outcome. Otherwise repeat.
+
+On success, scan the pending requests once. Route each currently supported pair and keep the others pending. Treat an edge whose price changes as a failed hierarchy edge immediately after using the path. Lengths of edges still available to the hierarchy are unchanged. Thus Lemma~\ref{lem:support} permits every committed route. If $x$ requests were routed in the scan, there were at most $Fx$ failed edges. Every skipped request has an endpoint unsupported by the end. Since requests are disjoint,
+\[
+                     k-x\le4h\delta k+B^{O(1)}Fx .
+\]
+Consequently $x\ge k/B^{O(1)}$. Repeat on the remaining requests with a fresh hierarchy. No previous route has to stay short at later prices. Both cases reduce the pending count by a $B^{-O(1)}$ fraction, so $B^{O(1)}\log(2M)$ calls suffice. The host may have many tokens at a single location. Only the tokens in the current matching are removed from consideration, never the host vertices.
+
+\paragraph{Accounting.}
+The increase of a base upon doubling equals its value during the preceding block of $F$ uses. Hence the sum of all base increases is at most $1/F$ times the sum of the pre-update lengths of all routed paths, at most $16M$. Each failure spends at most $q$ on bonuses, charged to at least $q$ newly discarded requests. Thus total length never exceeds $M+16M+16M$. A base can double only from a value at most $F$, so each edge has load at most $F(1+\lceil\log(2F)\rceil)$.
+
+If no matching triggered the first outcome, fewer than $3\alpha M$ requests were discarded per matching. Take $b_0(v)$ equal to four times the number of discarded endpoints at $v$, counting both endpoints of each discarded request with multiplicity over requests. Its sum is at most $8\cdot63\cdot3\alpha M\le M/1024$. A crossing demand is either routed across the cut or has a discarded endpoint on its $S$ side. The expansion and load estimates give \eqref{eq:token}. All lengths, capacities and search radii have logarithmic or polylogarithmic bit cost within the bounds stated.
+\end{proof}
+
+\section{Turning a metric into a partition}\label{sec:metric}
+
+For masses $u$ of sum $M$, denote the unnormalized entropy of a partition $\mathcal Q$ by
+\[
+                   H_u(\mathcal Q)=\sum_{S\in\mathcal Q}u(S)\log(M/u(S)).
+\]
+A term of mass zero is zero. Write $e_H(\mathcal Q)$ for the number of crossing edges, counted once. In this section assume the first outcome of Proposition~\ref{prop:priced}. Set $t=\lceil\log\log N\rceil$ and suppose $D=4(t+1)R$ for an integer $R\ge16(1+2^t)$.
+
+\begin{lemma}\label{lem:metric}
+In $(|V(H)|+M)(R+t+\log N)^{O(1)}$ deterministic time we can find a partition with
+\[
+ \max_{S\in\mathcal Q} u(S)\le(1-\alpha)M,\qquad
+ e_H(\mathcal Q)\le\frac{2^{36}(t+1)}{R} H_u(\mathcal Q).
+\]
+\end{lemma}
+\begin{proof}
+Start with all singleton sets of positive mass as seeds. At stage $j=0,\ldots,t$ write $p=2^{t-j}$. The seeds are disjoint, have weak diameter at most $2jR$ in the given original length metric, and their number $k$ is at most $2^p$. The initial count bound holds since $M\le N$.
+
+\paragraph{One stage.}
+Reset the working graph to $H$. Process the $k$ seeds one by one. Use all the vertices of the current seed still left in the working graph as sources, skipping an empty source set. Grow a ball about this source \emph{set} by shortest-path distance in the working graph. Let $b_i$ be the number of edges leaving the closed ball of integer radius $i$, in that graph. Write
+\[
+ V_i=M/k+\sum_{l=0}^{i-1} b_l.
+\]
+Each edge contributes to the sum for at most its length many indices. Consequently $V_R\le (1+64k)M/k$. There is a radius $i\in\{0,\ldots,R-1\}$ with
+\[
+                          b_i\le 16(1+p)V_i/R.
+\]
+Indeed otherwise $V_R/V_0>(1+16(1+p)/R)^R\ge \exp(8(1+p))>1+64k$.
+Save the first such ball as a group and remove its vertices in this stage. Its weak diameter is at most $2(j+1)R$, by joining the two source vertices in the original metric. This uses no connectivity of the seed within the residual graph.
+
+The resulting disjoint groups together cover the input seeds. Complete the partition with one group for all remaining vertices, if any. Since each edge contributing to a chosen $V_i$ has an endpoint removed then, it can contribute at only one removal. The chosen $V_i$ sum to at most $65M$, including the baseline terms. Thus the partition cuts at most $2080pM/R$ edges.
+
+\paragraph{Keeping large groups.}
+For $j<t$ keep only grown groups of mass at least $M/2^{p/2}$ as seeds for the next stage. For $j=t$ keep none. The count bound for the next stage follows immediately. Call a grown group not kept a discarded group, excluding the remaining vertices added at the end. Stop at the first stage where the discarded mass is at least $M/(2(t+1))$, and return this stage's entire partition. A stage can lose at most its discarded mass from the next covered mass. Thus until stopping, the incoming seeds cover at least $M/2$, and the last stage necessarily stops. In particular $k>0$ whenever a stage starts.
+
+The remainder has mass at most $M/2$. Each grown group has diameter below $D$ and misses at least one token of every far pair. Thus its mass is at most $(1-\alpha)M$. If $j<t$, each discarded group contributes at least $p/2$ times its mass to entropy, so $H_u(\mathcal Q)\ge pM/(4(t+1))$. When $j=t$, we have $p=1$ and the maximum mass bound alone gives $H_u(\mathcal Q)\ge M\log(1/(1-\alpha))\ge\alpha M$. In either case comparison with $2080pM/R$ proves the claim.
+
+\paragraph{Time.}
+Maintain buckets at integer distances up to $R$ with the usual shortest-path relaxations. Finish a distance layer, maintaining its current boundary count, before deciding whether to proceed. Insertions of tentative distances, including those never finalized, can be charged to scanned incident edges. Only vertices in a removed ball have their lists scanned for that growth, and each belongs to just one ball per stage. Initialization of a new search touches just the source list, the buckets and vertices reached by a relaxation. The test uses rational comparisons with integers of $O(\log N+\log R)$ bits. This proves the time estimate.
+\end{proof}
+
+\section{Returning to induced subgraphs}\label{sec:return}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Output isolates first. In each current part $X$ keep its original integer masses $w(v)=\deg_G(v)$ and let $J=G[X]$, $W=w(X)$, $p=|X|$. A singleton is final. Use the following common parameters:
+\[
+\begin{split}
+ N &= 2^{1000(c+1)\lceil\log(4(n+1)\ell)\rceil},\qquad t=\lceil\log\log N\rceil,\qquad P=2048^h,\\
+ R &= \left\lceil 2^{50} P^2(t+1)\ell/\xi\right\rceil+16(1+2^t),\qquad
+ D=4(t+1)R.
+\end{split}
+\]
+Use $a,B,L,F$ as in Section~\ref{sec:hier}. Thus $F\le(\ell/\xi)(t+1)^2 2^{O_c(h\log(h+1))}$ and $F=\ell^{O_c(1)}$ in the specified range. In particular $\log(2F)=O_c(\log\ell)$.
+
+\paragraph{Local integer instance.}
+Use \eqref{eq:compression} on $J$, and let $e$ be the number of distinct nonloop pairs of the resulting graph $A$. With $z>0$ and $u(v)$ defined by
+\[
+                  z=\frac{\xi W}{2^{60}P^2(p+e)\ell},\qquad
+                  u(v)=\lfloor w(v)/z\rfloor ,
+\]
+make a physical graph $H$ on the same vertices with $\lfloor A_{xy}/(Pz)\rfloor$ parallel edges at each pair. By \eqref{eq:compression} on singletons, its degree at $v$ is at most $u(v)$. Use $u(v)$ tokens at $v$. Write $M=\sum_v u(v)$ and $\rho(v)=w(v)-zu(v)$. Then
+\[
+ W/2\le W-pz\le zM\le W,\qquad
+ M\le W/z=(p+e)\ell^{O_c(1)}\le N.
+\]
+The last bound also follows directly from $p+e\le(n+1)^2$, $h\le\lceil\log\ell\rceil$ and $\xi^{-1}\le\ell^c$. We have $|E(H)|\le M/2$. For every $S$ and partition $\mathcal Q$,
+\begin{equation}\label{eq:both}
+ z|\bd_H S|\le |\bd_J S|,\qquad
+ e_J(\mathcal Q)\le P^2 z\,(e_H(\mathcal Q)+e).
+\end{equation}
+For the first inequality round down and use the upper comparison for $A$. For the second, sum the lower comparison over parts and divide by two, then charge less than $Pz$ per rounded pair of $A$. Apply Proposition~\ref{prop:priced}.
+
+\paragraph{Partition case.}
+Use Lemma~\ref{lem:metric} in the final metric. The function $H_w(\mathcal Q)$ is nondecreasing in each part's mass, since the derivative with respect to a positive mass $w_i$ is $\log(W/w_i)$, and it is homogeneous. Hence
+\[
+ H_w(\mathcal Q)\ge zH_u(\mathcal Q)\ge\alpha W/2.
+\]
+Every part has original mass at most $(1-\alpha/2)W$, by lower bounding its complement. By \eqref{eq:both} and the choices of $R,z$,
+\begin{align*}
+ e_J(\mathcal Q)
+ &\le \frac{2^{36}P^2(t+1)}{R} H_w(\mathcal Q)+P^2ze\\
+ &\le \frac{\xi}{8\ell}H_w(\mathcal Q).
+\end{align*}
+Recurse separately on all nonempty parts. No approximate edge is carried into the next subproblem.
+
+\paragraph{Routing case.}
+For $S$ of mass at most $W/2$ we have
+\[
+ w(S)\le 2z\min(u(S),u(X\setminus S))+\rho(S).
+\]
+This is immediate if $u(S)$ is the minimum. If the complement is smaller then $zu(X\setminus S)\ge W/2-pz\ge W/4$. Together with \eqref{eq:token} and \eqref{eq:both} the resulting bound is
+\[
+ w(S)\le 2K_0|\bd_J S|+g(S),\qquad
+ g(v)=2zb_0(v)+\rho(v),\qquad g(X)\le W/512+pz\le W/256 .
+\]
+Choose the integral allowance $b(v)=\lceil 2g(v)\rceil$ when $g(v)>w(v)/2$, and zero otherwise. Each selected vertex has $g(v)>1/2$, hence $b(X)\le4g(X)$. The unselected terms sum to at most $w(S)/2$ on any $S$. Moving them to the left proves \eqref{eq:deficit} with
+\[
+                     K=\max\{4K_0,\lceil2^{14}\ell/\xi\rceil\}.
+\]
+
+Apply trimming in $J$. Output $X\setminus U$ and recurse on $U$ only if nonempty. Each token has demand degree at most 32, so $b_0(v)\le128u(v)$. Consequently $g(v)\le257 w(v)$ and $b(v)\le515w(v)$. The split costs at most $b(U)/K\le(\xi/(8\ell))w(U)$, at most $(\xi/(8\ell))H_w(\{U,X\setminus U\})$ since $w(U)\le W/8$.
+
+The output part has induced expansion at least $1/(4K)$, giving the displayed expansion of the theorem.
+
+\paragraph{Global cost.}
+The unnormalized entropy of each split is $W\log W$ minus the sum of the terms $W_i\log W_i$ for the child masses, including finished children. Telescoping over the tree bounds the total crossing count by $\xi(2m)\log(2m)/(8\ell)\le\xi m$. Every active child has mass at most $(1-\alpha/2)W$, so the depth is $O(\ell)$.
+
+At a fixed depth $\sum W\le 2m$ and the active vertex sets are disjoint. Trimming and compression together cost $(m+n)\ell^{O_c(1)}$ per depth. The remaining work at this depth is bounded by
+\[
+          n^{1+1/h} B^{O(1)}\ell^{O_c(1)},\qquad
+ \log B=O_c\!\big(\log(n+1)/h+h^2\log\ell\big).
+\]
+Consider both cases for $\ell\ge\ell_0(c)$ sufficiently large that $\lceil\log\ell\rceil^3\log\ell\le\sqrt\ell$. If $\log(n+1)\ge\sqrt\ell$, the second term in the last bound is $O(\log(n+1)/h)$ since $h\le\lceil\log\ell\rceil$. Otherwise the work in this display is $2^{O_c(\sqrt{\ell}+(\log\ell)^3)}$, absorbed by $m$ after increasing $\ell_0(c)$ if necessary, since $n+m\ge 2^{\ell-3}$. The finitely many smaller sizes are absorbed in the constant depending on $c$. This proves the stated time bound even for many parallel copies.
+
+\end{proof}
+
+\begin{corollary}\label{cor:weighted}
+For nonnegative rational edge capacities and rational vertex masses $w$ dominating capacitated degrees, all of polylogarithmic bit length, the same asymptotic bounds hold with at most $\xi w(V)/2$ total crossing capacity and expansion relative to $w$. With only the edge capacities supplied we can take the true capacitated degrees for the conclusion.
+\end{corollary}
+\begin{proof}
+The rounding in \cite[Corollary 8]{Density} is independent of the sparse decomposition. To recall it, for positive total mass $W$ sum individual masses rounded down to powers of two to get $W_0>W/2$. Put $z_0=\xi W_0/(8(n+m))$. Use $\lfloor c_e/z_0\rfloor$ copies per edge and add just enough loops that $w_v\le z_0 d'_v<w_v+2z_0$ at each vertex. The new edge count $m'$ satisfies $W/2\le z_0m'\le W/2+n z_0$, so $m'=\Theta((m+n)/\xi)$. Use Theorem~\ref{thm:main} at budget $\xi/4$, increasing the fixed $c$ if necessary. The logarithms are comparable. Rounding down edges certifies the original internal capacities, while crossing costs at most $(\xi/4)z_0m'+mz_0\le\xi W/2$. Zero total mass is immediate. When masses are absent, use sums of capacities rounded up to powers of two for masses only and halve the budget. This avoids long rational denominators. The masses increase by at most a factor two.
+\end{proof}
+
+\section{Scope of the result}
+For fixed $a_0>0$ and $m\ge n^{1+a_0}$ the choice of $h$ following Theorem~\ref{thm:main} absorbs the excess work into the input size times a fixed power of the logarithm. For general sparse graphs even taking $h$ of order $\log\ell/\log\log\ell$ leaves a superpolylogarithmic upper bound on the overhead in time. The hierarchy explicitly works with as many as $B$ child groups, and the substitution of walks costs a factor depending on $h$ per level. This leaves the deterministic near-linear target motivated by \cite{MPY} unresolved.
+
+Chuzhoy \cite[Theorem 2.10]{Chu} already gives deterministic almost-linear time and polylogarithmic quality loss. Bansal, Jambulapati and Saranurak \cite{BJS}, followed by Anand \cite{Anand}, give near-optimal overhead for the stronger flow objective in polynomial time. The present tradeoff concerns the simultaneous time and quality guarantees for cuts. The numerical constants in the construction are large. Finite tests of individual steps are separate from the asymptotic proof.
+
+\begin{thebibliography}{9}\small
+\bibitem{Anand} A. Anand.
+\href{https://arxiv.org/abs/2610.17237}{Greedy region growing: Improved approximations for cutwidth, pathwidth, flow-expander decomposition, and more}. Section 5, 2026.
+\bibitem{BJS} N. Bansal, A. Jambulapati and T. Saranurak.
+\href{https://arxiv.org/abs/2602.15015}{Expander decomposition with almost optimal overhead}. Section 3, 2026.
+\bibitem{BHHT} G. Bodwin, B. Haeupler, D. E. Hershkowitz and Z. Tan.
+\href{https://arxiv.org/abs/2510.10227}{Simple length-constrained expander decompositions}. Theorem 1.3 and Section 3, 2025.
+\bibitem{Chu} J. Chuzhoy.
+\href{https://arxiv.org/abs/2211.10556}{A distanced matching game, decremental APSP in expanders, and faster deterministic algorithms for graph cut problems}. SODA 2023.
+\bibitem{Density} HyeongJun Yeo. \href{https://hyeongjunyeo.vercel.app/proofs/Vertex-Dependent-Time-for-Expander-Decomposition-EN-HJ-Yeo.pdf}{A vertex-dependent time bound for deterministic expander decomposition}. Theorem 2, Lemma 7 and Corollary 8, 2026.
+\bibitem{HLW} S. Hoory, N. Linial and A. Wigderson.
+\href{https://www.ias.edu/sites/default/files/math/csdm/05-06/shoory_expander_graphs_and_their_applications.pdf}{Expander graphs and their applications}. Construction 8.1 and Theorem 8.2.
+\bibitem{MPY} S. Meierhans, M. Probst Gutenberg and Y.-C. Yeh.
+\href{https://arxiv.org/abs/2610.00491}{Dynamic connectivity, minimum spanning tree, and 2-edge connectivity with polylogarithmic worst-case update time}. 2026.
+\bibitem{Vau} T. Vaughn.
+\href{https://arxiv.org/abs/2611.36753}{Cut-matching with attenuation: Faster expander decompositions and approximate max flow}. 2026.
+\end{thebibliography}
+\end{document}

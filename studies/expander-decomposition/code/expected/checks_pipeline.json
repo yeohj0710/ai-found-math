@@ -1,0 +1,30 @@
+{
+  "checks": {
+    "ambient_cuts": 13224,
+    "balanced_splits": 212,
+    "base_cuts": 15014,
+    "capacity_cuts": 4168,
+    "complete_instances": 94,
+    "deficit_checks": 11472,
+    "final_induced_cuts": 9966,
+    "induced_core_cuts": 19456,
+    "joined_after_quotient": 6,
+    "lift_cuts": 7392,
+    "low_high_merges": 3,
+    "neighborhood_cuts": 7392,
+    "nonempty_cores": 16,
+    "nonzero_oracle_boundaries": 1,
+    "oracle_cuts": 45734,
+    "original_quotient_with_edges": 6,
+    "private_leaves": 972,
+    "quotient_cuts": 24,
+    "rational_weight_cases": 80,
+    "shrinking_layers": 626,
+    "simple_cuts": 10080,
+    "small_fallbacks": 25,
+    "star_cuts": 30720,
+    "trim_removals": 14
+  },
+  "scope": "Exhaustive replacement oracles and toy thresholds only.",
+  "seed": 730151
+}

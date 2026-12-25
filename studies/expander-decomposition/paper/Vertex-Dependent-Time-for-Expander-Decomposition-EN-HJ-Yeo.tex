@@ -1,0 +1,476 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{162E42}
+\definecolor{accent}{HTML}{006C68}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+pdfauthor={HyeongJun Yeo, College of Pharmacy, Yonsei University},pdftitle={A vertex-dependent time bound for deterministic expander decomposition}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{accent} GRAPH ALGORITHMS}
+\fancyhead[R]{\small\color{ink} Neighborhood graphs and expander decomposition}
+\fancyfoot[L]{\footnotesize\color{ink} Graph algorithms \quad / \quad December 2026}
+\fancyfoot[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlist{nosep,leftmargin=1.6em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\bd}{\partial}
+\newcommand{\polylog}{\operatorname{polylog}}
+\newcommand{\soft}{\widetilde O}
+\newcommand{\cut}{\operatorname{cut}}
+\newcommand{\cross}{\operatorname{cross}}
+\newcommand{\loss}{\operatorname{loss}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\KK}{\mathcal K}
+\raggedbottom\setlength{\emergencystretch}{2.5em}\allowdisplaybreaks[1]
+\begin{document}
+\color{ink}
+{\huge\bfseries A vertex-dependent time bound for\\[2pt] deterministic expander decomposition\par}
+\vspace{5pt}
+{\large\color{accent} A three-edge replacement and a sparse auxiliary graph\par}
+\par\vspace{3pt}{\normalsize HyeongJun Yeo, College of Pharmacy, Yonsei University\par}
+\medskip
+\textbf{Result.} We separate the cost of reading the edges from the cost of an almost-linear deterministic decomposition. Up to logarithms the first cost is $m$ and the second is $n^{1+o(1)}$. The proof passes through a graph on the original vertices that may use new edges. It calls Chuzhoy's algorithm \cite[Theorem 2.10]{Chu} on a sparse instance, then recovers induced expansion in the input graph.
+
+\begin{theorem}\label{thm:main}
+Fix $c>0$. Given an undirected graph with $n$ vertices and $m\ge1$ explicitly listed edges, put $\ell=\lceil\log_2(4(n+m))\rceil$. For $\ell^{-c}\le\xi\le1$ there is a deterministic algorithm with time
+\[
+ \big(m+n^{1+o(1)}\big)\ell^{O_c(1)}
+\]
+that partitions the vertices, cutting at most $\xi m$ edges. Every output part $Y$ satisfies
+\[
+ |\bd_{G[Y]}S|\ \ge\
+ \frac{\xi}{\ell^{10+o(1)}}\min\{\deg_G(S),\deg_G(Y\setminus S)\}
+ \qquad(S\subseteq Y).
+\]
+Parallel edges and loops are allowed. A loop contributes two to the degree. Take the usual word model of the cited graph algorithms. A short description of $\xi$ suffices, since one may round it down to the next dyadic scale. Asymptotic inequalities absorb absolute constants.
+\end{theorem}
+
+\textbf{Scope.} One algorithm works for every fixed $a>0$ in near-linear time when $m\ge n^{1+a}$. The powers of the logarithms are uniform in $a$. The displayed subpolynomial overhead on the vertex term remains, and can matter even when the average degree tends to infinity. We do not obtain the general near-linear algorithm needed in \cite{MPY}. An independent AI review covered Theorem 2, Lemma 7 and the rounding in Corollary 8. Human expert review and priority remain open.
+
+\textbf{Comparison.} The bound in \cite[Corollary 1]{HMR} has a linear edge term and a vertex term $n^{1+\kappa}$ up to logarithms, for suitable fixed $\kappa>0$. That algorithm is randomized, with an expected time bound and a sharper quality tradeoff. Section~\ref{sec:weights} below specifies our weight assumption.
+
+\paragraph{Idea.} Putting an expander on every neighborhood discards all edges between the two sides of a bipartite graph. We also replace every $uv$ by an edge joining a neighbor of $u$ and a neighbor of $v$. The two neighbors have the same color. All replacements fit into small graphs on just one or two color classes. This preserves every quadratic form up to a constant factor per level. No partition is computed until the replacement process has ended.
+
+\newpage
+\section{Spectral approximation with a variable depth}\label{sec:sparsify}
+For a graph $F$ with nonnegative weights let
+\[
+ \mathcal E_F(x)=\sum_{uv\in E(F)} w_{uv}(x_u-x_v)^2 .
+\]
+Weights on parallel edges add, and loops may be omitted from the energy.
+
+\begin{theorem}\label{thm:compress}
+Let $F$ be a graph on $p\ge2$ vertices given by $z$ records of nonnegative integer weights, with total weight at most $2^\ell$, where $p,z\le 2^\ell$ and $\ell\ge2$. For each integer $1\le h\le\lceil\log_2\ell\rceil$, there is a deterministic algorithm taking $(p+z)\ell^{O(1)}$ time. It produces a loopless integer-weighted graph $A$ on the same vertices with at most $p^{1+1/h}\ell^{O(1)}$ distinct edges and
+\begin{equation}\label{eq:compress}
+ C^{-h}\mathcal E_F(x)\ \le\ \mathcal E_A(x)\
+ \le\ C^h\mathcal E_F(x)\qquad(x\in\R^p),\qquad C=2^{11}.
+\end{equation}
+The hidden powers of $\ell$ are independent of $h$. The output may use pairs absent from the input.
+\end{theorem}
+
+In particular one can take $h$ tending to infinity with $h=o(\log\ell)$. This makes the factor $\ell^{o(1)}$ and the edge bound $p^{1+o(1)}\ell^{O(1)}$. When $h$ is fixed the factor is constant. This result alone uses no expander decomposition algorithm.
+
+\subsection{Two colorings}
+Set
+\[
+ Q=2^{\lceil\log_2(2^{14}\ell^3)\rceil},\quad
+ b=4^{\lceil\log_4(4p^{1/h})\rceil},\quad D=bQ .
+\]
+The parameters stay fixed throughout one application of Theorem~\ref{thm:compress}. Here $b$ is the least power of four at least $4p^{1/h}$. Compute $b$ by integer comparisons after raising both sides to the power $h$. When a call on $s\le p$ vertices has $s\le D$, we may keep all edges and stop there.
+
+\begin{lemma}\label{lem:common}
+On a set of $s>D$ vertices consider at most $1+\ell+8\lceil\log_2\ell\rceil$ simple graphs, each of whose nonisolated vertices has degree at least $D$. In time $(s+\sum |E|)\ell^{O(1)}$ we can do both of the following.
+\begin{enumerate}
+\item Give the vertices one common coloring with $b$ colors. Each class has size at most $2s/b$. For each nonempty neighborhood of size $d$ in any of the graphs, its size in each color lies in $[d/(2b),2d/b]$.
+\item Color the edges separately in each graph with those same color names. At every vertex of degree $d$, at most $d/b+2$ incident edges have any given color.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first assertion use all the indicated neighborhoods and the full vertex set as sets to balance. In round $j$ halve the current classes. For each set restricted to one class, of size $t$, require the sign sum of its vertices to be at most $t/(4\ell)$ in absolute value. There are at most $\ell$ rounds when this construction is used, since $b<s\le 2^\ell$. Counts through depth $j$ stay within factors $(1\pm1/(4\ell))^j$ of the initial count divided by $2^j$, hence within factors $1/2$ and $2$. In particular $t\ge Q/2$ before each split.
+
+For independent signs, a sum $X$ of $t$ signs satisfies $\E X^{2\ell}\le(2\ell t)^\ell$ by pairing equal indices in the expansion. In one class let $t_0$ be the largest power of two at most $t$ for each test. Choose signs separately in each class. For a single class there are at most $1+(1+9\ell)s$ tests, including the full vertex set restricted to the class. Within this class the sum of the expectations of $(4\ell X/t_0)^{2\ell}$ is bounded by
+\[
+ (1+(1+9\ell)s)(256\ell^3/Q)^\ell<1 .
+\]
+Minimize this sum of conditional expectations one sign at a time. Precompute the moments of sums of $u$ signs for $0\le u\le s$ through degree $2\ell$, by the binomial recurrence adding one sign. Apply the binomial formula to each fixed prefix sum and its remaining random suffix. Each incidence now costs polynomial time in $\ell$ per round, including arithmetic with a common dyadic denominator of $O(\ell^2)$ bits.
+
+For the second assertion orient each edge arbitrarily. Split each vertex into its outgoing and incoming copies, obtaining a bipartite graph. It admits a halving of incident degrees to floor or ceiling at all vertices at once. Add one auxiliary vertex on each side. Join every odd vertex to the opposite auxiliary vertex and join the two auxiliary vertices if their degrees are odd. The two parities agree. Alternate along each even-length Euler tour and discard auxiliary edges. Recursing into $b$ colors gives degree at most $\lceil d'/b\rceil$ for each copy of degree $d'$. Sum over the two copies. Skip empty groups and vertices, so each round takes linear work up to sorting.
+\end{proof}
+
+For each incident pair $(u,e)$, assign a neighbor $a_u(e)$ of $u$ whose vertex color equals the edge color of $e$. In each color cycle through the available neighbors. Since $d/b+2\le 2d/b$, every neighbor is used at most four times at $u$ in that graph. The two chosen neighbors on an edge have the same color.
+
+\subsection{One replacement}
+Use the 8-regular Margulis--Gabber--Galil graph on any square number of vertices. With vertices $(x,y)$ modulo the side length its four forward maps add $2y$ or $2y+1$ to $x$, or add $2x$ or $2x+1$ to $y$. Include each forward arc as one undirected edge, so inverse arcs give the other incidences. Multiplicities are allowed. By \cite[Construction 8.1 and Theorem 8.2]{HLW}, the unnormalized Laplacian gap is at least $8-5\sqrt2>1/2$. For the one-vertex graph the variance inequality is vacuous.
+
+\begin{lemma}\label{lem:step}
+For any one of the simple graphs $G$ in Lemma~\ref{lem:common}, with $e$ edges, construct an unweighted multigraph $H$ on the same vertices. It has at most $129e$ edge copies and satisfies \eqref{eq:compress} for $F=G$, $A=H$, $h=1$. Edges are internal to a color class or between two classes adjacent in the fixed 8-regular graph on the $b$ colors. The construction costs $(s+e)\ell^{O(1)}$.
+\end{lemma}
+\begin{proof}
+Fix a nonisolated vertex $u$ and let its degree be $d$. Make a table with one row per color and $t$ slots per row, where $t$ is the smallest power of four at least the largest color count in the neighborhood of $u$. In each row put all neighbors of its color, repeating cyclically to fill the row. Then $t\le8d/b$ and each neighbor occurs between one and sixteen times.
+
+Take the Cartesian product of the fixed graph on the $b$ colors and the 8-regular graph on the $t$ slots. Thus an edge changes just one coordinate. Map each table entry back to its neighbor, retaining all edge copies and omitting loops. Write $J_u$ for this graph. In addition to all $J_u$, put into $H$ one edge
+\[
+                  a_u(e')\,a_v(e')\qquad\text{for every }e'=uv\in E(G),
+\]
+again omitting loops. Write $B$ for this last collection. These edges are internal to color classes. Each represents a walk $a_u(e'),u,v,a_v(e')$ in $G$. Each table uses at most $8bt\le64d$ edges. Summation gives at most $128e+e$ edges.
+
+For a real vector $x$, let $\mu_u$ be the mean over the neighbors of $u$ and set
+\[
+ V_u=\sum_{v\sim u}(x_v-\mu_u)^2,\qquad V=\sum_{u:d_u>0}V_u .
+\]
+Using $x_u$ as a trial mean gives $V\le2\mathcal E_G(x)$. The Cartesian product has gap at least $1/2$ since its Laplacian eigenvalues are sums of the factor eigenvalues. Its variance on the copied values dominates $V_u$ by minimizing over one common real center. The image graph has maximum degree at most $16\cdot16=256$. Consequently
+\[
+ \tfrac12 V_u\le \mathcal E_{J_u}(x)\le512 V_u .
+\]
+For the upper bound, split every difference about $\mu_u$ and use $(a-b)^2\le2a^2+2b^2$.
+
+Now put
+\[
+ Z=\sum_{u}\sum_{e'=uv\ \mathrm{incident\ to}\ u}
+       (x_v-x_{a_u(e')})^2 \ \le\ 2(1+4)V .
+\]
+This also follows by splitting at $\mu_u$, using the bound of four assignments per neighbor. For every $uv$ compare the difference between $u,v$ with the difference between $a_v(e'),a_u(e')$, in that order. The two error terms use neighbors of $v$ and neighbors of $u$, respectively. Cauchy--Schwarz on three terms gives both
+\[
+ \mathcal E_G(x)\le3Z+3\mathcal E_B(x),\qquad
+ \mathcal E_B(x)\le3Z+3\mathcal E_G(x).
+\]
+Thus $\mathcal E_G\le60\mathcal E_H$ and $\mathcal E_H\le1087\mathcal E_G$. All table sizes and edge counts are linear in the input up to absolute constants. This proves the lemma.
+\end{proof}
+
+\subsection{Recursion and accounting}\label{sec:alignedrec}
+\begin{proof}[Proof of Theorem~\ref{thm:compress}]
+Work in separate calls even when their vertex sets overlap. Within a call on $s$ vertices aggregate parallel weights, omit loops and zeros, and split each integer weight into one edge of weight $2^j$ for each set bit $j$. A fixed bit forms a simple layer after factoring out $2^j$. Stop on $s\le D$ and retain the graph.
+
+In each layer peel vertices of current degree less than $D$ until no such vertices remain. Keep the removed edges as final output with their layer weights. At most $sD$ edges per layer are kept this way. The remaining graphs on the same $s$ labels meet Lemma~\ref{lem:common}, with peeled vertices treated as isolates. Apply Lemma~\ref{lem:step} to each nonempty remaining layer and restore its weight.
+
+Group \emph{all} the replacements together by unordered color pair, across every bit. Use one recursive call for each nonempty group, on the union of its one or two classes. A color has at most eight distinct other adjacent colors. A vertex therefore occurs in at most nine children, and each child has at most
+\[
+                 4s/b\le s/p^{1/h}
+\]
+vertices. After $h$ steps each continuing call has at most one vertex and no nonloop edges. The final graph sums all the edges set aside or retained. On every vector the local bounds add across layers and children. Keeping an edge unchanged also satisfies both bounds. Induction on depth proves \eqref{eq:compress}.
+
+Here are the size bounds, including the effects of binary layers.
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item At depth $i$ there are at most $9^i p$ vertex occurrences. This uses the common vertex coloring and the single graph on the colors. Recursing independently by bit would lose this estimate.
+\item Total weight increases by a factor at most $129$ per step, by the edge count in Lemma~\ref{lem:step}. There are at most $1+\ell+8h$ binary layers in any call.
+\item Count one record per set bit. Adding parallel weights never increases the sum of these counts, since a binary carry replaces two equal terms by one. Each record generates at most a constant number of records \emph{on average within its layer}, by the same edge count. Thus the sum at depth $i$ is at most $129^i(\ell+1)z$.
+\end{enumerate}
+The output count is at most $(1+\ell+8h)D p\sum_{i=0}^h 9^i$, since a stopped layer also has at most $sD$ edges. The work per depth is bounded by the vertex and bit counts times $\ell^{O(1)}$. Empty vertices in a layer need at most linear bookkeeping per layer. All integers have $O(\ell)$ bits except for the polynomial-length arithmetic of the coloring rule and parameter choices. Since $b<16p^{1/h}$ and $h\le\lceil\log_2\ell\rceil$, these are the asserted size and time bounds.
+\end{proof}
+
+\section{A cut inequality and a sparse base case}
+Write $d_F(v)$ for weighted degree and $\cut_F(S)$ for the weight crossing $S$ in $F$. Auxiliary graphs are loopless. Allow a nonnegative vertex mass $w(v)\ge d_F(v)$, and put $W=w(V)$. For a partition $\PP$ write
+\[
+ \loss_w(\PP,S)=\sum_{C\in\PP}\min\{w(S\cap C),w(C\setminus S)\}.
+\]
+This is the smallest mass that must change sides to make $S$ a union of parts. Let $\cross_F(\PP)$ count the weight between different parts once. We seek an intermediate partition satisfying
+\begin{equation}\label{eq:weak}
+ \cross_F(\PP)\le\eta W,\qquad
+ \loss_w(\PP,S)\le K\cut_F(S)\quad(S\subseteq V).
+\end{equation}
+The right side is measured in the whole graph. Routing or paths inside the individual parts are not required for this intermediate bound. Unless stated otherwise take $w=d_F$. Zero-mass vertices can always be isolated.
+
+We use $\soft$ to hide powers of $\ell$ with exponents allowed to depend on $c$ and the fixed bounds on polylogarithmic parameters. Throughout, parameters such as $\eta^{-1}$ will be bounded by such powers, all graph sizes by fixed polynomials in $n+m$, and all weights and masses will be integers of polylogarithmic bit length. The following sparse procedure uses the deterministic expander decomposition of \cite[Theorem 2.10]{Chu}. On a simple unweighted graph with $M$ edges, for parameter $\delta$, that theorem cuts at most $\delta M$ edges and gives induced conductance $\psi=\Omega(\delta/\log^{9+o(1)}(2M))$, in $O(M^{1+o(1)}/\delta)$ time after isolated vertices are removed. We only use this result on simple graphs.
+
+\begin{lemma}[Sparse procedure]\label{lem:base}
+For a weighted graph on $p$ vertices with $e$ distinct edges, \eqref{eq:weak} can be achieved deterministically with $K=\ell^{O(1)}/\eta$ in time
+$\soft((p+e)^{1+o(1)})$ for the given parameter range.
+\end{lemma}
+\begin{proof}
+We may suppose $W>0$. Put $z=\eta W/(100(p+e))$. At each positive-mass vertex make a center and $\lceil w(v)/z\rceil$ separate leaves adjacent to it. For each edge $uv$ of weight $t$, join $\lfloor t/z\rfloor$ unused leaves at $u$ to as many unused leaves at $v$ in pairs. There are enough leaves since $d_F(v)\le w(v)$. This graph is simple. Its edge count $M$ is at most $3W/z$. Apply the quoted theorem with $\delta=\eta/200$, and let $C_0$ be the number of crossing edges. The estimate below allows even $C_0\le 2\delta M$, so it also works with total degree in place of edge count in this application.
+
+Call a center bad if fewer than half its leaves belong to its own part. Isolate all bad centers as singletons. Group the other original vertices according to the parts of their centers. Bad vertices have total mass at most $2z C_0$. A joining edge between different good center parts either crosses or has a leaf separated from its center. Each such leaf is used once. Thus the total crossing weight in the output is at most
+\[
+  2z C_0+2z C_0+ze\le\eta W .
+\]
+For any $S$, put all leaves on the side of their centers. The input cut in the simple graph costs at most $\cut_F(S)/z$. Within each part, the induced degree of a good center is at least $w(v)/(2z)$. The induced conductance inequalities applied to these restrictions therefore give $\loss_w(\PP,S)\le(2/\psi)\cut_F(S)$. No lower bound on the induced degree of a bad center is used. The graph size and arithmetic give the time bound.
+\end{proof}
+
+\begin{proposition}\label{prop:alignedweak}
+Use the global $\ell$ of Theorem~\ref{thm:main}. On any induced subgraph $F$ on $p$ vertices with $z$ original edges and integer masses $w$ dominating its degrees, of total at most $2m$, one can obtain \eqref{eq:weak} with
+\[
+ K\le\eta^{-1}\ell^{9+o(1)}
+ \quad\text{in time}\quad
+ (z+p^{1+o(1)})\ell^{O(1)}
+\]
+when $\eta^{-1}=\ell^{O(1)}$. The estimates are uniform over subproblems as specified below.
+\end{proposition}
+\begin{proof}
+Single vertices are immediate. Put $h=\lceil\sqrt{\lceil\log_2\ell\rceil}\rceil$ and $R=C^h=\ell^{o(1)}$. Theorem~\ref{thm:compress} gives $A$ on the same vertices. Testing its bounds on indicators compares all cuts within a factor $R$, in particular all singleton degrees. Thus $w'=Rw$ dominates the degrees of $A$. Call Lemma~\ref{lem:base} on $A$ with masses $w'$ and parameter $\eta'=\eta/R^2$. Summing the cut comparison over the output parts and dividing by two gives
+\[
+ \cross_F(\PP)\le R\cross_A(\PP)\le R\eta' R W=\eta W.
+\]
+For every $S$, divide the mass inequality for $A$ by $R$ and use $\cut_A(S)\le R\cut_F(S)$. The resulting constant is at most $K_{\rm base}\le(\eta')^{-1}\ell^{9+o(1)}$, by the explicit conductance in the sparse procedure. This gives the quality claim.
+
+For clarity, the number $M$ of edges supplied to the almost-linear base algorithm satisfies $M\le p^{1+1/h}\ell^{O(1)}$. If there is no positive mass no base call is needed. A uniform bound over all calls can be seen by splitting at $M=\ell$. The smaller calls take polynomial time in $\ell$. For the others bound the excess exponent in $M^{1+o(1)}$ by its supremum beyond $\ell$, which tends to zero. The same argument handles the exponent in the logarithmic quality bound, bounding $\log(2M)$ by $O(\ell)$. As $h$ tends to infinity, the time of each call is bounded by $(z+p^{1+\rho(\ell)})\ell^{O(1)}$ for a single nonnegative $\rho(\ell)\to0$.
+\end{proof}
+
+\section{From whole-graph cuts to induced expansion}
+The preceding proposition bounds minority mass for cuts in the ambient graph. The following argument converts it to induced expansion with a controlled total crossing budget. We include the trimming step so the time and quality losses are explicit. It uses a bounded-height flow as in \cite{Vau}.
+
+In a current piece $X$, let $w$ denote positive integer masses dominating the degrees in $H=G[X]$. The input to trimming is a vertex allowance $b$ satisfying
+\begin{equation}\label{eq:deficit}
+ w(S)\le K|\bd_H S|+b(S)
+ \qquad(S\subseteq X,\ w(S)\le w(X)/2).
+\end{equation}
+
+\begin{lemma}\label{lem:trim}
+Let $w$ be positive integer masses on $X$ with $w\ge d_H$. Assume that $w$, $K$ and the entries of $b$ have polylogarithmic bit length. In this lemma only write $n=w(X)$. Suppose \eqref{eq:deficit} holds with integers $K\ge1$ and $b\ge0$ of total at most $n/64$. In $\soft(Kn)$ work one can remove a set $U$ of weight at most $n/8$ leaving $Y=X\setminus U$ with expansion at least $1/(4K)$ relative to $w$. Also
+\[
+ w(U)/8+K|E_H(U,Y)|\le b(U).
+\]
+\end{lemma}
+\begin{proof}
+Put $l=\lceil\log_2(2n)\rceil+1$, $\gamma=1/(4l)$, $\nu=\gamma/4$, and $\lambda_j=1/4+j\gamma$. Initially $Y=X$, $U=\varnothing$, $j=0$. At attempt $j$ give the vertices of $Y$ supply $a(v)=b(v)+K|E_H(v,U)|$, absorption allowance $\lambda_j w_v$ and capacity $K$ on each edge of $H[Y]$. Scale all data by $16l$ for integral operations.
+
+Start from zero signed flow $f$ and zero vertex heights. In unscaled units the residual balance is $g=a-\lambda_j w-\operatorname{div} f$, using net outflow. For a set $S\subseteq Y$ its outgoing residual capacity is
+\[
+ \rho(S)= K|\bd_{H[Y]} S|-a(S)+\lambda_j w(S)+g(S).
+\]
+Write $q=\sum_v(g_v)_+$. Use integer heights up to
+$h_*=(1+2K/\nu)\lceil\log_2(2n)\rceil+1$.
+Maintain $h(u)\le h(v)+1$ on every residual arc $uv$. From a positive balance below the cap follow residual arcs descending by one, augmenting by one scaled unit on reaching a negative balance. At a dead end with nonnegative balance raise that vertex's height by one and backtrack. A start reaching the cap is set aside. Height increases are valid since no downhill arc remains. Augmentation creates only uphill reverse arcs. A negative vertex stays at height zero until filled and never becomes negative again.
+
+At termination all positive balances are at the cap. Maintaining lists of descending arcs at their endpoints costs a scan of incident edges at each height increase and constant work per changed path edge. A backtrack is charged to the height increase. Each committed path has length at most $h_*$ and decreases total scaled excess by one. Thus one attempt takes $O((n+16l\,a(Y))(h_*+1))$ word operations. If $q=0$ then every $S\subseteq Y$ satisfies $a(S)\le\lambda_j w(S)+K|\bd_{H[Y]} S|$. By \eqref{eq:deficit}, for the lighter side $S$ of any cut of $Y$,
+\[
+ w(S)\le K|\bd_{H[Y]}S|+a(S)\le2K|\bd_{H[Y]}S|+\lambda_j w(S).
+\]
+As $j<l$ below, this proves the expansion.
+
+If $q>0$, the sets $S_i=\{v\in Y:h(v)\ge i\}$, $1\le i\le h_*$, are nonempty and $g(S_i)=q$. Every downward residual arc crossing such a cut ends at height $i-1$. Hence $\rho(S_i)\le2K w(S_{i-1}\setminus S_i)$. Some $S=S_i$ must have $\rho(S)\le\nu w(S)$, since otherwise each step down enlarges weight by a factor exceeding $1+\nu/(2K)$, contradicting the cap and $w(Y)\le n$. Indeed, $(1+x)^{1+1/x}\ge2$ for $x=\nu/(2K)>0$, and the top level has mass at least one. Scan levels and edges once to find it. Then
+\[
+ (\lambda_j-\nu)w(S)+K|\bd_{H[Y]}S|\le a(S).
+\]
+Transfer $S$ to $U$ and increment $j$. Summing the last inequality over a prefix of removals cancels the edges between different removed sets. It gives the stated bound on $U$, whence $w(U)\le n/8$ and the next total supply is at most $b(X)$.
+
+To bound the number of attempts let $d_Y(A)=a(A)-\lambda_j w(A)-K|\bd_{H[Y]}A|$ just before removing $S$. Every $d_Y(A)\le q$, while $d_Y(S)=q-\rho(S)$. On $Y'=Y\setminus S$ with updated supply $a'$, direct subtraction gives
+\[
+ a'(A)-\lambda_j w(A)-K|\bd_{H[Y']}A|
+ =d_Y(A\cup S)-d_Y(S)\le\nu w(S).
+\]
+If the next attempt removes $S'$, applying this with $A=S'$ gives
+$(\gamma-\nu)w(S')\le\nu w(S)$, so the removed weights shrink by at least a factor of three. As weights are positive integers, $l$ consecutive removals are impossible. Including scaling and word lengths proves the cost.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Give each vertex its original degree as mass $w$, outputting isolates first. Fix $\kappa=1/256$ and $\eta=\kappa\xi/(16\ell)$. Recursively process the graph starting with all remaining vertices. Stop on an empty piece or a singleton. In a current piece $X$ take $H=G[X]$ and $W_X=w(X)$. Use Proposition~\ref{prop:alignedweak} with parameter $\eta$ and the original masses $w|_X$, which dominate $d_H$. Use $K=\lceil\max(2K_0,1/\eta)\rceil$ with $K_0$ the loss bound in that call. Use $K_0=2/\psi$ with the actual conductance parameter of the sparse call. In the notation of \cite[Section 11.5]{Chu}, for its simple graph on $n_*$ nonisolated vertices and its budget $\delta$, this is $\psi=\delta/(c_*\alpha_*\log n_*)$. Here $c_*$ is the fixed constant of that procedure and $\alpha_*$ is its cut factor from \cite[Theorem 2.8 and Section 11.4.1]{Chu}. Use the factor of that algorithm and round $\psi$ down conservatively. The asymptotic exponent is only for the analysis. No call is needed on an edgeless instance. Thus $K\le\xi^{-1}\ell^{10+o(1)}$ throughout.
+
+If all parts have mass at most $(1-\kappa)W_X$, group them into two sides of mass at least $\kappa W_X$. One part suffices if its mass is already in the target interval. Otherwise add parts until reaching $\kappa W_X$. Recurse on both sides. This cut costs at most $\eta W_X$.
+
+If a part $B$ exceeds $(1-\kappa)W_X$, set $b(v)=w(v)$ on $X\setminus B$ and zero elsewhere. For $w(S)\le W_X/2$ we have
+\[
+ (1-2\kappa)w(S\cap B)\le
+ \min\{w(S\cap B),w(B\setminus S)\}\le K_0|\bd_H S|.
+\]
+For the first inequality use $w(B\setminus S)\ge(1/2-\kappa)W_X$.
+Hence \eqref{eq:deficit} holds, with $b(X)\le W_X/64$. Apply Lemma~\ref{lem:trim}, output $Y$ and recurse just on $U$ if it is nonempty. This split costs at most $w(U)/K$ and the induced expansion of $Y$ is at least $1/(4K)$ relative to the original degrees.
+
+Each split costs at most $\eta/\kappa$ times the lighter mass. A unit of mass is in the lighter side at most $\lceil\log_2(2m)\rceil\le\ell$ times. Thus all splits together cost at most $2m\ell\eta/\kappa\le\xi m$.
+
+Active masses shrink by a constant factor on each recursive descent. At a fixed depth the input pieces are disjoint. Summing Proposition~\ref{prop:alignedweak} over disjoint pieces gives $\soft(m+n^{1+\rho(\ell)})$, since $\sum_X |X|^{1+\rho}\le n^{1+\rho}$. Here $\ell$ grows with $n$, so the excess exponent is $o(1)$ uniformly in $m$. Trimming costs $\soft(Km)$ per depth. This proves the time and expansion claims.
+\end{proof}
+
+\section{Capacities and prescribed masses}\label{sec:weights}
+\begin{corollary}\label{cor:weights}
+The time bound of Theorem~\ref{thm:main} applies when the $m$ records give nonnegative edge capacities $c_e$ and vertex masses $w$ dominate capacitated degrees. Assume rational numbers of polylogarithmic bit length, with no common denominator required. For $W=w(V)$, the total capacity between parts is at most $\xi W/2$. Within each part the expansion inequality holds for capacitated cuts relative to $w$. In particular taking $w$ equal to the capacitated degree gives crossing capacity at most a $\xi$ fraction of the total.
+\end{corollary}
+\begin{proof} The reduction from rational data to unit edges below is independent of the unit-edge algorithm. The stated bound uses Theorem~\ref{thm:main} for that step and hence \cite[Theorem 2.10]{Chu}.
+First assume $w$ is supplied. Drop zero-mass vertices and zero-capacity edges as needed, keeping the original size parameters. When $W=0$ take singletons. Otherwise round each positive $w_v$ down to a power of two and add these values to obtain $W/2<W_0\le W$. Let
+\[
+ z=\frac{\xi W_0}{8(m+n)} .
+\]
+Replace each edge by $\lfloor c_e/z\rfloor$ unit copies. At vertex $v$ add the minimum number of loops to make its new degree $d'_v$ at least $w_v/z$. Before adding loops the degree is at most $w_v/z$, hence
+\[
+ w_v\le z d'_v < w_v+2z,\qquad
+ W/2\le z m'\le W/2+nz ,
+\]
+where $m'$ counts the new edges. In particular $m'=O((m+n)/\xi)$ and $m'\ge m+n$. Apply Theorem~\ref{thm:main} with budget $\xi/4$. The new logarithm is $\ell^\prime=\ell+O_c(\log\ell)$. We may replace $c$ by $c+2$ since $4/\xi\le\ell^{c+2}$. Fixed factors depending on $c$ are absorbed in $\ell^{o(1)}$. Any internal cut has original capacity at least $z$ times the new count, since the additional loops never cross. This proves the expansion bound. The original crossing capacity is at most
+\[
+ (\xi/4)z m'+mz\le (\xi/4)(W/2+nz)+mz\le \xi W/2 .
+\]
+The rounded sum and the floors use only numbers of polylogarithmic bit length. The list of copies fits the time bound.
+
+If only the edge capacities are supplied, exact degrees may have long denominators. Round each positive capacity \emph{up} to a power of two for computing the masses only. Their total is at most twice the true degree sum. Use the construction with half the requested budget on the original capacities and these dominating masses. The expansion conclusion for the true degrees and the claimed crossing fraction follow.
+\end{proof}
+
+\section{What the bound leaves open}
+The algorithm pays for a whole-graph comparison once per piece. It never uses an approximate edge as an induced edge of the input. A graph of bounded average degree may already be sparse enough for Theorem~\ref{thm:compress} to keep every edge. In this regime the time of the deterministic sparse procedure is still a barrier. The estimate $n^{o(1)}$ does not imply a fixed power of $\log n$.
+
+\paragraph{Relation to walk approximation.}
+An expander on the ports of a vertex is familiar from the derandomized square and its extensions \cite{MRSV}. Their objective includes a relative approximation of the normalized Laplacian of a prescribed power of a walk. Theorem~\ref{thm:compress} compares the energy of the original graph and the energy of a new graph, with a larger tolerance. The common coloring lets us restrict the endpoints to a bounded number of pairs of classes per vertex at every level. The edges corresponding to three-edge walks recover the contributions missing from the two-edge walks. We make no claim that the output is a reweighted subgraph or that it achieves an arbitrarily small relative error.
+
+\paragraph{A check on a complete bipartite graph.}
+For $K_{r,r}$ with one side labeled zero and the other one, every $J_u$ has energy zero. For each $uv$, the two chosen neighbors again lie on opposite sides and its additional edge has energy one. The additional collection alone therefore has energy $r^2$ on this vector. This explains why it is necessary to check the lower comparison even when every neighborhood graph has a gap.
+
+\appendix
+\clearpage
+\section{An alternative for a fixed density threshold}\label{sec:alternate}
+Here we give a second argument for the weaker time $(m+n^{1+a})\ell^{O_{a,c}(1)}$ and expansion $\ell^{-O_{a,c}(1)}$ for fixed $0<a\le1$. It uses just two-edge walks and can use Li and Saranurak as its base. The neighborhood graphs can lose entire bipartite cuts. We explicitly restore them by a quotient. This argument is independent of the three-edge replacement in Theorem~\ref{thm:compress}. Its bounds on the logarithmic exponents are not uniform as $a$ decreases.
+
+\subsection{Composing partitions}\label{sec:merge}
+A unit of weight may be represented by a binary digit of a multiplicity. The next statement also applies to overlapping vertex sets.
+
+\begin{lemma}[Merging with stars]\label{lem:stars}
+Let a weighted graph $F$ have edge weights equal to the sum of the edge weights of $\lambda_j F_j$, with $\lambda_j>0$. Write $w\ge d_F$ and $W=w(V)$. Suppose $F_j$ has a partition $\PP_j$ satisfying \eqref{eq:weak} with mass $d_{F_j}$, crossing parameter $\eta_0$ and constant $K_j$. Then one application of Lemma~\ref{lem:base} with parameter $\tau$ gives a partition of $F$ with
+\[
+ \eta\le\eta_0+2\tau,\qquad K\le K_{\rm base}\max\{1,\max_j K_j\}.
+\]
+The graph supplied to that lemma has size $O(|V|+\sum_j |V(F_j)|)$, counting both vertices and edges.
+\end{lemma}
+\begin{proof}
+For each part of each $\PP_j$ create a fresh center. Connect it to every vertex $v$ in that part by an edge of weight $\lambda_j d_{F_j}(v)$, omitting zeros. To account for excess mass at $v$, add a private leaf with edge weight $w(v)-d_F(v)$ when positive. The original vertices now have degrees $w$. Total degree in the star graph is $2W$. Apply the sparse procedure with degree masses and restrict its partition to original vertices.
+
+Edges crossing their own $\PP_j$ cost at most $\eta_0 W$ in total after scaling. For a remaining edge to cross the final partition, one of its endpoints must be separated from the corresponding star center. Charging all such edges at a separated endpoint costs at most the weight of its star edge. The total additional charge is at most $2\tau W$.
+
+For a cut $S$ put each star center on a weighted majority side of its own part, and put private leaves with their neighbors. The cost in the star graph is exactly
+\[
+ \sum_j\lambda_j\loss_{d_{F_j}}(\PP_j,S\cap V(F_j))
+ \le (\max_j K_j)\cut_F(S).
+\]
+The minority mass in the output can only decrease on restricting to the original vertices. This proves the second claim, including the trivial case of an empty family.
+\end{proof}
+
+\paragraph{Binary layers.}
+An integer edge weight $t$ can be written exactly using one simple edge in each layer corresponding to a set bit of $t$, with layer multiplier $2^j$. Aggregating equal pairs and applying Lemma~\ref{lem:stars} to these layers handles parallel edges. All edge and vertex occurrence counts grow by at most a logarithmic factor for polynomial weights. The lemma also handles a quotient whose masses include internal edges omitted from the quotient.
+
+\begin{lemma}[Lifting a quotient]\label{lem:lift}
+Let $G$ have degree mass $w$. Suppose some disjoint blocks $B$ are retained, with the rest of the vertices set aside. Let $R$ be the graph on retained blocks with the original weights between blocks and block mass $w(B)$. Suppose
+\[
+ \sum_{B}\min\{w(S\cap B),w(B\setminus S)\}\le A\cut_G(S)
+\]
+for every $S$. Lift a partition of $R$ satisfying \eqref{eq:weak} with parameters $\eta_R,K_R$ by taking unions of blocks. Output each set-aside vertex as a singleton. The crossing weight is at most $\eta_R W$ plus the mass set aside, and the new loss constant is at most $A+(1+A)K_R$.
+\end{lemma}
+\begin{proof}
+For any $S$ round its membership on each retained block to the weighted majority. This changes mass $e_0\le A\cut_G(S)$. The resulting quotient cut costs at most $\cut_G(S)+e_0$ since every newly crossing edge meets a changed endpoint. The minority mass on the lifted parts changes by at most $e_0$. Apply the quotient inequality to the rounded cut. The crossing claim follows directly from the definition of $R$.
+\end{proof}
+
+\subsection{A graph on the neighbors of every vertex}\label{sec:tile}
+Let $N=\max(2,n,\lceil\sqrt m\rceil)$ use the original input size, so $N\le n+m+2$ and $\ell=O(\log(2N))$. All local graphs in this section are simple and have at most $N$ vertices. Fix
+\[
+ Q=2^{\lceil\log_2(2^{14}\ell^3)\rceil},\qquad
+ \Lambda=8Q(\ell+1),\qquad D=2^{\lfloor(a/3)\log_2 N\rfloor}.
+\]
+For simplicity assume $D\ge Q$ and $4Q/D\le N^{-a/4}$. Both hold for sufficiently large $N$ at fixed $a$. One can take a smaller fixed rational $a$ throughout to use integer comparisons.
+
+\begin{lemma}[Balanced bins]\label{lem:bins}
+Let $F$ be a simple graph on $p\le N$ vertices of minimum degree at least $D$. Fix a dyadic degree range $[t,2t)$ with $t\ge D$ and put $b=t/Q$. One can deterministically color all vertices into $b$ bins so that the size of each bin lies in $[p/(2b),2p/b]$ and every neighborhood of a vertex in this degree range meets each bin in between $Q/2$ and $4Q$ vertices. Empty degree ranges may be skipped. The work is $\soft(p+\sum_{v:\,t\le d_F(v)<2t}d_F(v))$.
+\end{lemma}
+\begin{proof}
+The sets to balance are all the indicated neighborhoods and the full vertex set. Each has size at least $t$. Repeatedly split bins in two, choosing signs on vertices to give child counts within relative error $1/(4\ell)$ of half for every set restricted to a current bin. There are at most $\ell$ rounds. At any depth $j$ the count in any bin lies between $1/2$ and $2$ times the original count divided by $2^j$, since $(1\pm1/(4\ell))^\ell$ lie in this interval. Thus every count before a split is at least $Q/2$.
+
+Here is a deterministic implementation of one split. For a restricted set of size $h$ the sum $X$ of independent uniform signs has $\E X^{2\ell}\le(2\ell h)^\ell$, by pairing equal indices in the expansion. The sum of expected $2\ell$-th powers of $X/(h/(4\ell))$ over the at most $N+1$ sets is at most
+\[
+ (N+1)(64\ell^3/Q)^\ell<1 .
+\]
+For an explicit common-denominator version, replace the normalizing $h$ by the largest power of two $h_0\le h$. This raises the last bound by at most $4^\ell$ and it is still below one. Minimize the conditional sum one sign at a time. Precompute the moments of sums of $j$ signs for $0\le j\le p$ through order $2\ell$, by the binomial expansion after adding one random sign. The conditional moments follow by expanding around the current fixed sum. Updating only the incident sets takes polylogarithmic work per incidence with integers and dyadic fractions of polylogarithmic bit length. At each level the total number of incidences is unchanged, proving the claim.
+\end{proof}
+
+\begin{lemma}[Neighborhood construction]\label{lem:local}
+For $F$ as in Lemma~\ref{lem:bins} with $e$ edges and $w=d_F$, construct an unweighted multigraph $H$ on the same vertices such that
+\begin{align}
+ w(v)&\le d_H(v)\le\Lambda w(v),\label{eq:degs}\\
+ \cut_H(S)&\le2\Lambda\cut_F(S)\qquad(S\subseteq V),\label{eq:upper}\\
+ \cut_H(S)&\ge w(S)/32\qquad(|S|\le D/2).\label{eq:small}
+\end{align}
+The edges of $H$ are grouped into graphs, each on at most $pN^{-a/4}$ vertices, whose total number of vertex occurrences is $\soft(p)$. The total number of edges and the construction time are $\soft(e)$.
+\end{lemma}
+\begin{proof}
+Use a separate coloring from Lemma~\ref{lem:bins} for each nonempty degree range. Identify its $b$ bins with vertices of the binary cube of dimension $\log_2 b$. For each $u$ in this degree range form a graph $J_u$ on the \emph{distinct} neighbors of $u$. Within each bin join the neighbors by a clique. For every two adjacent cube bins join their neighbor sets by a complete bipartite graph. Take the union of all $J_u$, counting multiplicity. Every vertex in each $J_u$ has degree between one and $\Lambda$. Since $v$ is in precisely $w(v)$ such graphs, this proves \eqref{eq:degs}.
+
+For a cut $S$ put $m_u=\min\{|N_F(u)\cap S|,|N_F(u)\setminus S|\}$. We claim
+\begin{equation}\label{eq:local}
+ m_u/32\le\cut_{J_u}(S\cap N_F(u))\le\Lambda m_u .
+\end{equation}
+The upper bound follows by summing degrees. For the lower bound, label the bins by their majority side, breaking ties arbitrarily. The sum of the within-bin minorities is at most the clique crossing count. If $h$ bins have the less frequent label, at least $h$ cube edges join opposite labels. This follows, for example, by applying the cube Laplacian gap two to a centered indicator. For dimension zero $h=0$. Each such cube edge gives at least $(Q/4)^2$ crossing edges. The smaller side of the neighborhood has size at most the within-bin minority sum plus $4Qh$. These bounds give \eqref{eq:local}.
+
+Each $m_u$ is at most the number of neighbors opposite $u$, so $\sum_u m_u\le2\cut_F(S)$. When $|S|\le D/2$, every neighborhood has at most half its vertices in $S$, so $\sum_u m_u=w(S)$. This proves \eqref{eq:upper} and \eqref{eq:small}.
+
+Group edges by degree range and by the unordered bin pair used, allowing an equal pair. Each group has at most $4p/b\le4pQ/D\le pN^{-a/4}$ vertices. A vertex occurs in at most $1+\log_2 b$ groups per degree range. Within a neighborhood use lists keyed by bin and enumerate the prescribed pairs. The degree upper bound pays for every edge copy. Sorting and merging equal pairs within groups respects the claimed work.
+\end{proof}
+
+\subsection{The recursion for the cut inequality}\label{sec:rec}
+\begin{proposition}\label{prop:weak}
+For an input of the size in Theorem~\ref{thm:main}, with polynomially bounded integer masses $w\ge d_G$ and an inverse-polylogarithmic parameter $\eta$, \eqref{eq:weak} can be achieved deterministically in $\soft(m+n^{1+a})$ time with $K=\ell^{O(1)}$. The construction is also valid on subinstances, using the global $N,D,Q,\ell$.
+\end{proposition}
+
+We first describe a routine for a simple graph $G_0$ on $p$ vertices with $e$ edges. Zero-degree vertices are trivial. At a call with crossing parameter $\eta$ put
+\[
+ \tau=\frac{\eta}{2^{12}\Lambda}.
+\]
+When the two numerical assumptions before Lemma~\ref{lem:bins} fail, use Lemma~\ref{lem:base} directly. For fixed $a$ this affects only bounded $N$. Otherwise proceed as follows.
+
+\paragraph{Low-degree edges.}
+Remove vertices of current degree below $D$ until none remain. Put every edge removed into $G_{\rm low}$. There are at most $pD$ such edges. Use Lemma~\ref{lem:base} on $G_{\rm low}$ with parameter $\tau$. Its partition will later be merged with that of the surviving core $F$. This is an edge partition. A vertex incident to both graphs participates in both computations.
+
+\paragraph{Neighborhood graph.}
+If $F$ is nonempty, put $w=d_F$ and $W=w(V(F))$. Construct $H$ by Lemma~\ref{lem:local}. Within each bin-pair group, use binary layers for multiplicities. Recursively apply the simple routine with parameter $\tau$ to every nonempty layer, then merge all layer partitions over all groups by Lemma~\ref{lem:stars} using parameter $\tau$ for its sparse call. Obtain a partition $\PP_H$ with
+\[
+ \cross_H(\PP_H)\le3\tau\vol_H(V)\le3\tau\Lambda W,\qquad
+ \loss_{d_H}(\PP_H,S)\le K_H\cut_H(S).
+\]
+Here $\vol_H(V)=\sum_v d_H(v)$. Set aside all vertices in parts with at most $D/2$ vertices. By \eqref{eq:small} their total $w$-mass is at most
+\[
+ 32\sum_{\text{small }C\in\PP_H}\cut_H(C)
+ \le64\cross_H(\PP_H)\le192\tau\Lambda W .
+\]
+By \eqref{eq:degs} and \eqref{eq:upper} the remaining blocks meet the hypothesis of Lemma~\ref{lem:lift} with $A=2\Lambda K_H$.
+
+\paragraph{Quotient of the original core.}
+Build $R$ on the remaining blocks, counting the edges of $F$ between them and using their original core masses. There are at most $2p/D\le pN^{-a/4}$ blocks. Split the quotient into binary layers, solve each simple layer recursively with parameter $\tau$, and use Lemma~\ref{lem:stars} with parameter $\tau$ and the indicated masses. This gives $\eta_R\le3\tau$ and a loss constant $K_R$. If the quotient has no edges use singleton blocks. Lift by Lemma~\ref{lem:lift}, isolating the set-aside vertices. The resulting partition of $F$ has parameters at most
+\[
+ (192\Lambda+3)\tau,\qquad
+ 2\Lambda K_H+(1+2\Lambda K_H)K_R .
+\]
+The quotient step is important even for connected input graphs. For a bipartite core the neighborhood graph has no edges across the bipartition. The quotient puts the original inter-block edges back into the calculation.
+
+\paragraph{Final merge.}
+Apply Lemma~\ref{lem:stars} once more to $G_{\rm low}$ and $F$, with parameter $\tau$ for the sparse call. Its crossing parameter is at most $(192\Lambda+5)\tau\le\eta$. Empty graphs in any of these steps may be omitted.
+
+\begin{proof}[Proof of Proposition~\ref{prop:weak}]
+Every recursive simple call reduces the number of vertices by a factor at least $N^{a/4}$. Thus there are at most $\lceil4/a\rceil+2$ levels. The smallest parameter used is inverse polylogarithmic for each fixed $a$. In particular all sparse calls have loss constants bounded by a common $B=\ell^{O_{a,c}(1)}\ge1$, increasing the exponent to account for the input crossing parameter when necessary. With a bound $K_0\ge1$ for the recursive simple calls, $K_H,K_R\le B K_0$. The new bound can be taken to be
+\[
+ B\max\{B,(1+2\Lambda B K_0)(1+B K_0)\}.
+\]
+Starting from $B$ and iterating a constant number of times proves the asserted loss bound. The construction uses this as an upper bound only. The dependence on $a$ in this recurrence is substantial.
+
+For the running time, at a simple call the total numbers of child vertices and child edges, counted with occurrences, are $\soft(p)$ and $\soft(e)$, respectively, by the group bounds, the binary representation, and the quotient size. The total size of the star graphs at this call is $\soft(p)$. Only the low-degree base call may have as many as $pD$ input edges. All nonrecursive work is bounded by
+\begin{equation}\label{eq:work}
+ \soft\big(e+(pD)^{1+o(1)}\big)
+ \ \le\ \soft(e+pN^{a}).
+\end{equation}
+For the last inequality use $p\le N$, $D\le N^{a/3}$ and absorb the subpolynomial factor into $N^{2a/3}$. The same estimate applies to every sparse star call. For example, fix $0<\gamma<a/(3+a)$. The exponent $1+o(1)$ in the base can be bounded by $1+\gamma$ with a constant depending on $\gamma$, including for small instances. Then $(pD)^{1+\gamma}\le pN^{a/3+(1+a/3)\gamma}\le pN^a$. Summing over the bounded depth gives $\soft(e+pN^a)$.
+
+For a multigraph, separate its nonloop edges into binary layers after aggregating parallel edges. Use the simple routine with parameter $\eta/4$ on each, and Lemma~\ref{lem:stars} with parameter $\eta/4$ and the requested masses, including any loop degrees and excess over degrees. Use this final merge even for a simple input if the masses exceed its degrees. Thus loops require no simple-graph calls. The same work estimate holds with an additional linear input scan. Finally $nN^a=O(n^{1+a}+m)$ since $a\le1$. This proves the proposition.
+\end{proof}
+
+\paragraph{Alternative base for this running time.}
+All weights actually passed to the sparse procedure are polynomial in $N$. Indeed, each simple call starts with at most $N^2$ edges, the neighborhood graph increases this by at most $2\Lambda$, and a star merge has total edge weight equal to its prescribed total mass. A recursive layer starts afresh with unit edges. Thus one can instead use \cite[Corollary 2.5]{LS} with demands equal to the prescribed masses, separating isolates. Its induced inequalities imply \eqref{eq:weak} by summation. With $z$ edges and weight and demand bound $U\ge 2$, it uses $z(zU)^{O(1/r)}\log(zU)$ time and gives loss $\eta^{-1}\log^{O(r^4)}(2z)\log U$. Take a sufficiently large \emph{fixed} $r$ depending on $a$ to absorb $(zU)^{O(1/r)}$ into $N^{a/3}$ at these calls. This gives the same final theorem without requiring that algorithm to be almost-linear for fixed $r$.
+
+\begin{thebibliography}{9}\small
+\bibitem{HLW} S. Hoory, N. Linial and A. Wigderson.
+\href{https://www.ias.edu/sites/default/files/math/csdm/05-06/shoory_expander_graphs_and_their_applications.pdf}{Expander graphs and their applications}. Construction 8.1 and Theorem 8.2 in the linked survey.\small
+\bibitem{Chu} J. Chuzhoy.
+\href{https://arxiv.org/abs/2211.10556}{A distanced matching game, decremental APSP in expanders, and faster deterministic algorithms for graph cut problems}. SODA 2023. See Theorem 2.10 of the linked full version.
+\bibitem{HMR} M. Henzinger, R. M\"unk and H. R\"acke.
+\href{https://arxiv.org/abs/2612.34855}{Better approximation for sparsest cut oracles with balance guarantees}. 2026. Corollary 1.
+\bibitem{LS} J. Li and T. Saranurak.
+\href{https://arxiv.org/abs/2106.01567}{Deterministic weighted expander decomposition in almost-linear time}. 2021. Definition 2.2 and Corollary 2.5.
+\bibitem{MPY} S. Meierhans, M. Probst Gutenberg and Y.-C. Yeh.
+\href{https://arxiv.org/abs/2610.00491}{Dynamic connectivity, minimum spanning tree, and 2-edge connectivity with polylogarithmic worst-case update time}. 2026.
+\bibitem{Vau} T. Vaughn.
+\href{https://arxiv.org/abs/2611.36753}{Cut-matching with attenuation: Faster expander decompositions and approximate max flow}. 2026.
+\bibitem{MRSV} J. Murtagh, O. Reingold, A. Sidford and S. Vadhan.
+\href{https://arxiv.org/abs/1903.06361}{Deterministic approximation of random walks in small space}. See Sections 3 and 4.
+\end{thebibliography}
+\end{document}

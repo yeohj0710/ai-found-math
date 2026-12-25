@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-labelledby="title desc">
+<title id="title">Two complete graphs joined by a single bridge</title>
+<desc id="desc">Each shaded group contains four vertices and six edges. Cutting only the dashed edge separates the groups.</desc>
+<rect width="400" height="400" fill="#101417"/>
+<g stroke="#253037" stroke-width="1" fill="none">
+<path d="M40 0V400M80 0V400M120 0V400M160 0V400M200 0V400M240 0V400M280 0V400M320 0V400M360 0V400M0 40H400M0 80H400M0 120H400M0 160H400M0 200H400M0 240H400M0 280H400M0 320H400M0 360H400"/>
+</g>
+<path d="M175 200H179M189 200H194M204 200H209M219 200H225" stroke="#ffae73" stroke-linecap="round" stroke-width="5"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M33 87 199 32 166 200Z" stroke="#62e0c7" fill="#153a39" stroke-width="4"/>
+<path d="M33 87 132 107 199 32M132 107 166 200" stroke="#62e0c7" stroke-width="4"/>
+<path d="M367 313 201 368 234 200Z" stroke="#88bcff" fill="#1a304f" stroke-width="4"/>
+<path d="M367 313 268 293 201 368M268 293 234 200" stroke="#88bcff" stroke-width="4"/>
+</g>
+<g stroke="#101417" stroke-width="3.5" fill="#8bf6de">
+<circle cx="33" cy="87" r="11"/><circle cx="199" cy="32" r="11"/><circle cx="166" cy="200" r="11"/><circle cx="132" cy="107" r="11"/>
+</g>
+<g stroke="#101417" stroke-width="3.5" fill="#a6ceff">
+<circle cx="367" cy="313" r="11"/><circle cx="201" cy="368" r="11"/><circle cx="234" cy="200" r="11"/><circle cx="268" cy="293" r="11"/>
+</g>
+</svg>

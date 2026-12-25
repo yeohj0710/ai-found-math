@@ -1,0 +1,34 @@
+{
+  "seed": 704922,
+  "checks": {
+    "auxiliary_edges": 908,
+    "constructed": 157,
+    "empty_routes": 25,
+    "entropy_merges": 288,
+    "expanded_records": 1656,
+    "failure_states": 198,
+    "growth_stages": 169,
+    "loops_erased": 3409,
+    "metric_crossings": 1157,
+    "metric_partitions": 57,
+    "peeling_calls": 2475,
+    "physical_failures": 13,
+    "price_doublings": 57,
+    "priced_cut_checks": 2048,
+    "priced_failures": 13,
+    "priced_routes": 368,
+    "saturations": 555,
+    "scaled_price_success": 1,
+    "separations": 1140,
+    "standard_price_success": 7,
+    "supported_pair_checks": 4978,
+    "terminal_groups": 2423,
+    "transfer_cuts": 8160
+  },
+  "scope": "Small direct path and pricing simulations, finite metric and transfer checks. No asymptotic or novelty verification.",
+  "limitations": [
+    "The fanout, some distances and saturation capacities use test parameters.",
+    "Search and support are recomputed by direct scans. Stress prices use a shorter block.",
+    "Cut comparisons use a synthetic two-sided approximation. Trimming is tested separately."
+  ]
+}

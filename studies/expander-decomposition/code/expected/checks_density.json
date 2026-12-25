@@ -1,0 +1,18 @@
+{
+  "seed": 227341,
+  "checks": {
+    "cube_cut_profiles": 59020,
+    "bin_pair_groups": 250,
+    "tiny_side_checks": 5612,
+    "neighborhood_cuts": 27224,
+    "cores": 56,
+    "bipartite_obstructions": 5,
+    "conditional_sign_choices": 647,
+    "merger_cuts": 12700,
+    "quotient_cuts": 12700,
+    "rounded_star_cuts": 12700,
+    "bad_centers": 175,
+    "weighted_instances": 175
+  },
+  "limits": "Toy parameters, arbitrary labels. No call to Chuzhoy's algorithm."
+}

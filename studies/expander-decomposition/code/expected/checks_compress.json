@@ -1,0 +1,41 @@
+{
+  "counts": {
+    "active_vertices": 3314,
+    "bipartition_recoveries": 5,
+    "calls": 232,
+    "changed_graphs": 83,
+    "connectors": 22133,
+    "edge_colorings": 3072,
+    "exact_psd_tests": 157,
+    "example_input_edges": 8128,
+    "example_output_pairs": 2536,
+    "full_parameter_stops": 4,
+    "graph_inputs": 32,
+    "grid_gaps": 3,
+    "larger_vector_tests": 360,
+    "loop_connectors": 1427,
+    "nontrivial_cut_tests": 21988,
+    "peeled_bit_records": 17938,
+    "replaced_layers": 44,
+    "tables": 1228,
+    "toy_fallbacks": 8,
+    "transfer_inequalities": 8704,
+    "transfer_layers": 9,
+    "two_level_inputs": 1,
+    "unchanged_graphs": 9
+  },
+  "scope": "Toy thresholds, exact PSD up to order 50 and on the grids, larger vector tests, exhaustive partition and trim oracles.",
+  "seed": 442051,
+  "transfer": {
+    "ambient_cuts": 4352,
+    "balanced_splits": 1,
+    "complete_instances": 6,
+    "deficit_checks": 4302,
+    "final_induced_cuts": 3586,
+    "induced_core_cuts": 7168,
+    "nonzero_oracle_boundaries": 1,
+    "oracle_cuts": 4352,
+    "small_cuts": 4352,
+    "trim_removals": 1
+  }
+}
