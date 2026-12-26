@@ -2,7 +2,7 @@
 
 [English](README.md) | [웹사이트](https://hyeongjunyeo.vercel.app/math) | [기계가 읽는 목록](studies.json)
 
-이 저장소에는 AI(GPT-6.3 Astra)가 증명이나 배치를 찾은 연구 38건이 있습니다. 여형준은 목표를 정하고 AI를 돌린 뒤, 연구자가 확인하고 쓸 수 있도록 결과를 공개합니다. 이 분야의 전문가가 아닌 약학대학 학생이며, 증명 자체의 공로는 주장하지 않습니다.
+이 저장소에는 AI(GPT-6.3 Astra)가 증명이나 배치를 찾은 연구 39건이 있습니다. 여형준은 목표를 정하고 AI를 돌린 뒤, 연구자가 확인하고 쓸 수 있도록 결과를 공개합니다. 이 분야의 전문가가 아닌 약학대학 학생이며, 증명 자체의 공로는 주장하지 않습니다.
 
 **아직 어떤 결과도 사람 전문가가 검토하지 않았습니다.** 확인이 필요한 심사 전 원고로 읽어 주세요. 무엇을 무엇으로 확인했고 무엇을 확인하지 않았는지 연구마다 적었습니다.
 
@@ -44,7 +44,7 @@
 - 다른 AI의 검토: 일부. Claude Opus 5.5가 발췌본에서 보조정리 4와 10에 관한 두 질문을 검토했고 반례를 찾지 못했습니다. 논문 전체 검토는 끝내지 못했습니다. 증명을 찾은 AI가 하한을 더 짧게 다시 유도하기도 했습니다.
 - 논문: [한국어](studies/binary-merge/paper/Binary-Merge-Approximation-KO-HJ-Yeo.pdf), [영어](studies/binary-merge/paper/Binary-Merge-Approximation-EN-HJ-Yeo.pdf). [해설](https://hyeongjunyeo.vercel.app/math/binary-merge). 영상: [한국어](https://www.youtube.com/watch?v=R8mNjZTycdo), [영어](https://www.youtube.com/watch?v=d3f_KjsehdM)
 
-## 나머지 연구 34건
+## 나머지 연구 35건
 
 | 연구 | 결과의 종류 | 컴퓨터 검산 | 다른 AI의 검토 | Lean | 사람 전문가 | 본문 |
 |---|---|---|---|---|---|---|
@@ -55,6 +55,7 @@
 | [세 후보 선거에서 균일 추첨이 왜곡률에 더하는 정확한 일차항](studies/three-candidate-lottery/README.md) | 최악의 비용 비율에 대한 점근식과 등호 조건 | 보조 시험 | 일부 | 없음 | 없음 | [PDF](studies/three-candidate-lottery/paper/Three-Candidate-Lottery-KO-HJ-Yeo.pdf) |
 | [한 채점법으로 여러 경쟁자가 선두를 따라잡는 조건](studies/joint-score-thresholds/README.md) | 공통 문턱의 정확한 범위와 이진 예측 구성, 공통 문항 비교 | 자료 분석 | 일부 | 없음 | 없음 | [PDF](studies/joint-score-thresholds/paper/One-Scoring-Rule-for-Several-Rivals-KO-HJ-Yeo.pdf) |
 | [작은 물건 단계에서 분기하는 온라인 빈 패킹 하한](studies/online-bin-packing-lower-bound/README.md) | 모든 결정론적 온라인 빈 패킹 알고리즘의 점근 하한 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/online-bin-packing-lower-bound/paper/Online-Bin-Packing-Lower-Bound-KO-HJ-Yeo.pdf) |
+| [외로운 달리기 선수 추측의 속도 상한](studies/lonely-runner-height/README.md) | 정수 속도의 범위에 관한 컴퓨터 보조 증명 | 증명의 일부 | 일부 | 없음 | 없음 | [PDF](studies/lonely-runner-height/paper/Lonely-Runner-Height-KO-HJ-Yeo.pdf) |
 | [정사각형 10개와 11개의 최적 배치 수](studies/plus/README.md) | 최댓값 증명 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/plus/paper/packing-ko.pdf) |
 | [그래프의 독립집합 개수에 나타나는 극댓값](studies/peaks/README.md) | 상한과 하한 | 보조 시험 | 일부 | 없음 | 없음 | [PDF](studies/peaks/paper/Peaks-KO-HJ-Yeo.pdf) |
 | [같은 각도로 기울인 정사각형의 변 길이 합](studies/common-angle/README.md) | 최댓값 증명 | 보조 시험 | 없음 | 없음 | 없음 | [PDF](studies/common-angle/paper/CommonAngle-KO-HJ-Yeo.pdf) |
@@ -90,7 +91,7 @@
 - **Lean.** 증명 보조기 Lean으로 형식 증명을 했는지 적었습니다.
 - **사람 전문가.** 그 분야 연구자가 확인했는지 적었습니다.
 
-나머지 34건은 선취권을 주장하지 않습니다. 공개된 표의 값을 높인 연구에는 어느 표를 언제 보고 비교했는지 적어 두었습니다.
+나머지 35건은 선취권을 주장하지 않습니다. 공개된 표의 값을 높인 연구에는 어느 표를 언제 보고 비교했는지 적어 두었습니다.
 
 ## 직접 검산하기
 
@@ -104,7 +105,7 @@ python run_checks.py five-squares # 연구 하나만
 python run_checks.py --slow       # 오래 걸리거나 컴파일이 필요한 검산까지(C++, Rust)
 ```
 
-2026년 12월 22일에 당시 연구 33건을 새로 받아 Windows 11과 Python 3.13에서 검산했습니다. 오래 걸리는 검사를 포함해 모두 통과했습니다. 12월 25일에는 [그래프 분해 연구의 프로그램 8개](studies/expander-decomposition/code/README.md)를 별도 사본에서 실행해 모두 정상적으로 마쳤습니다. 12월 26일에는 [세 제안](studies/three-offers/code/README.md), [세 후보 추첨](studies/three-candidate-lottery/code/README.md), [예측 채점](studies/joint-score-thresholds/code/README.md), [온라인 빈 패킹](studies/online-bin-packing-lower-bound/code/README.md)의 코드를 별도 사본에서 실행했습니다. 증명에 필요한 정수 계산과 보조 시험은 각 연구에서 구분합니다.
+2026년 12월 22일에 당시 연구 33건을 새로 받아 Windows 11과 Python 3.13에서 검산했습니다. 오래 걸리는 검사를 포함해 모두 통과했습니다. 12월 25일에는 [그래프 분해 연구의 프로그램 8개](studies/expander-decomposition/code/README.md)를 별도 사본에서 실행해 모두 정상적으로 마쳤습니다. 12월 26일에는 [세 제안](studies/three-offers/code/README.md), [세 후보 추첨](studies/three-candidate-lottery/code/README.md), [예측 채점](studies/joint-score-thresholds/code/README.md), [온라인 빈 패킹](studies/online-bin-packing-lower-bound/code/README.md), [외로운 달리기 선수](studies/lonely-runner-height/code/README.md)의 코드를 별도 사본에서 실행했습니다. 외로운 달리기 선수 연구의 유한 계산에는 C++17 컴파일러가 필요합니다. 증명에 필요한 정수 계산과 보조 시험은 각 연구에서 구분합니다.
 
 ## 폴더 구성
 

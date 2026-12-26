@@ -2,7 +2,7 @@
 
 [한국어](README.ko.md) | [Website](https://hyeongjunyeo.vercel.app/en/math) | [Machine-readable index](studies.json)
 
-This repository holds 38 studies whose proofs or constructions were found by an AI system, GPT-6.3 Astra. H. J. Yeo set the goals, ran the AI and publishes the results so that researchers can check and use them. Yeo is a pharmacy student, not a specialist in these fields, and does not claim credit for the proofs.
+This repository holds 39 studies whose proofs or constructions were found by an AI system, GPT-6.3 Astra. H. J. Yeo set the goals, ran the AI and publishes the results so that researchers can check and use them. Yeo is a pharmacy student, not a specialist in these fields, and does not claim credit for the proofs.
 
 **No human expert has reviewed any of these results yet.** Read them as preprints that need checking. Each study states what was checked, by what, and what was not.
 
@@ -44,7 +44,7 @@ We give matching bounds on the approximation ratio for the number of tokens left
 - Second AI review: Partial. Claude Opus 5.5 examined two questions about Lemmas 4 and 10 from an excerpt and found no counterexample. Its review of the full paper did not finish. The AI that found the proof also re-derived the lower bound in a shorter form.
 - Paper: [English](studies/binary-merge/paper/Binary-Merge-Approximation-EN-HJ-Yeo.pdf), [Korean](studies/binary-merge/paper/Binary-Merge-Approximation-KO-HJ-Yeo.pdf). [Study page](https://hyeongjunyeo.vercel.app/en/math/binary-merge). Videos: [Korean](https://www.youtube.com/watch?v=R8mNjZTycdo), [English](https://www.youtube.com/watch?v=d3f_KjsehdM)
 
-## The other 34 studies
+## The other 35 studies
 
 | Study | Result type | Computer checks | Second AI | Lean | Human expert | Text |
 |---|---|---|---|---|---|---|
@@ -55,6 +55,7 @@ We give matching bounds on the approximation ratio for the number of tokens left
 | [The exact first-order cost of uniform lotteries in three-candidate metric voting](studies/three-candidate-lottery/README.md) | Asymptotic expansion and equality cases for worst-case distortion | tests | partial | none | none | [PDF](studies/three-candidate-lottery/paper/Three-Candidate-Lottery-EN-HJ-Yeo.pdf) |
 | [One scoring rule for several rivals](studies/joint-score-thresholds/README.md) | Sharp bounds and binary forecast constructions with a matched-panel application | data analysis | partial | none | none | [PDF](studies/joint-score-thresholds/paper/One-Scoring-Rule-for-Several-Rivals-EN-HJ-Yeo.pdf) |
 | [A lower bound for online bin packing by branching before the adaptive stage](studies/online-bin-packing-lower-bound/README.md) | Asymptotic lower bound for all deterministic online bin packing algorithms | tests | yes | none | none | [PDF](studies/online-bin-packing-lower-bound/paper/Online-Bin-Packing-Lower-Bound-EN-HJ-Yeo.pdf) |
+| [Height bounds for the lonely runner conjecture](studies/lonely-runner-height/README.md) | Computer-assisted bounds for integer speeds | proof | partial | none | none | [PDF](studies/lonely-runner-height/paper/Lonely-Runner-Height-EN-HJ-Yeo.pdf) |
 | [Counting optimal layouts for ten and eleven squares](studies/plus/README.md) | Maximum proved | tests | yes | none | none | [PDF](studies/plus/paper/packing.pdf) |
 | [Peaks in the counts of independent sets by size](studies/peaks/README.md) | Matching orders | tests | partial | none | none | [PDF](studies/peaks/paper/peaks.pdf) |
 | [The maximum side sum at a common orientation](studies/common-angle/README.md) | Maximum proved | tests | none | none | none | [PDF](studies/common-angle/paper/CommonAngle-EN-HJ-Yeo.pdf) |
@@ -90,7 +91,7 @@ How to read the columns:
 - **Lean.** Whether the result is formalized in the Lean proof assistant.
 - **Human expert.** Whether a specialist has checked it.
 
-These 34 studies make no priority claim. Several improve values in published tables, and each study page says which table and when it was read.
+These 35 studies make no priority claim. Several improve values in published tables, and each study page says which table and when it was read.
 
 ## Check the results yourself
 
@@ -104,7 +105,7 @@ python run_checks.py five-squares # one study
 python run_checks.py --slow       # also the long and compiled ones (C++ and Rust)
 ```
 
-On 22 December 2026 all checks for the 33 studies then available, including the slow checks, passed on a clean copy under Windows 11 with Python 3.13. The eight programs for [expander decomposition](studies/expander-decomposition/code/README.md) ran successfully on a separate copy on 25 December 2026. On 26 December 2026 the programs for [three offers](studies/three-offers/code/README.md), [three-candidate lotteries](studies/three-candidate-lottery/code/README.md), [forecast scoring](studies/joint-score-thresholds/code/README.md) and [online bin packing](studies/online-bin-packing-lower-bound/code/README.md) ran on separate copies. Each study distinguishes computations used in the proof from supporting tests.
+On 22 December 2026 all checks for the 33 studies then available, including the slow checks, passed on a clean copy under Windows 11 with Python 3.13. The eight programs for [expander decomposition](studies/expander-decomposition/code/README.md) ran successfully on a separate copy on 25 December 2026. On 26 December 2026 the programs for [three offers](studies/three-offers/code/README.md), [three-candidate lotteries](studies/three-candidate-lottery/code/README.md), [forecast scoring](studies/joint-score-thresholds/code/README.md), [online bin packing](studies/online-bin-packing-lower-bound/code/README.md) and [the lonely runner problem](studies/lonely-runner-height/code/README.md) ran on separate copies. The finite scan for the lonely runner problem requires a C++17 compiler. Each study distinguishes computations used in the proof from supporting tests.
 
 ## What is in each folder
 

@@ -8,3 +8,9 @@ studies/joint-score-thresholds/paper/*.pdf binary
 studies/online-bin-packing-lower-bound/** whitespace=trailing-space,space-before-tab,cr-at-eol
 studies/online-bin-packing-lower-bound/paper/*.pdf binary
 studies/online-bin-packing-lower-bound/code/check_*.py whitespace=trailing-space,space-before-tab,cr-at-eol,-blank-at-eof
+studies/lonely-runner-height/** whitespace=trailing-space,space-before-tab,cr-at-eol
+studies/lonely-runner-height/paper/*.pdf binary
+# Keep the original spacing of the supplied checkers and Typst manuscripts.
+studies/lonely-runner-height/code/below_check.py whitespace=space-before-tab,cr-at-eol,-blank-at-eol
+studies/lonely-runner-height/code/finite/extra.h whitespace=space-before-tab,cr-at-eol,-blank-at-eol
+studies/lonely-runner-height/paper/Lonely-Runner-Height-*.typ whitespace=space-before-tab,cr-at-eol,-blank-at-eof
