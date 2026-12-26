@@ -1,0 +1,378 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,top=23mm,bottom=23mm,left=23mm,right=23mm,headheight=16pt,headsep=14pt,footskip=27pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\newcommand{\titleface}{\bfseries}
+\newcommand{\headface}{\sffamily\bfseries}
+\linespread{1.12}
+\definecolor{ink}{HTML}{172F42}
+\definecolor{sea}{HTML}{006A65}
+\definecolor{light}{HTML}{EBF5F3}
+\definecolor{muted}{HTML}{485E70}
+\newcommand{\papertitle}{A lower bound for online bin packing by branching before the adaptive stage}
+\hypersetup{pdfauthor={HyeongJun Yeo, College of Pharmacy, Yonsei University},pdftitle={\papertitle},
+colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,bookmarksopen=true}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\headface\color{sea} ONLINE BIN PACKING}
+\fancyhead[R]{\small\color{muted} Branching before the adaptive stage}
+\fancyfoot[L]{\footnotesize\color{muted} HyeongJun Yeo\quad / \quad 26 December 2026}
+\fancyfoot[R]{\small\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\ALG}{\mathrm{ALG}}
+\newcommand{\tinyerr}{\varepsilon}
+\newcommand{\topic}[1]{\par\medskip{\large\headface\color{sea}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1}\enspace}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup}
+\newcommand{\partpage}[2]{\newpage\pdfbookmark[1]{#2}{sec#1}{\Large\titleface\color{sea}#1\enspace #2\par}\medskip}
+\renewcommand{\arraystretch}{1.15}
+\raggedbottom
+\begin{document}
+\color{ink}
+\pdfbookmark[1]{\papertitle}{sec1}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+{\huge\titleface A lower bound for online bin packing\\[3pt] by branching before the adaptive stage\par}
+\vspace{3pt}
+{\normalsize\color{muted}HyeongJun Yeo, College of Pharmacy, Yonsei University\par}
+
+\medskip
+\lead{Abstract.} An online packing algorithm must decide where to put the smallest items before it knows how many more sizes will arrive. We use two possible endings to the same sequence of small items. For a bin opened at the second small size, the two futures give an integer weight strictly below 301. Rounding this upper bound down to 300 already improves the asymptotic lower bound of Balogh, Békési, Dósa, Epstein and Levin \cite{bbdel}. Repeating the branching step gives the bound below.
+
+\topic{1\quad Main result}
+Each item has size in $(0,1]$ and arrives in an arbitrary order. A deterministic algorithm must immediately choose a unit bin for it. No item may move again. Write $\ALG(I)$ for the number of nonempty bins and $\OPT(I)$ for the minimum with advance knowledge. Let $\rho$ be the infimum of all $t$ for which some algorithm and some constant $K$ satisfy $\ALG(I)\le t\OPT(I)+K$ for every finite input.
+
+\panel{\lead{Theorem.} Define $a_0=6$, $e_0=1$ and
+\[
+ a_{j+1}=a_j(a_j+1),\qquad e_{j+1}=e_j/a_j,\qquad
+ c=1364-8\,\frac{\sum_{j\ge0} e_j/(a_j+1)}{\sum_{j\ge0}e_j}.
+\]
+Then the optimal asymptotic competitive ratio satisfies
+\[
+ \boxed{\displaystyle \rho\ \ge\ \frac{c-\sqrt{c^2-470400}}{120}
+       =1.54278453765467285175\ldots}
+\]
+Depth two alone gives $1.542784520462848\ldots$ with fifteen possible stops.}
+
+The bound of \cite{bbdel} is the smaller root with $c=1363$, about $1.542780906473$. The gain is about $0.00000363118$. We give a rational separator and a finite input argument. Determining the exact value of $\rho$ remains open.
+
+Martin \cite{martin} studies extensions that retain the original batches in Theorem 4.2 and reports numerical tests of prefix branching and scale changes in Section 5.2. Here both the small sizes and the number of adaptive items change.
+
+\partpage{2}{The two possible endings}
+A two-way split suffices for a strict improvement. Each row contains $N$ items. Nominal sizes are used to calculate weights. Actual sizes decide feasibility. Here $N$ is a multiple of $25284$ and $\tau=10^{-12}$.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+Stage & Nominal size & Actual size & Nominal sum so far per $N$\\
+\midrule
+$U$ & $1/12642$ & $1/12642-10\tau$ & $1/12642$\\
+$V$ & $1/301$ & $(1+28\tau)/301$ & $1/294$\\
+$W$ & $1/49$ & $(1+28\tau)/49$ & $1/42$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Send $U$ and then $V$. Each of the two futures leads to items $A$ slightly larger than $1/7$ and then to three further choices from \cite{bbdel}.
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+After $V$ & Number of $A$ & Small items per bundle & Multiplier\\
+\midrule
+Go straight to $A$ & $N/7$ & $7U+7V$ & $1$\\
+Send $W$ first & $N$ & $U+V+W$ & $42$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each bundle has nominal size $1/42$. It fits with one $A$ in a sixth of a bin. The offline packing can regroup the old items differently in the two futures. The online algorithm must keep the same $U,V$ placement in both.
+
+\topic{Why the multipliers are 1 and 42}
+Within each future, give every small item seven times its nominal size. In a bin opened by $V$, each later item other than $W$ has unit weight before multiplication. We will show that the total in that bin is strictly below 7 in each future, counting all three continuations as prescribed in Sections 6 and 7. The combined weights are
+\[
+ V:\ (1+42)\frac{7}{301}=1,\qquad
+ W:\ 42\frac{7}{49}=6 .
+\]
+\panel{A bin opened by $V$ contains no $U$. Its combined weight is an integer below $43\cdot7=301$, hence at most 300. A bin opened by $W$ has weight a multiple of 6 below $42\cdot7=294$, hence at most 288.}
+
+The next sections prove the construction for every depth. At depth two $V=C_1$ and $W=C_0$. The numerical comparison appears in Section 10.
+
+
+\partpage{3}{The small items and where to branch}
+Fix an integer $n\ge1$. Use $a_j$ from Section 1, so the list starts $6,42,1806,3263442$. Put $B=7a_n$, take $N$ to be any positive multiple of $2B$, and choose a rational $0<\tau\le1/(100B^2)$.
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Stage & Count & Nominal size & Actual size\\
+\midrule
+$U$ & $N$ & $1/B$ & $1/B-10\tau$\\
+$C_j$ & $N$ & $1/[7(a_j+1)]$ & $(1+28\tau)/[7(a_j+1)]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Start with $U$. Send $C_{n-1},C_{n-2},\ldots,C_0$ in descending order of the index until taking one of the following exits. At the end of $C_j$ the adversary can leave the sequence of small items and start the adaptive stage $A$ with
+\[
+ M_j=\frac{6N}{a_j}.
+\]
+This is exit $j$. At $C_0$ it is the only continuation. We can also stop after $U$ or any $C_j$. The choice of $N$ makes $N/(7a_j)$ integral and $M_j$ a multiple of 12 since every $a_j$ divides $a_n$.
+
+\topic{One bundle for each adaptive item}
+For exit $j$ form a set with one item of every stage already seen, including $U$. Its nominal size is $1/(7a_j)$, by telescoping the identity
+\[
+ \frac{1}{a_i}=\frac{1}{a_i+1}+\frac{1}{a_{i+1}} .
+\]
+Group $a_j/6$ such sets into a bundle $G$. There are exactly $M_j$ disjoint bundles, using every small item. Each has nominal size $1/42$. The total positive correction in one bundle is at most $28\tau/42$, and at least one $U$ contributes a negative correction of $10\tau$. Thus
+\[
+ |G|\ \le\ 1/42-9\tau ,
+\]
+where bars denote actual volume. These bundles are solely for the offline packing. No grouping constraint applies online.
+
+At the stop after $U$, use $B$ items per bin. After $C_j$, use $7a_j$ sets per bin. The resulting offline upper bounds are $N/B$ and $N/(7a_j)=M_j/42$.
+
+\partpage{4}{Adaptive items and three continuations}
+Fix exit $j$ and abbreviate $M=M_j$. We use the adaptive separation and three continuations of \cite{bbdel}, with explicit rational choices and rounding. An item opens a bin if it is the first item placed there.
+
+\topic{Present the size before observing the decision}
+Start with the consecutive exponents $1,\ldots,2^{M+1}-1$. For each of the $M$ items of type $A$, take the median exponent $d$ still available and present size
+\[
+ |A|=(1+\tau+v)/7,\qquad v=\tau\,5^{-d}.
+\]
+If the item opens a bin, keep only exponents larger than $d$. Otherwise keep only the smaller ones. Each decision changes $2^{k+1}-1$ candidates to $2^k-1$. After $M$ decisions a single exponent $d_*$ remains. Set $\gamma=\tau\,5^{-d_*}$. Then $0<\gamma\le\tau/5$ and
+\[
+ v\ge5\gamma\ \text{for an opener},\qquad v\le\gamma/5\ \text{otherwise}.
+\]
+Let $o$ be the number of openers among the $A$ items. Put $\bar o=12\lceil o/12\rceil$. Mark all openers and enough other $A$ items to mark $\bar o$ in total. This is possible since $M$ is a multiple of 12. An extra mark has no effect on an item's weight.
+
+\topic{Three choices after the same A placements}
+Write $m=7(M-\bar o)/6$ and $h=(7M-5\bar o)/6$. The table gives size and count at the successive stages within each choice.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+Choice & Size & Count & Next size & Count\\
+\midrule
+1 & $(1+2\tau)/2$ & $M/3$ & & \\
+2 & $(1+\tau)/3$ & $M$ & $(1+\tau)/2$ & $M$\\
+3 & $D=(5-2\tau-3\gamma)/14$ & $m$ & $H=(7+\gamma)/14$ & $h$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Allow a stop after $A$ and after each stage in each choice. There are $n+1+6n=7n+1$ stop labels. A zero count may repeat a stop, which is harmless in the weighted sum.
+
+\partpage{5}{Offline packings at every exit}
+Keep the notation of Section 4. Each $A$ has size at most $(1+2\tau)/7$. The bundle bound from Section 3 gives
+\[
+ |G|+|A|\le 1/6-(9-2/7)\tau .
+\]
+After $A$ put six such pairs in a bin. In choice 1 a single large item fits with three pairs. In choice 2 combine one pair and one item of size $(1+\tau)/3$. This group fits with one item of size $(1+\tau)/2$, so before those large items arrive we can put two groups together.
+
+\topic{Choice 3 and the rounded number of openers}
+Form the following $h$ groups. Each row describes what will share a bin with a single $H$.
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+Contents before $H$ & Number of groups\\
+\midrule
+Three marked $A$ and three $G$ & $\bar o/3$\\
+One unmarked $A$ and one $D$ & $M-\bar o$\\
+Six $G$ and one $D$ & $(M-\bar o)/6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The counts use $M$ items of type $A$, $M$ bundles and $m$ items of type $D$, each exactly once. In the middle row the load including $H$ is
+\[
+ H+D+|A|=1+(v-\gamma)/7\le1 ,
+\]
+since every unmarked $A$ went into an occupied bin. The first row fits by the pair bound and $H\le 1/2+\tau/70$. For the last row use $H+D\le6/7$ and $6|G|\le1/7$. Each group has size below $1/2$ because $H>1/2$. Both $M$ and $\bar o$ are multiples of 12, so $h$ is even. Thus at the earlier stop we can place two groups in each bin.
+
+\panel{In order, the offline upper bounds at $A$ and the five subsequent stops are
+\[
+ \frac{M}{6}\ ,\qquad
+ \frac{M}{3}\ ,\qquad
+ \frac{M}{2},\ M\ ,\qquad
+ \frac{h}{2},\ h .
+\]
+The last five sum to $43M/12-5\bar o/4$.}
+
+
+\partpage{6}{Weights within one exit}
+Fix $1.54\le t\le1.55$ and put $w=3-5t/4>1$. For a given exit, assign the following weights before applying its multiplier.
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+Item & Weight\\
+\midrule
+$U$ or $C_i$ & $7$ times nominal size\\
+An $A$ opening a bin & $w$\\
+Any other $A$ & $1$\\
+Every item after $A$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Within one exit count each item through the end of $A$ exactly once. Then add the weights of all items in all three choices. An old bin therefore has three separate futures. In each it must hold its old contents and the additions in that choice within unit capacity. A bin opened after $A$ exists in just one choice.
+
+Call an item after $A$ medium if its size is below $1/2$ and large otherwise. Every medium is larger than $1/3$ and every large item is larger than $1/2$. A bin opened by a medium has weight at most 2. A bin opened by a large item has weight at most 1 since no smaller item follows in its choice.
+
+\topic{A bin opened by an adaptive item}
+With $i$ items of type $A$ in this bin, the numbers of additions in the three choices have the following upper bounds.
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+$i$ & 1 & 2 & 3 & 4 & 5 & 6\\
+\midrule
+Choice 1 & 1 & 1 & 1 & 0 & 0 & 0\\
+Choice 2 & 2 & 2 & 1 & 1 & 0 & 0\\
+Choice 3 & 2 & 1 & 1 & 1 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use $|A|>1/7$ and the smallest item size in each choice. The exceptional entry is $i=2$ in choice 3. At least one of the two $A$ items opened this bin. Even the two smallest possible additions would give
+\[
+ 2D+|A_1|+|A_2|=1+(v_1+v_2-3\gamma)/7>1 .
+\]
+The sum of each column plus $i-1$ is at most 5. Hence this bin has weight at most $w+5$.
+
+\partpage{7}{A strict bound for bins without U}
+Consider a bin opened by a small item, still within a single exit. Let $u$ be its nominal load through $A$, counting each $A$ at $1/7$. These $A$ items entered an occupied bin and have unit weight. Thus the weight so far is $7u$.
+
+Let $k$ be the total number of additions over the three choices. Choice 1 can add one, choice 2 at most two, and choice 3 at most two. The nominal space requirements for their successive counts, sorted from smallest to largest, are
+\[
+ \underbrace{1/3}_{2},\quad
+ \underbrace{5/14}_{3},\quad
+ \underbrace{1/2}_{1},\quad
+ \underbrace{2/3}_{2},\quad
+ \underbrace{5/7}_{3}.
+\]
+The label under a value gives the choice. Two additions in a choice require at least the space for two of its smallest items. If $k\ge1$, at least one realized requirement is at least the $k$th value in this list. We obtain
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+$k$ & 0 & 1 & 2 & 3 & 4 & 5\\
+\midrule
+Upper bound on $u$ & $1$ & $2/3$ & $9/14$ & $1/2$ & $1/3$ & $2/7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Why the nominal test is valid.} The entries and $u$ are multiples of $1/B$. Indeed $42\mid B$ and $a_i+1$ divides $a_n$ for $i<n$. Also $|U|>1/(B+1)$, so there are at most $B$ copies of $U$. The decrease from nominal size in any choice is at most $10B\tau$ from $U$ plus less than $\tau$ from two $D$. Since $(10B+1)\tau<1/B$, a violation by one grid unit is impossible.
+
+\lead{Equality cases.} The table gives $7u+k\le7$, strictly for $1\le k\le4$. Suppose the bin has no $U$. For $k=0$, nominal load 1 is impossible because every item is larger than nominal. For $k=5$ and $u=2/7$, at least one small item is present, so at most one $A$ is present. The $C_i$ items then have nominal load at least $1/7$. Their positive correction is at least $4\tau$, more than the possible decrease from two $D$. Hence two additions in choice 3 cannot fit.
+
+\panel{The weight per exit is at most 7 for a bin opened by $U$ and strictly below 7 for a bin opened by $C_i$.}
+
+\partpage{8}{Combining the exits}
+Set $d_{n-1}=1$ and $d_j=a_jd_{j+1}$ for $j<n-1$. Multiply the entire accounting at exit $j$ by $q_j$, where
+\[
+ q_0=7d_0,\qquad q_j=d_j\ (j\ge1),\qquad
+ Q_j=\sum_{i=0}^{j}q_i=d_j(a_j+1).
+\]
+The last identity follows by induction since $Q_{j-1}=d_ja_j$ for $j\ge1$. An item of type $C_j$ occurs in exits $0$ through $j$. Its combined weight is $Q_j/(a_j+1)=d_j$.
+
+\topic{One upper bound for each bin}
+A bin opened at $C_j$ has weight below $7Q_j$ by Section 7. Every later small item put there has combined weight $d_i$ for some $i\le j$. Any $A$ placed there has weight $q_i$ at its exit, as does each later addition. All these integers are multiples of $d_j$. Thus the upper bounds for bins opened at $U$ and $C_j$ are
+\[
+ K_U=7Q_{n-1},\qquad K_j=7Q_j-d_j .
+\]
+A bin refers to its opening event and persists in every future of that event. Openings in different children are distinct even if an algorithm reuses a name. A common item is counted once with its combined weight.
+
+\topic{Nonnegative coefficients for the stops}
+Put $K_{-1}=0$. Give stop $U$ coefficient $K_U-K_{n-1}=1$, and stop $C_j$ coefficient
+\[
+ \lambda_j=K_j-K_{j-1}-(w+5)q_j=
+ \begin{cases}d_0(13-7w),&j=0,\\d_j(a_{j-1}+1-w),&j>0.\end{cases}
+\]
+Within exit $j$ use $wq_j$ at $A$ and $q_j$ at each of the five later stops. All coefficients are positive. Their sum over the stops at and below any opening event equals that bin's upper bound, by subtraction at each fork. For example, a medium opener is charged at two stops in its choice, while a large opener is charged at one. The sum over the entire tree is $K_U$.
+
+Therefore the weighted sum of the online bin counts is at least the combined weight $T$ of all items. This uses only feasibility in each future and agreement on each common history.
+
+
+\partpage{9}{The weighted inequality}
+Distinguish the opener counts $o_j$ and their rounded versions $\bar o_j$ at different exits. Put
+\[
+ L=\sum_{j<n}q_j M_j/N,\quad b=\sum_{j<n}q_jo_j,\quad
+ \bar b=\sum_{j<n}q_j\bar o_j,\quad
+ G_n=\frac{1}{7L}\sum_{j<n}\frac{d_j}{a_j+1}.
+\]
+At a single exit the small items weigh $M/6$ before multiplication. The $A$ items weigh $M+(w-1)o$. Later items contribute $M/3+2M+m+h$. Hence
+\[
+ T=\frac{35}{6}LN+(w-1)b-2\bar b,\qquad
+ 0\le\bar b-b\le11Q_{n-1}.
+\]
+
+\topic{The offline sum}
+At the small stages the sum of the offline bounds times their stop coefficients, divided by $N$, is
+\[
+ \begin{aligned}
+ \frac{K_U-K_{n-1}}{7a_n}+\sum_{j<n}\frac{\lambda_j}{7a_j}
+ &=\sum_{j<n}\frac{(2-w)q_j}{7a_j}
+   -\sum_{j<n}\frac{d_j}{7}\left(\frac1{a_j}-\frac1{a_{j+1}}\right)\\
+ &=L\left(\frac{2-w}{42}-G_n\right).
+ \end{aligned}
+\]
+Indeed $K_j=7Q_j-d_j$, so the $7Q_j$ terms give successive differences $7q_j$, and each $d_j$ occurs at two adjacent stages. Add the exit costs of Section 5 to get the full offline upper sum $F$.
+\[
+ F=LN\left(\frac{2-w}{42}-G_n+\frac w6+\frac{43}{12}\right)
+ -\frac54\bar b .
+\]
+\panel{Substituting $w=3-5t/4$ cancels every unrounded opener count. With $c_n=1364-336G_n$ and $P_n(t)=60t^2-c_nt+1960$,
+\[
+ T-tF=\frac{LN}{336}P_n(t)-(w-1)(\bar b-b).
+\]}
+If $\ALG\le t\OPT+K$ always held, the left side would be at most $K_U K$. At fixed $n$ the rounding loss is bounded independently of $N$. For $P_n(t)>0$ a sufficiently large multiple of $2B$ contradicts that inequality.
+
+\partpage{10}{From finite inputs to the limit}
+Each earlier decision is fixed when the next size is chosen. Simulate the deterministic algorithm on the tree, copying its state at each fork. A violated stop supplies a single finite input by following its ancestors. Every stop contains all $N$ items of type $U$, of which at most $B$ fit per bin. Thus even the minimum possible $\OPT$ at a stop tends to infinity with $N$.
+
+\topic{A rational comparison at depth two}
+Here $(d_0,d_1)=(6,1)$, $(q_0,q_1)=(42,1)$, $L=295/7$ and $c_2=1363-7/2537$. The coefficients at $U,V,W$ are $1,7-w,78-42w$. For $t_*=15427845/10^7$ the two signs are
+\[
+ \begin{aligned}
+ 60t_*^2-1363t_*+1960&=-846538717/200000000000<0,\\
+ P_2(t_*)&=12229574971/507400000000000>0 .
+ \end{aligned}
+\]
+Both polynomials decrease on $[1.54,1.55]$, so this separates their smaller roots using only rational arithmetic.
+
+For an explicit scale, the coefficient of $N$ in $T-t_*F$ is $12229574971/4045440000000000>302/10^8$. The rounding loss is at most $473(w-1)<34$. For any $K\ge0$, choose a multiple $N$ of $25284$ above $10^8(K+1)$. Then $T-t_*F>301K$.
+
+\topic{Increasing the depth}
+Count the small item weights in two ways. Section 9 and the individual combined weights give $L/6=\sum_{j<n} d_j+Q_{n-1}/a_n$. Since $d_j=d_0 e_j$ and $Q_{n-1}/a_n=d_0e_n$,
+\[
+ c_n=1364-8S_n/E_n,\qquad S_n=\sum_{j<n}\frac{e_j}{a_j+1},
+ \qquad E_n=\sum_{j=0}^{n}e_j.
+\]
+The ratio $S_n/E_n$ is below $1/7$. Each extra term increases it since the ratio of increments is $a_n/(a_n+1)$. Both sums converge as $e_{j+1}\le e_j/6$. In particular $S_n/E_n$ is below the limiting ratio, which is at most $(S_n+6e_{n+1}/5)/E_n$.
+
+All $c_n$ lie between 1362 and 1365. On the stated interval $P_n$ decreases from positive to negative. Section 9 excludes all $t$ below its root in this interval, hence also smaller ratios. Take the supremum of these finite-depth bounds. This proves the theorem.
+
+\partpage{11}{Verification and scope}
+Only one path of the tree is used for a violating input. The multipliers do not describe a random order or a randomized adversary. The proof permits any number of active bins, any way of choosing among them, and exact observation of every size. All sizes can be rational. The exponents in Section 4 may be extremely large, but at each fixed depth and input length every exponent is finite.
+
+Even if the item count is announced, choose a common upper bound $J$ on all path lengths before starting. For example $J=(n+6)N$ suffices. Pad each chosen stop to length $J$ with items of size $1/(2J)$. This adds at most one offline bin and cannot decrease the online count. The additive term absorbs that bin.
+
+\topic{Reproduction}
+The proof requires no computer calculation. With Python 3.10 or later and assertions enabled, run the following in the code directory.
+\begin{quote}\ttfamily\small
+python -B check\_fork.py\\
+python -B check\_series.py
+\end{quote}
+The first program bounds bin contents directly at depth two using actual size bounds. It checks 12,642 relaxed loads for bins with $U$ and 7,545 pairs of counts for bins without $U$. The second checks depths 1 to 7 and bounds the limiting root with rational endpoints. Both were written by the same AI.
+
+\begingroup\linespread{1.0}\selectfont\topic{Attribution and review}
+HyeongJun Yeo set the research goal and ran GPT-6.3 Astra (OpenAI) in Codex. The AI developed the branching argument and checks. Yeo does not claim credit for the proof. The adaptive stage and its three continuations are due to \cite{bbdel}.
+
+Claude Opus 5.6 (Anthropic) read the whole proof and found no gap. With its own program, written from the statement and Sections 3 to 9 only, it recomputed the stop coefficients, offline costs and item weights and found the same bound at depths 1 to 6 (depth 2 gives 1.542784520462848, the limit 1.542784537654672851759241300...). At depth two it searched bin contents with actual sizes and both extreme adaptive sizes and obtained the caps 300 and 288 for bins opened by V and W and 301 for bins with U (sampled). It did not separately re-derive the median rule for arbitrary lengths beyond reading it.
+
+Human expert review: None yet. There is no Lean verification of this proof. We make no claim of priority.
+
+\begin{thebibliography}{9}\small
+\bibitem{bbdel} J. Balogh, J. Békési, G. Dósa, L. Epstein and A. Levin.
+\emph{A new lower bound for classic online bin packing.}
+\href{https://doi.org/10.1007/s00453-021-00818-7}{Algorithmica 83 (2021), 2047--2062}.
+\href{https://arxiv.org/abs/1807.05554v1}{arXiv:1807.05554v1} (2018), Sections 2--4.
+\bibitem{martin} K. Martin.
+\emph{Tightening the Online Bin Packing Gap from Both Sides, and the Limits of the Current Methods.}
+\href{https://arxiv.org/abs/2610.32367v1}{arXiv:2610.32367v1} (2026), Sections 4 and 5.
+\end{thebibliography}\endgroup
+
+\end{document}

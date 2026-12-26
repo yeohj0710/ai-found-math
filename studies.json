@@ -754,6 +754,57 @@
   }
  },
  {
+  "id": "online-bin-packing-lower-bound",
+  "title": "A lower bound for online bin packing by branching before the adaptive stage",
+  "title_ko": "작은 물건 단계에서 분기하는 온라인 빈 패킹 하한",
+  "date": "2026-12-26",
+  "kind": "Asymptotic lower bound for all deterministic online bin packing algorithms",
+  "summary": "A packing algorithm must place each item immediately, before it knows what comes next. Two different continuations of the same small items force a loss in a shared bin. Repeating this choice gives an asymptotic lower bound of 1.54278453765467… on the ratio to the minimum number of bins with advance knowledge. The lower bound of Balogh, Békési, Dósa, Epstein and Levin is approximately 1.542780906473.",
+  "summary_ko": "물건이 올 때마다 다음 물건을 모르는 채로 상자를 골라야 합니다. 작은 물건을 똑같이 보낸 뒤 두 가지로 이어 가면 이미 채운 상자에서 손실이 생깁니다. 이 선택을 반복하면 입력을 미리 알 때 필요한 상자 수와 비교한 최적 점근 경쟁비가 1.54278453765467… 이상임을 증명할 수 있습니다. Balogh, Békési, Dósa, Epstein, Levin의 기존 하한은 1.54278090647296…입니다.",
+  "scope": "Classical unit bins, arbitrary order, immediate placement, no moves and deterministic algorithms. The additive constant can be arbitrary and independent of the input. The proof gives finite rational inputs at every fixed depth. The exact ratio is still open. Randomized algorithms are outside the proof.",
+  "scope_ko": "용량 1인 상자에 임의 순서로 오는 물건을 즉시 넣고 다시 옮기지 않는 결정론적 알고리즘을 다룹니다. 입력과 무관한 덧셈 상수는 얼마든지 허용합니다. 각 깊이에서 유한한 유리수 입력을 만듭니다. 최적 경쟁비의 정확한 값은 미해결입니다. 무작위 알고리즘에는 이 증명을 적용하지 않습니다.",
+  "status": {
+   "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the research goal and ran the AI. The AI developed the branching proof and checks. Yeo does not claim credit for the proof.",
+   "computer_checks": "The proof is analytic and does not depend on code. At depth two an exact check covers 12,642 relaxed loads and 7,545 pairs of counts. A separate program by the same AI checks depths 1 through 7, all stop coefficients and a rational enclosure of the limiting root.",
+   "second_ai_review": "Claude Opus 5.6 (Anthropic) read the whole proof and found no gap. With its own program, written from the statement and Sections 3 to 9 only, it recomputed the stop coefficients, offline costs and item weights and found the same bound at depths 1 to 6 (depth 2 gives 1.542784520462848, the limit 1.542784537654672851759241300...). At depth two it searched bin contents with actual sizes and both extreme adaptive sizes and obtained the caps 300 and 288 for bins opened by V and W and 301 for bins with U (sampled). It did not separately re-derive the median rule for arbitrary lengths beyond reading it.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "The adaptive items and their three continuations come from Balogh, Békési, Dósa, Epstein and Levin. Martin studied extensions preserving the original batches and tested several prefix changes. This proof combines different small sizes, a choice of when to begin the adaptive stage, and integer rounding of a joint bin weight. The literature search did not establish priority."
+  },
+  "status_ko": {
+   "found_by": "GPT-6.3 Astra (OpenAI), Codex에서 실행",
+   "human_role": "여형준(연세대학교 약학대학)은 연구 목표를 정하고 AI를 실행했습니다. AI가 분기 논증과 검산 코드를 만들었습니다. 여형준은 증명 자체의 공로를 주장하지 않습니다.",
+   "computer_checks": "수학적 증명에 컴퓨터 검산은 필요 없습니다. 깊이 2에서는 제약을 완화한 부피 12,642개와 개수 조합 7,545개를 유리수로 확인했습니다. 같은 AI가 따로 작성한 프로그램으로 깊이 1부터 7까지 모든 중단점의 계수를 확인하고 극한의 근을 분수로 감쌌습니다.",
+   "second_ai_review": "Claude Opus 5.6(Anthropic)가 증명 전체를 읽었고 빈틈을 찾지 못했습니다. 정리와 3절부터 9절만 보고 따로 짠 프로그램으로 중단점 계수, 오프라인 비용, 물건 가중치를 다시 계산해 깊이 1부터 6까지 같은 하한을 얻었습니다(깊이 2는 1.542784520462848, 극한은 1.542784537654672851759241300...). 깊이 2에서는 실제 크기와 적응 물건의 양 끝 크기로 상자 내용을 탐색해 V와 W로 연 상자의 상한 300과 288, U가 든 상자의 상한 301(표본 탐색)을 확인했습니다. 임의 길이에서 중앙값 규칙이 성립한다는 부분은 읽기만 하고 따로 다시 유도하지 않았습니다.",
+   "lean": "없습니다.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "배치를 보고 크기를 바꾸는 물건과 그 뒤의 세 갈래는 Balogh, Békési, Dósa, Epstein, Levin의 연구에서 왔습니다. Martin은 원래 묶음을 유지하는 확장을 연구하고 앞부분을 바꾸는 실험도 했습니다. 여기서는 작은 물건의 크기를 바꾸고 다음 단계로 넘어갈 시점을 나눈 뒤 같은 상자의 가중치를 합해 정수 상한을 얻었습니다. 문헌 조사만으로 선취권을 판단할 수 없습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/online-bin-packing-lower-bound",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/online-bin-packing-lower-bound",
+  "videos": {},
+  "checks": [
+   [
+    "code",
+    "python",
+    "check_fork.py"
+   ],
+   [
+    "code",
+    "python",
+    "check_series.py"
+   ]
+  ],
+  "slow_checks": [],
+  "papers": {
+   "main": {
+    "ko": "Online-Bin-Packing-Lower-Bound-KO-HJ-Yeo.pdf",
+    "en": "Online-Bin-Packing-Lower-Bound-EN-HJ-Yeo.pdf"
+   }
+  }
+ },
+ {
   "id": "plus",
   "title": "Counting optimal layouts for ten and eleven squares",
   "title_ko": "정사각형 10개와 11개의 최적 배치 수",
