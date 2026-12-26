@@ -1,0 +1,252 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1in,right=1in,top=0.99in,bottom=0.97in,headheight=16pt,headsep=17pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\newcommand{\titleface}{\bfseries}
+\newcommand{\headface}{\bfseries}
+\linespread{1.04}
+\definecolor{ink}{HTML}{172F42}
+\definecolor{sea}{HTML}{006A65}
+\definecolor{pale}{HTML}{EBF5F3}
+\definecolor{muted}{HTML}{485E70}
+\newcommand{\papertitle}{A sharp 80\% guarantee for three offers in a chosen order}
+\hypersetup{pdfauthor={HyeongJun Yeo, College of Pharmacy, Yonsei University},pdftitle={\papertitle},
+ colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,bookmarksopen=true}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} OPTIMAL STOPPING}
+\fancyhead[R]{\small\color{muted} Free-order prophet inequality}
+\fancyfoot[L]{\footnotesize\color{muted} HyeongJun Yeo\quad / \quad 26 December 2026}
+\fancyfoot[R]{\small\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.4pt plus 0.5pt minus 0.4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\topic}[1]{\par\medskip{\large\headface\color{sea}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1}\enspace}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup}
+\raggedbottom
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+{\huge\titleface A sharp 80\% guarantee for three offers\\[3pt] in a chosen order\par}
+\vspace{3pt}
+{\normalsize\color{muted}HyeongJun Yeo, College of Pharmacy, Yonsei University\par}
+\setcounter{section}{1}
+\medskip
+\lead{Abstract.} A decision maker knows the laws of three independent nonnegative offers and chooses their order before observing any values. We prove that optimal stopping in the best order earns at least four fifths of the expected maximum. The constant is sharp. We replace two offers by distributions on at most three points each and use the third offer to compare their values on a common scale. An exact integer calculation proves the resulting polynomial inequality on seven regions.
+
+\topic{1\quad Model and result}
+Let $X_0,X_1,X_2$ be independent nonnegative random variables of known, possibly different laws. Choose a permutation in advance. On observing an offer, either accept it and stop or discard it permanently. Accepting nothing pays zero. Write $V$ for the largest of the six optimal expected payoffs and $M=\E\max_i X_i$ for the prophet's payoff.
+
+\panel{\textbf{Theorem 1.} If $0<M<\infty$, then $5V\ge4M$. Over all such triples the infimum of $V/M$ is $4/5$. No restriction on support size is needed.}
+
+\lead{Interpretation.} Suppose choosing after seeing all three offers pays 100 points on average. A player who must decide at each step can earn at least 80 points on average. The probability of picking the largest offer is a different quantity.
+
+\lead{Sharpness.} Use the variant in \cite[Section 7.1]{ep} of the two-offer example in \cite[Example 1]{asz}, with a zero offer appended. Let $X_0$ be uniform on $\{0,1\}$ and let $X_1=1/2+B/(2\varepsilon)$, where $B$ is independent Bernoulli with mean $0<\varepsilon<1$. The continuation values are $\E X_1=1$ and $\E X_0=1/2$. Since $X_0\le1$ and $X_1\ge1/2$, both relative orders have optimal value 1. When $B=0$, seeing both values in advance adds $1/4$ on average to the payoff of always taking $X_1$. When $B=1$, it adds nothing. Thus
+\[
+ V=1,\qquad M=1+\frac{1-\varepsilon}{4},\qquad
+ \frac VM=\frac4{5-\varepsilon}\longrightarrow\frac45\quad(\varepsilon\downarrow0).
+\]
+\lead{Prior work.} Agrawal, Sethuraman and Zhang \cite[Theorem 3]{asz} prove the guarantee for any number of two-point laws. Li \cite[Theorem 6]{li} gives the exact two-offer ratio for unrestricted laws. Section 7.2 of \cite{ep} asks whether the ratio drops below $4/5$ at three offers. The constant uniform over all horizons \cite{pt,si,li} and convergence rates \cite{rate} answer different questions. Here the number of offers is fixed and the observer controls the order.
+
+
+\newpage
+\section{Continuation values and finite supports}
+For any integrable nonnegative $Z$ set $T_Z(t)=\E\max(Z,t)$ for $t\ge0$. Write $T_i=T_{X_i}$ and $m_i=T_i(0)$. Each $X_i$ is integrable since it is bounded by the maximum. The map $T_i$ is nondecreasing and convex, and $T_i(t)-t=\E(X_i-t)_+$ is nonincreasing.
+
+Suppose the remaining order is fixed and its optimal expected value is $t$. By independence this value is unchanged by earlier observations. Taking the larger of the current observation and the continuation value gives the backward recursion. For distinct $i,j,k$,
+\[
+ c_i=\max\{T_j(m_k),T_k(m_j)\},\qquad V=\max_i T_i(c_i).
+\]
+Equality $T_i(c_i)=V$ need not hold for all $i$. For example, take uniform laws on $\{1,3\}$ and $\{0,2\}$ and the constant 1, in that indexing order. Then $V=9/4$ but $T_1(c_1)=2$.
+
+\topic{Upper bounds on the continuation values}
+\begin{equation}
+\begin{split}
+ d_i&=\min\{V-c_i,\ m_i,\ c_j-m_k,\ c_k-m_j\},\qquad C_i=V-d_i,\\
+ D&=d_0+d_1+d_2,\qquad r=V-D .
+\end{split}
+\end{equation}
+Since $c_i\ge\max(m_j,m_k)$, the excess $T_i(c_i)-c_i$ is at most each entry of the minimum. For the first entry use the recursion, for the second compare at zero, and for the last two use $T_i(m_k)\le c_j$ and $T_i(m_j)\le c_k$. Thus $0\le d_i$, $C_i\ge c_i$ and $T_i(C_i)\le V$.
+
+Also $d_j\le c_k-m_i\le V-d_k-m_i$, so $d_i\le m_i\le d_i+r$. In particular $r\ge0$. If $r=0$, then $M\le\sum_i m_i=V$. Otherwise write $b_i=r+d_i-m_i\in[0,r]$.
+
+\topic{A polygonal upper bound}
+The graph of $T_i(t)-d_i$ lies at or below the four indicated heights, since $T_i(m_j)\le C_k$ and $T_i(m_k)\le C_j$.
+\begin{equation}
+ (0,r-b_i),\quad(m_j,r+d_j),\quad(m_k,r+d_k),\quad(C_i,C_i).
+\end{equation}
+We may omit either interior constraint. Keep the lowest height at each repeated abscissa, including at zero. All abscissas lie in $[0,C_i]$ and all heights are at least $\max(r-b_i,t)$, with equality at both ends. Join the lower convex hull and extend with slope 1 to the right. The slopes lie in $[0,1]$ by the two endpoint bounds.
+
+Starting with left slope 0, put mass equal to each increase of slope at the corresponding vertex. These masses sum to 1. The resulting $W_i$ has $T_{W_i}$ equal to the polygonal function, by matching slopes and the value at $C_i$. Convexity between vertices and decreasing excess beyond $C_i$ give $T_i\le d_i+T_{W_i}$. Take all replacements independent. Conditioning on the other two variables at each replacement gives
+\begin{equation}
+ M\le D+\E\max(W_0,W_1,W_2).
+\end{equation}
+
+
+\newpage
+\section{Comparison on a common scale}
+Relabel so $x=d_0\le y=d_1\le z=d_2$ and put $u=b_0,\ v=b_1$. If $z=0$, (3) gives $M\le V$ because each $W_i\le C_i=V$. Assume $z>0$. In (2) omit the point with abscissa $m_2$ for $W_0,W_1$ only. Retain both interior constraints for $W_2$.
+
+Let $A,B$ be the two successive slopes for $W_0$, and $H,K$ those for $W_1$. Each middle point is used when its two slopes are nondecreasing. Otherwise both slopes are the slope of the chord joining the endpoints. Thus
+\begin{equation}
+\begin{aligned}
+ A&=\min\left\{\frac{y+u}{r+y-v},\frac{y+u+z}{r+y+z}\right\},
+ & B&=\max\left\{\frac{z}{z+v},\frac{y+u+z}{r+y+z}\right\},\\
+ H&=\min\left\{\frac{x+v}{r+x-u},\frac{x+v+z}{r+x+z}\right\},
+ & K&=\max\left\{\frac{z}{z+u},\frac{x+v+z}{r+x+z}\right\}.
+\end{aligned}
+\end{equation}
+If the first interval has length zero, take the endpoint chord for both slopes in that row. Define independent labels $L_0,L_1$ by coupling each with its own offer as follows.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{cccc@{\hspace{28pt}}cccc}
+\toprule
+$W_0$ & $0$ & $m_1$ & $C_0$ & $W_1$ & $0$ & $m_0$ & $C_1$\\
+\color{sea}$L_0$ & $0$ & $y$ & $y+z$ & \color{sea}$L_1$ & $0$ & $x$ & $x+z$\\
+$\PP$ & $A$ & $B-A$ & $1-B$ & $\PP$ & $H$ & $K-H$ & $1-K$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The key comparison is $T_{W_2}(W_i)\le r+L_i$ for $i=0,1$. At zero use $\E W_2\le r$, and at the middle values use (2) for $W_2$. At the endpoints use $C_i\ge C_2$, so $T_{W_2}(C_i)=C_i$. This argument also applies separately to any coincident entries in the table. By monotonicity and independence,
+\[
+ \E\max_i W_i=\E\max\{T_{W_2}(W_0),T_{W_2}(W_1)\}
+ \le r+\E\max(L_0,L_1).
+\]
+By (3), $M\le V+\E\max(L_0,L_1)$. The labels have a fixed joint ordering of support points even if $m_0$ and $m_1$ exchange order. The distribution function of their maximum is a product.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$t$ & $[0,x)$ & $[x,y)$ & $[y,x+z)$ & $[x+z,y+z)$\\
+\midrule
+$\PP(\max(L_0,L_1)\le t)$ & $AH$ & $AK$ & $BK$ & $B$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Integrating the complement on these four intervals, including intervals of length zero, shows that it suffices to prove
+\begin{equation}
+\begin{aligned}
+ G&=V-4\E\max(L_0,L_1)\\
+  &=r+x-3(z+y)+4\big[BK(z-y+x)+(B+AK)(y-x)+AHx\big]\ge0 .
+\end{aligned}
+\end{equation}
+
+
+\newpage
+\section{Reduction to seven regions}
+We prove (5) on the full parameter domain $0\le x\le y\le z$, $z,r>0$, $0\le u,v\le r$. First take $x>0$ and $u,v<r$. Only the scalar expression (5) will be varied.
+
+\lead{Making the two middle points active.} In the first row of (4) the middle point is used precisely when $z(r-u-v)\ge v(y+u)$, counting equality. If this fails, decrease $v$ to $z(r-u)/(z+y+u)$. Throughout the change $A=B=(y+u+z)/(r+y+z)$ stays fixed, while $H$ and $K$ cannot increase. The coefficients of the products in (5) are nonnegative, so $G$ cannot increase.
+
+Likewise, if $z(r-u-v)<u(x+v)$, decrease $u$ to $z(r-v)/(z+x+v)$. Now $H,K$ stay fixed and $A,B$ cannot increase. The first condition is preserved. We may therefore use both middle points. Divide all lengths by $z$, keeping the letters $x,y,r$ for their scaled values and writing $p,q$ for the new $u,v$. With $z=1$ put
+\begin{equation}
+\begin{gathered}
+ w=\frac{r-p-q}{y+p}\ge q,\qquad r=p+q+w(y+p),\\
+ A=\frac1{1+w},\qquad B=\frac1{1+q},\qquad
+ H=\frac{x+q}{x+q+w(y+p)},\qquad K=\frac1{1+p}.
+\end{gathered}
+\end{equation}
+We only need $0\le x\le y\le1$, $p\ge0$ and $w\ge q\ge0$ from now on. This enlarges the domain after substitution. The next argument concerns a polynomial, so the four fractions need not remain ordered probabilities on the enlarged domain.
+
+\lead{Homogeneous coordinates.} Take $X,J,K_0\ge0$ and $T=X+J+K_0>0$. Write
+\[
+ Y=X+J,\quad x=X/T,\quad y=Y/T,\quad
+ q=q'/R,\quad w=w'/R,\quad p=U/(R+q').
+\]
+Here $R>0$, $0\le q'\le w'$ and $U\ge0$. All such values are covered by the following substitutions with $a,b,c,d\ge0$.
+\begin{center}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{ccccc}
+\toprule
+ & $R$ & $q'$ & $w'$ & $U$\\
+\midrule
+1 & $a$ & $a+b$ & $a+b+c$ & $d$\\
+2 & $a+b+c$ & $a$ & $a+b+c+d$ & $b$\\
+3 & $a+b$ & $a$ & $a+b+c$ & $b+d$\\
+4 & $a+b+c+d$ & $a$ & $a+b$ & $c$\\
+5 & $a+b+c+d$ & $a$ & $a+b+d$ & $b+c$\\
+6 & $a+b+c+d$ & $a$ & $a+b$ & $b+c+2d$\\
+7 & $a+b+c$ & $a$ & $a+b$ & $b+2c+d$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Row 1 covers $R\le q'$. For $q'\le R\le w'$, split at $U=R-q'$ into rows 2 and 3. For $q'\le w'\le R$, set $s=R-w'$, $t=w'-q'$. Rows 4 to 7 use successive intervals for $U$ with endpoints $0,s,s+t,2s+t,\infty$. For example, row 6 takes $a=q'$, $b=t$, $d=U-s-t$, $c=s-d$.
+
+
+\newpage
+\section{An integer certificate}
+Set $Q=R+q'$, $W=R+w'$, $L=Q+U$ and $D_*=Q(RX+q'T)+w'(QY+UT)$. Then $H=Q(RX+q'T)/D_*$. In the case being proved $D_*>0$ since $x>0$. Multiplying (5), after (6), by the positive factor $RQLWTD_*$ gives $N$ below.
+\begin{equation}
+\begin{aligned}
+ P&=(RU+q'Q+w'U)T+w'QY+RQ\big[X-3(T+Y)\big],\\
+ N&=\big[LWP+4R^2\{QW(T-J)+(LW+Q^2)J\}\big]D_*\\
+   &\qquad+4R^2Q^2L(RX+q'T)X.
+\end{aligned}
+\end{equation}
+For each row expand the quadratic
+\[
+ N=A_0 X^2+B_0 XJ+C_0J^2+D_0 XK_0+E_0 K_0^2+F_0 JK_0 .
+\]
+Each coefficient is homogeneous of degree six in $a,b,c,d$. Define $\beta$ from $B_0$ by replacing each integer coefficient $n$ by $\max(0,-n)$. Define $\delta$ in the same way from $D_0$. Put
+\[
+ I=4A_0C_0-\beta^2,\qquad II=4A_0E_0-\delta^2,\qquad III=4A_0F_0-2\beta\delta.
+\]
+\lead{Finite calculation.} All coefficients in the seven columns below are nonnegative. The entries count positive coefficients, with zero coefficients omitted. The supplied program \texttt{verify.py} checks each sign using integer operations. Section 6 gives a reproduction procedure.
+\begin{center}
+\renewcommand{\arraystretch}{1.07}
+\begin{tabular}{crrrrrrr}
+\toprule
+ & $A_0$ & $C_0$ & $E_0$ & $F_0$ & $I$ & $II$ & $III$\\
+\midrule
+1&63&60&47&56&339&311&332\\
+2&74&69&55&65&394&362&387\\
+3&63&60&56&59&339&332&338\\
+4&84&73&57&73&438&404&438\\
+5&84&79&72&79&450&437&450\\
+6&84&73&63&73&438&416&438\\
+7&72&66&66&66&386&386&386\\
+\bottomrule
+\end{tabular}
+\end{center}
+Since $B_0\ge-\beta$ and $D_0\ge-\delta$ at nonnegative arguments, completing the square gives
+\[
+ 4A_0 N\ \ge\ (2A_0 X-\beta J-\delta K_0)^2+I J^2+II K_0^2+III JK_0\ \ge\ 0 .
+\]
+If $A_0=0$, then $I,II\ge0$ force $\beta=\delta=0$ and all six coefficients of the quadratic are nonnegative at that point. Thus $N\ge0$ in every case.
+
+\lead{Boundary cases.} Return to (4) and (5). Approach $x=0$ with positive $x\le y\le z$, perturbing $y$ if needed, and approach $r$ from above. If $r+y-v=0$ then $x=y=0$, so every term involving $A$ vanishes in the limit. If $r+x-u=0$ then $x=0$, and the term involving $H$ vanishes. Both $A,H$ stay bounded and $B,K$ are continuous. This proves (5) throughout the stated domain and completes the proof of Theorem 1. \hfill$\square$
+
+
+\newpage
+\section{Reproduction and scope}
+\lead{Proof computation.} Run \texttt{python -B verify.py} in the code directory with Python 3.10 or later. There are no external dependencies. For each row, evaluate (7) at the three coordinate vectors in $(X,J,K_0)$ to obtain $A_0,C_0,E_0$. Evaluate at each pairwise sum and subtract the two diagonal values to obtain $B_0,D_0,F_0$. Store a polynomial in four variables by its integer coefficients indexed by the exponent vector. Addition is entrywise and multiplication uses
+\[
+ (fg)_\alpha=\sum_{\mu+\nu=\alpha} f_\mu g_\nu .
+\]
+Form $\beta,\delta$ coefficientwise. Check every entry of $A_0,C_0,E_0,F_0,I,II,III$ against zero. Each of the four degree-six polynomials has at most $\binom93=84$ entries. Each degree-twelve polynomial has at most $\binom{15}3=455$. The proof depends on these signs.
+
+\lead{Cross-check.} The script \texttt{crosscheck.py} uses the same seven substitutions. It evaluates all nine pairs of labels directly using rational arithmetic. The algebraic sum remains valid for signed weights outside the original region. After clearing denominators, it recovers each degree-six coefficient by the forward difference $\Delta^\alpha f(1,1,1,1)/\alpha!$ with $|\alpha|=6$. Every other degree-six monomial has an exponent below the corresponding difference order. All $7\cdot6\cdot84=3528$ coefficients agree. The script also checks the inverse linear maps and recomputes the degree-twelve signs by convolution.
+
+\lead{Scope.} The examples in \texttt{examples.py} test ties, degeneracies and sharpness. They do not establish the universal inequality. The argument uses two interior constraints on the third offer and leaves the corresponding four-offer question undecided.
+
+\lead{Research roles.} GPT-6.3 Astra (OpenAI), run in Codex, found the proof and prepared the checks. HyeongJun Yeo set the research goal and ran the AI. He does not claim credit for the proof. Claude Opus 5.6 reviewed the argument and independently checked the polynomial signs. No human expert has reviewed the proof. No priority claim is made.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+\bibitem{asz} S. Agrawal, J. Sethuraman and X. Zhang.
+\href{https://arxiv.org/abs/1911.05096v2}{On optimal ordering in the optimal stopping problem}. Theorem 3 and Example 1, arXiv:1911.05096v2, 2020.
+\bibitem{ep} Anonymous. \href{https://doi.org/10.5281/zenodo.25213190}{The sharp free-order prophet inequality}. Evidence Press, version 0.1.0-candidate, 2026. \href{https://github.com/ipitchford/sharp-free-order-prophet/blob/main/paper/horizon.tex}{Sections 7.1 and 7.2}.
+\bibitem{li} D. Li. \href{https://arxiv.org/abs/2612.23684v2}{The sharp order-selection prophet inequality}. Theorem 6, arXiv:2612.23684v2, 2026.
+\bibitem{pt} B. Peng and Z. G. Tang. \href{https://arxiv.org/abs/2610.34892v2}{Order-selection prophet inequality goes i.i.d.} arXiv:2610.34892v2, 2026.
+\bibitem{si} N. Singhal. \href{https://arxiv.org/abs/2612.26700v2}{The sharp free-order prophet inequality}. Theorem 1, arXiv:2612.26700v2, 2026.
+\bibitem{rate} D. Li. \href{https://arxiv.org/abs/2612.28096v1}{Sharp $1/n$ convergence rates in prophet inequalities}. Corollary 1.2, arXiv:2612.28096v1, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

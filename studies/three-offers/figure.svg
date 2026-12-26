@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-labelledby="title desc">
+<title id="title">Three offers and an 80 percent guarantee</title>
+<desc id="desc">Three sealed envelopes can be opened in a chosen order. If seeing all three before choosing pays 100 on average, deciding one by one in the best order pays at least 80 on average.</desc>
+<rect width="400" height="400" rx="12" fill="#101417"/>
+<path stroke="#223037" fill="none" d="M40 0V400M80 0V400M120 0V400M160 0V400M200 0V400M240 0V400M280 0V400M320 0V400M360 0V400M0 40H400M0 80H400M0 120H400M0 160H400M0 200H400M0 240H400M0 280H400M0 320H400M0 360H400"/>
+<g stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#88bcff" fill="#162940">
+<rect x="28" y="76" width="88" height="62" rx="8"/><rect x="156" y="76" width="88" height="62" rx="8"/><rect x="284" y="76" width="88" height="62" rx="8"/>
+<path d="M30 80l42 32 42-32M158 80l42 32 42-32M286 80l42 32 42-32" fill="#254366"/>
+</g>
+<path d="M127 107h16l-6-6m6 6-6 6M255 107h16l-6-6m6 6-6 6" fill="none" stroke="#ffbd85"/>
+<g stroke="#92acb8" fill="none" stroke-width="2">
+<path d="M34 183H366"/>
+</g>
+<path d="M26 236q19-26 38 0-19 26-38 0Z" stroke="#67e4c5" fill="#123c36"/>
+<circle cx="45" cy="236" r="5.5" fill="#88f4dc"/>
+<path d="M30 310l10 11 21-25" stroke="#88bcff" fill="none" stroke-width="6"/>
+</g>
+<g fill="#67e4c5">
+<rect x="83" y="219" width="32" height="34" rx="4"/><rect x="122" y="219" width="32" height="34" rx="4"/><rect x="161" y="219" width="32" height="34" rx="4"/><rect x="200" y="219" width="32" height="34" rx="4"/><rect x="239" y="219" width="32" height="34" rx="4"/>
+</g>
+<g fill="#88bcff">
+<rect x="83" y="292" width="32" height="34" rx="4"/><rect x="122" y="292" width="32" height="34" rx="4"/><rect x="161" y="292" width="32" height="34" rx="4"/><rect x="200" y="292" width="32" height="34" rx="4"/>
+<rect x="240" y="293" width="30" height="32" rx="4" fill="#172533" stroke="#5e7c99" stroke-width="2" stroke-dasharray="4 4"/>
+</g>
+<g stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<g stroke="#a2f8e2">
+<path d="M303 228l8-6v27m-7 0h14"/>
+<rect x="326" y="222" width="17" height="27" rx="8.5"/><rect x="353" y="222" width="17" height="27" rx="8.5"/>
+</g>
+<g stroke="#badbff">
+<path d="M296 297l19 8-19 8m0 8h19"/>
+<rect x="327" y="295" width="15" height="12" rx="6"/>
+<rect x="326" y="307" width="17" height="15" rx="7"/>
+<rect x="353" y="295" width="17" height="27" rx="8.5"/>
+</g>
+</g>
+</svg>

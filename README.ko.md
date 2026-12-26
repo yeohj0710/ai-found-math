@@ -2,7 +2,7 @@
 
 [English](README.md) | [웹사이트](https://hyeongjunyeo.vercel.app/math) | [기계가 읽는 목록](studies.json)
 
-이 저장소에는 AI(GPT-6.3 Astra)가 증명이나 배치를 찾은 연구 34건이 있습니다. 여형준은 목표를 정하고 AI를 돌린 뒤, 연구자가 확인하고 쓸 수 있도록 결과를 공개합니다. 이 분야의 전문가가 아닌 약학대학 학생이며, 증명 자체의 공로는 주장하지 않습니다.
+이 저장소에는 AI(GPT-6.3 Astra)가 증명이나 배치를 찾은 연구 35건이 있습니다. 여형준은 목표를 정하고 AI를 돌린 뒤, 연구자가 확인하고 쓸 수 있도록 결과를 공개합니다. 이 분야의 전문가가 아닌 약학대학 학생이며, 증명 자체의 공로는 주장하지 않습니다.
 
 **아직 어떤 결과도 사람 전문가가 검토하지 않았습니다.** 확인이 필요한 심사 전 원고로 읽어 주세요. 무엇을 무엇으로 확인했고 무엇을 확인하지 않았는지 연구마다 적었습니다.
 
@@ -44,13 +44,14 @@
 - 다른 AI의 검토: 일부. Claude Opus 5.5가 발췌본에서 보조정리 4와 10에 관한 두 질문을 검토했고 반례를 찾지 못했습니다. 논문 전체 검토는 끝내지 못했습니다. 증명을 찾은 AI가 하한을 더 짧게 다시 유도하기도 했습니다.
 - 논문: [한국어](studies/binary-merge/paper/Binary-Merge-Approximation-KO-HJ-Yeo.pdf), [영어](studies/binary-merge/paper/Binary-Merge-Approximation-EN-HJ-Yeo.pdf). [해설](https://hyeongjunyeo.vercel.app/math/binary-merge). 영상: [한국어](https://www.youtube.com/watch?v=R8mNjZTycdo), [영어](https://www.youtube.com/watch?v=d3f_KjsehdM)
 
-## 나머지 연구 30건
+## 나머지 연구 31건
 
 | 연구 | 결과의 종류 | 컴퓨터 검산 | 다른 AI의 검토 | Lean | 사람 전문가 | 본문 |
 |---|---|---|---|---|---|---|
 | [반복 규칙 문법과 단일문자 출력](studies/grammar-reduction/README.md) | 근사 알고리즘과 두 문제 사이의 환원 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/grammar-reduction/paper/Grammar-Reduction-KO-HJ-Yeo.pdf) |
 | [양방향 복사 압축의 문구 수와 참조 깊이](studies/copy-depth/README.md) | 상한과 하한의 차수 일치 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/copy-depth/paper/Copy-Depth-KO-HJ-Yeo.pdf) |
 | [간선을 적게 자르면서 내부 연결이 강한 그래프로 나누기](studies/expander-decomposition/README.md) | 결정론적 알고리즘의 시간과 확장률 보장 | 보조 시험 | 있음 | 없음 | 없음 | [주논문](studies/expander-decomposition/paper/Deterministic-Cut-Expander-Decomposition-KO-HJ-Yeo.pdf), [보조논문](studies/expander-decomposition/paper/Vertex-Dependent-Time-for-Expander-Decomposition-KO-HJ-Yeo.pdf) |
+| [세 제안의 최적 관찰 순서와 기댓값 80% 보장](studies/three-offers/README.md) | 최적 정지의 정확한 보장 비율 | 증명의 일부 | 있음 | 없음 | 없음 | [PDF](studies/three-offers/paper/Three-Offer-Prophet-Inequality-KO-HJ-Yeo.pdf) |
 | [정사각형 10개와 11개의 최적 배치 수](studies/plus/README.md) | 최댓값 증명 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/plus/paper/packing-ko.pdf) |
 | [그래프의 독립집합 개수에 나타나는 극댓값](studies/peaks/README.md) | 상한과 하한 | 보조 시험 | 일부 | 없음 | 없음 | [PDF](studies/peaks/paper/Peaks-KO-HJ-Yeo.pdf) |
 | [같은 각도로 기울인 정사각형의 변 길이 합](studies/common-angle/README.md) | 최댓값 증명 | 보조 시험 | 없음 | 없음 | 없음 | [PDF](studies/common-angle/paper/CommonAngle-KO-HJ-Yeo.pdf) |
@@ -86,11 +87,11 @@
 - **Lean.** 증명 보조기 Lean으로 형식 증명을 했는지 적었습니다.
 - **사람 전문가.** 그 분야 연구자가 확인했는지 적었습니다.
 
-나머지 30건은 최초라고 주장하지 않습니다. 공개된 표의 값을 높인 연구에는 어느 표를 언제 보고 비교했는지 적어 두었습니다.
+나머지 31건은 선취권을 주장하지 않습니다. 공개된 표의 값을 높인 연구에는 어느 표를 언제 보고 비교했는지 적어 두었습니다.
 
 ## 직접 검산하기
 
-Python 3.10 이상이 필요합니다. 일부 검산에는 Node.js, NumPy, SciPy도 씁니다.
+Python 3.10 이상이 필요합니다. 일부 검산에는 Node.js, NumPy, SciPy, SymPy도 씁니다. 새 연구의 별도 검토 코드를 실행하려면 `python -m pip install sympy numpy scipy`로 세 패키지를 설치하세요.
 
 ```sh
 git clone https://github.com/yeohj0710/ai-found-math.git
@@ -100,7 +101,7 @@ python run_checks.py five-squares # 연구 하나만
 python run_checks.py --slow       # 오래 걸리거나 컴파일이 필요한 검산까지(C++, Rust)
 ```
 
-2026년 12월 22일에 당시 연구 33건을 새로 받아 Windows 11과 Python 3.13에서 검산했습니다. 오래 걸리는 검사를 포함해 모두 통과했습니다. 12월 25일에는 [그래프 분해 연구의 프로그램 8개](studies/expander-decomposition/code/README.md)를 별도 사본에서 실행해 모두 정상적으로 마쳤습니다. 검산은 유한한 계산이 맞는지 보여 줄 뿐, 일반 정리를 증명하지는 않습니다.
+2026년 12월 22일에 당시 연구 33건을 새로 받아 Windows 11과 Python 3.13에서 검산했습니다. 오래 걸리는 검사를 포함해 모두 통과했습니다. 12월 25일에는 [그래프 분해 연구의 프로그램 8개](studies/expander-decomposition/code/README.md)를 별도 사본에서 실행해 모두 정상적으로 마쳤습니다. 12월 26일에는 [세 제안](studies/three-offers/code/README.md)의 코드를 별도 사본에서 실행했습니다. 증명에 필요한 정수 계산과 보조 시험은 각 연구에서 구분합니다.
 
 ## 폴더 구성
 

@@ -1,0 +1,8 @@
+cone 1 positive coefficients 63 60 47 56 339 311 332
+cone 2 positive coefficients 74 69 55 65 394 362 387
+cone 3 positive coefficients 63 60 56 59 339 332 338
+cone 4 positive coefficients 84 73 57 73 438 404 438
+cone 5 positive coefficients 84 79 72 79 450 437 450
+cone 6 positive coefficients 84 73 63 73 438 416 438
+cone 7 positive coefficients 72 66 66 66 386 386 386
+All seven cones verified with integers.

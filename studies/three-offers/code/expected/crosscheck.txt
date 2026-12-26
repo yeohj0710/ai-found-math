@@ -1,0 +1,7 @@
+cone 1 matched 504 coefficients, inverse and signs passed
+cone 2 matched 504 coefficients, inverse and signs passed
+cone 3 matched 504 coefficients, inverse and signs passed
+cone 4 matched 504 coefficients, inverse and signs passed
+cone 5 matched 504 coefficients, inverse and signs passed
+cone 6 matched 504 coefficients, inverse and signs passed
+cone 7 matched 504 coefficients, inverse and signs passed
