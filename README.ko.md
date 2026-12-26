@@ -2,7 +2,7 @@
 
 [English](README.md) | [웹사이트](https://hyeongjunyeo.vercel.app/math) | [기계가 읽는 목록](studies.json)
 
-이 저장소에는 AI(GPT-6.3 Astra)가 증명이나 배치를 찾은 연구 36건이 있습니다. 여형준은 목표를 정하고 AI를 돌린 뒤, 연구자가 확인하고 쓸 수 있도록 결과를 공개합니다. 이 분야의 전문가가 아닌 약학대학 학생이며, 증명 자체의 공로는 주장하지 않습니다.
+이 저장소에는 AI(GPT-6.3 Astra)가 증명이나 배치를 찾은 연구 37건이 있습니다. 여형준은 목표를 정하고 AI를 돌린 뒤, 연구자가 확인하고 쓸 수 있도록 결과를 공개합니다. 이 분야의 전문가가 아닌 약학대학 학생이며, 증명 자체의 공로는 주장하지 않습니다.
 
 **아직 어떤 결과도 사람 전문가가 검토하지 않았습니다.** 확인이 필요한 심사 전 원고로 읽어 주세요. 무엇을 무엇으로 확인했고 무엇을 확인하지 않았는지 연구마다 적었습니다.
 
@@ -44,7 +44,7 @@
 - 다른 AI의 검토: 일부. Claude Opus 5.5가 발췌본에서 보조정리 4와 10에 관한 두 질문을 검토했고 반례를 찾지 못했습니다. 논문 전체 검토는 끝내지 못했습니다. 증명을 찾은 AI가 하한을 더 짧게 다시 유도하기도 했습니다.
 - 논문: [한국어](studies/binary-merge/paper/Binary-Merge-Approximation-KO-HJ-Yeo.pdf), [영어](studies/binary-merge/paper/Binary-Merge-Approximation-EN-HJ-Yeo.pdf). [해설](https://hyeongjunyeo.vercel.app/math/binary-merge). 영상: [한국어](https://www.youtube.com/watch?v=R8mNjZTycdo), [영어](https://www.youtube.com/watch?v=d3f_KjsehdM)
 
-## 나머지 연구 32건
+## 나머지 연구 33건
 
 | 연구 | 결과의 종류 | 컴퓨터 검산 | 다른 AI의 검토 | Lean | 사람 전문가 | 본문 |
 |---|---|---|---|---|---|---|
@@ -53,6 +53,7 @@
 | [간선을 적게 자르면서 내부 연결이 강한 그래프로 나누기](studies/expander-decomposition/README.md) | 결정론적 알고리즘의 시간과 확장률 보장 | 보조 시험 | 있음 | 없음 | 없음 | [주논문](studies/expander-decomposition/paper/Deterministic-Cut-Expander-Decomposition-KO-HJ-Yeo.pdf), [보조논문](studies/expander-decomposition/paper/Vertex-Dependent-Time-for-Expander-Decomposition-KO-HJ-Yeo.pdf) |
 | [세 제안의 최적 관찰 순서와 기댓값 80% 보장](studies/three-offers/README.md) | 최적 정지의 정확한 보장 비율 | 증명의 일부 | 있음 | 없음 | 없음 | [PDF](studies/three-offers/paper/Three-Offer-Prophet-Inequality-KO-HJ-Yeo.pdf) |
 | [세 후보 선거에서 균일 추첨이 왜곡률에 더하는 정확한 일차항](studies/three-candidate-lottery/README.md) | 최악의 비용 비율에 대한 점근식과 등호 조건 | 보조 시험 | 일부 | 없음 | 없음 | [PDF](studies/three-candidate-lottery/paper/Three-Candidate-Lottery-KO-HJ-Yeo.pdf) |
+| [한 채점법으로 여러 경쟁자가 선두를 따라잡는 조건](studies/joint-score-thresholds/README.md) | 공통 문턱의 정확한 범위와 이진 예측 구성, 공통 문항 비교 | 자료 분석 | 일부 | 없음 | 없음 | [PDF](studies/joint-score-thresholds/paper/One-Scoring-Rule-for-Several-Rivals-KO-HJ-Yeo.pdf) |
 | [정사각형 10개와 11개의 최적 배치 수](studies/plus/README.md) | 최댓값 증명 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/plus/paper/packing-ko.pdf) |
 | [그래프의 독립집합 개수에 나타나는 극댓값](studies/peaks/README.md) | 상한과 하한 | 보조 시험 | 일부 | 없음 | 없음 | [PDF](studies/peaks/paper/Peaks-KO-HJ-Yeo.pdf) |
 | [같은 각도로 기울인 정사각형의 변 길이 합](studies/common-angle/README.md) | 최댓값 증명 | 보조 시험 | 없음 | 없음 | 없음 | [PDF](studies/common-angle/paper/CommonAngle-KO-HJ-Yeo.pdf) |
@@ -83,16 +84,16 @@
 
 표 읽는 법은 이렇습니다.
 
-- **컴퓨터 검산.** "증명의 일부"는 증명이 유한한 계산에 기대며, 그 계산을 다시 돌려 볼 수 있다는 뜻입니다. "보조 시험"은 프로그램이 예시만 확인하고 증명은 따로 있다는 뜻입니다. "상수 비교"는 숫자 비교만 맡았다는 뜻입니다.
+- **컴퓨터 검산.** "증명의 일부"는 증명이 유한한 계산에 기대며, 그 계산을 다시 돌려 볼 수 있다는 뜻입니다. "보조 시험"은 프로그램이 예시만 확인하고 증명은 따로 있다는 뜻입니다. "상수 비교"는 숫자 비교만 맡았다는 뜻입니다. "자료 분석"은 정리는 따로 증명하고 관측값은 코드로 확인한다는 뜻입니다.
 - **다른 AI의 검토.** 증명을 찾은 AI와 다른 모델이 논증을 읽었는지 적었습니다. "일부"는 정해진 질문만 봤다는 뜻입니다. AI의 검토는 동료 심사가 아닙니다.
 - **Lean.** 증명 보조기 Lean으로 형식 증명을 했는지 적었습니다.
 - **사람 전문가.** 그 분야 연구자가 확인했는지 적었습니다.
 
-나머지 32건은 선취권을 주장하지 않습니다. 공개된 표의 값을 높인 연구에는 어느 표를 언제 보고 비교했는지 적어 두었습니다.
+나머지 33건은 선취권을 주장하지 않습니다. 공개된 표의 값을 높인 연구에는 어느 표를 언제 보고 비교했는지 적어 두었습니다.
 
 ## 직접 검산하기
 
-Python 3.10 이상이 필요합니다. 일부 검산에는 Node.js, NumPy, SciPy, SymPy도 씁니다. 새 연구의 별도 검토 코드를 실행하려면 `python -m pip install sympy numpy scipy`로 세 패키지를 설치하세요.
+Python 3.10 이상이 필요합니다. 예측 채점 연구에는 Python 3.11 이상을 쓰세요. 일부 검산에는 Node.js, NumPy, SciPy, SymPy도 씁니다. 새 연구의 별도 검토 코드를 실행하려면 `python -m pip install sympy numpy scipy`로 세 패키지를 설치하세요.
 
 ```sh
 git clone https://github.com/yeohj0710/ai-found-math.git
@@ -102,7 +103,7 @@ python run_checks.py five-squares # 연구 하나만
 python run_checks.py --slow       # 오래 걸리거나 컴파일이 필요한 검산까지(C++, Rust)
 ```
 
-2026년 12월 22일에 당시 연구 33건을 새로 받아 Windows 11과 Python 3.13에서 검산했습니다. 오래 걸리는 검사를 포함해 모두 통과했습니다. 12월 25일에는 [그래프 분해 연구의 프로그램 8개](studies/expander-decomposition/code/README.md)를 별도 사본에서 실행해 모두 정상적으로 마쳤습니다. 12월 26일에는 [세 제안](studies/three-offers/code/README.md)과 [세 후보 추첨](studies/three-candidate-lottery/code/README.md)의 코드를 별도 사본에서 실행했습니다. 증명에 필요한 정수 계산과 보조 시험은 각 연구에서 구분합니다.
+2026년 12월 22일에 당시 연구 33건을 새로 받아 Windows 11과 Python 3.13에서 검산했습니다. 오래 걸리는 검사를 포함해 모두 통과했습니다. 12월 25일에는 [그래프 분해 연구의 프로그램 8개](studies/expander-decomposition/code/README.md)를 별도 사본에서 실행해 모두 정상적으로 마쳤습니다. 12월 26일에는 [세 제안](studies/three-offers/code/README.md), [세 후보 추첨](studies/three-candidate-lottery/code/README.md), [예측 채점](studies/joint-score-thresholds/code/README.md)의 코드를 별도 사본에서 실행했습니다. 증명에 필요한 정수 계산과 보조 시험은 각 연구에서 구분합니다.
 
 ## 폴더 구성
 
@@ -120,4 +121,4 @@ python run_checks.py --slow       # 오래 걸리거나 컴파일이 필요한 �
 
 ## 이용 허락
 
-논문, 글, 그림은 [CC BY 4.0](LICENSE), 코드는 [MIT](LICENSE-CODE)입니다. 영상의 음악과 음성, PDF에 들어간 글꼴, 다른 연구자의 입력 자료는 여기에 들어가지 않습니다. [예외 목록](NOTICE.md)
+논문, 글, 그림은 [CC BY 4.0](LICENSE), 코드는 [MIT](LICENSE-CODE)입니다. 영상의 음악과 음성, PDF에 들어간 글꼴, 다른 연구자의 입력 자료는 여기에 들어가지 않습니다. [ForecastBench 자료와 가공 자료](studies/joint-score-thresholds/SOURCES.md)는 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)을 따릅니다. [예외 목록](NOTICE.md)

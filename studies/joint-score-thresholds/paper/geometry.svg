@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-labelledby="title desc">
+<title id="title">Two rivals, one scoring rule</title>
+<desc id="desc">The attainable advantage triangle has corners (-1/2,1), (1,-1/2), and (-2,-2). The line from the Brier average to the midpoint of the upper edge reaches both zeroes at two thirds of the way.</desc>
+<rect width="400" height="400" fill="#10171c"/>
+<path d="M51 28V364M99 28V364M147 28V364M195 28V364M243 28V364M291 28V364M339 28V364M30 58H371M30 106H371M30 154H371M30 202H371M30 250H371M30 298H371M30 346H371" stroke="#28343d" fill="none"/>
+<rect x="243" y="28" width="128" height="126" fill="#163e38"/>
+<path d="M51 346 195 58 339 202Z" fill="#1a354e" stroke="#86b9f0" stroke-width="2.8" stroke-linejoin="round"/>
+<path d="M243 154 243 106 291 154Z" fill="#58d7b7"/>
+<path d="M30 154H373M243 364V25" stroke="#cdd8de" stroke-width="1.5"/>
+<path d="M171 34 362 225" stroke="#62e0c7" stroke-width="2.5" fill="none" stroke-dasharray="5 4"/>
+<path d="M195 202 267 130" stroke="#ffb57f" stroke-width="4" fill="none"/>
+<g fill="#93c7ff" stroke="#10171c" stroke-width="3"><circle cx="51" cy="346" r="6.7"/><circle cx="195" cy="58" r="6.7"/><circle cx="339" cy="202" r="6.7"/></g>
+<g stroke="#10171c" stroke-width="3"><circle cx="195" cy="202" r="7" fill="#ffb57f"/><circle cx="267" cy="130" r="6" fill="#62e0c7"/><circle cx="243" cy="154" r="7" fill="#fff"/></g>
+<g font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#f5f8fa"><text x="169" y="63">A</text><text x="345" y="194">B</text><text x="32" y="367">C</text><text x="127" y="209" fill="#ffb57f">Brier</text><text x="278" y="127">Q</text><text x="249" y="177">2/3</text><text x="298" y="63" fill="#92ead2">+ / +</text></g>
+</svg>

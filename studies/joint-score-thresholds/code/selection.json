@@ -1,0 +1,344 @@
+{
+  "days": {
+    "2025-12-07": {
+      "M": {
+        "groups": 48,
+        "kept": 76,
+        "last_ref": "2026-01-27T00:00:00.000",
+        "series_disjoint": 76,
+        "verified": 76
+      },
+      "S": {
+        "groups": 235,
+        "kept": 474,
+        "last_ref": "2026-01-06T00:00:00.000",
+        "series_disjoint": 474,
+        "verified": 474
+      },
+      "checks": {
+        "M_common": 81,
+        "M_missing_history": 5,
+        "M_verified": 76,
+        "S_common": 481,
+        "S_missing_history": 5,
+        "S_unstable": 2,
+        "S_verified": 474
+      },
+      "d": "2025-12-07",
+      "freeze": "2025-11-27T00:00:00+00:00",
+      "history": {
+        "cutoff": "2026-02-15T00:00:00Z",
+        "query": "https://api.github.com/repos/forecastingresearch/forecastbench-datasets/commits?until=2026-02-15T00:00:00Z&per_page=1",
+        "questions": {
+          "link": "https://raw.githubusercontent.com/forecastingresearch/forecastbench-datasets/540cb8162629c70bedb5229f01aa92190027d602/datasets/question_sets/2025-12-07-llm.json",
+          "sha256": "4c84055929a8f162aa5188626b7508dee86e3d16d9e1925be5c8eff67549ad58"
+        },
+        "res": {
+          "link": "https://raw.githubusercontent.com/forecastingresearch/forecastbench-datasets/540cb8162629c70bedb5229f01aa92190027d602/datasets/resolution_sets/2025-12-07_resolution_set.json",
+          "sha256": "d22604063ed3432e39a4f8f35d5061b6c287a82d84f3bce6b7ea8418f9782e51"
+        },
+        "sha": "540cb8162629c70bedb5229f01aa92190027d602",
+        "timestamp": "2026-02-13T18:58:21Z"
+      }
+    },
+    "2026-03-01": {
+      "M": {
+        "groups": 31,
+        "kept": 47,
+        "last_ref": "2026-04-22T00:00:00.000",
+        "series_disjoint": 47,
+        "verified": 71
+      },
+      "S": {
+        "groups": 221,
+        "kept": 455,
+        "last_ref": "2026-03-31T00:00:00.000",
+        "series_disjoint": 301,
+        "verified": 477
+      },
+      "checks": {
+        "M_common": 78,
+        "M_missing_history": 7,
+        "M_verified": 71,
+        "S_common": 478,
+        "S_unstable": 1,
+        "S_verified": 477
+      },
+      "d": "2026-03-01",
+      "freeze": "2026-02-19T00:00:00+00:00",
+      "history": {
+        "cutoff": "2026-05-10T00:00:00Z",
+        "query": "https://api.github.com/repos/forecastingresearch/forecastbench-datasets/commits?until=2026-05-10T00:00:00Z&per_page=1",
+        "questions": {
+          "link": "https://raw.githubusercontent.com/forecastingresearch/forecastbench-datasets/2f164137a6343821bd9f04c0f89488a2285cad08/datasets/question_sets/2026-03-01-llm.json",
+          "sha256": "fa12fb34a0e76c5912fd7d25e534a7147e8cb87284ea0a3fb309a78d4d62e405"
+        },
+        "res": {
+          "link": "https://raw.githubusercontent.com/forecastingresearch/forecastbench-datasets/2f164137a6343821bd9f04c0f89488a2285cad08/datasets/resolution_sets/2026-03-01_resolution_set.json",
+          "sha256": "f5f2fe0553bc62997b2e4ec45888dfdef48e7764022dbab67a97a35cc2ed2009"
+        },
+        "sha": "2f164137a6343821bd9f04c0f89488a2285cad08",
+        "timestamp": "2026-05-08T09:58:31Z"
+      }
+    },
+    "2026-03-29": {
+      "M": {
+        "groups": 40,
+        "kept": 68,
+        "last_ref": "2026-05-23T00:00:00.000",
+        "series_disjoint": 68,
+        "verified": 93
+      },
+      "S": {
+        "groups": 222,
+        "kept": 465,
+        "last_ref": "2026-04-28T00:00:00.000",
+        "series_disjoint": 308,
+        "verified": 487
+      },
+      "checks": {
+        "M_common": 95,
+        "M_missing_history": 2,
+        "M_verified": 93,
+        "S_common": 490,
+        "S_unstable": 3,
+        "S_verified": 487
+      },
+      "d": "2026-03-29",
+      "freeze": "2026-03-19T00:00:00+00:00",
+      "history": {
+        "cutoff": "2026-06-07T00:00:00Z",
+        "query": "https://api.github.com/repos/forecastingresearch/forecastbench-datasets/commits?until=2026-06-07T00:00:00Z&per_page=1",
+        "questions": {
+          "link": "https://raw.githubusercontent.com/forecastingresearch/forecastbench-datasets/7e1e08357921dabd280bcf27feb75a78969f5730/datasets/question_sets/2026-03-29-llm.json",
+          "sha256": "e43601443384d86d2d7cee455e2d987bc9c8056b3c94f0d50ca1ee4c4d0f42f2"
+        },
+        "res": {
+          "link": "https://raw.githubusercontent.com/forecastingresearch/forecastbench-datasets/7e1e08357921dabd280bcf27feb75a78969f5730/datasets/resolution_sets/2026-03-29_resolution_set.json",
+          "sha256": "23b05c8575eecb9a3f605b863ed5d15bfdd0ef770bda714b0a7850d956c52efb"
+        },
+        "sha": "7e1e08357921dabd280bcf27feb75a78969f5730",
+        "timestamp": "2026-06-05T08:42:28Z"
+      }
+    }
+  },
+  "first_V1_market_upper": 20,
+  "runs": [
+    [
+      {
+        "counts": "{\"outside\":865,\"real\":567}",
+        "day": "2025-12-07",
+        "file": "forecastbench-processed-forecast-sets/2025-12-07/2025-12-07.Anthropic.claude-opus-4-1-20250805_zero_shot_with_freeze_values.json",
+        "model": "Claude-Opus-4-1-20250805 (zero shot with freeze values)",
+        "n": 1432,
+        "org": "Anthropic",
+        "question": "2025-12-07-llm.json",
+        "r": 843,
+        "run": "",
+        "sha": "6d4c1476ef067abeeb93cc0e2902674dc345937c434f0f514a729c6d1d4074a7",
+        "slug": "",
+        "variant": ""
+      },
+      {
+        "counts": "{\"imputed\":4,\"outside\":865,\"real\":563}",
+        "day": "2025-12-07",
+        "file": "forecastbench-processed-forecast-sets/2025-12-07/2025-12-07.DeepSeek.DeepSeek-V3.1_zero_shot_with_freeze_values.json",
+        "model": "DeepSeek-V3.1 (zero shot with freeze values)",
+        "n": 1432,
+        "org": "DeepSeek",
+        "question": "2025-12-07-llm.json",
+        "r": 856,
+        "run": "",
+        "sha": "25070f78f8ff0aa902ad5773ee61d52edaf1340e758f83f0c1d6b7a9070b649f",
+        "slug": "",
+        "variant": ""
+      },
+      {
+        "counts": "{\"outside\":865,\"real\":567}",
+        "day": "2025-12-07",
+        "file": "forecastbench-processed-forecast-sets/2025-12-07/2025-12-07.Google.gemini-2.5-pro_zero_shot_with_freeze_values.json",
+        "model": "Gemini-2.5-Pro (zero shot with freeze values)",
+        "n": 1432,
+        "org": "Google",
+        "question": "2025-12-07-llm.json",
+        "r": 835,
+        "run": "",
+        "sha": "189bfc159621b388be58298885bd1606bde555f58b729c4666fecda8719a0612",
+        "slug": "",
+        "variant": ""
+      },
+      {
+        "counts": "{\"outside\":865,\"real\":567}",
+        "day": "2025-12-07",
+        "file": "forecastbench-processed-forecast-sets/2025-12-07/2025-12-07.OpenAI.gpt-5-mini-2025-08-07_zero_shot_with_freeze_values.json",
+        "model": "GPT-5-Mini-2025-08-07 (zero shot with freeze values)",
+        "n": 1432,
+        "org": "OpenAI",
+        "question": "2025-12-07-llm.json",
+        "r": 846,
+        "run": "",
+        "sha": "b07c603ed59d0b96e651b129ef2a70cfb6f1285a11b6a619b44214f425205d8b",
+        "slug": "",
+        "variant": ""
+      },
+      {
+        "counts": "{\"imputed\":1,\"outside\":865,\"real\":566}",
+        "day": "2025-12-07",
+        "file": "forecastbench-processed-forecast-sets/2025-12-07/2025-12-07.xAI.grok-4-1-fast-reasoning_zero_shot_with_freeze_values.json",
+        "model": "Grok-4-1-Fast-Reasoning (zero shot with freeze values)",
+        "n": 1432,
+        "org": "xAI",
+        "question": "2025-12-07-llm.json",
+        "r": 841,
+        "run": "",
+        "sha": "4ff2edc2052b5b470d543aedcd55a0f4158ffb248c5263a6c567b2dac460a37e",
+        "slug": "",
+        "variant": ""
+      }
+    ],
+    [
+      {
+        "counts": "{\"outside\":611,\"real\":560}",
+        "day": "2026-03-01",
+        "file": "forecastbench-processed-forecast-sets/2026-03-01/2026-03-01.Anthropic.claude-opus-4-1-20250805_zero_shot_with_freeze_values.json",
+        "model": "Claude-Opus-4-1-20250805 (zero shot with freeze values)",
+        "n": 1171,
+        "org": "Anthropic",
+        "question": "2026-03-01-llm.json",
+        "r": 667,
+        "run": "",
+        "sha": "fdc9f7522bc037b2642d67d8d976977f20e0b7d25f22151a2482e34430e38255",
+        "slug": "",
+        "variant": ""
+      },
+      {
+        "counts": "{\"imputed\":2,\"outside\":611,\"real\":558}",
+        "day": "2026-03-01",
+        "file": "forecastbench-processed-forecast-sets/2026-03-01/2026-03-01.DeepSeek.DeepSeek-V3.1_zero_shot_with_freeze_values.json",
+        "model": "DeepSeek-V3.1 (zero shot with freeze values)",
+        "n": 1171,
+        "org": "DeepSeek",
+        "question": "2026-03-01-llm.json",
+        "r": 683,
+        "run": "",
+        "sha": "e446f13d560f69e9481822d7b0f2e164f7a60987dcd74d419b4d1008498a30e0",
+        "slug": "",
+        "variant": ""
+      },
+      {
+        "counts": "{\"imputed\":1,\"outside\":611,\"real\":559}",
+        "day": "2026-03-01",
+        "file": "forecastbench-processed-forecast-sets/2026-03-01/2026-03-01.Google.gemini-2.5-pro_zero_shot_with_freeze_values.json",
+        "model": "Gemini-2.5-Pro (zero shot with freeze values)",
+        "n": 1171,
+        "org": "Google",
+        "question": "2026-03-01-llm.json",
+        "r": 674,
+        "run": "",
+        "sha": "b78937c6607a2cd38b37a59b288a4282755846fef1ffa41a89ede705626db107",
+        "slug": "",
+        "variant": ""
+      },
+      {
+        "counts": "{\"outside\":611,\"real\":560}",
+        "day": "2026-03-01",
+        "file": "forecastbench-processed-forecast-sets/2026-03-01/2026-03-01.OpenAI.gpt-5-mini-2025-08-07_zero_shot_with_freeze_values.json",
+        "model": "GPT-5-Mini-2025-08-07 (zero shot with freeze values)",
+        "n": 1171,
+        "org": "OpenAI",
+        "question": "2026-03-01-llm.json",
+        "r": 662,
+        "run": "",
+        "sha": "627104b27b699ab9a2e5bdf4ea421d4167a96cf7bb1a63a8ec9a1c0b0e635c5f",
+        "slug": "",
+        "variant": ""
+      },
+      {
+        "counts": "{\"imputed\":1,\"outside\":611,\"real\":559}",
+        "day": "2026-03-01",
+        "file": "forecastbench-processed-forecast-sets/2026-03-01/2026-03-01.xAI.grok-4-1-fast-reasoning_zero_shot_with_freeze_values.json",
+        "model": "Grok-4-1-Fast-Reasoning (zero shot with freeze values)",
+        "n": 1171,
+        "org": "xAI",
+        "question": "2026-03-01-llm.json",
+        "r": 670,
+        "run": "",
+        "sha": "da5d2304fbe5dff347886e90c1606e3e9131586dbd02ea03a70926f5b34e0c4c",
+        "slug": "",
+        "variant": ""
+      }
+    ],
+    [
+      {
+        "counts": "{\"outside\":614,\"real\":588}",
+        "day": "2026-03-29",
+        "file": "forecastbench-processed-forecast-sets/2026-03-29/2026-03-29.Anthropic.claude-opus-4-1-20250805_zero_shot_with_freeze_values.json",
+        "model": "Claude-Opus-4-1-20250805 (zero shot with freeze values)",
+        "n": 1202,
+        "org": "Anthropic",
+        "question": "2026-03-29-llm.json",
+        "r": 625,
+        "run": "",
+        "sha": "66aa49fb1aced98f69d7f8b5b81f855118936f2e360ce334ca678838980f3a2a",
+        "slug": "",
+        "variant": ""
+      },
+      {
+        "counts": "{\"imputed\":2,\"outside\":614,\"real\":586}",
+        "day": "2026-03-29",
+        "file": "forecastbench-processed-forecast-sets/2026-03-29/2026-03-29.DeepSeek.DeepSeek-V3.1_zero_shot_with_freeze_values.json",
+        "model": "DeepSeek-V3.1 (zero shot with freeze values)",
+        "n": 1202,
+        "org": "DeepSeek",
+        "question": "2026-03-29-llm.json",
+        "r": 619,
+        "run": "",
+        "sha": "c4d75802c1c950193f6a20b3fc4da0ab8dbe38691e3f1f8e936affd99e4c7e41",
+        "slug": "",
+        "variant": ""
+      },
+      {
+        "counts": "{\"imputed\":1,\"outside\":614,\"real\":587}",
+        "day": "2026-03-29",
+        "file": "forecastbench-processed-forecast-sets/2026-03-29/2026-03-29.Google.gemini-2.5-pro_zero_shot_with_freeze_values.json",
+        "model": "Gemini-2.5-Pro (zero shot with freeze values)",
+        "n": 1202,
+        "org": "Google",
+        "question": "2026-03-29-llm.json",
+        "r": 609,
+        "run": "",
+        "sha": "690fe6caf9f3ef7a0a411a78b7757969b4fcff785cb4cc15ece0ace0a0083b3b",
+        "slug": "",
+        "variant": ""
+      },
+      {
+        "counts": "{\"outside\":614,\"real\":588}",
+        "day": "2026-03-29",
+        "file": "forecastbench-processed-forecast-sets/2026-03-29/2026-03-29.OpenAI.gpt-5-mini-2025-08-07_zero_shot_with_freeze_values.json",
+        "model": "GPT-5-Mini-2025-08-07 (zero shot with freeze values)",
+        "n": 1202,
+        "org": "OpenAI",
+        "question": "2026-03-29-llm.json",
+        "r": 608,
+        "run": "",
+        "sha": "37948a8f55dd3d55f0d6177777a62ee31cde0c23074c4f11e32c0fdd00fe3544",
+        "slug": "",
+        "variant": ""
+      },
+      {
+        "counts": "{\"outside\":614,\"real\":588}",
+        "day": "2026-03-29",
+        "file": "forecastbench-processed-forecast-sets/2026-03-29/2026-03-29.xAI.grok-4-1-fast-reasoning_zero_shot_with_freeze_values.json",
+        "model": "Grok-4-1-Fast-Reasoning (zero shot with freeze values)",
+        "n": 1202,
+        "org": "xAI",
+        "question": "2026-03-29-llm.json",
+        "r": 595,
+        "run": "",
+        "sha": "b875d8e38cb938898cbf22a2556668fc0d351d91833d922e53a4aae74534d5b4",
+        "slug": "",
+        "variant": ""
+      }
+    ]
+  ]
+}

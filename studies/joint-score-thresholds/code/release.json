@@ -1,0 +1,22 @@
+{
+  "bytes": 95185048,
+  "counts": {
+    "compound": 2141924,
+    "date_excluded": 530,
+    "files": 2384,
+    "imputed": 38082,
+    "not_official_llm": 564,
+    "outside": 811648,
+    "real": 718679,
+    "runs": 1290
+  },
+  "generation": "1798188006635388",
+  "md5": "b21150d583fb0e43e9ced9ff1fdf34f8",
+  "schemas": {
+    "forecast_due_date,forecast_variant_key,forecasts,leaderboard_eligible,model,model_organization,model_run_key,model_run_slug,organization,question_set": 363,
+    "forecast_due_date,forecasts,leaderboard_eligible,model,model_organization,organization,public_team_hash,question_set": 373,
+    "forecast_due_date,forecasts,leaderboard_eligible,model,model_organization,organization,question_set": 1118
+  },
+  "sha256": "f7a55712fced57805521c0314795d43b4fa62fc1eb8e69c71b7f135f9ea4ca87",
+  "url": "https://www.forecastbench.org/assets/data/processed-forecast-sets/processed_forecast_sets.tar.gz"
+}

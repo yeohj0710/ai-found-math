@@ -1,2 +1,7 @@
 # Keep certificates and sources byte for byte
 * -text
+
+# Preserve the supplied CRLF records when checking source and data diffs.
+studies/three-candidate-lottery/** whitespace=trailing-space,space-before-tab,cr-at-eol
+studies/joint-score-thresholds/** whitespace=trailing-space,space-before-tab,cr-at-eol
+studies/joint-score-thresholds/paper/*.pdf binary

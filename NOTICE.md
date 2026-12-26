@@ -15,6 +15,8 @@ When you use or adapt this material, please give this credit, link to the origin
 
 ## Not covered
 
+- **ForecastBench data and adaptations.** Copyright © 2024–2025 Forecasting Research Institute. The [listed files and empirical table data](studies/joint-score-thresholds/SOURCES.md) are under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), including certificates derived from the matched forecasts. MIT covers the programs and synthetic examples.
+
 - **Videos.** The linked YouTube videos contain music and synthetic voices that belong to others. The licenses above do not cover them.
 - **Fonts.** The PDFs embed fonts such as Pretendard, Noto Serif KR, New Computer Modern, Latin Modern, Cambria and Times New Roman. Each font keeps its own license. Font files are not included here.
 - **Benchmark inputs.** The MKT scheduling instances and the published schedules come from the authors of [arXiv:2611.17682](https://arxiv.org/abs/2611.17682). They are not included. `fetch_inputs.py` in `studies/mkt/code` and `studies/mkt05/code` downloads them from the source.
@@ -33,6 +35,8 @@ When you use or adapt this material, please give this credit, link to the origin
 > 여형준(H. J. Yeo), 연세대학교 약학대학. AI가 찾은 수학, 컴퓨터과학 연구 결과, 2026. https://github.com/yeohj0710/ai-found-math
 
 다음은 여기에 들어가지 않습니다.
+
+- **ForecastBench 자료와 가공 자료.** [자료 파일과 표의 실증 자료](studies/joint-score-thresholds/SOURCES.md)에는 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)이 적용됩니다. 예측 자료에서 계산한 인증서도 여기에 포함합니다. 직접 만든 예시와 프로그램은 MIT입니다.
 
 - 유튜브 영상의 음악과 합성 음성
 - PDF에 들어간 글꼴(Pretendard, Noto Serif KR, New Computer Modern, Latin Modern, Cambria, Times New Roman 등)

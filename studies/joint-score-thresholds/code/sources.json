@@ -1,0 +1,105 @@
+{
+  "anchors": {
+    "2025-11-23": {
+      "cutoff": "2026-02-01T00:00:00Z",
+      "query": "https://api.github.com/repos/forecastingresearch/forecastbench-datasets/commits?until=2026-02-01T00:00:00Z&per_page=1",
+      "questions": {
+        "link": "https://raw.githubusercontent.com/forecastingresearch/forecastbench-datasets/e91f940cf4b66bf8b5a5398c6d0421ae033c7971/datasets/question_sets/2025-11-23-llm.json",
+        "sha256": "784ac0f8c7b0a87270f0302b8bee5680a0bce9b1cc041c3d6f5d7ab58cc84960"
+      },
+      "res": {
+        "link": "https://raw.githubusercontent.com/forecastingresearch/forecastbench-datasets/e91f940cf4b66bf8b5a5398c6d0421ae033c7971/datasets/resolution_sets/2025-11-23_resolution_set.json",
+        "sha256": "2589b954630cda4e21c648a93bdc9dddfd157d485865857f232714cca5ec6574"
+      },
+      "sha": "e91f940cf4b66bf8b5a5398c6d0421ae033c7971",
+      "timestamp": "2026-01-31T03:09:47Z"
+    },
+    "2025-12-07": {
+      "cutoff": "2026-02-15T00:00:00Z",
+      "query": "https://api.github.com/repos/forecastingresearch/forecastbench-datasets/commits?until=2026-02-15T00:00:00Z&per_page=1",
+      "questions": {
+        "link": "https://raw.githubusercontent.com/forecastingresearch/forecastbench-datasets/540cb8162629c70bedb5229f01aa92190027d602/datasets/question_sets/2025-12-07-llm.json",
+        "sha256": "4c84055929a8f162aa5188626b7508dee86e3d16d9e1925be5c8eff67549ad58"
+      },
+      "res": {
+        "link": "https://raw.githubusercontent.com/forecastingresearch/forecastbench-datasets/540cb8162629c70bedb5229f01aa92190027d602/datasets/resolution_sets/2025-12-07_resolution_set.json",
+        "sha256": "d22604063ed3432e39a4f8f35d5061b6c287a82d84f3bce6b7ea8418f9782e51"
+      },
+      "sha": "540cb8162629c70bedb5229f01aa92190027d602",
+      "timestamp": "2026-02-13T18:58:21Z"
+    },
+    "2026-02-15": {
+      "cutoff": "2026-04-26T00:00:00Z",
+      "query": "https://api.github.com/repos/forecastingresearch/forecastbench-datasets/commits?until=2026-04-26T00:00:00Z&per_page=1",
+      "questions": {
+        "link": "https://raw.githubusercontent.com/forecastingresearch/forecastbench-datasets/3766dc3c63d6060207a3e87b9e3b82ce1b3764c5/datasets/question_sets/2026-02-15-llm.json",
+        "sha256": "080fbfdcc3862fe6805dbd746bfb24e180f69a47a2ce359f78c918ff5ed3affb"
+      },
+      "res": {
+        "link": "https://raw.githubusercontent.com/forecastingresearch/forecastbench-datasets/3766dc3c63d6060207a3e87b9e3b82ce1b3764c5/datasets/resolution_sets/2026-02-15_resolution_set.json",
+        "sha256": "c2fe3fe3474e969fe2b3474f1390f61dc1d8771f5d085d17a498a775cea0a8a2"
+      },
+      "sha": "3766dc3c63d6060207a3e87b9e3b82ce1b3764c5",
+      "timestamp": "2026-04-24T06:21:17Z"
+    },
+    "2026-03-01": {
+      "cutoff": "2026-05-10T00:00:00Z",
+      "first_publication": {
+        "at": "2026-03-01T00:06:21Z",
+        "commit": "afd182c6bcfdab3e7132b0ac82c6470d7e08e1f9"
+      },
+      "query": "https://api.github.com/repos/forecastingresearch/forecastbench-datasets/commits?until=2026-05-10T00:00:00Z&per_page=1",
+      "questions": {
+        "link": "https://raw.githubusercontent.com/forecastingresearch/forecastbench-datasets/2f164137a6343821bd9f04c0f89488a2285cad08/datasets/question_sets/2026-03-01-llm.json",
+        "sha256": "fa12fb34a0e76c5912fd7d25e534a7147e8cb87284ea0a3fb309a78d4d62e405"
+      },
+      "res": {
+        "link": "https://raw.githubusercontent.com/forecastingresearch/forecastbench-datasets/2f164137a6343821bd9f04c0f89488a2285cad08/datasets/resolution_sets/2026-03-01_resolution_set.json",
+        "sha256": "f5f2fe0553bc62997b2e4ec45888dfdef48e7764022dbab67a97a35cc2ed2009"
+      },
+      "sha": "2f164137a6343821bd9f04c0f89488a2285cad08",
+      "timestamp": "2026-05-08T09:58:31Z"
+    },
+    "2026-03-15": {
+      "cutoff": "2026-05-24T00:00:00Z",
+      "query": "https://api.github.com/repos/forecastingresearch/forecastbench-datasets/commits?until=2026-05-24T00:00:00Z&per_page=1",
+      "questions": {
+        "link": "https://raw.githubusercontent.com/forecastingresearch/forecastbench-datasets/25ea375599416e08d032cb1ccde979a09f13a0b1/datasets/question_sets/2026-03-15-llm.json",
+        "sha256": "4de06c2ef88a64ba3cd205b9ddbbbd123d482ab770e0535adf8c8fb097d15078"
+      },
+      "res": {
+        "link": "https://raw.githubusercontent.com/forecastingresearch/forecastbench-datasets/25ea375599416e08d032cb1ccde979a09f13a0b1/datasets/resolution_sets/2026-03-15_resolution_set.json",
+        "sha256": "a2d140932bd6867eef49704339976d1f67a9f0db2171e8f6aa928f1ca3728535"
+      },
+      "sha": "25ea375599416e08d032cb1ccde979a09f13a0b1",
+      "timestamp": "2026-05-23T08:43:20Z"
+    },
+    "2026-03-29": {
+      "cutoff": "2026-06-07T00:00:00Z",
+      "first_publication": {
+        "at": "2026-03-29T00:06:51Z",
+        "commit": "b3a43f921f612400634cdb265d81d26e62200b2e"
+      },
+      "query": "https://api.github.com/repos/forecastingresearch/forecastbench-datasets/commits?until=2026-06-07T00:00:00Z&per_page=1",
+      "questions": {
+        "link": "https://raw.githubusercontent.com/forecastingresearch/forecastbench-datasets/7e1e08357921dabd280bcf27feb75a78969f5730/datasets/question_sets/2026-03-29-llm.json",
+        "sha256": "e43601443384d86d2d7cee455e2d987bc9c8056b3c94f0d50ca1ee4c4d0f42f2"
+      },
+      "res": {
+        "link": "https://raw.githubusercontent.com/forecastingresearch/forecastbench-datasets/7e1e08357921dabd280bcf27feb75a78969f5730/datasets/resolution_sets/2026-03-29_resolution_set.json",
+        "sha256": "23b05c8575eecb9a3f605b863ed5d15bfdd0ef770bda714b0a7850d956c52efb"
+      },
+      "sha": "7e1e08357921dabd280bcf27feb75a78969f5730",
+      "timestamp": "2026-06-05T08:42:28Z"
+    }
+  },
+  "checks": {
+    "bad_dates": 0,
+    "conflicting_outcomes": 0,
+    "pilot_rows": 0,
+    "repeated_item_in_run": 0,
+    "repeated_run": 0,
+    "total_flags": 12,
+    "unflagged_halves": 309
+  }
+}

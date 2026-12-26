@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please credit the author with the affiliation, link to this repository and name the study you used."
 type: dataset
 title: "AI-found results in mathematics and computer science"
-abstract: "Papers, code and certificates for 36 studies whose proofs or constructions were found by the AI system GPT-6.3 Astra. H. J. Yeo set the goals, ran the AI and publishes the results. No human expert has reviewed them yet."
+abstract: "Papers, code and certificates for 37 studies whose proofs or constructions were found by the AI system GPT-6.3 Astra. H. J. Yeo set the goals, ran the AI and publishes the results. No human expert has reviewed them yet. ForecastBench data and adaptations use CC BY-SA 4.0. See NOTICE.md for the license of each type of material."
 authors:
   - family-names: "Yeo"
     given-names: "HyeongJun"
@@ -18,6 +18,7 @@ url: "https://hyeongjunyeo.vercel.app/en/math"
 license:
   - CC-BY-4.0
   - MIT
+  - CC-BY-SA-4.0
 keywords:
   - "AI-generated proof"
   - "string attractor"
