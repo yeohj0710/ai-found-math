@@ -1,0 +1,434 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,fancyhdr,hyperref}
+\usepackage[no-math]{fontspec}
+\usepackage[CJKspace=true]{xeCJK}
+\xeCJKsetup{CJKecglue={\hskip 0.08em plus 0.03em minus 0.02em}}
+\setCJKmainfont[Script=Default,BoldFont=Pretendard-Bold.otf,ItalicFont=Pretendard-Regular.otf,BoldItalicFont=Pretendard-Bold.otf]{Pretendard-Regular.otf}
+\newCJKfontfamily\kohead[Script=Default]{Pretendard-SemiBold.otf}
+\newCJKfontfamily\kotitle[Script=Default]{Pretendard-ExtraBold.otf}
+\renewcommand{\refname}{참고문헌}
+\linespread{1.12}
+\definecolor{ink}{HTML}{162E42}
+\definecolor{accent}{HTML}{006C68}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+pdfauthor={HyeongJun Yeo, College of Pharmacy, Yonsei University},
+pdftitle={세 후보 선거에서 균일 추첨이 왜곡률에 더하는 정확한 일차항}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\kohead\color{accent} 사회선택이론}
+\fancyhead[R]{\small\color{ink} 후보 3명의 선거와 거리 비용}
+\fancyfoot[L]{\footnotesize\color{ink} 균일 추첨 \quad / \quad 2026년 12월}
+\fancyfoot[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlist{nosep,leftmargin=1.65em}
+\theoremstyle{definition}
+\newtheorem{theorem}{정리}
+\newtheorem{lemma}[theorem]{보조정리}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Ds}{D_3(*)}
+\newcommand{\Dk}{D_3(K)}
+\newcommand{\us}{u_*}
+\newcommand{\PP}{P_0(a,b)}
+\newcommand{\topic}[1]{\par\medskip{\bfseries\color{accent}#1}\par\nobreak}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\color{ink}
+{\huge\kotitle 세 후보 선거에서 균일 추첨이\\[3pt] 왜곡률에 더하는 정확한 일차항\par}
+\vspace{4pt}
+{\large\kohead\color{accent} 추첨표가 $K$장이면 최악의 비용 비율은 $(D_3(*)-1)/K+O(K^{-2})$만큼 높아진다\par}
+\smallskip
+HyeongJun Yeo, College of Pharmacy, Yonsei University
+
+\textbf{초록.} 유권자의 순위표만 보고 후보 이름을 $K$칸에 적는다. 같은 이름을 여러 번 적을 수 있고, 각 칸을 뽑을 확률은 같다. 후보가 3명일 때 당선 확률을 자유롭게 정하는 경우와 비교해 최악의 비용 비율이 얼마나 높아지는지 구했다. 일차항의 계수는 자유롭게 정할 때의 최적값에서 1을 뺀 $1.0261280929\ldots$이다. 최악의 순위 구성을 모두 분류하고 충분히 큰 $K$에서 성립하는 격자 공식을 증명한다. 실제 추첨표 수보다 하나 큰 $K+1$이 왜 격자의 분모가 되는지 밝히고 이차 오차의 모든 극한점을 구한다.
+
+\topic{문제 설정}
+유권자 수는 유한하고 한 명 이상이다. 각자 후보 $1,2,3$의 순위를 정한다. 이 순위표 전체를 $P$라고 하자. 유권자와 후보 사이의 의사거리 $d$가 순위와 일치하려면 유권자 $v$가 $i$를 $j$보다 높게 놓았을 때 $d(v,i)\le d(v,j)$여야 한다. 거리는 같아도 된다. $C_i$를 후보 $i$까지의 평균 거리라 하자. 당선 확률 벡터 $p$의 왜곡률은 순위에 맞는 모든 $d$에서 아래 식을 만족하는 가장 작은 $D\ge1$이다. 그런 유한한 값이 없으면 무한대로 둔다.
+\[
+                 \sum_{i=1}^3 p_i C_i \ \le\ D\min_i C_i .
+\]
+최적 비용이 0일 때도 이 식을 쓴다. 거리의 합을 써도 같다. 양의 정수 $K$를 고정한다. 각 순위표에서 모든 $p$를 허용하거나 $p=n/K$, $n\in\Z_{\ge0}^3$, $\sum n_i=K$로 제한해 $D$를 최소화한다. 모든 유한한 순위표에서 각각의 최솟값의 상한을 취한 값을 $\Ds$, $\Dk$라 쓴다. 명단은 추첨 전에 확정한다.
+
+\begin{theorem}\label{th:main}
+$\us=\Ds-1$로 놓자. 정확한 값은 식 \eqref{eq:constant}에 있다. 충분히 큰 모든 정수 $K$에서
+\[
+ 0<\Ds+\frac{\us}{K}-\Dk<\frac{0.505}{K^2},
+ \qquad \lim_{K\to\infty}K(\Dk-\Ds)=\us .
+\]
+\end{theorem}
+
+
+\topic{유권자 40명의 예}
+유권자 40명 중 19명이 $132$, 17명이 $231$, 4명이 $321$ 순으로 후보를 선호한다고 하자. 최적 확률은 $(481,453,177)/1111$이다. 추첨표가 1110장이면 이 1111장에서 한 장을 빼는 방법이 최적이고 왜곡률은 $75/37$이다. 5절에서는 유권자 비중을 조금씩 바꿔 충분히 큰 모든 $K$에서 이런 한 장 차이가 생기게 한다.
+\vfill
+{\small\textbf{연구 기여.} 여형준이 연구 목표를 정하고 Codex에서 GPT-6.3 Astra(OpenAI)를 실행했다. 증명은 이 AI가 찾았다. 여형준은 증명 자체의 공로를 주장하지 않는다. 아직 사람 전문가가 검토하지 않았다.\par}
+
+\newpage
+\section{모든 거리를 다루는 여섯 부등식}
+Charikar와 Ramakrishnan은 당선 확률을 자유롭게 정할 때 후보 3명의 최적값과 최악 사례를 제시했다 \cite[4, 5절]{CR}. 우리는 등호를 이루는 모든 경우와 최적값에 접근하는 수열의 거동까지 알아야 한다. 이를 위해 2절부터 4절까지 전역 최솟값을 다른 방법으로 구한다. 먼저 두 저자의 환원 과정을 최적 비용이 0인 경우까지 살펴본다.
+
+여섯 순위별 유권자 비중을 사용한다. 분석에서는 실수 비중도 허용한다. 이때 여섯 유형의 유권자에 합이 1인 가중치를 준다. $M_{ij}$는 $i$를 $j$보다 높게 놓은 비중이고 $M_{ii}=0$이다. $t_i$와 $\ell_i$는 각각 $i$를 1위와 3위에 놓은 비중이다. $\one$은 모든 성분이 1인 열벡터다.
+
+\begin{lemma}\label{lem:metric}
+$u\ge0$일 때 분포 $p$의 왜곡률이 $1+u$ 이하일 필요충분조건은 다음과 같다.
+\begin{equation}\label{eq:six}
+     2(Mp)_i\le u(1-t_i),\qquad
+     2\ell_i p_i\le u(1-\ell_i)\qquad(i=1,2,3).
+\end{equation}
+\end{lemma}
+
+\textbf{필요성.} 후보 집합의 공집합이 아닌 진부분집합 $I$를 고른다. 유권자 $v$가 $I$의 모든 후보를 나머지보다 높게 놓으면 $h_v=0$, 아니면 $h_v=1$로 둔다. $I$의 모든 후보보다 낮은 후보까지의 거리는 $h_v+2$, 그 밖에는 $h_v$로 둔다. 순위에 맞는 이 거리표로 유권자와 후보를 잇는 완전 이분 그래프를 만들고 최단거리를 쓴다. 우회 경로는 첫 간선에서 적어도 $h_v$를 쓴다. 직접 거리가 $h_v+2$라면 끝 후보는 $I$ 밖에 있다. 마지막 유권자의 $h$가 1이면 마지막 두 간선 길이의 합은 2 이상이고, 0이면 마지막 간선만으로 2다. 따라서 우회 경로가 직접 거리보다 짧을 수 없다.
+
+$I=\{i\}$이면 $i$의 비용은 $1-t_i$이고 $j$의 비용은 이보다 $2M_{ij}$만큼 크다. $I$가 $\{i\}$의 여집합이면 그 안의 두 후보의 비용은 $1-\ell_i$이고 $i$의 비용은 이보다 $2\ell_i$만큼 크다. 이렇게 식 \eqref{eq:six}의 두 종류의 제약을 얻는다.
+
+\textbf{충분성.} 최적 후보를 1로 부르고 후보 1로부터의 거리를 $x=(0,s,s+r)$로 놓자. $s,r\ge0$이다. $v$가 $i$를 $j$와 같거나 더 높게 놓으면 $x_i-x_j\le2d(v,1)$이고 $d(v,i)-d(v,1)\le x_j$다. 첫 식의 최대 차이는 1이 맨 앞이 아니면 $s$, 3이 맨 뒤가 아니면 $r$을 더한 값이다. 두 조건이 다 맞으면 3이 1보다 앞선다. 둘째 식에서는 $i$ 이하 순위에서 가장 작은 $x_j$를 쓴다. 평균을 내면
+\[
+ \begin{aligned}
+  2C_1&\ge s(1-t_1)+r(1-\ell_3),\\
+  C_2-C_1&\le sM_{12},\qquad C_3-C_1\le sM_{13}+r\ell_3 .
+ \end{aligned}
+\]
+식 \eqref{eq:six}의 왼쪽 1번과 오른쪽 3번에 각각 $s,r$을 곱해 더한다. 기대비용과 $C_1$의 차이는 $uC_1$ 이하가 된다. $C_1=0$일 때도 같다.\hfill$\square$
+
+
+\topic{균일 명단에 관한 선행 연구}
+후보 수를 제한하지 않을 때 Cai 등 \cite{CGRW}은 상수 길이의 명단으로 왜곡률 3을 밑돌았다. Jia와 Peng \cite{JP}은 $5/2+O(K^{-1/3})$을 얻었고 각 후보의 왜곡률이 유계일 때의 압축 방법도 제시했다. Zheng \cite{Zheng}은 후보와 유권자 수에 무관하게 자유 확률의 최적값에 $O(K^{-1/2})$ 오차로 접근했다. Maissouradze \cite{GM}는 짧은 명단에 대한 하계와 $K+1$개 후보 집단을 쓰는 구성을 제시했다. 여기서는 출마한 후보 수를 3명으로 고정한다. 이때 순위별 비중에 따라 최적 확률이 움직이는 방식을 분석하면 정확한 계수를 얻을 수 있다.
+\newpage
+\section{순위 세 종류로 줄이는 방법}
+순위표 $P$에서 확률을 자유롭게 정할 때와 $K$장으로 제한할 때의 최적 왜곡률을 각각 $1+u(P)$와 $1+u_K(P)$로 쓴다. $u>0$일 때 $q=2p/u$로 바꾸면
+\begin{equation}\label{eq:lp}
+ \beta(P)=\sup\{\one^Tq:q\ge0,\ Mq\le\one-t,\ \ell_iq_i\le1-\ell_i\},\qquad
+ u(P)=2/\beta(P).
+\end{equation}
+반대로 합이 양수인 가능해를 합으로 나누면 확률을 얻는다. 한 번이라도 1위에 오른 후보에게만 작은 양을 주면 이런 해가 존재한다. 목적함수가 위로 유계가 아니면 확률 벡터의 수렴 부분수열을 잡고 식 \eqref{eq:six}에서 극한을 취해 $u(P)=0$을 얻는다.
+
+\topic{왜곡률이 2를 넘을 때 등호가 되는 조건}
+두 후보를 선호하는 비중이 각각 $h,1-h$이고 $0<h<1$일 때 두 변수의 상한은 $h/(1-h)$와 $(1-h)/h$다. 두 상한의 합은 2 이상이다. 최적 후보가 $i$이고 상대가 $j$이면 보조정리 \ref{lem:metric}처럼 유권자별로 따져 $C_j-C_i\le M_{ij}d(i,j)$와 $2C_i\ge M_{ji}d(i,j)$를 얻는다. 따라서 이 두 제약으로 충분하다. 만장일치면 이긴 후보만 고른다. 세 후보 중 한 후보가 다른 특정 후보보다 늘 뒤라면 그 후보를 빼도 최적 비용은 같다. 따라서 이 경우 $u(P)\le1$이다.
+
+이제 $u(P)>1$이라 하자. \cite[보조정리 6]{CR}과 같이 모든 최적해에서 $Mq=\one-t$가 성립한다. $i$행에 여유가 있다면 $i$를 빼고 남은 두 후보의 합이 2인 해를 구한 뒤 $q_i=0$을 붙인다. 남은 후보의 1위 비중은 줄어들지 않고 원래 3위 비중은 남은 상대에게 지는 비중 이하다. 따라서 $i$행을 제외한 모든 제약을 만족한다. 원래 최적해에서 이 벡터 쪽으로 조금만 움직이면 $i$행도 지키면서 합이 $\beta(P)<2$보다 커져 모순이다.
+
+$x=M_{12},y=M_{31},z=M_{23}$라 두자. 만장일치인 비교가 없으므로 $\Delta=\det M=xyz+(1-x)(1-y)(1-z)>0$이다. 따라서
+\begin{equation}\label{eq:obj}
+ \beta(P)=F(P):=\one^TM^{-1}(\one-t) \qquad\text{if }u(P)>1 .
+\end{equation}
+
+\begin{lemma}[가중치를 고정한 분해]\label{lem:slice}
+$\Delta>0$인 모든 순위표는 같은 $w=M^{-T}\one$을 가지며 순위가 세 종류 이하인 순위표들의 볼록결합이다. 같은 가중치로 $F$를 평균하면 $F(P)$가 된다.
+\end{lemma}
+
+\textbf{증명.} $w$를 고정하고 합이 1인 비중 $P'$를 $M(P')^Tw=\one$ 아래에서 바꾼다. $M+M^T=\one\one^T-I$이므로 $w^TM(P')^Tw$는 일정하다. $w\ne0$이므로 추가한 등식 중 독립인 것은 많아야 두 개다. 양의 비중이 네 개 이상이면 그 좌표에서 합까지 보존하는 영이 아닌 방향으로 움직일 수 있다. 두 방향으로 가능한 선분 끝까지 가면 양 끝에서 각각 한 비중 이상이 사라진다. 이 분해를 반복한다.
+
+이 과정에서 특이행렬은 나올 수 없다. $\Delta=0$이면 $x,y,z$ 중 하나가 0이고 다른 하나가 1이어서 영열 또는 영행이 생긴다. 영열은 등식과 모순이다. 1행이 0이면 $w_2+w_3=1$인데 $zw_2=(1-z)w_3=1$이므로 합이 4 이상이어야 한다. 다른 행도 같다. 끝으로 $F(P')=w^T(\one-t(P'))$는 볼록결합을 보존한다. $w$의 부호는 쓰지 않았다.\hfill$\square$
+
+\newpage
+\section{최악의 순위 구성}
+$\Delta>0$인 영역에서 $F$를 최소화하자. $132$는 1, 3, 2 순서로 선호한다는 뜻이다. 필요하면 비중이 0인 순위를 넣고, 표에 적은 세 순위에 차례로 $r,s,v$를 배정한다. 후보 이름을 바꾸면 네 줄에서 각각 $6,6,6,2$개의 조합이 나온다. 서로 겹치지 않고 $\binom63=20$가지를 모두 포함한다. $A=\one^T\operatorname{adj}(M)(\one-t)$라 두고 전개한 결과는 다음과 같다.
+\[
+\begin{array}{lccc}
+\toprule
+\text{세 순위} & (x,y,z)&\Delta&A-2\Delta\\
+\midrule
+123,\ 132,\ 213 & (r+s,0,r+v)&sv &B\\
+123,\ 132,\ 231 & (r+s,v,r+v)&v(r+s)&T+rs\\
+123,\ 213,\ 312 & (r+v,v,r+s)&v(r+s)&T\\
+123,\ 231,\ 312 & (r+v,s+v,r+s)&rs+rv+sv&r^2+s^2+v^2-rs-rv-sv\\
+\bottomrule
+\end{array}
+\]
+\[
+\begin{aligned}
+ B&=r^3+3r^2s+2r^2v+3rs^2+rsv+2rv^2+s^3+v^3,\\
+ T&=r^3+2r^2s+2rs^2-3rsv+s^3-s^2v-sv^2+v^3 .
+\end{aligned}
+\]
+첫째와 넷째 줄은 $F\ge2$를 준다. 둘째 줄의 $F$에서 셋째 줄의 $F$를 빼면 $rs/\Delta$다. 셋째 줄에서 후보 1과 3을 맞바꾸면 \cite[식 (3)]{CR}의 순위 구성이 나온다.
+\[
+ \PP:\quad (P_{132},P_{231},P_{321})=(a,b,c)=(v,s,r),\quad c=1-a-b,
+ \qquad M_0=\begin{pmatrix}0&a&a\\1-a&0&b\\1-a&1-b&0\end{pmatrix}.
+\]
+$0<a<1$에서 완전제곱을 만들면
+\begin{equation}\label{eq:sq}
+\begin{aligned}
+ F(\PP)&=\frac{(1+a)b^2+(a^2-a-1)b+a^2-a+1}{a(1-a)}
+ =g(a)+\frac{1+a}{a(1-a)}(b-b_0(a))^2,\\
+ b_0(a)&=\frac{1+a-a^2}{2(1+a)},\qquad
+ g(a)=\frac{a^4-6a^3-a^2+2a-3}{4a(a-1)(a+1)} .
+\end{aligned}
+\end{equation}
+여기서 $g'(a)=R(a)/(4a^2(1-a^2)^2)$이고 다항식 $R$은
+\[
+ R(a)=a^6-2a^4+8a^3+10a^2-3 .
+\]
+도함수 $2a(3a^4-4a^2+12a+10)$은 $(0,1)$에서 양수다. 양 끝값을 대입하면 이 구간의 유일한 근 $\alpha$는 $0.47335594111<\alpha<0.47335594112$를 만족한다. $b_*=b_0(\alpha)$, $c_*=1-\alpha-b_*$, $P_*=P_0(\alpha,b_*)$라 두자. 세 비중이 모두 양수라서 $g(\alpha)\le g(1/2)<2$를 달성한다. 이때 둘째 줄의 $rs/\Delta$는 양수다. 순위 세 종류에서 최솟값을 주는 경우는 $P_*$와 후보 이름을 바꾼 경우뿐이다.
+
+이 결론을 모든 순위표로 확장하기 위해 위 순위 구성의 $w$를 구한다.
+\[
+ w=\left(\frac{1-a-b(1-b)}{a(1-a)},\ \frac{1-b}{1-a},\ \frac b{1-a}\right)^T .
+\]
+$P_*$에서 세 성분이 모두 달라 서로 다른 이름 바꾸기는 서로 다른 $w$를 준다. 보조정리 \ref{lem:slice}의 분해에서 최솟값을 얻으려면 양의 가중치를 받는 모든 항이 최솟값을 가져야 하므로 서로 다른 최솟점을 섞을 수 없다.
+
+\newpage
+\section{등호 조건과 최악점 근처의 거동}
+이제 $F$를 최소화한 순위표가 실제 추첨 문제에서도 최악인지 확인하자. 역행렬이 있으면 $q=M^{-1}(\one-t)$라 쓴다. $\PP$에서는
+\[
+ q_2=\frac{a^2+ab-a+b}{a},\qquad
+ q_3=\frac{(1+a)c}{a},\qquad q_1=F-q_2-q_3 .
+\]
+3절의 $\alpha$에 대한 유리수 상하한을 $b_0$, $w$와 위 식에 대입하면
+\[
+\begin{array}{lll}
+ 1.132<w_1<1.134,&1.093<w_2<1.095,&0.804<w_3<0.806,\\
+ 0.836<q_1<0.837,&0.792<q_2<0.794,&0.319<q_3<0.321 .
+\end{array}
+\]
+$\ell=(1-\alpha,\alpha,0)^T$이므로 식 \eqref{eq:lp}에서 3위 비중에 관한 세 제약은 모두 여유가 있다. 가능해 $q'$마다 $\one^Tq'=w^TMq'\le w^T(\one-t)=F$다. $w$가 양수이므로 등호가 성립하려면 세 행이 모두 등호여야 한다. 따라서 $q$가 유일한 최적해다. $P_*$의 근방에서도 이 부호와 여유가 유지된다. 여기서 $p(P)=q/F$와 $u(P)=2/F$는 매끄럽고, 식 \eqref{eq:six}의 여섯 우변에서 $u$에 곱한 계수에는 공통인 양의 하한이 있다.
+
+식 \eqref{eq:obj}와 3절에 따라 더 큰 $u$는 불가능하다. 유한 선거로 구현할 수 있는 유리수 비중은 이 근방에서 조밀하다. 따라서
+\begin{equation}\label{eq:constant}
+ \Ds=1+\us,\qquad \us=\frac{2}{g(\alpha)}=1.026128092909\ldots .
+\end{equation}
+실수 비중에서 후보 이름을 바꾸는 경우를 제외하면 최악점은 $P_*$ 하나다. $132,231,321$의 비중은 약 $(0.473356,0.423961,0.102683)$이고 $p_*=p(P_*)$는 약 $(0.429178,0.406842,0.163980)$이다.
+
+\topic{등호를 이루는 거리}
+이 분포에서 최적 비용이 양수이고 등호를 이루는 의사거리를 보자. 보조정리 \ref{lem:metric}의 표기에서 오른쪽 제약에 여유가 있어 $r=0$이고, 비용이 모두 같을 수 없으므로 $s>0$이다. 확률이 모두 양수라서 평균 비용에 관한 세 식이 모두 등호다. 양의 비중을 갖는 각 유형에서도 등호다. 따라서 1이 맨 앞이면 $d(v,1)=0$, 아니면 $s/2$다. $j\ne1$에서 추가 거리는 1이 $j$보다 앞서면 $s$, 아니면 0이다. 이 거리표는 후보 한 명으로 된 집합에서 얻은 세 거리표 중 하나에 상수를 곱한 것이다. $C_1=0$이면 $2C_1$의 하한에서 $s=r=0$이므로 모든 비용이 0이다.
+
+\topic{최악점의 근방 밖에서 생기는 격차}
+$u(P_j)\to\us$라 하고 부분수열을 택해 $P_j\to P$라 하자. 결국 $u(P_j)>1$이고 $F(P_j)\to g(\alpha)$다. 보조정리 \ref{lem:slice}의 분해에서 $F$가 가장 작은 항을 고르면 그 값도 $g(\alpha)$로 간다. 부분수열에서 순위 세 종류를 고정한다. 표의 첫째와 넷째 줄은 불가능하다. 나머지 두 줄에서는 $g$가 양 끝에서 발산하므로 식 \eqref{eq:sq}에서 $a\to\alpha$, $b\to b_*$가 따른다. 이때 $rs/\Delta$가 양수로 수렴하므로 둘째 줄도 제외된다.
+
+고른 항은 후보 이름을 바꾼 $P_*$로 수렴한다. 이 항과 $P_j$가 공유하는 $w_j$도 유한한 $w$로 수렴한다. 따라서 $M(P)^Tw=\one$이다. 보조정리 \ref{lem:slice}의 논증으로 극한에서도 역행렬이 존재하므로 $F(P)=g(\alpha)$다. 모든 극한점이 최악점이다. 이 점들을 모두 포함하는 열린집합 밖에서는 어떤 $\epsilon>0$에 대해 $u\le\us-\epsilon$이다.
+
+\newpage
+\section{충분히 긴 모든 명단에 대한 하계}
+$N=K+1$로 둔다. 당선 확률을 자유롭게 정했을 때의 최적 분포가 같은 크기의 추첨표 $N$장으로 구현되도록 유권자 비중을 조정한다. 여기서 한 장 줄이면 피할 수 없는 손실이 생긴다.
+
+\topic{당선 확률을 좌표로 쓰는 방법}
+$P_*$ 근처의 $\PP$에서 $u=u(\PP)$, $p=p(\PP)$라 쓰자. $Mp=u(\one-t)/2$의 앞 두 행에서
+\[
+ p_1=1-\frac{u(1-a)}{2a},\qquad
+ p_3=\frac{u(1-b)/2-(1-a)p_1}{b},\qquad p_2=1-p_1-p_3 .
+\]
+식 \eqref{eq:sq}에 의해 $(\alpha,b_*)$에서 $u$의 기울기는 0이다. 이 점에서 $z=(p_1,p_2)^T$를 $(a,b)$에 대해 미분한 행렬은
+\begin{equation}\label{eq:J}
+ J=\begin{pmatrix}
+ j & 0\\
+ (c_* j-p_{*,1})/b_* & (\us/2+p_{*,3})/b_*
+ \end{pmatrix},\qquad j=\frac{\us}{2\alpha^2},\qquad \det J>0 .
+\end{equation}
+역함수 정리에 따라 $z_*=(p_{*,1},p_{*,2})^T$ 근방에서 매끄러운 역함수가 있다. 이 좌표에서 $u$를 $U(z)$로 쓰면 $\nabla U(z_*)=0$이다.
+
+\begin{lemma}[추첨표 한 장의 차이]\label{lem:ticket}
+위 근방에서 $m=Np$가 정수 벡터이면 $K u_K(\PP)=N u$이다.
+\end{lemma}
+\textbf{증명.} $K$장 배정 $n$마다 $\delta=n-m$이라 두자. 정수인 세 성분의 합이 $-1$이다. $M_0\delta$의 적어도 한 행은 음이 아니다.
+\[
+\begin{array}{ll}
+ \delta_1\le-1 & (M_0\delta)_1=a(-1-\delta_1)\ge0,\\
+ \delta_1\ge0,\ \delta_2\ge0 & (M_0\delta)_3=(1-a)\delta_1+(1-b)\delta_2\ge0,\\
+ \delta_1\ge0,\ \delta_2\le-1 & (M_0\delta)_2\ge c\delta_1\ge0
+ \quad(\delta_3\ge-\delta_1).
+\end{array}
+\]
+$2M_0m=Nu(\one-t)$이므로 해당 행에서 하계가 나온다. 반대로 $m$에 배정한 표 중 한 장을 뺀다. 식 \eqref{eq:six}의 여섯 좌변은 어느 좌표를 줄여도 커지지 않는다. $K$로 나누면 반대쪽 부등식도 얻는다.\hfill$\square$
+
+\topic{유한한 유권자로 옮기는 과정}
+$Nz_*$의 두 좌표를 각각 가장 가까운 정수로 바꾸고 나머지 한 좌표로 합을 $N$에 맞춘다. 충분히 큰 모든 $K$에서 세 성분이 양수이고 역함수가 존재한다. 테일러 정리에 의해 $U(z)=\us-O(N^{-2})$다. 고정된 $K$에서 $u_K$는 연속인 여섯 비율의 최댓값을 유한한 명단에 걸쳐 최소화한 값이다. 따라서 유리수 비중으로 이 값에 접근할 수 있다. 구체적으로 유권자 $N^2$명 중 앞 두 유형을 각각 $\lfloor N^2a\rfloor$, $\lfloor N^2b\rfloor$명으로 정하고 나머지를 $321$에 배정한다. 비중에 대한 여섯 비율의 미분은 모든 확률에서 공통 상한이 있으므로 손실은 $O(N^{-2})$에 그친다. 따라서
+\begin{equation}\label{eq:lower}
+                         \Dk\ge 1+(N/K)\us-O(K^{-2}).
+\end{equation}
+
+
+\topic{첫 쪽 예시의 계산}
+$(a,b)=(19,17)/40$을 대입하면 $q=(481,453,177)^T/570$이다. 3위 비중에 관한 세 제약은 모두 여유가 있고 $w$는 양수다. 따라서 $p=(481,453,177)^T/1111$, $u=1140/1111$이다. 위의 정수 논증을 적용하면 $1+1140/1110=75/37$을 얻는다.
+\newpage
+\section{하계와 일차항이 같은 상계}
+각 순위표에서 최적 분포 $p$를 택해 $(K+2)p_i$를 모두 내린다. 합은 $K-1$보다 큰 정수다. 합이 $K$가 되도록 초과분을 버리고 식 \eqref{eq:six}의 계수가 음이 아니라는 점을 쓰면
+\[
+                         K u_K(P)\le (K+2)u(P).
+\]
+4절의 격차를 적용하면 최악점들의 고정된 근방 밖에서 우변은 $N\us$보다 작고 그 차이는 적어도 $K$에 비례해 커진다. 근방 안에서는 추첨표 한 장을 더 아껴야 한다. 후보 이름을 바꿔 $P$가 $P_*$에 가깝다고 하자.
+
+\topic{나머지 세 순위가 섞일 때의 변화}
+$(a,b,c)=t(P)$, $\eta=P_{123}+P_{213}+P_{312}$라 놓자. 이 세 비중을 차례로 $132,231,321$로 옮기면 $P_0=\PP$가 된다. 반대 방향으로 하나씩 옮기면 1위 비중은 일정하고 후보 한 쌍의 비교만 달라진다. 이때 $dF=-w^T(dM)q$다. $P_*$에서 $123,213,312$로 각각 단위 비중을 옮기는 방향의 미분값은
+\[
+              w_3q_2-w_2q_3,\qquad w_3q_1-w_1q_3,\qquad w_2q_1-w_1q_2.
+\]
+4절의 구간을 대입하면 세 값 모두 양수다. 마지막 값도 $1.093\cdot0.836-1.134\cdot0.794$보다 크며 이 하한은 양수다. 근방을 줄이면 $P_0$에서 $P$까지 선분 전체에서 세 미분값에 공통인 양의 하한이 있다. 적분한 뒤 $u=2/F$를 쓰면 $K$와 무관한 $\lambda>0$에 대해
+\begin{equation}\label{eq:off}
+                           u(P)\le u(P_0)-\lambda\eta.
+\end{equation}
+
+\topic{$N$장에서 $K$장으로 줄이는 배정}
+$v=Np(P)$, $f_i=v_i-\lfloor v_i\rfloor$, $s=\sum f_i\in\{0,1,2\}$로 놓고 배정 $n$을 정한다. $s=0$이면 표 한 장만 뺀다. $s=1$이면 $\lfloor v\rfloor$를 쓰고, $s=2$이면 $\lfloor v\rfloor+e_3$을 쓴다. 여기서 $e_i$는 좌표 단위벡터다. 어느 경우든 $\delta=n-v$는 $\|\delta\|_\infty\le1$, $M_0\delta\le0$을 만족한다. 마지막 경우 세 성분은 다음과 같다.
+\begin{equation}\label{eq:three}
+               -a(1-f_1),\qquad -cf_1-b(1-f_2),\qquad
+               -(1-a)f_1-(1-b)f_2 .
+\end{equation}
+$M-M_0$의 각 성분은 절댓값이 $\eta$ 이하다. 근방 전체에서 $A_1\ge6/\min_i(1-t_i)$인 상수를 잡는다. 식 \eqref{eq:six}의 왼쪽 세 제약에서 필요한 초과분에 $K$를 곱하면
+\begin{equation}\label{eq:perturb}
+ \frac{2(Mn)_i}{1-t_i}=Nu(P)+\frac{2(M\delta)_i}{1-t_i}
+                    \le Nu(P)+A_1\eta .
+\end{equation}
+오른쪽 세 제약은 $p(P)$에서 공통으로 양의 여유가 있고 $n/K-p(P)=O(K^{-1})$이므로 충분히 큰 $K$에서 이 상계를 만족한다. 식 \eqref{eq:off}에 따라
+\[
+              K u_K(P)\le N\us-(N\lambda-A_1)\eta\le N\us .
+\]
+식 \eqref{eq:lower}과 합치면 정리 \ref{th:main}의 극한이 나온다. 이제 남은 오차의 크기와 부호를 구한다.
+
+\newpage
+\section{확률 격자 위의 정확한 공식}
+\begin{theorem}\label{th:grid}
+5절에서 역함수가 존재하는 영역에 $z_*$ 중심의 닫힌 원판 $B$를 적절히 잡으면 충분히 큰 모든 $K$에서
+\begin{equation}\label{eq:grid}
+                \Dk=1+\frac NK\max_{\substack{m\in\Z^2\\m/N\in B}} U(m/N).
+\end{equation}
+\end{theorem}
+\textbf{증명.} 원판의 각 격자점에서 세 번째 확률을 채우면 $N$장 분포가 된다. 보조정리 \ref{lem:ticket}과 유리수 근사의 연속성에서 하계를 얻는다. 상계는 격자까지의 거리에 비례해 비용을 더 줄이는 방식으로 얻는다.
+
+6절의 $v,f,s$를 그대로 쓰고 다음과 같이 둔다.
+\[
+ \rho=\begin{cases}
+ 0&s=0,\\
+ 1-\max_i f_i&s=1,\\
+ \min_i f_i&s=2 .
+ \end{cases}
+\]
+합이 $N$인 정수 벡터 $m'$ 중 $\|m'-v\|_\infty\le\rho$인 것이 있다. $s=1$이면 소수 부분이 가장 큰 좌표만 올리고 $s=2$이면 가장 작은 좌표만 내린다. 나머지 두 좌표의 오차 절댓값의 합이 $\rho$다.
+
+$P_*$ 근처에서 $0.47<a<0.48$, $0.42<b<0.43$, $c>0.09$라 하자. 별도로 합이 $K$인 배정 $n$을 택해 $\delta=n-v$가 $\|\delta\|_\infty\le1$과 $M_0\delta\le-(\rho/20)\one$을 만족하게 할 수 있다.
+\begin{itemize}[itemsep=3pt]
+\item $s=0$이면 6절과 같다. $s=1$이면 모두 내린다. 각 행에 들어가는 두 소수 부분의 합은 $\rho$ 이상이고 계수는 각각 $0.4$보다 크다.
+\item $s=2$, $1-f_1\ge\rho/4$이면 식 \eqref{eq:three}를 쓴다. $f_1\ge\rho$, $f_1+f_2\ge1$이므로 세 성분은 각각 $-a\rho/4,-c\rho,-0.4$ 이하다.
+\item 나머지는 $s=2$, $1-f_1<\rho/4$이다. $\lfloor v\rfloor+e_1$을 쓰면 세 성분은
+\[
+ -a(f_2+f_3),\qquad (1-a)(1-f_1)-bf_3,\qquad (1-a)(1-f_1)-(1-b)f_2 .
+\]
+$f_2,f_3\ge\rho$이므로 모두 $-\rho/20$ 이하다.
+\end{itemize}
+식 \eqref{eq:perturb}에 대입하면 고정된 $d>0$에 대해 $K u_K(P)\le Nu(P)+A_1\eta-d\rho$다. $1-t_i\le1$이고 나머지 세 행의 여유는 $K$를 곱한 뒤 적어도 $K$에 비례해 커지기 때문이다.
+
+$P_0$의 앞 두 최적 확률을 $z_0$, $m'/N$의 앞 두 성분을 $z'$라 쓰면 고정된 근방에서 매끄러우므로 $\|z'-z_0\|_\infty\le A_2\eta+\rho/N$이다. 이제 $U$의 최대 노름에 대한 립시츠 상수 $L$이 $LA_2<\lambda/2$, $L<d$가 되도록 $B$를 고른다. $\nabla U(z_*)=0$이므로 가능하다. 그 뒤 순위표의 근방을 더 줄여 큰 $K$에서 $z_0,z'$가 $B$에 들게 한다. 식 \eqref{eq:off}와 합치면
+\[
+ K u_K(P)\le N U(z')-(N\lambda-A_1-NLA_2)\eta-(d-L)\rho\le N U(z').
+\]
+격자 위 $U$의 최댓값은 $\us$로 수렴한다. 근방 밖에서는 4절의 고정된 격차와 6절 첫 상계로 충분하다. 이로써 식 \eqref{eq:grid}을 얻는다.\hfill$\square$
+
+\newpage
+\section{격자 위치에 따른 이차 오차}
+각 확률을 $1/N$의 가장 가까운 정수배로 바꾼 점이 최적의 격자점이라는 보장은 없다. 어느 점이 유리한지는 확률 좌표에서 최적값의 곡률에 달려 있다. 다음과 같이 정의하자.
+\[
+ H=-\nabla^2_{a,b}u(\PP)\big|_{(\alpha,b_*)},\qquad
+ G=J^{-T}HJ^{-1}=(g_{ij})_{1\le i,j\le2},\qquad Q(h)=h^TGh.
+\]
+정지 조건으로 $G=-\nabla^2 U(z_*)$다. 식 \eqref{eq:sq}에서 직접 계산하기 위해 $v_0=(-b_0'(\alpha),1)^T$라 놓으면
+\begin{equation}\label{eq:H}
+ H=\frac{2}{g(\alpha)^2}
+ \left[\frac{R'(\alpha)}{4\alpha^2(1-\alpha^2)^2}e_1e_1^T+
+       \frac{2(1+\alpha)}{\alpha(1-\alpha)}v_0v_0^T\right].
+\end{equation}
+$H,G$는 모두 양의 정부호다. 3절의 $\alpha$ 구간과 $-b_0'(a)=a(a+2)/(2(1+a)^2)$를 식 \eqref{eq:J}, \eqref{eq:H}에 대입하면
+\[
+ 2.99821<g_{11}<2.99822,\qquad 0.94671<g_{12}<0.94672,\qquad
+ 2.44018<g_{22}<2.44019 .
+\]
+
+\begin{theorem}\label{th:second}
+$N=K+1$일 때 다음 전개가 성립한다.
+\begin{equation}\label{eq:expansion}
+ \Dk=\Ds+\frac{\us}{K}
+ -\frac{1}{2KN}\min_{m\in\Z^2}Q(m-Nz_*)+O(K^{-3}).
+\end{equation}
+$E_K=K^2(\Ds+\us/K-\Dk)$의 모든 극한점이 이루는 집합은
+\begin{equation}\label{eq:radius}
+ [0,\Gamma],\qquad
+ \Gamma=\frac{g_{11}g_{22}(g_{11}+g_{22}-2g_{12})}{8\det G}
+        =0.5049848508\ldots .
+\end{equation}
+\end{theorem}
+
+\textbf{전개식의 증명.} 필요하면 원판을 더 작게 잡는다. 양의 정부호 조건과 테일러 정리에 의해 원판에서 $\us-U(z)$는 $\|z-z_*\|^2$의 양의 상수배 이상이다. $Nz_*$의 두 좌표를 반올림하면 손실은 $O(N^{-2})$이다. 따라서 식 \eqref{eq:grid}의 최대화 지수는 $\|m-Nz_*\|=O(1)$을 만족한다. 같은 반올림 결과와 비교하면 식 \eqref{eq:expansion}의 최소화 지수도 마찬가지다. 이 모든 지수에서
+\[
+ U(m/N)=\us-\frac{Q(m-Nz_*)}{2N^2}+O(N^{-3}).
+\]
+원판에서 삼차 도함수가 유계라서 나머지항의 상수는 공통이다. 두 최적 지수에서 각각 평가해 최댓값을 양쪽에서 끼운 뒤 $N/K$를 곱하면 식 \eqref{eq:expansion}을 얻는다. 두 최적 지수가 같다고 가정할 필요가 없다.
+
+\topic{두 확률의 소수 부분}
+다항식 $R$은 유리수 위에서 기약이다. 이를 $\mathbb F_{13}$에서 확인하자. $X^6=2X^4-8X^3-10X^2+3$을 써서 $R$로 나눈 나머지를 구한다. $j=2,3$일 때 $X^{13^j}$의 나머지는 각각
+\[
+ -2X^5-3X^4+2X^3+5X^2+1,\quad
+ 3X^5+X^4-2X^3-6X^2+2X-2 .
+\]
+두 식에서 각각 $X$를 빼고 유클리드 알고리즘으로 $R$과의 최대공약수를 구하면 모두 1이다. $d$차 기약다항식은 $X^{13^d}-X$를 나누므로 1, 2, 3차 기약인수가 없다. 6차식이 분해된다면 이 중 하나가 있어야 한다.
+
+\newpage
+\section{이차 오차의 범위}
+세 순위로 만든 분포의 확률식에 $b=b_0(a)$를 대입하면 $i=1,2$에서 $p_{*,i}=B_i(\alpha)/B_0(\alpha)$를 얻는다. 여기서
+\[
+ \begin{aligned}
+ B_0(X)&=X^4-6X^3-X^2+2X-3,\\
+ B_1(X)&=X^4-2X^3-5X^2-2X+1,\\
+ B_2(X)&=2(X-1)(X+1)(X^2-X+1).
+ \end{aligned}
+\]
+세 식에서 $X^4,X^3,X^2$의 계수를 차례로 적은 행렬의 행렬식은 48이다. 모두 6차 미만이므로 $1,p_{*,1},p_{*,2}$는 유리수 위에서 선형독립이다. 따라서 $Nz_*$의 두 소수 부분은 2차원 토러스에서 조밀하다. 실제로 영이 아닌 $h\in\Z^2$마다 $\exp(2\pi i Nh^T z_*)$의 평균은 등비수열 공식에 따라 0으로 간다. 삼각다항식의 균등근사로 모든 연속함수의 평균이 균일분포에 대한 적분값으로 간다. 임의의 열린 원판 안에 지지를 두고 적분값이 양수인 음이 아닌 연속함수를 택하면 이 원판을 무한히 자주 방문함을 알 수 있다.
+
+\topic{가장 가까운 격자점까지의 최대 거리}
+$d_Q(x)=\min_{m\in\Z^2}Q(m-x)$라 하자. $G$가 정하는 내적에서 꼭짓점이 $0,e_1,e_2$인 삼각형의 외심은 $s=\tfrac12G^{-1}(g_{11},g_{22})^T$다. 임의의 정수 $i,j$에 대해
+\[
+ \begin{aligned}
+ Q((i,j)^T-s)-Q(s)
+   &=(g_{11}-g_{12})i(i-1)+(g_{22}-g_{12})j(j-1)\\
+   &\quad+g_{12}(i+j)(i+j-1)\ \ge\ 0 .
+ \end{aligned}
+\]
+$G$의 성분 범위와 정수 $k$에 대한 $k(k-1)\ge0$에서 부호가 따른다. 따라서 $d_Q(s)=Q(s)$다. 반대로 세 꼭짓점의 볼록결합 $x=\sum_\nu\lambda_\nu v_\nu$에 대해
+\[
+             \sum_\nu\lambda_\nu Q(v_\nu-x)=Q(s)-Q(x-s)\le Q(s).
+\]
+적어도 한 꼭짓점까지의 제곱거리는 이 평균 이하다. 단위 정사각형의 중심에 대해 대칭인 삼각형이 나머지 부분을 덮는다. 따라서 $d_Q$의 최댓값은 $Q(s)$, 최솟값은 0이다. 유계인 정사각형에서는 유한한 격자점만 최솟값을 줄 수 있어 $d_Q$는 연속이다. 토러스는 연결되어 있으므로 그 사이의 값도 모두 나온다. 식 \eqref{eq:expansion}에 따라
+\[
+                    E_K=\frac{K}{2N}d_Q(Nz_*)+O(K^{-1}).
+\]
+$Q(s)/2=\Gamma$이므로 조밀성에서 식 \eqref{eq:radius}가 따른다. 특히 $G$의 성분 구간을 대입하면 $\Gamma<0.505$이므로 정리 \ref{th:main}의 상계를 얻는다. 원판 $B$에서 $U$를 최대로 만드는 유일한 점 $z_*$는 유리수 격자에 없다. 따라서 식 \eqref{eq:grid}의 유한한 격자에서 $U$의 최댓값은 $\us$보다 작고 오차는 양수다. 이로써 두 정리의 증명이 끝난다.\hfill$\square$
+
+\topic{적용 범위}
+$\alpha$가 무리수라서 하나의 유한 선거가 $\Ds$를 달성하지는 않는다. 상한을 취할 때 $K$에 따라 유권자 구성을 바꿀 수 있다. 식 \eqref{eq:grid}이 적용되는 최소 $K$와 모든 작은 $K$의 값은 구하지 않았다. 후보가 정확히 3명이며 추첨 전에 명단을 확정하고 한 명을 뽑는 경우를 다뤘다.
+
+\newpage
+\section{기존 계산의 두 정지점}
+2절부터 4절까지의 분류로 Charikar와 Ramakrishnan \cite{CR}의 최악 사례와 최적값을 다시 얻었다. 계산을 비교할 수 있도록 arXiv:2111.03694v1의 5.3절 15쪽과 16쪽에서 두 점의 국소적 성질을 짚는다. 두 저자가 국소 최솟점으로 기술한 두 점에서 각각 허용 영역 안으로 움직여 값을 낮출 수 있다. 후보 3명에 관한 원래 결론은 그대로 유지된다.
+
+2절의 $(x,y,z)$ 좌표에서 기준점 $v$와 방향 $d$를 정하자. $F(v+\tau d)-F(v)$에 양수 $\Delta(v+\tau d)$를 곱한 다항식을 $B_d(\tau)$라 쓴다. 3절의 $A-F(v)\Delta$에 아래 비중을 대입하면 부호를 직접 확인할 수 있다.
+
+\textbf{경우 I.} 순위 $132,231,321,312$의 비중은 $(1-y,z,1-x-z,x+y-1)$이다. $v=(1/2,3-\sqrt6,\sqrt6-2)$에서 넷 모두 양수이고 $F(v)=\sqrt6-1/2$다.
+\[
+ B_{(1,1,1)}(\tau)=\tfrac32(2\sqrt6-5)\tau^2,\qquad
+ B_{(1,0,0)}(\tau)=2(\sqrt6-2)\tau^2 .
+\]
+충분히 작은 $\tau\ne0$에서 두 부호가 반대다.
+
+\textbf{경우 II.} 순위 $132,231,321,213$의 비중은 $(x,x+y+z-1,1-x-z,1-x-y)$이다. $v=(1/3,1/3,1/3)$에서 $F(v)=2$다. $d=(1,1,0)$ 방향으로 움직이면 비중은 $(1/3+\tau,2\tau,1/3-\tau,1/3-2\tau)$로 바뀐다. $0<\tau<1/6$에서 모두 양수이지만 아래 값은 음수다.
+\[
+                     B_{(1,1,0)}(\tau)=\tau^2(6\tau-1)/3 <0
+                     \qquad(0<\tau<1/6).
+\]
+이 논문에서 쓴 가중치 고정 방법으로는 이 3차원 영역들의 국소 최솟점을 분류할 필요가 없다.
+
+\begin{thebibliography}{9}\small
+\bibitem{CR} M. Charikar and P. Ramakrishnan.
+\href{https://arxiv.org/abs/2111.03694}{Metric distortion bounds for randomized social choice}.
+\href{https://doi.org/10.1137/1.9781611977073.116}{SODA 2022}, pp.~2986--3004.
+\bibitem{CGRW} Z. Cai, D. D. Gao, P. Ramakrishnan and K. Wang.
+\href{https://arxiv.org/abs/2602.08871}{Distortion of metric voting with bounded randomness}. arXiv:2602.08871, 2026.
+\bibitem{JP} J. Jia and B. Peng.
+\href{https://arxiv.org/abs/2608.26854}{Robust lottery compression for metric voting: A transfer principle for bounded randomness}. arXiv:2608.26854, 2026.
+\bibitem{Zheng} Y. Zheng.
+\href{https://doi.org/10.5281/zenodo.25117691}{Metric distortion of uniform voting lists and distinct committees}. Zenodo, 2026.
+\bibitem{GM} G. Maissouradze.
+\href{https://github.com/PatatePatatePatate/two-candidate-distortion/tree/3a1b1f77b1dcc6555a78fe4c9b649c81f8cee07b}{Lower bounds for the metric distortion of short lotteries}. Version of 23 December 2026.
+\end{thebibliography}
+\end{document}

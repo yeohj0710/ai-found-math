@@ -1,0 +1,36 @@
+PASS 6 witnesses, 3-hop inequalities, gap and increment identities
+PASS row dependence, singular faces and all 20 triples: {('123', '132', '213'): 6, ('123', '132', '231'): 6, ('123', '213', '312'): 6, ('123', '231', '312'): 2}
+PASS case 1 direction (1, 1, 1) second derivative of numerator gap -15 + 6*sqrt(6)
+PASS case 2 direction (1, 1, 0) second derivative of numerator gap -2/3
+PASS case 3 nonnegative decomposition
+alpha ~ 0.4733559411129025
+b ~ 0.4239607209858492
+c ~ 0.1026833379012484
+beta ~ 1.949074402913425
+u ~ 1.026128092909359
+w1 ~ 1.132921192999019
+q1 ~ 0.8364992493220069
+p1 ~ 0.4291776897134507
+slack1 ~ 0.03281858119395062
+w2 ~ 1.093792418795030
+q2 ~ 0.7929655473521601
+p2 ~ 0.4068421124236490
+slack2 ~ 0.1512891059501080
+w3 ~ 0.8050232672932104
+q3 ~ 0.3196096062392576
+p3 ~ 0.1639801978629003
+slack3 ~ 1.000000000000000
+derivative 123 ~ 0.2887691515018200
+derivative 213 ~ 0.3113088623829933
+derivative 312 ~ 0.01658906332281562
+det J ~ 3.656683278014675
+PASS integer deviation identities for removing one ticket
+PASS uniform rounding inequality on all polygon products: 120 vertex checks
+PASS irreducibility modulo 13 and rational independence
+G11 ~ 2.998215609740627
+G12 ~ 0.9467118822258050
+G22 ~ 2.440186138345683
+second-order limsup ~ 0.5049848508456111
+PASS lattice covering identities
+PASS finite profile {'132': 19, '231': 17, '321': 4} K 1110 exact ratio 75/37 lists 617716 minimizers 4
+All checks passed.

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-labelledby="title desc">
+<title id="title">Three nearest grid points for the quadratic correction</title>
+<desc id="desc">The quadratic form of Theorem 6 determines the lengths in this triangular mesh. The orange point is equally far from the three highlighted lattice points. No other lattice point lies inside the blue circle.</desc>
+<rect width="400" height="400" fill="#101417"/>
+<g stroke="#283942" stroke-width="1.6" fill="none">
+<path d="M-969.45 753.63L838.27 753.63 M-763.3 1008.24L-192.49 -519.45 M-1096.36 -519.45L140.56 1008.24"/>
+<path d="M-921.88 626.32L885.84 626.32 M-612.65 1008.24L-41.85 -519.45 M-945.71 -519.45L291.21 1008.24"/>
+<path d="M-874.32 499.01L933.41 499.01 M-462.01 1008.24L108.79 -519.45 M-795.07 -519.45L441.85 1008.24"/>
+<path d="M-826.75 371.7L980.97 371.7 M-311.37 1008.24L259.44 -519.45 M-644.43 -519.45L592.49 1008.24"/>
+<path d="M-779.18 244.4L1028.54 244.4 M-160.72 1008.24L410.08 -519.45 M-493.78 -519.45L743.14 1008.24"/>
+<path d="M-731.62 117.09L1076.11 117.09 M-10.08 1008.24L560.72 -519.45 M-343.14 -519.45L893.78 1008.24"/>
+<path d="M-684.05 -10.22L1123.67 -10.22 M140.56 1008.24L711.37 -519.45 M-192.49 -519.45L1044.43 1008.24"/>
+<path d="M-636.48 -137.52L1171.24 -137.52 M291.21 1008.24L862.01 -519.45 M-41.85 -519.45L1195.07 1008.24"/>
+<path d="M-588.92 -264.83L1218.81 -264.83 M441.85 1008.24L1012.65 -519.45 M108.79 -519.45L1345.71 1008.24"/>
+</g>
+<g fill="#66879a" stroke="#101417" stroke-width="2.5">
+<circle cx="77.11" cy="371.7" r="5.5"/>
+<circle cx="227.75" cy="371.7" r="5.5"/>
+<circle cx="378.4" cy="371.7" r="5.5"/>
+<circle cx="21.6" cy="117.09" r="5.5"/>
+<circle cx="322.89" cy="117.09" r="5.5"/>
+</g>
+<circle cx="200" cy="200" r="87.43" fill="#182f47" stroke="#88bcff" stroke-width="3"/>
+<path d="M124.68 244.4L275.32 244.4L172.25 117.09Z" fill="#123c3b" stroke="#62e0c7" stroke-width="4" stroke-linejoin="round"/>
+<path d="M200 200L124.68 244.4 M200 200L275.32 244.4 M200 200L172.25 117.09" fill="none" stroke="#ffae73" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="5 7"/>
+<g fill="#8bf6de" stroke="#101417" stroke-width="3.5">
+<circle cx="124.68" cy="244.4" r="10.5"/>
+<circle cx="275.32" cy="244.4" r="10.5"/>
+<circle cx="172.25" cy="117.09" r="10.5"/>
+</g>
+<circle cx="200" cy="200" r="10.5" fill="#ffae73" stroke="#101417" stroke-width="3.5"/>
+</svg>

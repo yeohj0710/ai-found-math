@@ -1,0 +1,426 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{162E42}
+\definecolor{accent}{HTML}{006C68}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+pdfauthor={HyeongJun Yeo, College of Pharmacy, Yonsei University},
+pdftitle={The exact first-order cost of uniform lotteries in three-candidate metric voting}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{accent} SOCIAL CHOICE}
+\fancyhead[R]{\small\color{ink} Three-candidate metric voting}
+\fancyfoot[L]{\footnotesize\color{ink} Uniform lotteries \quad / \quad December 2026}
+\fancyfoot[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlist{nosep,leftmargin=1.65em}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Ds}{D_3(*)}
+\newcommand{\Dk}{D_3(K)}
+\newcommand{\us}{u_*}
+\newcommand{\PP}{P_0(a,b)}
+\newcommand{\topic}[1]{\par\medskip{\bfseries\color{accent}#1}\par\nobreak}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\color{ink}
+{\huge\bfseries The exact first-order cost of uniform lotteries\\[3pt] in three-candidate metric voting\par}
+\vspace{4pt}
+{\large\color{accent} The excess distortion is $(D_3(*)-1)/K+O(K^{-2})$ for a list of length $K$\par}
+\smallskip
+HyeongJun Yeo, College of Pharmacy, Yonsei University
+
+\textbf{Abstract.} A voting rule sees only rankings. It fixes a list of $K$ names, with repetitions allowed, then draws one entry uniformly. For three candidates we determine the leading cost of this restriction relative to arbitrary winning probabilities. The coefficient is $1.0261280929\ldots$, the unrestricted optimum minus one. We classify all extremal profiles, prove an exact local lattice formula valid for all sufficiently large $K$, and determine the full interval of second-order limit points. The proof explains why the relevant lattice has denominator $K+1$ even though the draw uses $K$ entries.
+
+\topic{The model}
+In a profile $P$, each voter strictly ranks candidates $1,2,3$. The electorate is finite and nonempty. A pseudometric $d$ on voters and candidates is consistent if $i$ ranked above $j$ by $v$ implies $d(v,i)\le d(v,j)$. Ties in distance are allowed. Write $C_i$ for the mean distance to $i$. For a probability vector $p$, distortion is the least $D\ge1$ satisfying the following for every consistent $d$, or $+\infty$ if none exists.
+\[
+                 \sum_{i=1}^3 p_i C_i \ \le\ D\min_i C_i .
+\]
+This inequality includes zero optimum cost. Sums give the same comparison. For a positive integer $K$, minimize $D$ on each profile over all $p$ or over $p=n/K$ with $n\in\Z_{\ge0}^3$ and $\sum n_i=K$. The respective suprema over all finite profiles are $\Ds$ and $\Dk$. The list is fixed before the draw.
+
+\begin{theorem}\label{th:main}
+Write $\us=\Ds-1$, given exactly in \eqref{eq:constant}. For every sufficiently large integer $K$,
+\[
+ 0<\Ds+\frac{\us}{K}-\Dk<\frac{0.505}{K^2},
+ \qquad \lim_{K\to\infty}K(\Dk-\Ds)=\us .
+\]
+\end{theorem}
+
+
+\topic{A finite example}
+Consider 40 voters. Of these, 19 rank $132$, 17 rank $231$ and four rank $321$. The optimal probabilities are $(481,453,177)/1111$. For $1110$ tickets, removing one of those $1111$ tickets is optimal, at distortion $75/37$. Section 5 shows how to arrange this one-ticket obstruction for every large $K$ by changing the profile slightly.
+\vfill
+{\small\textbf{Attribution.} GPT-6.3 Astra (OpenAI), run in Codex, found the proof. Yeo set the research goal and ran the AI. He does not claim credit for the proof. No human expert has reviewed the proof yet.\par}
+
+\newpage
+\section{From distances to six linear inequalities}
+Charikar and Ramakrishnan \cite[Sections 4 and 5]{CR} identified the three-candidate optimum and an extremal family for unrestricted probabilities. We need the equality cases and control of sequences near the optimum. For this purpose we give a different global minimization argument in Sections 2--4. We first recall their reduction, keeping zero costs in the inequalities.
+
+We use the fractions of voters with each of the six rankings. For the analysis we allow real fractions, interpreted as six voter types with weights summing to one. Write $M_{ij}$ for the fraction preferring $i$ to $j$, with $M_{ii}=0$. Let $t_i$ and $\ell_i$ be the fractions ranking $i$ at the top and bottom, respectively. Write $\one$ for the all-ones column.
+
+\begin{lemma}\label{lem:metric}
+For $u\ge0$, a distribution $p$ guarantees distortion at most $1+u$ exactly when
+\begin{equation}\label{eq:six}
+     2(Mp)_i\le u(1-t_i),\qquad
+     2\ell_i p_i\le u(1-\ell_i)\qquad(i=1,2,3).
+\end{equation}
+\end{lemma}
+
+\textbf{Necessity.} Fix a nonempty proper subset $I$ of candidates. Put $h_v=0$ if $v$ ranks all of $I$ before its complement, and $h_v=1$ otherwise. Give $v$ distance $h_v+2$ to each candidate below every member of $I$, and $h_v$ to the others. This respects the ranking. Take the shortest-path pseudometric of the complete bipartite graph with these edge lengths. An indirect path from $v$ pays at least $h_v$ on its first edge. If the direct cost is $h_v+2$, its endpoint lies outside $I$. The last two edges cost at least two in total. Indeed, the last voter either has $h=1$ or pays two on the final edge. Thus no distance is shortened.
+
+For $I=\{i\}$, candidate $i$ costs $1-t_i$ and $j$ costs $2M_{ij}$ more. For $I$ the complement of $\{i\}$, both members of $I$ cost $1-\ell_i$ and $i$ costs $2\ell_i$ more. These are precisely the two rows in \eqref{eq:six}.
+
+\textbf{Sufficiency.} Relabel so that 1 minimizes cost and the distances from 1 are $x=(0,s,s+r)$, with $s,r\ge0$. If $i$ is at least as high as $j$ for $v$, then $x_i-x_j\le2d(v,1)$ and $d(v,i)-d(v,1)\le x_j$. The maximum gap is $s$ times the indicator that 1 is not top plus $r$ times the indicator that 3 is not bottom. If both occur, 3 precedes 1. For the second inequality take the least $x_j$ at or below $i$. Averaging gives
+\[
+ \begin{aligned}
+  2C_1&\ge s(1-t_1)+r(1-\ell_3),\\
+  C_2-C_1&\le sM_{12},\qquad C_3-C_1\le sM_{13}+r\ell_3 .
+ \end{aligned}
+\]
+Use the left inequality of \eqref{eq:six} for 1 and the right one for 3 with multipliers $s,r$. This bounds twice the expected excess cost by $2uC_1$, even when $C_1=0$.\hfill$\square$
+
+
+\topic{Related bounds for uniform lists}
+For an arbitrary number of candidates, Cai et al.\ \cite{CGRW} beat distortion three with constant list size. Jia and Peng \cite{JP} obtain $5/2+O(K^{-1/3})$ and a compression bound for lotteries with bounded individual distortions. Zheng \cite{Zheng} approximates unrestricted distortion with additive error $O(K^{-1/2})$ independent of the numbers of candidates and voters. Maissouradze \cite{GM} gives lower bounds for short lists and a construction with $K+1$ groups of candidates. Here the number of available candidates is fixed at three. This permits an exact coefficient by analyzing how the optimal probabilities move with the profile.
+\newpage
+\section{A reduction to three rankings}
+Write $1+u(P)$ and $1+u_K(P)$ for the profile optima with free and restricted probabilities. Scaling $p$ to $q=2p/u$ for $u>0$ gives
+\begin{equation}\label{eq:lp}
+ \beta(P)=\sup\{\one^Tq:q\ge0,\ Mq\le\one-t,\ \ell_iq_i\le1-\ell_i\},\qquad
+ u(P)=2/\beta(P).
+\end{equation}
+Conversely, normalize any feasible vector of positive sum. Such a vector exists by placing a small mass on a candidate who is sometimes top. An unbounded objective gives $u(P)=0$ by compactness of the probability simplex and closedness of \eqref{eq:six}.
+
+\topic{Which constraints must bind?}
+With two candidates and a nontrivial split $h,1-h$, the corresponding bounds on the two variables are $h/(1-h)$ and $(1-h)/h$. Their sum is at least two. To see sufficiency, if $i$ is optimal and $j$ is the other candidate, then $C_j-C_i\le M_{ij}d(i,j)$ while $2C_i\ge M_{ji}d(i,j)$. These follow voter by voter as in Lemma~\ref{lem:metric}. For a unanimous comparison choose the winner. A candidate always ranked below another can be erased without changing the minimum social cost, so in that case $u(P)\le1$.
+
+Suppose $u(P)>1$. As in \cite[Lemma 6]{CR}, all three rows of $Mq\le\one-t$ bind at any optimum. If row $i$ has slack, delete $i$, take a two-candidate solution of sum two and extend by zero. All rows except possibly $i$ hold. Each surviving top share can only increase upon deletion, and each old last share is at most the new share losing to the other survivor. Since $\beta(P)<2$, a small step toward this vector preserves feasibility and increases the objective, a contradiction.
+
+Put $x=M_{12},y=M_{31},z=M_{23}$. We have $\Delta=\det M=xyz+(1-x)(1-y)(1-z)>0$, since no comparison is unanimous. Consequently
+\begin{equation}\label{eq:obj}
+ \beta(P)=F(P):=\one^TM^{-1}(\one-t) \qquad\text{if }u(P)>1 .
+\end{equation}
+
+\begin{lemma}[Fixed weights]\label{lem:slice}
+Every profile with $\Delta>0$ is a convex combination of profiles supported on at most three rankings, all with the same $w=M^{-T}\one$. Their values of $F$ average to $F(P)$ with the same coefficients.
+\end{lemma}
+
+\textbf{Proof.} Hold $w$ fixed and vary the profile $P'$ in the simplex subject to $M(P')^Tw=\one$. The identity $M+M^T=\one\one^T-I$ makes $w^TM(P')^Tw$ constant. Since $w\ne0$, at most two new equations are independent. With four or more positive shares, a nonzero direction on their support preserves all equations including the sum. Move both ways to the ends of the feasible segment and iterate. At least one share disappears at each end.
+
+No such $M(P')$ is singular. Otherwise one of $x,y,z$ is zero and another is one, giving a zero column or row. A zero column is impossible. A zero first row would require $w_2+w_3=1$ and $zw_2=(1-z)w_3=1$, forcing a sum of at least four. Relabel for other rows. Finally $F(P')=w^T(\one-t(P'))$ is affine. No sign condition on $w$ was used.\hfill$\square$
+
+\newpage
+\section{The extremal profile}
+We minimize $F$ wherever $\Delta>0$. A ranking $132$ means $1$ above $3$ above $2$. Pad with zero shares if necessary and assign masses $r,s,v$ to three distinct rankings, in the indicated order. The following four representatives have orbits of sizes $6,6,6,2$ under renaming. Their orbits are disjoint and exhaust the $\binom63=20$ triples. With $A=\one^T\operatorname{adj}(M)(\one-t)$, expansion gives the table below.
+\[
+\begin{array}{lccc}
+\toprule
+\text{Rankings} & (x,y,z)&\Delta&A-2\Delta\\
+\midrule
+123,\ 132,\ 213 & (r+s,0,r+v)&sv &B\\
+123,\ 132,\ 231 & (r+s,v,r+v)&v(r+s)&T+rs\\
+123,\ 213,\ 312 & (r+v,v,r+s)&v(r+s)&T\\
+123,\ 231,\ 312 & (r+v,s+v,r+s)&rs+rv+sv&r^2+s^2+v^2-rs-rv-sv\\
+\bottomrule
+\end{array}
+\]
+\[
+\begin{aligned}
+ B&=r^3+3r^2s+2r^2v+3rs^2+rsv+2rv^2+s^3+v^3,\\
+ T&=r^3+2r^2s+2rs^2-3rsv+s^3-s^2v-sv^2+v^3 .
+\end{aligned}
+\]
+The first and fourth rows give $F\ge2$. The difference between rows two and three is $F_2-F_3=rs/\Delta$. Swap 1 and 3 in row three. This yields the family in \cite[Eq.~(3)]{CR},
+\[
+ \PP:\quad (P_{132},P_{231},P_{321})=(a,b,c)=(v,s,r),\quad c=1-a-b,
+ \qquad M_0=\begin{pmatrix}0&a&a\\1-a&0&b\\1-a&1-b&0\end{pmatrix}.
+\]
+Completing the square, with $0<a<1$, gives
+\begin{equation}\label{eq:sq}
+\begin{aligned}
+ F(\PP)&=\frac{(1+a)b^2+(a^2-a-1)b+a^2-a+1}{a(1-a)}
+ =g(a)+\frac{1+a}{a(1-a)}(b-b_0(a))^2,\\
+ b_0(a)&=\frac{1+a-a^2}{2(1+a)},\qquad
+ g(a)=\frac{a^4-6a^3-a^2+2a-3}{4a(a-1)(a+1)} .
+\end{aligned}
+\end{equation}
+Here $g'(a)=R(a)/(4a^2(1-a^2)^2)$, where
+\[
+ R(a)=a^6-2a^4+8a^3+10a^2-3 .
+\]
+Its derivative $2a(3a^4-4a^2+12a+10)$ is positive on $(0,1)$. The unique root there satisfies $0.47335594111<\alpha<0.47335594112$ by substitution. Put $b_*=b_0(\alpha)$, $c_*=1-\alpha-b_*$, and $P_*=P_0(\alpha,b_*)$. All three shares are positive. Thus $g(\alpha)\le g(1/2)<2$ is attained, and the extra $rs/\Delta$ in row two is strictly positive there. The only minimizing triples are relabelings of $P_*$.
+
+To pass from triples to all profiles, observe that on this family
+\[
+ w=\left(\frac{1-a-b(1-b)}{a(1-a)},\ \frac{1-b}{1-a},\ \frac b{1-a}\right)^T .
+\]
+At $P_*$ these entries are distinct. Different relabelings therefore have different $w$. If $F(P)$ is minimal, every term of positive weight in Lemma~\ref{lem:slice} must minimize $F$. Hence the decomposition cannot mix distinct minimizers.
+
+\newpage
+\section{Equality and stability near the worst profile}
+We must still show that the minimizing triple solves the lottery problem. Put $q=M^{-1}(\one-t)$ when the inverse exists. On $\PP$ its coordinates satisfy
+\[
+ q_2=\frac{a^2+ab-a+b}{a},\qquad
+ q_3=\frac{(1+a)c}{a},\qquad q_1=F-q_2-q_3 .
+\]
+Substitution of the rational bounds for $\alpha$ from Section 3 into these formulas, $b_0$ and $w$ gives
+\[
+\begin{array}{lll}
+ 1.132<w_1<1.134,&1.093<w_2<1.095,&0.804<w_3<0.806,\\
+ 0.836<q_1<0.837,&0.792<q_2<0.794,&0.319<q_3<0.321 .
+\end{array}
+\]
+Since $\ell=(1-\alpha,\alpha,0)^T$, all the bottom-share constraints in \eqref{eq:lp} are strict. For any feasible $q'$, $\one^Tq'=w^TMq'\le w^T(\one-t)=F$. Positivity of $w$ forces all three rows to bind at equality, so $q$ is the unique optimum. The same strict signs persist on a neighborhood of $P_*$. There $p(P)=q/F$ and $u(P)=2/F$ are smooth, and the six coefficients of $u$ in \eqref{eq:six} are bounded away from zero.
+
+By \eqref{eq:obj} and Section 3 no larger value of $u$ is possible. Rational shares are dense and give finite elections. Hence
+\begin{equation}\label{eq:constant}
+ \Ds=1+\us,\qquad \us=\frac{2}{g(\alpha)}=1.026128092909\ldots .
+\end{equation}
+Up to relabeling the only extremizer with real shares is $P_*$. Its masses on $132,231,321$ are about $(0.473356,0.423961,0.102683)$, and $p_*=p(P_*)$ is about $(0.429178,0.406842,0.163980)$.
+
+\topic{Equality for distances}
+At this lottery, take a pseudometric attaining equality with positive optimum cost. In the notation of Lemma~\ref{lem:metric}, strict slack in the right-hand constraints forces $r=0$, and $s>0$ since otherwise all costs agree. The positive weights force equality in all three averaged bounds and hence for each voter of positive weight. Thus $d(v,1)$ is zero if 1 is top and $s/2$ otherwise. For $j\ne1$, the increment is $s$ if 1 precedes $j$ and zero otherwise. These are exactly the three singleton distance tables up to scale. If $C_1=0$, the lower bound on $2C_1$ forces $s=r=0$, so all costs vanish.
+
+\topic{A uniform gap away from the extremizers}
+Suppose $u(P_j)\to\us$. Pass to a subsequence with $P_j\to P$. Eventually $u(P_j)>1$ and $F(P_j)\to g(\alpha)$. Choose a term of least $F$ in each decomposition of Lemma~\ref{lem:slice}. Its value also tends to $g(\alpha)$. Fix its ranking triple by another subsequence. In rows two and three of the table, \eqref{eq:sq} forces $a\to\alpha$ and $b\to b_*$ because $g$ diverges at both endpoints. The additional term $rs/\Delta$ then excludes row two. Rows one and four are already excluded.
+
+The chosen profiles therefore approach a relabeling of $P_*$. Their weights $w_j$, shared by $P_j$, have a finite limit $w$. Then $M(P)^Tw=\one$. The nonsingularity argument of Lemma~\ref{lem:slice} applies at the limit, so $F(P)=g(\alpha)$. Thus every limit is an extremizer. Outside any open set containing all of them, $u\le\us-\epsilon$ for some $\epsilon>0$.
+
+\newpage
+\section{A lower bound for every large list size}
+Set $N=K+1$. The key is to adjust the electorate so the unrestricted optimum uses exactly $N$ equal tickets. Any list with one fewer ticket will then face a sharp obstruction.
+
+\topic{Probability coordinates}
+On the family $\PP$ near $P_*$ write $u=u(\PP)$ and $p=p(\PP)$. The first two rows of $Mp=u(\one-t)/2$ give
+\[
+ p_1=1-\frac{u(1-a)}{2a},\qquad
+ p_3=\frac{u(1-b)/2-(1-a)p_1}{b},\qquad p_2=1-p_1-p_3 .
+\]
+By \eqref{eq:sq} the gradient of $u$ vanishes at $(\alpha,b_*)$. There the derivative of $z=(p_1,p_2)^T$ with respect to $(a,b)$ is
+\begin{equation}\label{eq:J}
+ J=\begin{pmatrix}
+ j & 0\\
+ (c_* j-p_{*,1})/b_* & (\us/2+p_{*,3})/b_*
+ \end{pmatrix},\qquad j=\frac{\us}{2\alpha^2},\qquad \det J>0 .
+\end{equation}
+The inverse function theorem gives a smooth inverse near $z_*=(p_{*,1},p_{*,2})^T$. Denote $u$ in these coordinates by $U(z)$. In particular $\nabla U(z_*)=0$.
+
+\begin{lemma}[Removing one ticket]\label{lem:ticket}
+If $m=Np$ is integral on this neighborhood of the family, then $K u_K(\PP)=N u$.
+\end{lemma}
+\textbf{Proof.} For any $K$-ticket vector $n$, put $\delta=n-m$. Its integer entries sum to $-1$. One of the three rows of $M_0\delta$ must be nonnegative.
+\[
+\begin{array}{ll}
+ \delta_1\le-1 & (M_0\delta)_1=a(-1-\delta_1)\ge0,\\
+ \delta_1\ge0,\ \delta_2\ge0 & (M_0\delta)_3=(1-a)\delta_1+(1-b)\delta_2\ge0,\\
+ \delta_1\ge0,\ \delta_2\le-1 & (M_0\delta)_2\ge c\delta_1\ge0
+ \quad(\delta_3\ge-\delta_1).
+\end{array}
+\]
+Since $2M_0m=Nu(\one-t)$, that row forces the lower bound. Conversely remove one occupied ticket from $m$. All six left sides of \eqref{eq:six} are coordinatewise nondecreasing, giving the reverse bound after division by $K$.\hfill$\square$
+
+\topic{From the local inverse to finite voters}
+Round the two coordinates of $Nz_*$ to nearest integers and complete to sum $N$. For all large $K$ the entries are positive and the inverse exists. The resulting point has $U(z)=\us-O(N^{-2})$ by Taylor's theorem. For fixed $K$, $u_K$ here is a finite minimum of maxima of six continuous ratios. Rational shares thus approach this value. More explicitly, take $N^2$ voters, use $\lfloor N^2a\rfloor$ and $\lfloor N^2b\rfloor$ of the first two types, and assign the rest to $321$. The six ratios have bounded profile derivatives uniformly over the probability simplex, so this rounding costs only $O(N^{-2})$. We obtain
+\begin{equation}\label{eq:lower}
+                         \Dk\ge 1+(N/K)\us-O(K^{-2}).
+\end{equation}
+
+
+\topic{Checking the example on page one}
+At $(a,b)=(19,17)/40$, substitution gives $q=(481,453,177)^T/570$. Its three bottom-share constraints are strict and $w$ is positive. Thus $p=(481,453,177)^T/1111$ and $u=1140/1111$. The integer argument above gives $1+1140/1110=75/37$.
+\newpage
+\section{The matching upper bound}
+For any profile take an unrestricted optimum $p$ and round $(K+2)p_i$ down for each $i$. The sum is an integer strictly larger than $K-1$. Discard any surplus. Nonnegativity in \eqref{eq:six} gives
+\[
+                         K u_K(P)\le (K+2)u(P).
+\]
+By the gap in Section 4, outside any fixed neighborhoods of the extremizers this is less than $N\us$ by an amount growing linearly in $K$. Inside the neighborhoods we need to save one more ticket. Relabel so that $P$ is near $P_*$.
+
+\topic{The cost of moving off the three-ranking face}
+Put $(a,b,c)=t(P)$ and $\eta=P_{123}+P_{213}+P_{312}$. Move these three masses to $132,231,321$, respectively, to obtain $P_0=\PP$. In reverse, each transfer changes one pairwise comparison while preserving $t$. Differentiating $F$ along such a change gives $dF=-w^T(dM)q$. At $P_*$ the derivatives per unit mass moved from the face into $123,213,312$ are
+\[
+              w_3q_2-w_2q_3,\qquad w_3q_1-w_1q_3,\qquad w_2q_1-w_1q_2.
+\]
+All three are positive by the intervals in Section 4. Even the last exceeds $1.093\cdot0.836-1.134\cdot0.794>0$. On shrinking the neighborhood the derivatives stay uniformly positive on the segment from $P_0$ to $P$. Integrate and use $u=2/F$ to get a constant $\lambda>0$ independent of $K$ with
+\begin{equation}\label{eq:off}
+                           u(P)\le u(P_0)-\lambda\eta.
+\end{equation}
+
+\topic{Rounding from $N$ to $K$}
+Write $v=Np(P)$, $f_i=v_i-\lfloor v_i\rfloor$ and $s=\sum f_i\in\{0,1,2\}$. Construct $n$ as follows. If $s=0$, remove one occupied ticket. If $s=1$, use $\lfloor v\rfloor$. If $s=2$, use $\lfloor v\rfloor+e_3$, where $e_i$ is a coordinate vector. In all cases $\delta=n-v$ has $\|\delta\|_\infty\le1$ and $M_0\delta\le0$. For the last case the three entries are
+\begin{equation}\label{eq:three}
+               -a(1-f_1),\qquad -cf_1-b(1-f_2),\qquad
+               -(1-a)f_1-(1-b)f_2 .
+\end{equation}
+Each entry of $M-M_0$ has magnitude at most $\eta$. Take a fixed $A_1\ge6/\min_i(1-t_i)$ throughout the neighborhood. In the first three constraints the required excess, multiplied by $K$, is
+\begin{equation}\label{eq:perturb}
+ \frac{2(Mn)_i}{1-t_i}=Nu(P)+\frac{2(M\delta)_i}{1-t_i}
+                    \le Nu(P)+A_1\eta .
+\end{equation}
+The other three constraints have uniform slack at $p(P)$ and $n/K-p(P)=O(K^{-1})$. Thus they also meet this bound for all large $K$. By \eqref{eq:off},
+\[
+              K u_K(P)\le N\us-(N\lambda-A_1)\eta\le N\us .
+\]
+Together with \eqref{eq:lower} this proves the limit in Theorem~\ref{th:main}. The next steps determine the size and sign of the smaller error.
+
+\newpage
+\section{An exact formula on the probability grid}
+\begin{theorem}\label{th:grid}
+There is a closed disk $B$ centered at $z_*$ in the inverse chart of Section 5 such that, for all sufficiently large $K$,
+\begin{equation}\label{eq:grid}
+                \Dk=1+\frac NK\max_{\substack{m\in\Z^2\\m/N\in B}} U(m/N).
+\end{equation}
+\end{theorem}
+\textbf{Proof.} Each grid point completes to an $N$-ticket distribution. Lemma~\ref{lem:ticket} and continuity under rational approximation give the lower bound. For the upper bound we sharpen the rounding rule to gain a quantity proportional to the distance from the grid.
+
+Keep $v,f,s$ from Section 6 and set
+\[
+ \rho=\begin{cases}
+ 0&s=0,\\
+ 1-\max_i f_i&s=1,\\
+ \min_i f_i&s=2 .
+ \end{cases}
+\]
+There is an integer vector $m'$ of sum $N$ within $\rho$ of $v$ in maximum norm. For $s=1$ round up only the largest fraction. For $s=2$ round down only the smallest. The error in the other two coordinates is bounded by $\rho$ since their absolute errors sum to $\rho$.
+
+Near $P_*$ take $0.47<a<0.48$, $0.42<b<0.43$, $c>0.09$. There is a separate vector $n$ of sum $K$ with $\|\delta\|_\infty\le1$ and $M_0\delta\le-(\rho/20)\one$ for $\delta=n-v$.
+\begin{itemize}[itemsep=3pt]
+\item For $s=0$ use Section 6. For $s=1$ round down. Each row sees two fractions of sum at least $\rho$, with coefficients greater than $0.4$.
+\item For $s=2$ and $1-f_1\ge\rho/4$, use \eqref{eq:three}. The three entries are at most $-a\rho/4,-c\rho,-0.4$ respectively, since $f_1\ge\rho$ and $f_1+f_2\ge1$.
+\item Otherwise $s=2$ and $1-f_1<\rho/4$. Use $\lfloor v\rfloor+e_1$. The three entries are
+\[
+ -a(f_2+f_3),\qquad (1-a)(1-f_1)-bf_3,\qquad (1-a)(1-f_1)-(1-b)f_2 .
+\]
+Since $f_2,f_3\ge\rho$, all three are at most $-\rho/20$.
+\end{itemize}
+Substituting into \eqref{eq:perturb} gives $K u_K(P)\le Nu(P)+A_1\eta-d\rho$ for some fixed $d>0$. Indeed $1-t_i\le1$ and the slack of the other rows after scaling grows linearly in $K$.
+
+Let $z_0$ be the first two optimal probabilities at $P_0$ and $z'$ the first two entries of $m'/N$. Smoothness on a fixed neighborhood gives $\|z'-z_0\|_\infty\le A_2\eta+\rho/N$. Now choose $B$ so the Lipschitz constant $L$ of $U$ in maximum norm satisfies $LA_2<\lambda/2$ and $L<d$. This is possible since $\nabla U(z_*)=0$. Then shrink the profile neighborhood so $z_0,z'$ lie in $B$ for large $K$. Combining with \eqref{eq:off},
+\[
+ K u_K(P)\le N U(z')-(N\lambda-A_1-NLA_2)\eta-(d-L)\rho\le N U(z').
+\]
+The grid maximum of $U$ tends to $\us$. Outside these neighborhoods the fixed gap of Section 4 and the coarse rounding bound of Section 6 suffice. This proves \eqref{eq:grid}.\hfill$\square$
+
+\newpage
+\section{The second-order correction}
+The optimal grid point need not be obtained by rounding each probability separately. Its asymptotic choice depends on the curvature of the unrestricted value in probability coordinates. Define
+\[
+ H=-\nabla^2_{a,b}u(\PP)\big|_{(\alpha,b_*)},\qquad
+ G=J^{-T}HJ^{-1}=(g_{ij})_{1\le i,j\le2},\qquad Q(h)=h^TGh.
+\]
+By stationarity $G=-\nabla^2 U(z_*)$. To compute it directly from \eqref{eq:sq}, put $v_0=(-b_0'(\alpha),1)^T$. Then
+\begin{equation}\label{eq:H}
+ H=\frac{2}{g(\alpha)^2}
+ \left[\frac{R'(\alpha)}{4\alpha^2(1-\alpha^2)^2}e_1e_1^T+
+       \frac{2(1+\alpha)}{\alpha(1-\alpha)}v_0v_0^T\right].
+\end{equation}
+Both matrices $H,G$ are positive definite. Using the interval for $\alpha$ in Section 3 and $-b_0'(a)=a(a+2)/(2(1+a)^2)$ in \eqref{eq:J} and \eqref{eq:H} gives
+\[
+ 2.99821<g_{11}<2.99822,\qquad 0.94671<g_{12}<0.94672,\qquad
+ 2.44018<g_{22}<2.44019 .
+\]
+
+\begin{theorem}\label{th:second}
+With $N=K+1$, the expansion is
+\begin{equation}\label{eq:expansion}
+ \Dk=\Ds+\frac{\us}{K}
+ -\frac{1}{2KN}\min_{m\in\Z^2}Q(m-Nz_*)+O(K^{-3}).
+\end{equation}
+The set of subsequential limits of $E_K=K^2(\Ds+\us/K-\Dk)$ is
+\begin{equation}\label{eq:radius}
+ [0,\Gamma],\qquad
+ \Gamma=\frac{g_{11}g_{22}(g_{11}+g_{22}-2g_{12})}{8\det G}
+        =0.5049848508\ldots .
+\end{equation}
+\end{theorem}
+
+\textbf{Proof of the expansion.} Shrink the disk if needed. Positive definiteness and Taylor's theorem bound $\us-U(z)$ below by a positive constant times $\|z-z_*\|^2$ on the disk. Rounding both coordinates of $Nz_*$ yields a loss of order at most $N^{-2}$. Hence a maximizing index in \eqref{eq:grid} satisfies $\|m-Nz_*\|=O(1)$. The same holds for any minimizing index in \eqref{eq:expansion} by comparison with the same rounded point. For all these indices,
+\[
+ U(m/N)=\us-\frac{Q(m-Nz_*)}{2N^2}+O(N^{-3}).
+\]
+The third derivatives are bounded on the disk, so the remainder is uniform. Evaluate at both optimizing indices to bound the maximum from both sides and multiply by $N/K$. This proves \eqref{eq:expansion} without assuming that the two optimizers coincide.
+
+\topic{Which fractional parts occur?}
+The polynomial $R$ is irreducible over the rationals. Here is a short check over $\mathbb F_{13}$. Reduce powers modulo $R$ using $X^6=2X^4-8X^3-10X^2+3$. For $j=2,3$ the remainders of $X^{13^j}$, respectively, are
+\[
+ -2X^5-3X^4+2X^3+5X^2+1,\quad
+ 3X^5+X^4-2X^3-6X^2+2X-2 .
+\]
+Subtracting $X$ from each gives gcd one with $R$ by the Euclidean algorithm. This rules out factors of degrees $1,2,3$, since every monic irreducible of degree $d$ divides $X^{13^d}-X$. Any nontrivial factorization of a sextic would contain such a factor.
+
+\newpage
+\section{The range of the correction}
+Substituting $b=b_0(a)$ into the probabilities on the face gives $p_{*,i}=B_i(\alpha)/B_0(\alpha)$ for $i=1,2$, with
+\[
+ \begin{aligned}
+ B_0(X)&=X^4-6X^3-X^2+2X-3,\\
+ B_1(X)&=X^4-2X^3-5X^2-2X+1,\\
+ B_2(X)&=2(X-1)(X+1)(X^2-X+1).
+ \end{aligned}
+\]
+The determinant of their coefficient matrix for $X^4,X^3,X^2$ is $48$. All degrees are below six, so $1,p_{*,1},p_{*,2}$ are rationally independent. The sequence $Nz_*$ modulo $\Z^2$ is therefore dense in the two-dimensional torus. Indeed, for each nonzero $h\in\Z^2$ the average of $\exp(2\pi i Nh^T z_*)$ tends to zero by the geometric sum formula. Approximation by trigonometric polynomials gives convergence to the uniform integral for continuous functions. A nonnegative continuous function supported inside any open disk with positive integral then gives infinitely many visits.
+
+\topic{The largest distance to the lattice}
+Put $d_Q(x)=\min_{m\in\Z^2}Q(m-x)$. In the inner product defined by $G$, the triangle with vertices $0,e_1,e_2$ has circumcenter $s=\tfrac12G^{-1}(g_{11},g_{22})^T$. For any integers $i,j$,
+\[
+ \begin{aligned}
+ Q((i,j)^T-s)-Q(s)
+   &=(g_{11}-g_{12})i(i-1)+(g_{22}-g_{12})j(j-1)\\
+   &\quad+g_{12}(i+j)(i+j-1)\ \ge\ 0 .
+ \end{aligned}
+\]
+The signs follow from the bounds on $G$ and $k(k-1)\ge0$ for integers. Thus $d_Q(s)=Q(s)$. Conversely, for $x=\sum_\nu\lambda_\nu v_\nu$ a convex combination of the three vertices,
+\[
+             \sum_\nu\lambda_\nu Q(v_\nu-x)=Q(s)-Q(x-s)\le Q(s).
+\]
+At least one vertex has squared distance at most $Q(s)$. The reflected triangle covers the rest of the unit square. Thus $d_Q$ has maximum $Q(s)$ and minimum zero. It is continuous, since on a bounded square only finitely many lattice points can minimize. The torus is connected, so its image is the full interval. By \eqref{eq:expansion},
+\[
+                    E_K=\frac{K}{2N}d_Q(Nz_*)+O(K^{-1}).
+\]
+Density now proves \eqref{eq:radius}, since $Q(s)/2=\Gamma$. In particular $\Gamma<0.505$ by the displayed intervals for $G$. This proves the upper inequality in Theorem~\ref{th:main}. For strict positivity, no rational grid point can equal $z_*$, the unique maximizer of $U$ on the entire disk $B$. Hence the finite maximum in \eqref{eq:grid} is strictly less than $\us$. This proves both theorems.\hfill$\square$
+
+\topic{Limits of the result}
+The irrationality of $\alpha$ means that no single finite electorate realizes $\Ds$. The suprema allow the electorate to vary with $K$. We give no minimum threshold for \eqref{eq:grid} and no formula for all small $K$. The conclusion concerns a single winner, exactly three available candidates and a deterministic choice of the list.
+
+\newpage
+\section{A note on two stationary points}
+The classification in Sections 2--4 recovers the extremal family and value of Charikar and Ramakrishnan \cite{CR}. For clarity we record a local distinction in Section 5.3 of arXiv:2111.03694v1, pp.~15--16. Two points described there as local minima admit feasible directions of decrease. This observation does not change their conclusion about three candidates.
+
+Use $(x,y,z)$ from Section 2. For a base point $v$ and direction $d$, compare the sign of $F(v+\tau d)-F(v)$ by multiplying this difference by $\Delta(v+\tau d)>0$. Denote the resulting polynomial by $B_d(\tau)$. The identities below follow by substituting the indicated shares into $A-F(v)\Delta$ from Section 3.
+
+\textbf{Case I.} The shares on $132,231,321,312$ are $(1-y,z,1-x-z,x+y-1)$. At $v=(1/2,3-\sqrt6,\sqrt6-2)$ all four are positive and $F(v)=\sqrt6-1/2$. We obtain
+\[
+ B_{(1,1,1)}(\tau)=\tfrac32(2\sqrt6-5)\tau^2,\qquad
+ B_{(1,0,0)}(\tau)=2(\sqrt6-2)\tau^2 .
+\]
+The signs are opposite for all small nonzero $\tau$.
+
+\textbf{Case II.} The shares on $132,231,321,213$ are $(x,x+y+z-1,1-x-z,1-x-y)$. At $v=(1/3,1/3,1/3)$ we have $F(v)=2$. Along $d=(1,1,0)$ the shares become $(1/3+\tau,2\tau,1/3-\tau,1/3-2\tau)$, all positive for $0<\tau<1/6$. Yet
+\[
+                     B_{(1,1,0)}(\tau)=\tau^2(6\tau-1)/3 <0
+                     \qquad(0<\tau<1/6).
+\]
+The fixed-weight decomposition avoids any need to classify local minima on these three-dimensional regions.
+
+\begin{thebibliography}{9}\small
+\bibitem{CR} M. Charikar and P. Ramakrishnan.
+\href{https://arxiv.org/abs/2111.03694}{Metric distortion bounds for randomized social choice}.
+\href{https://doi.org/10.1137/1.9781611977073.116}{SODA 2022}, pp.~2986--3004.
+\bibitem{CGRW} Z. Cai, D. D. Gao, P. Ramakrishnan and K. Wang.
+\href{https://arxiv.org/abs/2602.08871}{Distortion of metric voting with bounded randomness}. arXiv:2602.08871, 2026.
+\bibitem{JP} J. Jia and B. Peng.
+\href{https://arxiv.org/abs/2608.26854}{Robust lottery compression for metric voting: A transfer principle for bounded randomness}. arXiv:2608.26854, 2026.
+\bibitem{Zheng} Y. Zheng.
+\href{https://doi.org/10.5281/zenodo.25117691}{Metric distortion of uniform voting lists and distinct committees}. Zenodo, 2026.
+\bibitem{GM} G. Maissouradze.
+\href{https://github.com/PatatePatatePatate/two-candidate-distortion/tree/3a1b1f77b1dcc6555a78fe4c9b649c81f8cee07b}{Lower bounds for the metric distortion of short lotteries}. Version of 23 December 2026.
+\end{thebibliography}
+\end{document}
