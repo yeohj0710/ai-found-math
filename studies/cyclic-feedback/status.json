@@ -33,8 +33,8 @@
     "ko": "있음. Claude Opus 5.6(Anthropic)이 영문 원고에서 정리 1부터 3까지와 따름정리, 보조정리 4와 5를 다시 유도했고 빈틈을 찾지 못했습니다. 앞서 Codex의 GPT-6 검토자들이 각 부분과 합친 증명을 확인했습니다. 따로 연 대화에서 Claude Opus 5.6이 영문 증명 전체를 정리부터 다시 따라가며 한 번 더 확인했고 오류를 찾지 못했습니다. 인용한 다른 논문의 정리와 국문 원고는 검토하지 않았습니다."
   },
   "lean": {
-    "en": "None.",
-    "ko": "없습니다."
+    "en": "In part. The first sentence of Theorem 1, the order g² / ln ln g of the smallest digraph, is proved in Lean 4 with Mathlib, lower and upper bound. The additions to Theorem 1 (strong connection, uniqueness, every minimum set) and Theorems 2 and 3 are not. The Lean kernel and the separate checker nanoda accept the proof. The Lean files were written by Claude Opus 5.6, and a second session of the same model checked that the statements match the paper.",
+    "ko": "일부를 증명했습니다. 정리 1의 첫 문장, 곧 가장 작은 유향 그래프의 정점 수가 g²/ln ln g에 비례한다는 것을 상한과 하한 모두 Lean 4와 Mathlib로 증명했습니다. 정리 1의 나머지 내용(강한 연결, 유일성, 모든 최소 집합이 순환을 포함하는 경우)과 정리 2, 3은 Lean으로 증명하지 않았습니다. Lean과, 따로 만든 검사기 nanoda가 모두 통과시켰습니다. Lean 파일은 Claude Opus 5.6이 썼고, 같은 모델의 다른 세션이 Lean 문장과 논문이 같은 뜻인지 확인했습니다."
   },
   "human_expert_review": {
     "en": "None yet.",
