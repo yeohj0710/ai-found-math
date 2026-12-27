@@ -26,3 +26,5 @@ studies/gaussian-bh-eigenvalue/** whitespace=-blank-at-eol,-blank-at-eof,-space-
 studies/gaussian-bh-eigenvalue/paper/**/*.pdf binary
 studies/cyclic-feedback/** whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab,cr-at-eol
 studies/cyclic-feedback/paper/**/*.pdf binary
+studies/directed-cut-limits/** whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab,cr-at-eol
+studies/directed-cut-limits/paper/**/*.pdf binary
