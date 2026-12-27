@@ -22,3 +22,5 @@ studies/directed-ldd-minor-free/** whitespace=-blank-at-eol,-blank-at-eof,-space
 studies/directed-ldd-minor-free/paper/**/*.pdf binary
 studies/greedy-bpe/** whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab,cr-at-eol
 studies/greedy-bpe/paper/**/*.pdf binary
+studies/gaussian-bh-eigenvalue/** whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab,cr-at-eol
+studies/gaussian-bh-eigenvalue/paper/**/*.pdf binary

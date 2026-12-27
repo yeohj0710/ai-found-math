@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 258" width="1000" height="258" role="img" aria-labelledby="title">
+<title id="title">Exit layer of two nested convex sets, with two translations at the same time</title>
+<defs>
+  <marker id="head" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#142833"/></marker>
+  <clipPath id="band"><path d="M90 0H492V258H90Z"/></clipPath>
+  <clipPath id="left"><path d="M0 0H90V258H0Z M492 0H580V258H492Z"/></clipPath>
+</defs>
+<rect x="1" y="1" width="998" height="256" rx="10" fill="#f7faf9"/>
+<ellipse cx="297" cy="124" rx="241" ry="101" transform="rotate(-6 297 124)" stroke="#37605e" stroke-width="2.5" fill="#bfdfd9"/>
+<ellipse cx="263" cy="128" rx="133" ry="67" transform="rotate(-6 263 128)" fill="#fff" stroke="#125450" stroke-width="2.5"/>
+<path d="M90 8V250 M492 8V250" stroke="#6e817f" stroke-width="2" stroke-dasharray="7 6"/>
+<path d="M1 0H555V258H1Z" clip-path="url(#left)" fill="#f7faf9" opacity=".7"/>
+<g fill="#142833" font-family="New Computer Modern,serif" font-size="26" font-style="italic">
+ <text x="220" y="114">K<tspan baseline-shift="sub" font-size="18">j</tspan></text>
+ <text x="397" y="77">B<tspan baseline-shift="sub" font-size="18">j</tspan></text>
+ <text x="526" y="214">K<tspan baseline-shift="sub" font-size="18">j−1</tspan></text>
+ <text x="105" y="35">C<tspan baseline-shift="sub" font-size="18">0</tspan></text>
+</g>
+<path d="M515 203L477 183" stroke="#4e6264" fill="none" stroke-width="1.8"/>
+<path d="M310 143H455 M310 143H165" stroke="#142833" stroke-width="2.5" marker-end="url(#head)" fill="none"/>
+<circle cx="310" cy="143" r="4.5" fill="#142833"/>
+<circle cx="455" cy="143" r="6" fill="#b5522c" stroke="#fff" stroke-width="2"/>
+<g fill="#142833" font-family="New Computer Modern,serif" font-size="24" font-style="italic">
+ <text x="165" y="173">−t<tspan baseline-shift="sub" font-size="17">j</tspan> v</text>
+ <text x="405" y="173">t<tspan baseline-shift="sub" font-size="17">j</tspan> v</text>
+</g>
+<path d="M615 30V228" stroke="#c1cecb" stroke-width="2"/>
+<path d="M653 191H965 M810 56V209" stroke="#647578" stroke-width="1.8"/>
+<path d="M653 191C699 191 688 64 730 64S763 191 810 191" fill="#d1e6e3" stroke="#125450" stroke-width="3"/>
+<path d="M810 191C856 191 845 64 887 64S920 191 965 191" fill="#f7ddcd" stroke="#b5522c" stroke-width="3"/>
+<path d="M730 63V192 M887 63V192" stroke="#657b7a" stroke-width="1.5" stroke-dasharray="5 5"/>
+<g fill="#142833" font-family="New Computer Modern,serif" font-size="24" font-style="italic" text-anchor="middle">
+ <text x="730" y="226">−t<tspan baseline-shift="sub" font-size="17">j</tspan></text><text x="810" y="226" font-style="normal">0</text>
+ <text x="887" y="226">t<tspan baseline-shift="sub" font-size="17">j</tspan></text>
+</g>
+</svg>
