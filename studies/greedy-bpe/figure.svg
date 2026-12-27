@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="610" viewBox="0 0 1200 610" role="img" aria-labelledby="title desc">
+<title id="title">One merge saved per cell</title>
+<desc id="desc">The same 16-letter input yields nine tokens after three greedy merges and six after five alternative merges. Adding the merges and remaining tokens gives costs of twelve and eleven.</desc>
+<rect width="1200" height="610" fill="#fff"/>
+<g font-family="Arial, sans-serif" fill="#172f40">
+<text x="50" y="65" font-weight="bold" font-size="39">One move saved per cell</text>
+<text x="50" y="110" font-size="22" fill="#4d6474">Each box shows the letters represented by one remaining token.</text>
+<path d="M50 144h1100M50 324h1100M50 504h1100" stroke="#c5d6dd"/>
+<text x="50" y="183" font-size="21" font-weight="bold" fill="#245e81">GREEDY</text>
+<text x="310" y="183" font-size="22">3 merges + 9 tokens</text>
+<text x="1115" text-anchor="end" y="183" font-size="23" font-weight="bold" fill="#245e81">Cost 12</text>
+<rect x="51" y="205" width="131" height="76" rx="8" stroke="#245e81" stroke-width="1.6" fill="#e2f0f8"/>
+<text x="82" y="254" text-anchor="middle" font-size="31" fill="#245e81" font-weight="bold">A</text>
+<text x="151" y="254" text-anchor="middle" font-size="31" fill="#245e81" font-weight="bold">B</text>
+<rect x="189" y="205" width="200" height="76" rx="8" stroke="#245e81" stroke-width="1.6" fill="#e2f0f8"/>
+<text x="220" y="254" text-anchor="middle" font-size="31" fill="#245e81" font-weight="bold">C</text>
+<text x="289" y="254" text-anchor="middle" font-size="31" fill="#245e81" font-weight="bold">D</text>
+<text x="358" y="254" text-anchor="middle" font-size="31" fill="#245e81" font-weight="bold">C</text>
+<rect x="396" y="205" width="62" height="76" rx="8" stroke="#245e81" stroke-width="1.6" fill="#e2f0f8"/>
+<text x="427" y="254" text-anchor="middle" font-size="31" fill="#245e81" font-weight="bold">B</text>
+<rect x="465" y="205" width="62" height="76" rx="8" stroke="#245e81" stroke-width="1.6" fill="#e2f0f8"/>
+<text x="496" y="254" text-anchor="middle" font-size="31" fill="#245e81" font-weight="bold">D</text>
+<rect x="534" y="205" width="131" height="76" rx="8" stroke="#245e81" stroke-width="1.6" fill="#e2f0f8"/>
+<text x="565" y="254" text-anchor="middle" font-size="31" fill="#245e81" font-weight="bold">A</text>
+<text x="634" y="254" text-anchor="middle" font-size="31" fill="#245e81" font-weight="bold">B</text>
+<rect x="672" y="205" width="62" height="76" rx="8" stroke="#245e81" stroke-width="1.6" fill="#e2f0f8"/>
+<text x="703" y="254" text-anchor="middle" font-size="31" fill="#245e81" font-weight="bold">D</text>
+<rect x="741" y="205" width="62" height="76" rx="8" stroke="#245e81" stroke-width="1.6" fill="#e2f0f8"/>
+<text x="772" y="254" text-anchor="middle" font-size="31" fill="#245e81" font-weight="bold">A</text>
+<rect x="810" y="205" width="200" height="76" rx="8" stroke="#245e81" stroke-width="1.6" fill="#e2f0f8"/>
+<text x="841" y="254" text-anchor="middle" font-size="31" fill="#245e81" font-weight="bold">C</text>
+<text x="910" y="254" text-anchor="middle" font-size="31" fill="#245e81" font-weight="bold">D</text>
+<text x="979" y="254" text-anchor="middle" font-size="31" fill="#245e81" font-weight="bold">C</text>
+<rect x="1017" y="205" width="131" height="76" rx="8" stroke="#245e81" stroke-width="1.6" fill="#e2f0f8"/>
+<text x="1048" y="254" text-anchor="middle" font-size="31" fill="#245e81" font-weight="bold">A</text>
+<text x="1117" y="254" text-anchor="middle" font-size="31" fill="#245e81" font-weight="bold">B</text>
+<text x="50" y="363" font-size="21" font-weight="bold" fill="#096953">COMPARISON</text>
+<text x="310" y="363" font-size="22">5 merges + 6 tokens</text>
+<text x="1115" text-anchor="end" y="363" font-size="23" font-weight="bold" fill="#096953">Cost 11</text>
+<rect x="51" y="385" width="131" height="76" rx="8" stroke="#096953" stroke-width="1.6" fill="#dcf3e9"/>
+<text x="82" y="434" text-anchor="middle" font-size="31" fill="#096953" font-weight="bold">A</text>
+<text x="151" y="434" text-anchor="middle" font-size="31" fill="#096953" font-weight="bold">B</text>
+<rect x="189" y="385" width="200" height="76" rx="8" stroke="#096953" stroke-width="1.6" fill="#dcf3e9"/>
+<text x="220" y="434" text-anchor="middle" font-size="31" fill="#096953" font-weight="bold">C</text>
+<text x="289" y="434" text-anchor="middle" font-size="31" fill="#096953" font-weight="bold">D</text>
+<text x="358" y="434" text-anchor="middle" font-size="31" fill="#096953" font-weight="bold">C</text>
+<rect x="396" y="385" width="200" height="76" rx="8" stroke="#096953" stroke-width="1.6" fill="#dcf3e9"/>
+<text x="427" y="434" text-anchor="middle" font-size="31" fill="#096953" font-weight="bold">B</text>
+<text x="496" y="434" text-anchor="middle" font-size="31" fill="#096953" font-weight="bold">D</text>
+<text x="565" y="434" text-anchor="middle" font-size="31" fill="#096953" font-weight="bold">A</text>
+<rect x="603" y="385" width="200" height="76" rx="8" stroke="#096953" stroke-width="1.6" fill="#dcf3e9"/>
+<text x="634" y="434" text-anchor="middle" font-size="31" fill="#096953" font-weight="bold">B</text>
+<text x="703" y="434" text-anchor="middle" font-size="31" fill="#096953" font-weight="bold">D</text>
+<text x="772" y="434" text-anchor="middle" font-size="31" fill="#096953" font-weight="bold">A</text>
+<rect x="810" y="385" width="200" height="76" rx="8" stroke="#096953" stroke-width="1.6" fill="#dcf3e9"/>
+<text x="841" y="434" text-anchor="middle" font-size="31" fill="#096953" font-weight="bold">C</text>
+<text x="910" y="434" text-anchor="middle" font-size="31" fill="#096953" font-weight="bold">D</text>
+<text x="979" y="434" text-anchor="middle" font-size="31" fill="#096953" font-weight="bold">C</text>
+<rect x="1017" y="385" width="131" height="76" rx="8" stroke="#096953" stroke-width="1.6" fill="#dcf3e9"/>
+<text x="1048" y="434" text-anchor="middle" font-size="31" fill="#096953" font-weight="bold">A</text>
+<text x="1117" y="434" text-anchor="middle" font-size="31" fill="#096953" font-weight="bold">B</text>
+<text x="50" y="553" font-size="23" font-weight="bold">Two extra merges leave three fewer tokens.</text>
+<text x="50" y="585" font-size="20" fill="#4d6474">Across many tagged cells, the saved moves can combine whole copies of a period.</text>
+</g>
+</svg>
