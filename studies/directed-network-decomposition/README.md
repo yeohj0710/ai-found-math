@@ -23,7 +23,7 @@ The figure shows nine players in three teams. In each team they beat each other 
 | Human role | HyeongJun Yeo, College of Pharmacy, Yonsei University, set the research goal, ran the AI and publishes the result. The AI found the proof. Yeo does not claim credit for it. |
 | Computer checks | Yes. All four statements are proved in Lean 4. The Lean kernel and the separate checker nanoda accept them. A short Python program also tries every colouring of six small examples of the lower bound. The text of the paper itself is not machine-checked. |
 | Second AI review | Yes, by the same model. Another Claude Opus 5.6 session checked that the four Lean statements mean what the paper claims and read the paper’s proof against the Lean files. It found no wrong step. It found one missing hypothesis in the text, which was added. It did not read every line of the Lean proofs. A shared blind spot is possible. |
-| Lean proof | The whole result. Lean 4 proves both theorems and shows that both are sharp up to the constant, with the standard axioms only. The short argument for undirected graphs in Section 1 is not formalized. Whether the Lean statements match the paper still has to be read by a person. |
+| Lean proof | The whole result. Lean 4 proves both theorems and shows that both are sharp up to the constant, with the standard axioms only. A variant of the short argument for undirected graphs in Section 1 is proved as well. Whether the Lean statements match the paper still has to be read by a person. |
 | Human expert review | None yet. |
 | Prior work | Keevash, Li, Mohar and Reed proved the lower bound and an upper bound with logarithmic factors in 2013, and mention a conjecture of Mohar that there is no logarithm for two colours. For undirected graphs the decomposition follows from Linial and Saks (1993) and the method of Papasoglu. An AI search found no version without logarithms for digraphs. Some sources were not searched, so this does not establish priority. |
 
@@ -38,7 +38,7 @@ The figure shows nine players in three teams. In each team they beat each other 
 | 사람이 한 일 | 여형준(연세대학교 약학대학)은 연구 목표를 정하고 AI를 실행했으며 결과를 공개합니다. 증명은 AI가 찾았습니다. 여형준은 증명을 자기 공로로 내세우지 않습니다. |
 | 컴퓨터 검산 | 있음. 네 정리를 모두 Lean 4로 증명했습니다. Lean과, 따로 만든 검사기 nanoda가 모두 오류 없이 통과시켰습니다. 하한을 보이는 작은 예 여섯 개는 짧은 Python 프로그램으로 색칠을 전부 시험했습니다. 논문에 글로 쓴 설명은 기계가 확인하지 않았습니다. |
 | 다른 AI의 검토 | 있음, 다만 같은 모델입니다. 따로 연 Claude Opus 5.6 세션이 Lean 문장 네 개가 논문의 정리와 같은 뜻인지 확인했고, 논문의 증명을 Lean 파일과 맞춰 읽었습니다. 틀린 단계는 찾지 못했습니다. 빠진 가정 하나를 찾아 논문에 넣었습니다. Lean 증명을 한 줄씩 다 읽지는 않았습니다. 같은 모델이라 똑같은 실수를 놓쳤을 수도 있습니다. |
-| Lean 증명 | 결과 전체를 증명했습니다. 두 정리와, 상수를 빼면 더 줄일 수 없다는 것까지 Lean 4로 증명했고 표준 공리만 썼습니다. 1절에 있는 양방향 그래프의 짧은 증명은 Lean으로 옮기지 않았습니다. Lean에 적은 문장이 논문과 같은 뜻인지는 사람이 읽어 봐야 합니다. |
+| Lean 증명 | 결과 전체를 증명했습니다. 두 정리와, 상수를 빼면 더 줄일 수 없다는 것까지 Lean 4로 증명했고 표준 공리만 썼습니다. 1절에 있는 양방향 그래프의 짧은 증명도 조금 바꾼 형태로 Lean에 옮겼습니다. Lean에 적은 문장이 논문과 같은 뜻인지는 사람이 읽어 봐야 합니다. |
 | 사람 전문가의 검토 | 아직 없습니다. |
 | 선행 연구 | Keevash, Li, Mohar, Reed가 2013년에 순환 길이의 하한을 증명했고, 상한은 로그가 붙은 꼴로 증명했습니다. 그 논문은 색이 두 개면 로그를 뺄 수 있다는 Mohar의 추측을 소개합니다. 모든 길이 양방향인 그래프의 경우는 Linial과 Saks(1993)의 결과와 Papasoglu의 방법으로 이미 알 수 있습니다. AI가 문헌을 찾아봤지만 일방통행 그래프에서 로그가 없는 결과는 보지 못했습니다. 찾아보지 못한 문헌도 있어서, 전에 없던 결과라고 말할 수는 없습니다. |
 
