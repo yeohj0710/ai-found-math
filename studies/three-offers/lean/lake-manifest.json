@@ -91,6 +91,6 @@
    "inputRev": "v4.37.0",
    "inherited": true,
    "configFile": "lakefile.toml"}],
- "name": "three-offers",
+ "name": "«three-offers»",
  "lakeDir": ".lake",
  "fixedToolchain": false}
