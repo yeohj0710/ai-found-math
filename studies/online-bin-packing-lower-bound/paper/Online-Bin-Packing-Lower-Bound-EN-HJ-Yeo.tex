@@ -363,7 +363,7 @@ HyeongJun Yeo set the research goal and ran GPT-6.3 Astra (OpenAI) in Codex. The
 
 Claude Opus 5.6 (Anthropic) read the whole proof and found no gap. With its own program, written from the statement and Sections 3 to 9 only, it recomputed the stop coefficients, offline costs and item weights and found the same bound at depths 1 to 6 (depth 2 gives 1.542784520462848, the limit 1.542784537654672851759241300...). At depth two it searched bin contents with actual sizes and both extreme adaptive sizes and obtained the caps 300 and 288 for bins opened by V and W and 301 for bins with U (sampled). It did not separately re-derive the median rule for arbitrary lengths beyond reading it.
 
-Human expert review: None yet. There is no Lean verification of this proof. We make no claim of priority.
+Human expert review: None yet. Lean 4 proves the bound at depth two, 1.5427845, but not the slightly larger limit. We make no claim of priority. (Corrected on 28 December 2026.)
 
 \begin{thebibliography}{9}\small
 \bibitem{bbdel} J. Balogh, J. Békési, G. Dósa, L. Epstein and A. Levin.

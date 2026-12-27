@@ -24,4 +24,4 @@ To judge the statements, read Defs.lean: `Walk`, `Reach`, `Feasible`, `IsCut`, `
 
 This is Theorem 1 of the paper without its additions. Not covered: layered acyclic or unit-cost examples, the running time of the rounding, the hardness of approximation, the communication networks and the bound on the length of a directed cycle. The equality of the linear program with the maximum flow is the usual duality and is not proved here either. The constants differ from those in the paper. The lower bounds exceed 1 only for extremely large `k` (`log log k > 36`, or `log* k > 6`). Two steps are organised differently: random numbers are replaced by one choice per step that is good on average, and the random windows are counted instead of sampled.
 
-The `lake` commands were not run on the machine that made the proof. There the modules were compiled one by one against an existing Mathlib build of the same version.
+The modules were first compiled one by one against an existing Mathlib build of the same version. Later `lake build` was run to the end on a copy of these files, with the Mathlib packages already on the machine. A fresh download of Mathlib was not tested.

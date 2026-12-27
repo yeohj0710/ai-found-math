@@ -23,6 +23,6 @@ This is Theorem 1 of the paper without its additions. Not covered: that the exam
 
 The construction is the one in the paper with small changes: all blocks have the same length, the least number of vertices is proved but not that the least set is unique, and the random windows are counted instead of sampled. The modules Network to Skew are the same as in the Lean proof of the study on ordered cuts in this repository, apart from names.
 
-The `lake` commands were not run on the machine that made the proof. There the modules were compiled one by one against an existing Mathlib build of the same version.
+The modules were first compiled one by one against an existing Mathlib build of the same version. Later `lake build` was run to the end on a copy of these files, with the Mathlib packages already on the machine. A fresh download of Mathlib was not tested.
 
 The Lean proof was written by Claude Opus 5.6. No human expert has reviewed it. The files are free to use with attribution (MIT license).

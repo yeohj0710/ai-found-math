@@ -28,6 +28,6 @@ What a reader still has to check: Lean checks the proofs, not whether these defi
 
 Optional: a second kernel. `leanexport DirectedDecomposition.Main -- Decomp.netdecomp Decomp.netdecomp_sharp Decomp.girth_upper Decomp.girth_lower` writes about 100 MB, which `nanoda_bin` checked without errors. Undirected.lean was checked the same way in a separate run.
 
-The `lake` commands were not run on the machine that made the proof. There the modules were compiled one by one with `lean` against an existing Mathlib build of the same version.
+The modules were first compiled one by one against an existing Mathlib build of the same version. Later `lake build` was run to the end on a copy of these files, with the Mathlib packages already on the machine. A fresh download of Mathlib was not tested.
 
 The Lean proof was written by Claude Opus 5.6. No human expert has reviewed it. The files are free to use with attribution (MIT license).

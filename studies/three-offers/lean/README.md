@@ -19,4 +19,4 @@ To judge the statements, read the definitions `Offers` and `payoff` (Offers.lean
 
 The proof follows the paper with one shortcut: the third offer is not replaced by a law on finitely many points, only its continuation values are used. The integer polynomials of section 5 are multiplied and tested by the Lean kernel (`decide +kernel`), not by an external program.
 
-The `lake` commands were not run on the machine that made the proof. There the modules were compiled one by one against an existing Mathlib build of the same version.
+The modules were first compiled one by one against an existing Mathlib build of the same version. Later `lake build` was run to the end on a copy of these files, with the Mathlib packages already on the machine. A fresh download of Mathlib was not tested.

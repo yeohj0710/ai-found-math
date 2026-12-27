@@ -19,4 +19,4 @@ An algorithm is a function from the list of sizes seen so far, ending with the c
 
 This is the case of depth two in the paper (15 possible stops). The value 1.542784537... for all depths, and randomized algorithms, are not covered. The value 1.5427845 is slightly below the exact root for depth two, 1.54278452046... The best earlier bound we know, by Balogh, Bekesi, Dosa, Epstein and Levin, is about 1.542780906.
 
-The `lake` commands were not run on the machine that made the proof. There the modules were compiled one by one against an existing Mathlib build of the same version.
+The modules were first compiled one by one against an existing Mathlib build of the same version. Later `lake build` was run to the end on a copy of these files, with the Mathlib packages already on the machine. A fresh download of Mathlib was not tested.
