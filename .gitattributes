@@ -32,3 +32,5 @@ studies/gaussian-bh-finite-families/** whitespace=-blank-at-eol,-blank-at-eof,-s
 studies/gaussian-bh-finite-families/paper/**/*.pdf binary
 studies/ordered-shortest-paths/** whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab,cr-at-eol
 studies/ordered-shortest-paths/paper/**/*.pdf binary
+studies/directed-cycle-decompositions/** whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab,cr-at-eol
+studies/directed-cycle-decompositions/paper/**/*.pdf binary

@@ -2,7 +2,7 @@
 
 [한국어](README.ko.md) | [Website](https://hyeongjunyeo.vercel.app/en/math) | [Machine-readable index](studies.json)
 
-This repository holds 48 studies whose proofs or constructions were found by AI systems from OpenAI, mostly GPT-6.3 Astra. H. J. Yeo set the goals, ran the AI and publishes the results so that researchers can check and use them. Yeo is a pharmacy student, not a specialist in these fields, and does not claim credit for the proofs.
+This repository holds 49 studies whose proofs or constructions were found by AI systems from OpenAI, mostly GPT-6.3 Astra. H. J. Yeo set the goals, ran the AI and publishes the results so that researchers can check and use them. Yeo is a pharmacy student, not a specialist in these fields, and does not claim credit for the proofs.
 
 **No human expert has reviewed any of these results yet.** Read them as preprints that need checking. Each study states what was checked, by what, and what was not.
 
@@ -44,7 +44,7 @@ We give matching bounds on the approximation ratio for the number of tokens left
 - Second AI review: Partial. Claude Opus 5.5 examined two questions about Lemmas 4 and 10 from an excerpt and found no counterexample. Its review of the full paper did not finish. The AI that found the proof also re-derived the lower bound in a shorter form.
 - Paper: [English](studies/binary-merge/paper/Binary-Merge-Approximation-EN-HJ-Yeo.pdf), [Korean](studies/binary-merge/paper/Binary-Merge-Approximation-KO-HJ-Yeo.pdf). [Study page](https://hyeongjunyeo.vercel.app/en/math/binary-merge). Videos: [Korean](https://www.youtube.com/watch?v=R8mNjZTycdo), [English](https://www.youtube.com/watch?v=d3f_KjsehdM)
 
-## The other 44 studies
+## The other 45 studies
 
 | Study | Result type | Computer checks | Second AI | Lean | Human expert | Text |
 |---|---|---|---|---|---|---|
@@ -65,6 +65,7 @@ We give matching bounds on the approximation ratio for the number of tokens left
 | [Limits of recursive sparse cuts in directed graphs](studies/directed-cut-limits/README.md) | Matching worst-case orders for recursive cut rules, with constructions | tests | yes | none | none | [Main](studies/directed-cut-limits/paper/recursive-cuts/Recursive-Cuts-EN-HJ-Yeo.pdf), [Companion 1](studies/directed-cut-limits/paper/directed-girth/Directed-Girth-EN-HJ-Yeo.pdf), [Companion 2](studies/directed-cut-limits/paper/lopsided-expansion/Lopsided-Expansion-EN-HJ-Yeo.pdf) |
 | [The worst Gaussian BH false discovery rate for a growing number of tests](studies/gaussian-bh-finite-families/README.md) | Sharp asymptotic equivalent and matching order bounds | tests | yes | none | none | [PDF](studies/gaussian-bh-finite-families/paper/Gaussian-BH-for-Finite-Families-EN-HJ-Yeo.pdf) |
 | [A Square-Root Log Barrier for Ordered Shortest-Path Recursion](studies/ordered-shortest-paths/README.md) | Lower bound for a class of algorithms, with a matching hierarchy construction | tests | yes | none | none | [PDF](studies/ordered-shortest-paths/paper/Ordered-Shortest-Paths-EN-HJ-Yeo.pdf) |
+| [Reducing directed low-diameter decompositions to two Hamiltonian cycles](studies/directed-cycle-decompositions/README.md) | Equivalence of two problems and a logarithmic bound for products of cycles | tests | yes | none | none | [PDF](studies/directed-cycle-decompositions/paper/Directed-Cycle-Decompositions-EN-HJ-Yeo.pdf) |
 | [Counting optimal layouts for ten and eleven squares](studies/plus/README.md) | Maximum proved | tests | yes | none | none | [PDF](studies/plus/paper/packing.pdf) |
 | [Peaks in the counts of independent sets by size](studies/peaks/README.md) | Matching orders | tests | partial | none | none | [PDF](studies/peaks/paper/peaks.pdf) |
 | [The maximum side sum at a common orientation](studies/common-angle/README.md) | Maximum proved | tests | none | none | none | [PDF](studies/common-angle/paper/CommonAngle-EN-HJ-Yeo.pdf) |
@@ -100,7 +101,7 @@ How to read the columns:
 - **Lean.** Whether the result is formalized in the Lean proof assistant.
 - **Human expert.** Whether a specialist has checked it.
 
-These 44 studies make no priority claim. Several improve values in published tables, and each study page says which table and when it was read.
+These 45 studies make no priority claim. Several improve values in published tables, and each study page says which table and when it was read.
 
 ## Check the results yourself
 
