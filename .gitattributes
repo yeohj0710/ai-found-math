@@ -30,3 +30,5 @@ studies/directed-cut-limits/** whitespace=-blank-at-eol,-blank-at-eof,-space-bef
 studies/directed-cut-limits/paper/**/*.pdf binary
 studies/gaussian-bh-finite-families/** whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab,cr-at-eol
 studies/gaussian-bh-finite-families/paper/**/*.pdf binary
+studies/ordered-shortest-paths/** whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab,cr-at-eol
+studies/ordered-shortest-paths/paper/**/*.pdf binary

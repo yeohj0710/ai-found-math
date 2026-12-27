@@ -1,0 +1,26 @@
+{
+  "arm_permutations": 120,
+  "spines": [
+    {
+      "k": 2,
+      "list_bounds": 98,
+      "long_intervals": 57,
+      "seed": 5203,
+      "separations": 256
+    },
+    {
+      "k": 4,
+      "list_bounds": 97,
+      "long_intervals": 36,
+      "seed": 5205,
+      "separations": 256
+    },
+    {
+      "k": 8,
+      "list_bounds": 98,
+      "long_intervals": 16,
+      "seed": 5209,
+      "separations": 256
+    }
+  ]
+}
