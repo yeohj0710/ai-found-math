@@ -17,7 +17,7 @@ You see three offers one at a time and must accept or reject each immediately. I
 | Human role | HyeongJun Yeo, College of Pharmacy, Yonsei University, set the research goal, ran the AI and publishes the result. The AI found the proof. Yeo does not claim credit for the proof. |
 | Computer checks | The proof uses integer arithmetic to check nonnegative coefficients of seven polynomials on each of seven regions. A second calculation recovers all 3,528 degree-six coefficients by rational differences and rechecks the signs at degree twelve. Finite examples and numerical searches are diagnostic only. |
 | Second AI review | Yes. Claude Opus 5.6 reviewed the proof on 26 December 2026. It re-derived the reduction from arbitrary distributions to finite ones, the treatment of the third variable, the removal of the middle constraints and the claim that the seven cases cover the whole range, and found no gap. It wrote its own symbolic program from the definitions, which confirmed the final polynomial and all signs in the seven cases. A separate numerical search for a counterexample from 146 starting points did not go below 0.80001. It did not assess priority. |
-| Lean proof | None. |
+| Lean proof | The whole theorem. The 4/5 guarantee and its sharpness (Theorem 1) are proved in Lean 4 with Mathlib. The Lean kernel and the separate checker nanoda accept the proof. The Lean files were written by Claude Opus 5.6, and a second session of the same model checked that the statements match the paper. |
 | Human expert review | None yet. |
 | Prior work | Agrawal, Sethuraman and Zhang treat offers with at most two values each. Li gives the exact ratio for two unrestricted offers. Section 7.2 of the Evidence Press release asks whether the guarantee drops below 80% at three offers. An AI search found no equivalent result covering three arbitrary laws. This does not establish priority. |
 
@@ -32,7 +32,7 @@ You see three offers one at a time and must accept or reject each immediately. I
 | 사람이 한 일 | 여형준(연세대학교 약학대학)은 연구 목표를 정하고 AI를 실행했으며 결과를 공개합니다. 증명을 찾은 주체는 AI이고 여형준은 증명 자체의 공로를 주장하지 않습니다. |
 | 컴퓨터 검산 | 증명의 마지막 단계에서 일곱 영역마다 다항식 일곱 개의 계수가 음이 아님을 정수 연산으로 확인합니다. 별도 검산에서 유리수 차분으로 6차 계수 3,528개를 복원해 대조하고 12차 다항식의 부호도 확인했습니다. 유한 분포 예제와 수치 탐색은 보조 시험입니다. |
 | 다른 AI의 검토 | 있음. 2026년 12월 26일 Claude Opus 5.6이 증명을 검토했습니다. 임의의 분포를 유한한 분포로 줄이는 단계, 세 번째 변수의 처리, 중간 제약을 정리하는 단계, 일곱 경우가 전체 범위를 덮는다는 주장을 다시 유도했고 빈틈을 찾지 못했습니다. 정의에서 출발해 따로 짠 기호 계산으로 마지막 다항식과 일곱 경우의 부호를 모두 확인했습니다. 출발점 146개에서 반례를 찾는 수치 탐색도 했지만 비율은 0.80001 아래로 내려가지 않았습니다. 최초 여부는 판단하지 않았습니다. |
-| Lean 증명 | 없음. |
+| Lean 증명 | 정리 전체를 증명했습니다. 80% 보장과 이 비율을 더 높일 수 없다는 것(정리 1)을 Lean 4와 Mathlib로 증명했습니다. Lean과, 따로 만든 검사기 nanoda가 모두 통과시켰습니다. Lean 파일은 Claude Opus 5.6이 썼고, 같은 모델의 다른 세션이 Lean 문장과 논문이 같은 뜻인지 확인했습니다. |
 | 사람 전문가의 검토 | 아직 없습니다. |
 | 선행 연구 | Agrawal, Sethuraman, Zhang은 각 제안이 두 값 이하를 내는 경우를 다뤘습니다. Li는 임의의 두 제안에 대해 정확한 비율을 구했습니다. Evidence Press의 공개본 7.2절은 세 제안에서 80%가 깨지는지 묻습니다. AI가 확인한 문헌에서 임의의 세 분포에 대한 같은 결론을 찾지 못했습니다. 이 조사로 선취권을 판단할 수 없습니다. |
 
@@ -45,6 +45,7 @@ You see three offers one at a time and must accept or reject each immediately. I
 | Paper / 논문 | [English](paper/Three-Offer-Prophet-Inequality-EN-HJ-Yeo.pdf), [Korean](paper/Three-Offer-Prophet-Inequality-KO-HJ-Yeo.pdf) |
 | Source / 원본 | [Three-Offer-Prophet-Inequality-EN-HJ-Yeo.tex](paper/Three-Offer-Prophet-Inequality-EN-HJ-Yeo.tex), [Three-Offer-Prophet-Inequality-KO-HJ-Yeo.tex](paper/Three-Offer-Prophet-Inequality-KO-HJ-Yeo.tex) |
 | Code and data / 코드와 자료 | [code](code/) |
+| Lean proof / Lean 증명 | [lean](lean/README.md) |
 | Study page / 해설 | [English](https://hyeongjunyeo.vercel.app/en/math/three-offers), [Korean](https://hyeongjunyeo.vercel.app/math/three-offers) |
 | Videos / 영상 | None yet. |
 

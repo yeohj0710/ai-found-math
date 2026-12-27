@@ -33,8 +33,8 @@
     "ko": "있음. 2026년 12월 26일 Claude Opus 5.6이 증명을 검토했습니다. 임의의 분포를 유한한 분포로 줄이는 단계, 세 번째 변수의 처리, 중간 제약을 정리하는 단계, 일곱 경우가 전체 범위를 덮는다는 주장을 다시 유도했고 빈틈을 찾지 못했습니다. 정의에서 출발해 따로 짠 기호 계산으로 마지막 다항식과 일곱 경우의 부호를 모두 확인했습니다. 출발점 146개에서 반례를 찾는 수치 탐색도 했지만 비율은 0.80001 아래로 내려가지 않았습니다. 최초 여부는 판단하지 않았습니다."
   },
   "lean": {
-    "ko": "없음.",
-    "en": "None."
+    "ko": "정리 전체를 증명했습니다. 80% 보장과 이 비율을 더 높일 수 없다는 것(정리 1)을 Lean 4와 Mathlib로 증명했습니다. Lean과, 따로 만든 검사기 nanoda가 모두 통과시켰습니다. Lean 파일은 Claude Opus 5.6이 썼고, 같은 모델의 다른 세션이 Lean 문장과 논문이 같은 뜻인지 확인했습니다.",
+    "en": "The whole theorem. The 4/5 guarantee and its sharpness (Theorem 1) are proved in Lean 4 with Mathlib. The Lean kernel and the separate checker nanoda accept the proof. The Lean files were written by Claude Opus 5.6, and a second session of the same model checked that the statements match the paper."
   },
   "human_expert_review": {
     "ko": "아직 없습니다.",
