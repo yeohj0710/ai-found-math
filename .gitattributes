@@ -18,3 +18,5 @@ studies/re-pair-grammars/** whitespace=-blank-at-eol,-blank-at-eof,-space-before
 studies/re-pair-grammars/paper/**/*.pdf binary
 studies/ordered-cuts/** whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab,cr-at-eol
 studies/ordered-cuts/paper/**/*.pdf binary
+studies/directed-ldd-minor-free/** whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab,cr-at-eol
+studies/directed-ldd-minor-free/paper/**/*.pdf binary
