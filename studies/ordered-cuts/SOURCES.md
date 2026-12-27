@@ -10,7 +10,7 @@
 ## Other inputs
 
 - [Cohen, Lyu, Nelson, Sarlós and Stemmer](https://arxiv.org/abs/2211.06387v1), Sections 4.1-4.3. The cumulative adjacency notion and recursive domain reduction are relevant to Sections 7-8. The two-multiset construction adapts their Algorithm 6, including its prefix decoder and independence argument, to a disagreement probability for a common selector. It changes the domain parameters and couples two encodings. That work credits the earlier construction of [Bun, Nissim, Stemmer and Vadhan](https://arxiv.org/abs/1504.07553). The new bounds concern cuts and interval selection.
-- [Keevash, Li, Mohar and Reed](https://people.maths.ox.ac.uk/keevash/papers/digraph-girth-chromatic-journal.pdf), Theorems 1 and 2. These are the comparison bounds for girth under a restriction on acyclic vertex colorings. Their lower bound and the square-root question are important for interpreting Section 11.
+- [Keevash, Li, Mohar and Reed](https://people.maths.ox.ac.uk/keevash/papers/digraph-girth-chromatic-journal.pdf), Theorems 1 and 2. These are the comparison bounds for girth under a restriction on acyclic vertex colorings. Their lower bound and the square-root question are important for interpreting Section 11. A later study in this repository, [directed-network-decomposition](../directed-network-decomposition/README.md), removes the remaining factor √(log log n) from the girth bound.
 
 ## Code and figure
 

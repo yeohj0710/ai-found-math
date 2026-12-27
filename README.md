@@ -2,7 +2,7 @@
 
 [한국어](README.ko.md) | [Website](https://hyeongjunyeo.vercel.app/en/math) | [Machine-readable index](studies.json)
 
-This repository holds 49 studies whose proofs or constructions were found by AI systems from OpenAI, mostly GPT-6.3 Astra. H. J. Yeo set the goals, ran the AI and publishes the results so that researchers can check and use them. Yeo is a pharmacy student, not a specialist in these fields, and does not claim credit for the proofs.
+This repository holds 50 studies whose proofs or constructions were found by AI systems, mostly GPT-6.3 Astra from OpenAI and in one case Claude Opus 5.6 from Anthropic. H. J. Yeo set the goals, ran the AI and publishes the results so that researchers can check and use them. Yeo is a pharmacy student, not a specialist in these fields, and does not claim credit for the proofs.
 
 **No human expert has reviewed any of these results yet.** Read them as preprints that need checking. Each study states what was checked, by what, and what was not.
 
@@ -44,7 +44,7 @@ We give matching bounds on the approximation ratio for the number of tokens left
 - Second AI review: Partial. Claude Opus 5.5 examined two questions about Lemmas 4 and 10 from an excerpt and found no counterexample. Its review of the full paper did not finish. The AI that found the proof also re-derived the lower bound in a shorter form.
 - Paper: [English](studies/binary-merge/paper/Binary-Merge-Approximation-EN-HJ-Yeo.pdf), [Korean](studies/binary-merge/paper/Binary-Merge-Approximation-KO-HJ-Yeo.pdf). [Study page](https://hyeongjunyeo.vercel.app/en/math/binary-merge). Videos: [Korean](https://www.youtube.com/watch?v=R8mNjZTycdo), [English](https://www.youtube.com/watch?v=d3f_KjsehdM)
 
-## The other 45 studies
+## The other 46 studies
 
 | Study | Result type | Computer checks | Second AI | Lean | Human expert | Text |
 |---|---|---|---|---|---|---|
@@ -56,6 +56,7 @@ We give matching bounds on the approximation ratio for the number of tokens left
 | [One scoring rule for several rivals](studies/joint-score-thresholds/README.md) | Sharp bounds and binary forecast constructions with a matched-panel application | data analysis | partial | none | none | [PDF](studies/joint-score-thresholds/paper/One-Scoring-Rule-for-Several-Rivals-EN-HJ-Yeo.pdf) |
 | [A lower bound for online bin packing by branching before the adaptive stage](studies/online-bin-packing-lower-bound/README.md) | Asymptotic lower bound for all deterministic online bin packing algorithms | tests | yes | none | none | [PDF](studies/online-bin-packing-lower-bound/paper/Online-Bin-Packing-Lower-Bound-EN-HJ-Yeo.pdf) |
 | [Height bounds for the lonely runner conjecture](studies/lonely-runner-height/README.md) | Computer-assisted bounds for integer speeds | proof | partial | none | none | [PDF](studies/lonely-runner-height/paper/Lonely-Runner-Height-EN-HJ-Yeo.pdf) |
+| [Directed network decomposition with k colours and the girth of digraphs](studies/directed-network-decomposition/README.md) | Graph theorem, sharp up to a constant factor, with a full Lean proof | tests | yes, same model | full | none | [PDF](studies/directed-network-decomposition/paper/Directed-Network-Decomposition-EN-HJ-Yeo.pdf) |
 | [How far Re-Pair can be from the smallest grammar](studies/re-pair-grammars/README.md) | Improved upper bound and larger lower bound for the approximation ratio of Re-Pair | tests | yes | none | none | [Main](studies/re-pair-grammars/paper/common-cuts/Re-Pair-Common-Cuts-EN-HJ-Yeo.pdf), [Companion 1](studies/re-pair-grammars/paper/lower/Superlogarithmic-Loss-for-Re-Pair-EN-HJ-Yeo.pdf), [Companion 2](studies/re-pair-grammars/paper/perfect/Perfect-Subtrees-in-Re-Pair-EN-HJ-Yeo.pdf) |
 | [Sharp flow-cut gaps for skew multicut and directed linear cut](studies/ordered-cuts/README.md) | Matching distance-LP bounds, deterministic rounding and applications | tests | yes | none | none | [PDF](studies/ordered-cuts/paper/Ordered-Cuts-EN-HJ-Yeo.pdf) |
 | [Logarithmic loss for directed low-diameter decompositions of minor-free graphs](studies/directed-ldd-minor-free/README.md) | Improved upper bound and randomized algorithm for a restricted graph class | tests | yes | none | none | [PDF](studies/directed-ldd-minor-free/paper/Directed-LDD-Minor-Free-EN-HJ-Yeo.pdf) |
@@ -101,7 +102,7 @@ How to read the columns:
 - **Lean.** Whether the result is formalized in the Lean proof assistant.
 - **Human expert.** Whether a specialist has checked it.
 
-These 45 studies make no priority claim. Several improve values in published tables, and each study page says which table and when it was read.
+These 46 studies make no priority claim. Several improve values in published tables, and each study page says which table and when it was read.
 
 ## Check the results yourself
 
@@ -115,7 +116,7 @@ python run_checks.py five-squares # one study
 python run_checks.py --slow       # also the long and compiled ones (C++ and Rust)
 ```
 
-On 22 December 2026 all checks for the 33 studies then available, including the slow checks, passed on a clean copy under Windows 11 with Python 3.13. The eight programs for [expander decomposition](studies/expander-decomposition/code/README.md) ran successfully on a separate copy on 25 December 2026. On 26 December 2026 the programs for [three offers](studies/three-offers/code/README.md), [three-candidate lotteries](studies/three-candidate-lottery/code/README.md), [forecast scoring](studies/joint-score-thresholds/code/README.md), [online bin packing](studies/online-bin-packing-lower-bound/code/README.md) and [the lonely runner problem](studies/lonely-runner-height/code/README.md) ran on separate copies. On 28 December 2026 the programs of the ten studies added that day passed on separate copies. The finite scan for the lonely runner problem requires a C++17 compiler. Each study distinguishes computations used in the proof from supporting tests.
+On 22 December 2026 all checks for the 33 studies then available, including the slow checks, passed on a clean copy under Windows 11 with Python 3.13. The eight programs for [expander decomposition](studies/expander-decomposition/code/README.md) ran successfully on a separate copy on 25 December 2026. On 26 December 2026 the programs for [three offers](studies/three-offers/code/README.md), [three-candidate lotteries](studies/three-candidate-lottery/code/README.md), [forecast scoring](studies/joint-score-thresholds/code/README.md), [online bin packing](studies/online-bin-packing-lower-bound/code/README.md) and [the lonely runner problem](studies/lonely-runner-height/code/README.md) ran on separate copies. On 28 December 2026 the programs of the eleven studies added that day passed on separate copies. The finite scan for the lonely runner problem requires a C++17 compiler. Each study distinguishes computations used in the proof from supporting tests.
 
 ## What is in each folder
 

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><title>Nine players in three teams of three, split into two groups. One group contains a cycle of three players.</title><rect width="400" height="400" rx="14" fill="#101417"/>
+<circle cx="200.0" cy="104.0" r="74" fill="none" stroke="#5b6f7b" stroke-width="2" opacity=".55"/>
+<circle cx="293.5" cy="266.0" r="74" fill="none" stroke="#5b6f7b" stroke-width="2" opacity=".55"/>
+<circle cx="106.5" cy="266.0" r="74" fill="none" stroke="#5b6f7b" stroke-width="2" opacity=".55"/>
+<path d="M208.5 72.7L228.8 107.9" stroke="#8fd4e6" stroke-width="3" fill="none" stroke-linecap="round" opacity="1"/>
+<path d="M230.3 110.5L228.0 96.0L218.9 101.2Z" fill="#8fd4e6"/>
+<path d="M222.8 127.0L182.2 127.0" stroke="#8fd4e6" stroke-width="3" fill="none" stroke-linecap="round" opacity="1"/>
+<path d="M179.2 127.0L193.0 132.2L193.0 121.8Z" fill="#8fd4e6"/>
+<path d="M168.7 112.3L189.0 77.1" stroke="#8fd4e6" stroke-width="3" fill="none" stroke-linecap="round" opacity="1"/>
+<path d="M190.5 74.5L179.1 83.8L188.1 89.0Z" fill="#8fd4e6"/>
+<path d="M316.4 289.0L275.7 289.0" stroke="#8fd4e6" stroke-width="3" fill="none" stroke-linecap="round" opacity="1"/>
+<path d="M272.7 289.0L286.5 294.2L286.5 283.8Z" fill="#8fd4e6"/>
+<path d="M262.2 274.3L282.5 239.1" stroke="#8fd4e6" stroke-width="3" fill="none" stroke-linecap="round" opacity="1"/>
+<path d="M284.0 236.5L272.6 245.8L281.6 251.0Z" fill="#8fd4e6"/>
+<path d="M302.0 234.7L322.4 269.9" stroke="#8fd4e6" stroke-width="3" fill="none" stroke-linecap="round" opacity="1"/>
+<path d="M323.9 272.5L321.5 258.0L312.4 263.2Z" fill="#8fd4e6"/>
+<path d="M75.1 274.3L95.5 239.1" stroke="#8fd4e6" stroke-width="3" fill="none" stroke-linecap="round" opacity="1"/>
+<path d="M97.0 236.5L85.5 245.8L94.6 251.0Z" fill="#8fd4e6"/>
+<path d="M115.0 234.7L135.3 269.9" stroke="#8fd4e6" stroke-width="3" fill="none" stroke-linecap="round" opacity="1"/>
+<path d="M136.8 272.5L134.4 258.0L125.4 263.2Z" fill="#8fd4e6"/>
+<path d="M129.3 289.0L88.6 289.0" stroke="#8fd4e6" stroke-width="3" fill="none" stroke-linecap="round" opacity="1"/>
+<path d="M85.6 289.0L99.4 294.2L99.4 283.8Z" fill="#8fd4e6"/>
+<path d="M248.8 142.6L282.0 200.1" stroke="#ffd84d" stroke-width="5" fill="none" stroke-linecap="round" opacity="1"/>
+<path d="M283.5 202.7L280.9 184.1L268.8 191.1Z" fill="#ffd84d"/>
+<path d="M275.5 220.0L129.5 220.0" stroke="#ffd84d" stroke-width="5" fill="none" stroke-linecap="round" opacity="1"/>
+<path d="M126.5 220.0L143.9 227.0L143.9 213.0Z" fill="#ffd84d"/>
+<path d="M121.2 209.7L221.0 140.2" stroke="#ffd84d" stroke-width="5" fill="none" stroke-linecap="round" opacity="1"/>
+<path d="M223.4 138.4L205.2 142.7L213.1 154.1Z" fill="#ffd84d"/>
+<circle cx="200.0" cy="58.0" r="16" fill="#2b8bb0"/>
+<circle cx="239.8" cy="127.0" r="16" fill="#ffd84d"/>
+<circle cx="160.2" cy="127.0" r="16" fill="#ffd84d"/>
+<circle cx="333.4" cy="289.0" r="16" fill="#2b8bb0"/>
+<circle cx="253.7" cy="289.0" r="16" fill="#2b8bb0"/>
+<circle cx="293.5" cy="220.0" r="16" fill="#ffd84d"/>
+<circle cx="66.6" cy="289.0" r="16" fill="#2b8bb0"/>
+<circle cx="106.5" cy="220.0" r="16" fill="#ffd84d"/>
+<circle cx="146.3" cy="289.0" r="16" fill="#2b8bb0"/></svg>

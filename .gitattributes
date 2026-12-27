@@ -34,3 +34,5 @@ studies/ordered-shortest-paths/** whitespace=-blank-at-eol,-blank-at-eof,-space-
 studies/ordered-shortest-paths/paper/**/*.pdf binary
 studies/directed-cycle-decompositions/** whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab,cr-at-eol
 studies/directed-cycle-decompositions/paper/**/*.pdf binary
+studies/directed-network-decomposition/** whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab,cr-at-eol
+studies/directed-network-decomposition/paper/**/*.pdf binary

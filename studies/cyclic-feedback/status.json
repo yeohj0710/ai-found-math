@@ -13,8 +13,8 @@
     "ko": "충분히 큰 n에 대해 정점이 n개이고 최소 피드백 정점 집합 중 하나가 순환을 포함하는 유향 그래프에서 최단 순환 길이의 최댓값은 Θ(√(n log log(n+2)))입니다. 유일한 최단 순환의 정점들이 유일한 최소 집합을 이루어도 같은 하한을 얻습니다. 두 비순환 집합으로 나눌 수 없는 그래프의 최단 순환 길이는 O(√(n log log(n+2)))입니다. 최소 크기가 최단 순환 길이 g와 같을 때 논문에 명시한 범위에서 비순환 조건에 필요한 추가 정점 수는 최악의 경우 Θ(n/g)입니다."
   },
   "scope": {
-    "en": "The bounds are asymptotic with absolute constants. The examples are very large and admit two acyclic color classes. The square-root girth question for digraphs requiring a third color remains open here. For minimum size kg the exchange bounds differ by a double logarithm in k where their ranges overlap. The unrestricted directed low-diameter decomposition loss is unresolved.",
-    "ko": "절대상수를 허용한 점근적 결과입니다. 하한을 보이는 그래프는 매우 크고 정점을 두 비순환 집합으로 나눌 수 있습니다. 세 번째 색이 필요한 그래프에 대한 제곱근 상한은 여전히 미해결입니다. 최소 크기가 kg일 때 일반적인 교환 비용의 상한과 하한은 두 범위가 겹치는 곳에서 k의 이중로그 인자만큼 차이가 납니다. 일반 유향 저지름 분해의 최적 손실도 풀지 못했습니다."
+    "en": "The bounds are asymptotic with absolute constants. The examples are very large and admit two acyclic color classes. The square-root girth question for digraphs requiring a third color remains open here. A later study in this repository, directed-network-decomposition, proves the square-root bound. For minimum size kg the exchange bounds differ by a double logarithm in k where their ranges overlap. The unrestricted directed low-diameter decomposition loss is unresolved.",
+    "ko": "절대상수를 허용한 점근적 결과입니다. 하한을 보이는 그래프는 매우 크고 정점을 두 비순환 집합으로 나눌 수 있습니다. 세 번째 색이 필요한 그래프에 대한 제곱근 상한은 이 연구에서 풀지 못했습니다. 이 저장소의 뒤이은 연구 directed-network-decomposition이 제곱근 상한을 증명합니다. 최소 크기가 kg일 때 일반적인 교환 비용의 상한과 하한은 두 범위가 겹치는 곳에서 k의 이중로그 인자만큼 차이가 납니다. 일반 유향 저지름 분해의 최적 손실도 풀지 못했습니다."
   },
   "found_by": {
     "en": "OpenAI GPT-6, run in Codex",

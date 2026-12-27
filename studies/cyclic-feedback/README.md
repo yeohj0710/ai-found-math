@@ -23,7 +23,7 @@ For sufficiently large n, the largest girth among n-vertex digraphs in which a m
 | Human expert review | None yet. |
 | Prior work | Keevash, Li, Mohar and Reed (2013) proved the lower order √n and the upper bound √(3n log₂ n log₂ log₂ n) for digraphs that need more than two acyclic classes. Mohar conjectured that √n is the right order. This study improves the upper bound to O(√(n log log n)) and settles the order for the weaker condition on a minimum feedback vertex set. The search found no earlier result of this kind. It does not establish priority. |
 
-**Scope and limits** The bounds are asymptotic with absolute constants. The examples are very large and admit two acyclic color classes. The square-root girth question for digraphs requiring a third color remains open here. For minimum size kg the exchange bounds differ by a double logarithm in k where their ranges overlap. The unrestricted directed low-diameter decomposition loss is unresolved.
+**Scope and limits** The bounds are asymptotic with absolute constants. The examples are very large and admit two acyclic color classes. The square-root girth question for digraphs requiring a third color remains open here. A later study in this repository, [directed-network-decomposition](../directed-network-decomposition/README.md), proves the square-root bound. For minimum size kg the exchange bounds differ by a double logarithm in k where their ranges overlap. The unrestricted directed low-diameter decomposition loss is unresolved.
 
 ## 상태
 
@@ -38,7 +38,7 @@ For sufficiently large n, the largest girth among n-vertex digraphs in which a m
 | 사람 전문가의 검토 | 아직 없습니다. |
 | 선행 연구 | 순환 없는 두 무리로 나눌 수 없는 유향 그래프에 대해 Keevash, Li, Mohar, Reed(2013)가 하한 차수 √n과 상한 √(3n log₂n log₂log₂n)을 증명했습니다. Mohar는 √n이 맞는 차수라고 추측했습니다. 이 연구는 상한을 O(√(n log log n))으로 낮추고, 최소 피드백 정점 집합에 관한 더 약한 조건에서는 차수를 확정했습니다. 조사한 문헌에서 같은 결과를 찾지 못했지만, 조사만으로 우선권을 판단할 수는 없습니다. |
 
-**적용 범위와 한계** 절대상수를 허용한 점근적 결과입니다. 하한을 보이는 그래프는 매우 크고 정점을 두 비순환 집합으로 나눌 수 있습니다. 세 번째 색이 필요한 그래프에 대한 제곱근 상한은 여전히 미해결입니다. 최소 크기가 kg일 때 일반적인 교환 비용의 상한과 하한은 두 범위가 겹치는 곳에서 k의 이중로그 인자만큼 차이가 납니다. 일반 유향 저지름 분해의 최적 손실도 풀지 못했습니다.
+**적용 범위와 한계** 절대상수를 허용한 점근적 결과입니다. 하한을 보이는 그래프는 매우 크고 정점을 두 비순환 집합으로 나눌 수 있습니다. 세 번째 색이 필요한 그래프에 대한 제곱근 상한은 이 연구에서 풀지 못했습니다. 이 저장소의 뒤이은 연구 [directed-network-decomposition](../directed-network-decomposition/README.md)이 제곱근 상한을 증명합니다. 최소 크기가 kg일 때 일반적인 교환 비용의 상한과 하한은 두 범위가 겹치는 곳에서 k의 이중로그 인자만큼 차이가 납니다. 일반 유향 저지름 분해의 최적 손실도 풀지 못했습니다.
 
 ## Files / 자료
 
