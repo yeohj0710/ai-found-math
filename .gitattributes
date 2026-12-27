@@ -24,3 +24,5 @@ studies/greedy-bpe/** whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab,c
 studies/greedy-bpe/paper/**/*.pdf binary
 studies/gaussian-bh-eigenvalue/** whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab,cr-at-eol
 studies/gaussian-bh-eigenvalue/paper/**/*.pdf binary
+studies/cyclic-feedback/** whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab,cr-at-eol
+studies/cyclic-feedback/paper/**/*.pdf binary

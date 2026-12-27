@@ -2,7 +2,7 @@
 
 [English](README.md) | [웹사이트](https://hyeongjunyeo.vercel.app/math) | [기계가 읽는 목록](studies.json)
 
-이 저장소에는 OpenAI의 AI(대부분 GPT-6.3 Astra)가 증명이나 배치를 찾은 연구 44건이 있습니다. 여형준은 목표를 정하고 AI를 돌린 뒤, 연구자가 확인하고 쓸 수 있도록 결과를 공개합니다. 이 분야의 전문가가 아닌 약학대학 학생이며, 증명 자체의 공로는 주장하지 않습니다.
+이 저장소에는 OpenAI의 AI(대부분 GPT-6.3 Astra)가 증명이나 배치를 찾은 연구 45건이 있습니다. 여형준은 목표를 정하고 AI를 돌린 뒤, 연구자가 확인하고 쓸 수 있도록 결과를 공개합니다. 이 분야의 전문가가 아닌 약학대학 학생이며, 증명 자체의 공로는 주장하지 않습니다.
 
 **아직 어떤 결과도 사람 전문가가 검토하지 않았습니다.** 확인이 필요한 심사 전 원고로 읽어 주세요. 무엇을 무엇으로 확인했고 무엇을 확인하지 않았는지 연구마다 적었습니다.
 
@@ -44,7 +44,7 @@
 - 다른 AI의 검토: 일부. Claude Opus 5.5가 발췌본에서 보조정리 4와 10에 관한 두 질문을 검토했고 반례를 찾지 못했습니다. 논문 전체 검토는 끝내지 못했습니다. 증명을 찾은 AI가 하한을 더 짧게 다시 유도하기도 했습니다.
 - 논문: [한국어](studies/binary-merge/paper/Binary-Merge-Approximation-KO-HJ-Yeo.pdf), [영어](studies/binary-merge/paper/Binary-Merge-Approximation-EN-HJ-Yeo.pdf). [해설](https://hyeongjunyeo.vercel.app/math/binary-merge). 영상: [한국어](https://www.youtube.com/watch?v=R8mNjZTycdo), [영어](https://www.youtube.com/watch?v=d3f_KjsehdM)
 
-## 나머지 연구 40건
+## 나머지 연구 41건
 
 | 연구 | 결과의 종류 | 컴퓨터 검산 | 다른 AI의 검토 | Lean | 사람 전문가 | 본문 |
 |---|---|---|---|---|---|---|
@@ -61,6 +61,7 @@
 | [고정 마이너를 제외한 방향 그래프의 저지름 분해와 로그 손실 상한](studies/directed-ldd-minor-free/README.md) | 특정 그래프 부류의 상한 개선과 무작위 알고리즘 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/directed-ldd-minor-free/paper/Directed-LDD-Minor-Free-KO-HJ-Yeo.pdf) |
 | [탐욕적 바이트 쌍 인코딩이 남기는 토큰 수](studies/greedy-bpe/README.md) | 최악의 비율을 정하는 상한과 하한, 이진 문자열 구성 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/greedy-bpe/paper/Greedy-BPE-Residual-Length-KO-HJ-Yeo.pdf) |
 | [상관행렬의 최소 고윳값과 가우시안 BH 검정의 최대 거짓 발견률](studies/gaussian-bh-eigenvalue/README.md) | 최대 거짓 발견률의 점근식 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/gaussian-bh-eigenvalue/paper/Gaussian-BH-Eigenvalue-KO-HJ-Yeo.pdf) |
+| [최소 피드백 정점 집합 안에 순환이 있을 때 최단 유향 순환의 길이](studies/cyclic-feedback/README.md) | 최단 순환 길이의 극값 정리, 부분집합별 절단 하한과 정점 교환 비용 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/cyclic-feedback/paper/Cyclic-Feedback-KO-HJ-Yeo.pdf) |
 | [정사각형 10개와 11개의 최적 배치 수](studies/plus/README.md) | 최댓값 증명 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/plus/paper/packing-ko.pdf) |
 | [그래프의 독립집합 개수에 나타나는 극댓값](studies/peaks/README.md) | 상한과 하한 | 보조 시험 | 일부 | 없음 | 없음 | [PDF](studies/peaks/paper/Peaks-KO-HJ-Yeo.pdf) |
 | [같은 각도로 기울인 정사각형의 변 길이 합](studies/common-angle/README.md) | 최댓값 증명 | 보조 시험 | 없음 | 없음 | 없음 | [PDF](studies/common-angle/paper/CommonAngle-KO-HJ-Yeo.pdf) |
@@ -96,7 +97,7 @@
 - **Lean.** 증명 보조기 Lean으로 형식 증명을 했는지 적었습니다.
 - **사람 전문가.** 그 분야 연구자가 확인했는지 적었습니다.
 
-나머지 40건은 선취권을 주장하지 않습니다. 공개된 표의 값을 높인 연구에는 어느 표를 언제 보고 비교했는지 적어 두었습니다.
+나머지 41건은 선취권을 주장하지 않습니다. 공개된 표의 값을 높인 연구에는 어느 표를 언제 보고 비교했는지 적어 두었습니다.
 
 ## 직접 검산하기
 
