@@ -19,7 +19,7 @@ Re-Pair는 가장 자주 나오는 이웃한 두 기호를 새 기호 하나로 
 | Human role | HyeongJun Yeo, College of Pharmacy, Yonsei University, set the research goal and ran the AI. The AI chose the question, developed the arguments and wrote the proofs. Yeo does not claim credit for them. |
 | Computer checks | The proofs do not depend on computation. Programs follow surviving cuts through small grammars, test 1,228 phase schedules, 768 paths with the stated parameters and 6,138 small binary runs. For one data letter they run Re-Pair with the full constants on a compressed input of 264,747,098,176,014 bits. |
 | Second AI review | Yes. Claude Opus 5.6 (Anthropic) re-derived all three papers from the English text and found no gap. Brute-force tests on about 94,700 random merge histories and all binary words up to length 10 agreed with the key lemmas of the upper bound. GPT-6 readers in Codex had checked the separate steps. In a separate session Claude Opus 5.6 went through the whole English proof once more, statement first, and found no error. The reviews did not re-prove the cited theorems or check the Korean text. |
-| Lean proof | None. |
+| Lean proof | In part. The upper bound O(n^(2/5) (1 + log n)^(4/5)) for the ratio to the smallest grammar in the first paper is proved in Lean 4 with Mathlib, for pairs counted by disjoint matches. Counting with overlaps, the rule for most frequent substrings, the bound for small grammars, weighted word lists and the other two papers are not. The Lean kernel and the separate checker nanoda accept the proof. The Lean files were written by Claude Opus 5.6, and a second session of the same model checked that the statements match the paper. |
 | Human expert review | None yet. |
 | Prior work | Charikar et al. (2005) proved the upper bound O((n/log n)^(2/3)). Bannai et al. proved the lower bound Ω(log n / log log n), also for binary strings. Better ratios are known for other algorithms, including an earlier study in this repository. They do not concern Re-Pair. The search found no earlier improvement of either bound for Re-Pair. It does not establish priority. |
 
@@ -34,7 +34,7 @@ Re-Pair는 가장 자주 나오는 이웃한 두 기호를 새 기호 하나로 
 | 사람이 한 일 | 여형준(연세대학교 약학대학)은 연구 목표를 정하고 AI를 실행했습니다. 문제를 고르고 증명을 만들고 쓴 것은 AI입니다. 여형준은 증명 자체의 공로를 주장하지 않습니다. |
 | 컴퓨터 검산 | 증명은 계산에 의존하지 않습니다. 프로그램으로 작은 문법에서 남는 경계를 추적하고 단계 묶음 1,228가지, 정리의 매개변수를 쓴 경로 768개, 작은 이진 문자열의 실행 6,138가지를 확인했습니다. 데이터가 한 글자일 때는 원래 상수를 그대로 써서 압축된 상태의 264,747,098,176,014비트 입력에 Re-Pair를 끝까지 실행했습니다. |
 | 다른 AI의 검토 | 있음. Claude Opus 5.6(Anthropic)이 세 논문을 모두 영문 원고에서 다시 유도했고 빈틈을 찾지 못했습니다. 무작위 병합 기록 약 94,700개와 길이 10 이하의 모든 이진 문자열로 상한의 핵심 보조정리를 시험한 결과도 맞았습니다. 앞서 Codex의 GPT-6 검토자들이 단계별로 확인했습니다. 따로 연 대화에서 Claude Opus 5.6이 영문 증명 전체를 정리부터 다시 따라가며 한 번 더 확인했고 오류를 찾지 못했습니다. 인용한 다른 논문의 정리와 국문 원고는 검토하지 않았습니다. |
-| Lean 증명 | 없습니다. |
+| Lean 증명 | 일부를 증명했습니다. 첫 논문에서 최소 문법과의 크기 비에 대한 상한 O(n^(2/5) (1 + log n)^(4/5))을 Lean 4와 Mathlib로 증명했습니다. 겹치지 않게 세는 경우입니다. 겹친 것까지 세는 경우, 가장 자주 나오는 부분 문자열을 바꾸는 규칙, 작은 문법에 대한 상한, 가중치를 준 단어 목록, 나머지 두 논문은 Lean으로 증명하지 않았습니다. Lean과, 따로 만든 검사기 nanoda가 모두 통과시켰습니다. Lean 파일은 Claude Opus 5.6이 썼고, 같은 모델의 다른 세션이 Lean 문장과 논문이 같은 뜻인지 확인했습니다. |
 | 사람 전문가의 검토 | 아직 없습니다. |
 | 선행 연구 | 상한 O((n/log n)^(2/3))은 Charikar 등(2005)이, 하한 Ω(log n / log log n)은 Bannai 등이 이진 문자열까지 포함해 증명했습니다. 이 저장소의 앞선 연구를 비롯해 다른 알고리즘에는 더 좋은 근사비가 알려져 있지만 Re-Pair에 관한 결과는 아닙니다. Re-Pair의 상한이나 하한을 먼저 개선한 연구는 찾지 못했습니다. 조사만으로 우선권을 판단할 수는 없습니다. |
 
@@ -49,6 +49,7 @@ Re-Pair는 가장 자주 나오는 이웃한 두 기호를 새 기호 하나로 
 | Paper 3 / 논문 3 | Perfect subtrees in Re-Pair grammars: [English](paper/perfect/Perfect-Subtrees-in-Re-Pair-EN-HJ-Yeo.pdf), [Korean](paper/perfect/Perfect-Subtrees-in-Re-Pair-KO-HJ-Yeo.pdf) |
 | Source / 원본 | [paper](paper/) |
 | Code and data / 코드와 자료 | [code](code/) |
+| Lean proof / Lean 증명 | [lean](lean/README.md) |
 | Study page / 해설 | [English](https://hyeongjunyeo.vercel.app/en/math/re-pair-grammars), [Korean](https://hyeongjunyeo.vercel.app/math/re-pair-grammars) |
 | Videos / 영상 | None yet. |
 

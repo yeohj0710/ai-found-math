@@ -67,9 +67,9 @@ lake env lean Check.lean
 python -B check.py
 ```
 
-The Lean files are the proof. `Check.lean` prints the four statements and the axioms. The Python program only tries small examples.
+The Lean files are the proof. `Check.lean` prints the main statements and the axioms. The Python program only tries small examples.
 
-증명은 Lean 파일에 있습니다. `Check.lean`은 네 정리와 거기에 쓴 공리를 보여 줍니다. Python 프로그램은 작은 예만 시험합니다.
+증명은 Lean 파일에 있습니다. `Check.lean`은 주요 정리와 거기에 쓴 공리를 보여 줍니다. Python 프로그램은 작은 예만 시험합니다.
 
 [Prior work and files / 선행 연구와 파일](SOURCES.md)
 
