@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-28",
+  "title": {
+    "en": "How far Re-Pair can be from the smallest grammar",
+    "ko": "Re-Pair 문법과 최소 문법의 크기 차이"
+  },
+  "kind": {
+    "en": "Improved upper bound and larger lower bound for the approximation ratio of Re-Pair",
+    "ko": "Re-Pair 근사비의 상한 개선과 더 큰 하한"
+  },
+  "summary": {
+    "en": "Re-Pair compresses a string by repeatedly replacing a most frequent pair of neighboring symbols. For strings of length n its grammar is at most O(n^(2/5) (1 + log n)^(4/5)) times the smallest grammar. For every sufficiently large N some binary string of length N makes it larger than the smallest grammar by a factor 2^Ω(√(log N)). A third paper bounds the part of the output built from perfect binary trees by 2^O(√(log N)) times the smallest grammar.",
+    "ko": "Re-Pair는 가장 자주 나오는 이웃한 두 기호를 새 기호 하나로 바꾸는 일을 되풀이해 문자열을 압축합니다. 길이가 n이면 결과 문법은 최소 문법의 O(n^(2/5) (1 + log n)^(4/5))배 이내입니다. 충분히 큰 모든 N에 대해 결과가 최소 문법의 2^Ω(√(log N))배로 커지는 이진 문자열도 있습니다. 세 번째 논문은 결과 가운데 포화 이진 트리로 이루어진 부분이 최소 문법의 2^O(√(log N))배 이내임을 보입니다."
+  },
+  "scope": {
+    "en": "Ties are arbitrary and replacement scans from left to right. The upper bound needs one counting rule kept throughout. The lower bound also allows switching between the usual counts. A large gap remains between the two bounds, and a polynomial loss is neither shown nor excluded. The lower bound is asymptotic only. Its explicit form exceeds one from log₂ N = 5,473,632,256 on, so it says nothing about real files. The third paper bounds one part of the output and does not improve the general ratio.",
+    "ko": "동률이면 어떤 쌍을 골라도 되고 치환은 왼쪽부터 합니다. 상한에서는 빈도를 세는 방식 하나를 끝까지 유지해야 합니다. 하한은 흔히 쓰는 두 방식을 바꿔 가며 써도 성립합니다. 상한과 하한의 차이는 아직 크고, 길이의 거듭제곱만큼 손해를 보는 문자열이 있는지는 모릅니다. 하한은 길이가 아주 클 때만 의미가 있습니다. 구체적인 식은 log₂ N이 5,473,632,256 이상일 때부터 1을 넘으므로 실제 파일에 관해서는 말해 주지 않습니다. 세 번째 논문은 결과의 한 부분만 제한하며 전체 근사비를 낮추지 않습니다."
+  },
+  "found_by": {
+    "en": "OpenAI GPT-6 and GPT-6.3 Astra, run in Codex",
+    "ko": "OpenAI GPT-6와 GPT-6.3 Astra, Codex에서 실행"
+  },
+  "human_role": {
+    "en": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the research goal and ran the AI. The AI chose the question, developed the arguments and wrote the proofs. Yeo does not claim credit for them.",
+    "ko": "여형준(연세대학교 약학대학)은 연구 목표를 정하고 AI를 실행했습니다. 문제를 고르고 증명을 만들고 쓴 것은 AI입니다. 여형준은 증명 자체의 공로를 주장하지 않습니다."
+  },
+  "computer_checks": {
+    "en": "The proofs do not depend on computation. Programs follow surviving cuts through small grammars, test 1,228 phase schedules, 768 paths with the stated parameters and 6,138 small binary runs. For one data letter they run Re-Pair with the full constants on a compressed input of 264,747,098,176,014 bits.",
+    "ko": "증명은 계산에 의존하지 않습니다. 프로그램으로 작은 문법에서 남는 경계를 추적하고 단계 묶음 1,228가지, 정리의 매개변수를 쓴 경로 768개, 작은 이진 문자열의 실행 6,138가지를 확인했습니다. 데이터가 한 글자일 때는 원래 상수를 그대로 써서 압축된 상태의 264,747,098,176,014비트 입력에 Re-Pair를 끝까지 실행했습니다."
+  },
+  "second_ai_review": {
+    "en": "Yes. Claude Opus 5.6 (Anthropic) re-derived all three papers from the English text and found no gap. Brute-force tests on about 94,700 random merge histories and all binary words up to length 10 agreed with the key lemmas of the upper bound. GPT-6 readers in Codex had checked the separate steps. In a separate session Claude Opus 5.6 went through the whole English proof once more, statement first, and found no error. The reviews did not re-prove the cited theorems or check the Korean text.",
+    "ko": "있음. Claude Opus 5.6(Anthropic)이 세 논문을 모두 영문 원고에서 다시 유도했고 빈틈을 찾지 못했습니다. 무작위 병합 기록 약 94,700개와 길이 10 이하의 모든 이진 문자열로 상한의 핵심 보조정리를 시험한 결과도 맞았습니다. 앞서 Codex의 GPT-6 검토자들이 단계별로 확인했습니다. 따로 연 대화에서 Claude Opus 5.6이 영문 증명 전체를 정리부터 다시 따라가며 한 번 더 확인했고 오류를 찾지 못했습니다. 인용한 다른 논문의 정리와 국문 원고는 검토하지 않았습니다."
+  },
+  "lean": {
+    "en": "None.",
+    "ko": "없습니다."
+  },
+  "human_expert_review": {
+    "en": "None yet.",
+    "ko": "아직 없습니다."
+  },
+  "novelty": {
+    "en": "Charikar et al. (2005) proved the upper bound O((n/log n)^(2/3)). Bannai et al. proved the lower bound Ω(log n / log log n), also for binary strings. Better ratios are known for other algorithms, including an earlier study in this repository. They do not concern Re-Pair. The search found no earlier improvement of either bound for Re-Pair. It does not establish priority.",
+    "ko": "상한 O((n/log n)^(2/3))은 Charikar 등(2005)이, 하한 Ω(log n / log log n)은 Bannai 등이 이진 문자열까지 포함해 증명했습니다. 이 저장소의 앞선 연구를 비롯해 다른 알고리즘에는 더 좋은 근사비가 알려져 있지만 Re-Pair에 관한 결과는 아닙니다. Re-Pair의 상한이나 하한을 먼저 개선한 연구는 찾지 못했습니다. 조사만으로 우선권을 판단할 수는 없습니다."
+  }
+}

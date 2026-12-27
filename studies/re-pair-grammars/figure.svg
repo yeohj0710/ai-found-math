@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 684" width="1200" height="684" role="img" aria-labelledby="title desc">
+<title id="title">When a common cut disappears</title>
+<desc id="desc">The cut between b and c in abcd survives in the standalone word. In zabcd the third merge combines zab with c. Of ten weighted sites of bc at the start, nine are used and one survives. The training words abcd, za, zab, zabc and zabcd have weights 1, 1, 1, 1 and 8.</desc>
+<rect width="1200" height="684" fill="#fff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="62" y="50" font-size="18" font-weight="700" fill="#116358">RE-PAIR    /    BPE</text>
+<text x="62" y="103" font-size="44" font-weight="700" fill="#162431">When a common cut disappears</text>
+<text x="62" y="146" font-size="23" font-weight="400" fill="#465968">The third merge joins zab and c. Only the standalone word keeps the cut between b and c.</text>
+<text x="62" y="205" font-size="19" font-weight="700" fill="#465968">Stage</text>
+<text x="292" y="205" font-size="19" font-weight="700" fill="#465968">Standalone word</text>
+<text x="694" y="205" font-size="19" font-weight="700" fill="#465968">Embedded copy</text>
+<text x="1136" y="205" font-size="19" font-weight="700" fill="#465968" text-anchor="middle">Score</text>
+<path d="M62 222L1162 222" stroke="#c6d5db" stroke-width="1.5"/>
+<text x="62" y="278" font-size="24" font-weight="700" fill="#162431">Input</text>
+<text x="1136" y="278" font-size="25" font-weight="700" fill="#162431" text-anchor="middle"></text>
+<rect x="297" y="245" width="62" height="48" rx="7" fill="#f2f6f8" stroke="#b5c5cc" stroke-width="1.4"/>
+<text x="328.0" y="277" font-size="25" font-weight="700" fill="#162431" text-anchor="middle" font-family="Courier New, monospace">a</text>
+<rect x="369" y="245" width="62" height="48" rx="7" fill="#f2f6f8" stroke="#b5c5cc" stroke-width="1.4"/>
+<text x="400.0" y="277" font-size="25" font-weight="700" fill="#162431" text-anchor="middle" font-family="Courier New, monospace">b</text>
+<rect x="441" y="245" width="62" height="48" rx="7" fill="#f2f6f8" stroke="#b5c5cc" stroke-width="1.4"/>
+<text x="472.0" y="277" font-size="25" font-weight="700" fill="#162431" text-anchor="middle" font-family="Courier New, monospace">c</text>
+<rect x="513" y="245" width="62" height="48" rx="7" fill="#f2f6f8" stroke="#b5c5cc" stroke-width="1.4"/>
+<text x="544.0" y="277" font-size="25" font-weight="700" fill="#162431" text-anchor="middle" font-family="Courier New, monospace">d</text>
+<path d="M436 239L436 299" stroke="#116358" stroke-width="3.4"/>
+<rect x="627" y="245" width="62" height="48" rx="7" fill="#f2f6f8" stroke="#b5c5cc" stroke-width="1.4"/>
+<text x="658.0" y="277" font-size="25" font-weight="700" fill="#162431" text-anchor="middle" font-family="Courier New, monospace">z</text>
+<rect x="699" y="245" width="62" height="48" rx="7" fill="#f2f6f8" stroke="#b5c5cc" stroke-width="1.4"/>
+<text x="730.0" y="277" font-size="25" font-weight="700" fill="#162431" text-anchor="middle" font-family="Courier New, monospace">a</text>
+<rect x="771" y="245" width="62" height="48" rx="7" fill="#f2f6f8" stroke="#b5c5cc" stroke-width="1.4"/>
+<text x="802.0" y="277" font-size="25" font-weight="700" fill="#162431" text-anchor="middle" font-family="Courier New, monospace">b</text>
+<rect x="843" y="245" width="62" height="48" rx="7" fill="#f2f6f8" stroke="#b5c5cc" stroke-width="1.4"/>
+<text x="874.0" y="277" font-size="25" font-weight="700" fill="#162431" text-anchor="middle" font-family="Courier New, monospace">c</text>
+<rect x="915" y="245" width="62" height="48" rx="7" fill="#f2f6f8" stroke="#b5c5cc" stroke-width="1.4"/>
+<text x="946.0" y="277" font-size="25" font-weight="700" fill="#162431" text-anchor="middle" font-family="Courier New, monospace">d</text>
+<path d="M838 239L838 299" stroke="#116358" stroke-width="3.4"/>
+<text x="62" y="356" font-size="24" font-weight="700" fill="#162431">z + a</text>
+<text x="1136" y="356" font-size="25" font-weight="700" fill="#162431" text-anchor="middle">11</text>
+<rect x="297" y="323" width="62" height="48" rx="7" fill="#f2f6f8" stroke="#b5c5cc" stroke-width="1.4"/>
+<text x="328.0" y="355" font-size="25" font-weight="700" fill="#162431" text-anchor="middle" font-family="Courier New, monospace">a</text>
+<rect x="369" y="323" width="62" height="48" rx="7" fill="#f2f6f8" stroke="#b5c5cc" stroke-width="1.4"/>
+<text x="400.0" y="355" font-size="25" font-weight="700" fill="#162431" text-anchor="middle" font-family="Courier New, monospace">b</text>
+<rect x="441" y="323" width="62" height="48" rx="7" fill="#f2f6f8" stroke="#b5c5cc" stroke-width="1.4"/>
+<text x="472.0" y="355" font-size="25" font-weight="700" fill="#162431" text-anchor="middle" font-family="Courier New, monospace">c</text>
+<rect x="513" y="323" width="62" height="48" rx="7" fill="#f2f6f8" stroke="#b5c5cc" stroke-width="1.4"/>
+<text x="544.0" y="355" font-size="25" font-weight="700" fill="#162431" text-anchor="middle" font-family="Courier New, monospace">d</text>
+<path d="M436 317L436 377" stroke="#116358" stroke-width="3.4"/>
+<rect x="627" y="323" width="134" height="48" rx="7" fill="#116358" stroke="#116358" stroke-width="1.4"/>
+<text x="694.0" y="355" font-size="25" font-weight="700" fill="#fff" text-anchor="middle" font-family="Courier New, monospace">za</text>
+<rect x="771" y="323" width="62" height="48" rx="7" fill="#f2f6f8" stroke="#b5c5cc" stroke-width="1.4"/>
+<text x="802.0" y="355" font-size="25" font-weight="700" fill="#162431" text-anchor="middle" font-family="Courier New, monospace">b</text>
+<rect x="843" y="323" width="62" height="48" rx="7" fill="#f2f6f8" stroke="#b5c5cc" stroke-width="1.4"/>
+<text x="874.0" y="355" font-size="25" font-weight="700" fill="#162431" text-anchor="middle" font-family="Courier New, monospace">c</text>
+<rect x="915" y="323" width="62" height="48" rx="7" fill="#f2f6f8" stroke="#b5c5cc" stroke-width="1.4"/>
+<text x="946.0" y="355" font-size="25" font-weight="700" fill="#162431" text-anchor="middle" font-family="Courier New, monospace">d</text>
+<path d="M838 317L838 377" stroke="#116358" stroke-width="3.4"/>
+<text x="62" y="434" font-size="24" font-weight="700" fill="#162431">za + b</text>
+<text x="1136" y="434" font-size="25" font-weight="700" fill="#162431" text-anchor="middle">10</text>
+<rect x="297" y="401" width="62" height="48" rx="7" fill="#f2f6f8" stroke="#b5c5cc" stroke-width="1.4"/>
+<text x="328.0" y="433" font-size="25" font-weight="700" fill="#162431" text-anchor="middle" font-family="Courier New, monospace">a</text>
+<rect x="369" y="401" width="62" height="48" rx="7" fill="#f2f6f8" stroke="#b5c5cc" stroke-width="1.4"/>
+<text x="400.0" y="433" font-size="25" font-weight="700" fill="#162431" text-anchor="middle" font-family="Courier New, monospace">b</text>
+<rect x="441" y="401" width="62" height="48" rx="7" fill="#f2f6f8" stroke="#b5c5cc" stroke-width="1.4"/>
+<text x="472.0" y="433" font-size="25" font-weight="700" fill="#162431" text-anchor="middle" font-family="Courier New, monospace">c</text>
+<rect x="513" y="401" width="62" height="48" rx="7" fill="#f2f6f8" stroke="#b5c5cc" stroke-width="1.4"/>
+<text x="544.0" y="433" font-size="25" font-weight="700" fill="#162431" text-anchor="middle" font-family="Courier New, monospace">d</text>
+<path d="M436 395L436 455" stroke="#116358" stroke-width="3.4"/>
+<rect x="627" y="401" width="206" height="48" rx="7" fill="#116358" stroke="#116358" stroke-width="1.4"/>
+<text x="730.0" y="433" font-size="25" font-weight="700" fill="#fff" text-anchor="middle" font-family="Courier New, monospace">zab</text>
+<rect x="843" y="401" width="62" height="48" rx="7" fill="#f2f6f8" stroke="#b5c5cc" stroke-width="1.4"/>
+<text x="874.0" y="433" font-size="25" font-weight="700" fill="#162431" text-anchor="middle" font-family="Courier New, monospace">c</text>
+<rect x="915" y="401" width="62" height="48" rx="7" fill="#f2f6f8" stroke="#b5c5cc" stroke-width="1.4"/>
+<text x="946.0" y="433" font-size="25" font-weight="700" fill="#162431" text-anchor="middle" font-family="Courier New, monospace">d</text>
+<path d="M838 395L838 455" stroke="#116358" stroke-width="3.4"/>
+<text x="62" y="512" font-size="24" font-weight="700" fill="#162431">zab + c</text>
+<text x="1136" y="512" font-size="25" font-weight="700" fill="#162431" text-anchor="middle">9</text>
+<rect x="297" y="479" width="62" height="48" rx="7" fill="#f2f6f8" stroke="#b5c5cc" stroke-width="1.4"/>
+<text x="328.0" y="511" font-size="25" font-weight="700" fill="#162431" text-anchor="middle" font-family="Courier New, monospace">a</text>
+<rect x="369" y="479" width="62" height="48" rx="7" fill="#f2f6f8" stroke="#b5c5cc" stroke-width="1.4"/>
+<text x="400.0" y="511" font-size="25" font-weight="700" fill="#162431" text-anchor="middle" font-family="Courier New, monospace">b</text>
+<rect x="441" y="479" width="62" height="48" rx="7" fill="#f2f6f8" stroke="#b5c5cc" stroke-width="1.4"/>
+<text x="472.0" y="511" font-size="25" font-weight="700" fill="#162431" text-anchor="middle" font-family="Courier New, monospace">c</text>
+<rect x="513" y="479" width="62" height="48" rx="7" fill="#f2f6f8" stroke="#b5c5cc" stroke-width="1.4"/>
+<text x="544.0" y="511" font-size="25" font-weight="700" fill="#162431" text-anchor="middle" font-family="Courier New, monospace">d</text>
+<path d="M436 473L436 533" stroke="#116358" stroke-width="3.4"/>
+<rect x="627" y="479" width="278" height="48" rx="7" fill="#a34012" stroke="#a34012" stroke-width="1.4"/>
+<text x="766.0" y="511" font-size="25" font-weight="700" fill="#fff" text-anchor="middle" font-family="Courier New, monospace">zabc</text>
+<rect x="915" y="479" width="62" height="48" rx="7" fill="#f2f6f8" stroke="#b5c5cc" stroke-width="1.4"/>
+<text x="946.0" y="511" font-size="25" font-weight="700" fill="#162431" text-anchor="middle" font-family="Courier New, monospace">d</text>
+<path d="M62 555L1162 555" stroke="#c6d5db" stroke-width="1.5"/>
+<text x="62" y="601" font-size="27" font-weight="700" fill="#116358">Of 10 weighted bc sites, 9 take part in the third merge and 1 survives.</text>
+<text x="62" y="644" font-size="21" font-weight="400" fill="#465968">Training words and weights     abcd (1)      za (1)      zab (1)      zabc (1)      zabcd (8)</text>
+</g>
+</svg>

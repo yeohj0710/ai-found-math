@@ -14,3 +14,5 @@ studies/lonely-runner-height/paper/*.pdf binary
 studies/lonely-runner-height/code/below_check.py whitespace=space-before-tab,cr-at-eol,-blank-at-eol
 studies/lonely-runner-height/code/finite/extra.h whitespace=space-before-tab,cr-at-eol,-blank-at-eol
 studies/lonely-runner-height/paper/Lonely-Runner-Height-*.typ whitespace=space-before-tab,cr-at-eol,-blank-at-eof
+studies/re-pair-grammars/** whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab,cr-at-eol
+studies/re-pair-grammars/paper/**/*.pdf binary
