@@ -1,1 +1,1 @@
-import RePairBound.Main
+import RePairBound.AllPowers

@@ -59,6 +59,15 @@ The width and grammar estimates in this study are proved in full. The proofs do 
 
 Build each of the two main Typst sources with Typst 0.15.2. They share `layout.typ` and `references.typ` in the paper folder. The PDFs embed subsets of static Pretendard ([SIL Open Font License 1.1](https://github.com/orioncactus/pretendard/blob/main/LICENSE)) and fonts shipped with Typst. Font packages and the compiler are not included.
 
+# Re-Pair and the cube root of the length
+
+## Prior work and materials
+
+- M. Ganardi, A. Jeż and M. Lohrey, [Balancing straight-line programs](https://arxiv.org/abs/1902.03568), J. ACM 68(4), article 27, 2021. [Publication](https://doi.org/10.1145/3457389). Every straight-line grammar of size g for a word of length n has an equivalent one of size O(g) and depth O(log n). The corollary uses this. The theorems do not.
+- The first paper of this study. Replay between surviving cuts, the falling counts and the descent through the grammar come from it. The term with the square of the grammar size is removed here.
+
+The PDFs were made from the two Markdown files with KaTeX. No outside data or code is included.
+
 # Further prior work
 
 Added on 28 December 2026 after a second literature search.
@@ -67,4 +76,4 @@ Added on 28 December 2026 after a second literature search.
 
 # 선행 연구
 
-상한 O((n/log n)^(2/3))은 Charikar 등(2005)이, 하한 Ω(log n / log log n)은 Bannai 등이 이진 문자열까지 포함해 증명했습니다. 이 저장소의 앞선 연구를 비롯해 다른 알고리즘에는 더 좋은 근사비가 알려져 있지만 Re-Pair에 관한 결과는 아닙니다. Re-Pair의 상한이나 하한을 먼저 개선한 연구는 찾지 못했습니다. 조사만으로 우선권을 판단할 수는 없습니다. 논문 제목과 정리 번호는 위의 영문 목록에 있습니다.
+상한 O((n/log n)^(2/3))은 Charikar 등(2005)이, 하한 Ω(log n / log log n)은 Bannai 등이 이진 문자열까지 포함해 증명했습니다. 이 저장소의 앞선 연구를 비롯해 다른 알고리즘에는 더 좋은 근사비가 알려져 있지만 Re-Pair에 관한 결과는 아닙니다. 이 연구 말고 Re-Pair의 상한이나 하한을 먼저 개선한 연구는 찾지 못했습니다. 조사만으로 우선권을 판단할 수는 없습니다. 논문 제목과 정리 번호는 위의 영문 목록에 있습니다.
