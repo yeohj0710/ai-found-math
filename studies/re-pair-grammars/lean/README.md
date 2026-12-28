@@ -21,6 +21,7 @@ lake env lean Check.lean
 | every grammar has an equivalent one of size at most 12 times as large and of depth O(log^2 n) (Theorem 6 of paper 4) | `RP.Bal.balance` | Depth/Balance.lean |
 | exponent 1/3 for any grammar, with no cited theorem (Section 10 of paper 4) | `RP.Bal.re_pair_third` | Depth/Main.lean |
 | the bounds for every power k for any grammar: disjoint count, count with overlaps, substrings, lists of words | `RP.Bal.re_pair_all`, `RP.Bal.re_pair_overlap`, `RP.Bal.block_all`, `RP.Bal.bpe_counts` | Depth/Main.lean, Depth/Lists.lean |
+| the bounds for every power k with one explicit constant, and the best power in closed form, for small grammars (Theorem 7 of paper 4, disjoint count) | `RP.re_pair_uniform`, `RP.re_pair_exp`, and `RP.Bal.re_pair_exp` for any grammar | Small/Rounds.lean, Small/Closed.lean, Small/Main.lean |
 | the ratio bound with exponent 2/5 (paper 1) | `RP.re_pair_ratio` | Main.lean |
 | every word has a run that stops | `RP.re_pair_stops`, `RP.Ov.re_pair_stops` | Main.lean, Overlap/Main.lean |
 | the scan finds a largest set of disjoint matches | `RP.cnt_max'` | Scan.lean |
@@ -70,10 +71,10 @@ To judge the statements, read these definitions.
 - `score x y T` and `BPE S t T` (Lists/Row.lean): the matches of the pair in all words together, and the relation "after `t` merges the list `S` has become the rows `T`". Each step takes a pair with the largest score and replaces it by `rep` in every word.
 - `Grammar`, `Grammar.size`, `Grammar.exp` (Main.lean): a rule for every variable, a rank that decreases along the rules, the total length of the rules and the word of a variable.
 
-Not covered: the balancing theorem with depth O(log n) named above, the bound for small grammars in the second formula of Theorem 1 of paper 1, and in the setting of Theorem 2 of paper 1 real weights, the count with overlaps and the second bound for small grammars. Papers 2 and 3 of this study are not covered either. The constant 8001 is far from the best possible.
+Not covered: the balancing theorem with depth O(log n) named above, the bound for small grammars in the second formula of Theorem 1 of paper 1 for the count with overlaps and for most frequent substrings (Theorem 7 of paper 4 covers the disjoint count), and in the setting of Theorem 2 of paper 1 real weights, the count with overlaps and the second bound for small grammars. Papers 2 and 3 of this study are not covered either. The constant 8001 is far from the best possible.
 
 The proof of `re_pair_ratio` follows paper 1. The differences are small. Only one word of weight one is treated, so the phases with very low scores are not needed. A step may be special without ending a phase. The word is a function on positions, and a state of the algorithm is the set of cuts between tokens that survive.
 
-The modules were first compiled one by one against an existing Mathlib build of the same version. Later `lake build` was run to the end on a copy of the files outside the folders Overlap, Lists and Depth and without Substring.lean, with the Mathlib packages already on the machine. A fresh download of Mathlib was not tested. The modules in the folder Overlap repeat some proofs of the other modules for the new kind of run.
+The modules were first compiled one by one against an existing Mathlib build of the same version. Later `lake build` was run to the end on a copy of the files outside the folders Overlap, Lists, Depth and Small and without Substring.lean, with the Mathlib packages already on the machine. A fresh download of Mathlib was not tested. The modules in the folder Overlap repeat some proofs of the other modules for the new kind of run.
 
 The Lean proof was written by Claude Opus 5.6. No human expert has reviewed it. The files are free to use with attribution (MIT license).

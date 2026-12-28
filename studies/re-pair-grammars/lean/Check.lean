@@ -69,3 +69,9 @@ import RePairBound
 #print axioms RP.Bal.block_all
 #check @RP.Bal.bpe_counts
 #print axioms RP.Bal.bpe_counts
+#check @RP.re_pair_uniform
+#print axioms RP.re_pair_uniform
+#check @RP.re_pair_exp
+#print axioms RP.re_pair_exp
+#check @RP.Bal.re_pair_exp
+#print axioms RP.Bal.re_pair_exp

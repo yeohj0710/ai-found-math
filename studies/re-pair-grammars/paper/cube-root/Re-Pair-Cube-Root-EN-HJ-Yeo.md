@@ -4,7 +4,7 @@ HyeongJun Yeo
 
 College of Pharmacy, Yonsei University. The proof was found and written by Claude Opus 5.6 (Anthropic). No human expert has checked it. 28 December 2026.
 
-@abstract Re-Pair compresses a word by replacing a most frequent pair of neighbouring symbols by a fresh symbol, again and again. We show that for a word of length $n$ its grammar is at most $O(n^{1/3}\log^3 n)$ times as large as a smallest grammar. An earlier paper of this study gave $O(n^{2/5}\log^{4/5} n)$. For every fixed $k$ we also bound the size of the output by $n^{1/(k+1)}g^{k/2}$ up to logarithms, where $g$ is the size of a smallest grammar. The exponent 1/3 also holds when occurrences are counted with overlaps, and for the rule that replaces a most frequent substring. A bound of the same kind holds for byte-pair encoding on a list of words with counts. All these bounds are proved in Lean 4 with the depth of the grammar as a parameter. The step to logarithmic depth is a theorem of Ganardi, Jeż and Lohrey, which we cite. A weaker form with depth $O(\log^2 n)$ is proved in Lean too. So the bound $O(n^{1/3}\log^{11/3}n)$ needs no cited theorem.
+@abstract Re-Pair compresses a word by replacing a most frequent pair of neighbouring symbols by a fresh symbol, again and again. We show that for a word of length $n$ its grammar is at most $O(n^{1/3}\log^3 n)$ times as large as a smallest grammar. An earlier paper of this study gave $O(n^{2/5}\log^{4/5} n)$. For every fixed $k$ we also bound the size of the output by $n^{1/(k+1)}g^{k/2}$ up to logarithms, where $g$ is the size of a smallest grammar. For small $g$ this gives a bound $\exp(O(\sqrt{\log n\log g}))$. The earlier paper has a bound of this form. Here the constants are explicit and the proof is checked in Lean. The exponent 1/3 also holds when occurrences are counted with overlaps, and for the rule that replaces a most frequent substring. A bound of the same kind holds for byte-pair encoding on a list of words with counts. All these bounds are proved in Lean 4 with the depth of the grammar as a parameter. The step to logarithmic depth is a theorem of Ganardi, Jeż and Lohrey, which we cite. A weaker form with depth $O(\log^2 n)$ is proved in Lean too. So the bound $O(n^{1/3}\log^{11/3}n)$ needs no cited theorem.
 
 ## 1. Result
 
@@ -18,7 +18,7 @@ A straight-line grammar has one rule for each variable and no cycles, so it prod
 
 For the corollary, take a smallest grammar, of size $g$. By [1] the same word has a grammar of size $O(g)$ and depth $O(\log n)$. Apply Theorem 1 to it. For $k=2$ Theorem 2 is Theorem 1 with another constant. For $k=1$ it gives the ratio $\sqrt{n/g}$ up to logarithms, which is better when $g>n^{1/3}$. Large $k$ is better for small $g$.
 
-Charikar et al. [3] proved the ratio $O((n/\log n)^{2/3})$ for Re-Pair, and paper [2] of this study $O(n^{2/5}\log^{4/5}n)$. We found no other bound below the exponent $2/3$. A search does not establish priority. For very small $g$ the bound $\exp(O(\sqrt{\ln(2n)\ln(2g)}))$ of [2] is still better. Theorems 1 and 2 are for the pair rule with disjoint counting. Section 7 treats counting with overlaps. Section 8 carries them over to the rule that replaces a most frequent substring, and Section 9 to lists of words. Section 10 proves a weaker form of the theorem of [1].
+Charikar et al. [3] proved the ratio $O((n/\log n)^{2/3})$ for Re-Pair, and paper [2] of this study $O(n^{2/5}\log^{4/5}n)$. We found no other bound below the exponent $2/3$. A search does not establish priority. For very small $g$ the bound $\exp(O(\sqrt{\ln(2n)\ln(2g)}))$ of [2] is better than Theorem 1. Section 11 proves a bound of this form with explicit constants. Theorems 1 and 2 are for the pair rule with disjoint counting. Section 7 treats counting with overlaps. Section 8 carries them over to the rule that replaces a most frequent substring, and Section 9 to lists of words. Section 10 proves a weaker form of the theorem of [1].
 
 ## 2. Cuts
 
@@ -207,9 +207,25 @@ The first rule lowers $a$. The second removes the last digit 1 of $i$ in binary.
 
 The rule of $F_i$ has $a+1$ symbols. The sum of the exponents $a$ over $1\le i\le q$ is less than $q$. The other new rules have at most three symbols each, and the parts of the old rules are used once. So the size is at most $12m$. ∎
 
-## 11. What is checked and what is open
+## 11. Small grammars
 
-The Lean files prove Theorems 1 and 2 for the definitions in Section 1, the first bound of Theorem 3 for the count in Section 7, the bounds of Theorem 4, Theorems 5 and 6 and Section 10, with the axioms propext, Classical.choice and Quot.sound. They do not contain the theorem of [1], so the corollary in Section 1 (also for the rule of Section 8) and the ratio in Theorem 3 rest on that citation. Sections 2 to 6 were written after the Lean proof and follow it. Section 7 was written first and proved in Lean afterwards, with $2f_j$ in place of $q_j$ and other constants inside. Two programs, written by two sessions of the same AI model, tested Lemma 5 on 20,664 and 14,707 random words without a failure. The remark on finished rules in Section 8 is proved in [2] only. Sections 9 and 10 were written after their Lean proofs.
+For small $g$ a large $k$ is best in Theorem 2, so the constant $C_k$ matters. Let $A=599040$.
+
+> **Theorem 7.** For every $k\ge0$ the size $S$ of the output satisfies $S^{k+1}\le 6n\,(A\,k\,g\,L)^{k(k+1)/2}\,(9L^2h)^k$. Hence $S\le 9L^2h\,\exp\sqrt{2\ln(6n)\,\ln(A\,g\,L^2)}$. For every grammar of size $g$, without a condition on its depth, $S\le 36L^4\exp\sqrt{2\ln(6n)\,\ln(12\,A\,g\,L^2)}$.
+
+So $S=n^{o(1)}$ if $g=n^{o(1)}$. Paper [2] has $S\le\exp(O(\sqrt{\ln(2n)\ln(2g)}))$ without an explicit constant, also for the count with overlaps and for most frequent substrings. It uses the last steps in a similar way, but another inequality and no rounds over $k$. A grammar of size $g$ produces words of length at most $g2^g$ (see [2]), so $L=O(g)$ and the last bound has the same form. New here are only the constants and the Lean proof. The constants are large. For $g=\log_2n$ the last bound says more than $S\le n$ only from about $n=2^{150}$ on.
+
+**Proof.** Let $K=k+1$. In the proof of Lemma 4 we used $jf_j\le2E_{\lfloor j/2\rfloor}$, which costs a factor $3^k$. Now use only the last $v=\lceil j/(4K)\rceil$ steps before step $j$. As $f$ never increases, $vf_j\le E_{j-v}$. Let $j\ge 9984\,K\,gL^2$. Then $v\le j/(2K)$, and Bernoulli's inequality gives $j^K\le2(j-v)^K$. Let $M$ and $u$ be the whole parts of $j/(4992\,K\,gL^2)$ and $j/(384\,K\,gL)$. The same induction as before gives Lemma 4 with $c_k=1040\,(576K)^K$. This is at most $(AK)^K$, so the product of $c_0,\dots,c_{k-1}$ is at most $(Ak)^{k(k+1)/2}$. The end of Section 6, with $S\le6E_{\lfloor R/2\rfloor}$ and $S\le9\lfloor R/2\rfloor$ for $R\ge2$, then gives the first bound.
+
+For the second bound let $D=\ln(A\,g\,L^2)$ and $x=\sqrt{2\ln(6n)/D}$. As $D\ge2$ and $\ln(6n)\le L$, we have $x\le L$. Choose $k=\lceil x\rceil-1$. Then $k\le x\le k+1$ and $kL\le L^2$. Take logarithms in the first bound and divide by $k+1$. This gives
+
+$$\ln S\le \frac{\ln(6n)}{k+1}+\frac{kD}{2}+\ln(9L^2h)\le \frac{\ln(6n)}{x}+\frac{xD}{2}+\ln(9L^2h).$$
+
+The first two terms are equal, and their sum is $\sqrt{2\ln(6n)D}$. The third bound follows with Theorem 6 as in Section 10. ∎
+
+## 12. What is checked and what is open
+
+The Lean files prove Theorems 1 and 2 for the definitions in Section 1, the first bound of Theorem 3 for the count in Section 7, the bounds of Theorem 4, Theorems 5 to 7 and Section 10, with the axioms propext, Classical.choice and Quot.sound. They do not contain the theorem of [1], so the corollary in Section 1 (also for the rule of Section 8) and the ratio in Theorem 3 rest on that citation. Sections 2 to 6 were written after the Lean proof and follow it. Section 7 was written first and proved in Lean afterwards, with $2f_j$ in place of $q_j$ and other constants inside. Two programs, written by two sessions of the same AI model, tested Lemma 5 on 20,664 and 14,707 random words without a failure. The remark on finished rules in Section 8 is proved in [2] only. Sections 9 to 11 were written after their Lean proofs.
 
 The bounds of Theorem 2 give nothing better than $n^{1/3}$ for $g$ between $n^{1/6}$ and $n^{1/3}$. The lower bound in this study is $2^{\Omega(\sqrt{\log n})}$, which is smaller than every power of $n$. Whether Re-Pair can lose a power of $n$ is open.
 
