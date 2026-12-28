@@ -4,7 +4,7 @@ HyeongJun Yeo
 
 College of Pharmacy, Yonsei University. The proof was found and written by Claude Opus 5.6 (Anthropic). No human expert has checked it. 28 December 2026.
 
-@abstract Re-Pair compresses a word by replacing a most frequent pair of neighbouring symbols by a fresh symbol, again and again. We show that for a word of length $n$ its grammar is at most $O(n^{1/3}\log^3 n)$ times as large as a smallest grammar. An earlier paper of this study gave $O(n^{2/5}\log^{4/5} n)$. For every fixed $k$ we also bound the size of the output by $n^{1/(k+1)}g^{k/2}$ up to logarithms, where $g$ is the size of a smallest grammar. These bounds, for disjoint counting, are proved in Lean 4 with the depth of the grammar as a parameter. The step to logarithmic depth is a theorem of Ganardi, Jeż and Lohrey, which we cite. The exponent 1/3 also holds when occurrences are counted with overlaps. This last result has a proof in words only.
+@abstract Re-Pair compresses a word by replacing a most frequent pair of neighbouring symbols by a fresh symbol, again and again. We show that for a word of length $n$ its grammar is at most $O(n^{1/3}\log^3 n)$ times as large as a smallest grammar. An earlier paper of this study gave $O(n^{2/5}\log^{4/5} n)$. For every fixed $k$ we also bound the size of the output by $n^{1/(k+1)}g^{k/2}$ up to logarithms, where $g$ is the size of a smallest grammar. The exponent 1/3 also holds when occurrences are counted with overlaps, and for the rule that replaces a most frequent substring. A bound of the same kind holds for byte-pair encoding on a list of words with counts. All these bounds are proved in Lean 4 with the depth of the grammar as a parameter. The step to logarithmic depth is a theorem of Ganardi, Jeż and Lohrey, which we cite. A weaker form with depth $O(\log^2 n)$ is proved in Lean too. So the bound $O(n^{1/3}\log^{11/3}n)$ needs no cited theorem.
 
 ## 1. Result
 
@@ -18,7 +18,7 @@ A straight-line grammar has one rule for each variable and no cycles, so it prod
 
 For the corollary, take a smallest grammar, of size $g$. By [1] the same word has a grammar of size $O(g)$ and depth $O(\log n)$. Apply Theorem 1 to it. For $k=2$ Theorem 2 is Theorem 1 with another constant. For $k=1$ it gives the ratio $\sqrt{n/g}$ up to logarithms, which is better when $g>n^{1/3}$. Large $k$ is better for small $g$.
 
-Charikar et al. [3] proved the ratio $O((n/\log n)^{2/3})$ for Re-Pair, and paper [2] of this study $O(n^{2/5}\log^{4/5}n)$. We found no other bound below the exponent $2/3$. A search does not establish priority. For very small $g$ the bound $\exp(O(\sqrt{\ln(2n)\ln(2g)}))$ of [2] is still better. Theorems 1 and 2 are for the pair rule with disjoint counting. Section 7 treats counting with overlaps. The rule of [2] that replaces a most frequent substring keeps its old bound.
+Charikar et al. [3] proved the ratio $O((n/\log n)^{2/3})$ for Re-Pair, and paper [2] of this study $O(n^{2/5}\log^{4/5}n)$. We found no other bound below the exponent $2/3$. A search does not establish priority. For very small $g$ the bound $\exp(O(\sqrt{\ln(2n)\ln(2g)}))$ of [2] is still better. Theorems 1 and 2 are for the pair rule with disjoint counting. Section 7 treats counting with overlaps. Section 8 carries them over to the rule that replaces a most frequent substring, and Section 9 to lists of words. Section 10 proves a weaker form of the theorem of [1].
 
 ## 2. Cuts
 
@@ -141,9 +141,75 @@ $$E_j\le\bigl(2g+768gL+3gL^2(u+2ML+2)\bigr)\,q_j+\frac{20\,L\,h}{M}\,E_u.$$
 
 Here $jq_j\le4E_{\lfloor j/2\rfloor}$. As in Lemma 4, with $u$ of order $j/(gL^2)$ and $M$ of order $j/(gL^3)$, the bound $j^kE_j\le X$ for all $j$ gives $j^{k+1}E_j\le c_k\,g^{k+1}L^{2k+4}hX$. The rest is as in Section 6. ∎
 
-## 8. What is checked and what is open
+## 8. Replacing a most frequent substring
 
-The Lean files prove Theorems 1 and 2 for the definitions in Section 1, with the axioms propext, Classical.choice and Quot.sound. They do not contain the theorem of [1], so the corollary rests on that citation. This paper was written after the Lean proof and follows it. Theorem 3 has no Lean proof. Two programs, written separately by two sessions of the same AI model, tested Lemma 5 on 20,664 and 14,707 random words without a failure. This does not test the counting that follows the lemma. The rule that replaces a most frequent substring, treated in [2], is not covered here.
+Charikar et al. [3] study a form of Re-Pair that replaces whole substrings. Take a word $P$ of at least two symbols with the largest number of disjoint occurrences among all such words. They take a longest such word; here any one may be taken. Replace it by a new symbol in one scan from the left, and record the rule for $P$. Stop when no such word has two disjoint occurrences. Pairs inside a finished rule have only one disjoint occurrence in the whole grammar [2], so it is enough to count in the word that is left. The size of the output is the total length of the rules and of the last word.
+
+> **Theorem 4.** Theorems 1 and 2 and the corollary hold for this rule.
+
+**Proof.** As in [2], Re-Pair can do the same in pair steps. Let the scan replace $f$ copies of $P$. A pair is also a word, so no pair has more than $f$ disjoint occurrences.
+
+Suppose that $P$ contains two neighbours $u\ne v$. Occurrences of $uv$ never overlap, and every copy of $P$ has one at this place. So there are exactly $f$ of them, and $uv$ is a most frequent pair. Replace it by a new symbol $z$, which then occurs only in the copies. The pair of $z$ and a neighbour in $P$ has $f$ occurrences, one in each copy. By monotone counts it is again a most frequent pair. Go on until each copy is one symbol.
+
+If all symbols of $P$ are equal to $a$, then $|P|\le3$, because $aaaa$ contains two disjoint pairs $aa$. For $|P|=2$ nothing is to be shown. For $P=aaa$ a run of $r$ letters $a$ contains $\lfloor r/3\rfloor$ copies and $\lfloor r/2\rfloor$ disjoint pairs. Both sums are $f$, so every run has one or three letters. Replace $aa$ by $z$ and then $za$ by one symbol.
+
+Re-Pair uses $|P|-1$ steps where this rule records $|P|\le2(|P|-1)$ symbols. The last words agree up to names, and Re-Pair stops there too. So the output is not larger than that of a run of Re-Pair. ∎
+
+## 9. Lists of words
+
+Byte-pair encoding is used on a list of words with counts, for instance the words of a training text. Let $S_1,\dots,S_m$ be different nonempty words with positive whole numbers $a_i$. In each step every pair gets a score. This is the sum over $i$ of $a_i$ times the number of its disjoint occurrences in word $i$. A pair with the largest score is replaced by a new symbol in every word, in one scan from the left. No occurrence crosses the end of a word. Let $T_{j,i}$ be word $i$ after $j$ steps, and
+
+$$E_j=\sum_i a_i(|T_{j,i}|-1).$$
+
+Let $g$ be the size of one grammar that has a variable for each $S_i$. Its ranks are less than $h$. Let $N=\sum_i a_i|S_i|$ and $L=6+\lfloor\log_2N\rfloor$.
+
+> **Theorem 5.** For every $k\ge0$ there is a constant $C_k$ such that for every step $j\ge1$ of the run
+>
+> $$E_j\le C_k\,E_0\,g^{k(k+1)/2}L^{k(k+5)/2}h^k\,j^{-k}.$$
+
+Theorem 2 of [2] has $g^{5/2}j^{-3/2}$ up to logarithms. The case $k=2$ has $g^3j^{-2}$. This is smaller, up to logarithms, once $j>g$, and the bound of [2] says something only for $j>g^{5/3}$. A larger $k$ gives any fixed power of $j$. The logarithms are not the same. Here $N$ counts each word $a_i$ times, while the logarithm in [2] is that of the length of the different words. So the bound of [2] can be better when the counts are very large. For very small $g$ the second bound of [2], $E_j\le E_0\exp(-c\ln^2(j/(2g)^K)/\ln(2g))$ with constants $c$ and $K$, is still better too.
+
+Section 10 removes the depth. For every grammar with a variable for each word, and with no cited theorem,
+
+$$E_j\le C'_k\,E_0\,g^{k(k+1)/2}L^{k(k+9)/2}j^{-k}.$$
+
+**Proof of Theorem 5.** Write $a_i$ copies of each $S_i$ in a row and put a separator after each copy. Each separator is a letter that occurs only once. A pair with a separator has count one, and the other counts are the scores. So the run on the list is a run of Re-Pair on this row $w$. The separators are never replaced, so the cuts next to them stay. Call them border cuts. The number of other inner cuts at time $j$ is $E_j$, and the row has length at most $2N$.
+
+Take the grammar for the list, add a new variable for each word that refers to its old variable, and add a start rule that lists the copies and the separators. The rules without the start rule have total size at most $2g$, and the depth is at most $h+2$. The joins of the start rule are the border cuts.
+
+Now go through Sections 2 to 6 with $2g$ for $g$ and with $E_j$ as above. They use the start rule at three places.
+
+- **Drops.** Border cuts are never removed. So $E_s-E_t$ is still the sum of the drops, and $jf_j\le2E_{\lfloor j/2\rfloor}$.
+- **Cubes.** Three equal neighbouring words $QQQ$ contain no separator. So they lie in one copy of a word, and the bound on cube words needs only joins of the other rules.
+- **Descent.** In Section 3 one goes down from the start rule while the window is good. Here one can begin at the variable of a word. Its copies are the copies of this word. Their ends are cuts at all times. By replay a cut at one offset is present in all copies or in none. So all its cuts are good.
+
+Hence a cut that is not a border cut is always charged to a rule other than the start rule. The recursion in $E$ then starts from $E_j\le E_0$ in place of $E_j\le n$, and the rest is as before. The recursion needs that step $j$ takes place. For the last $j$ of the run use $E_j\le E_{j-1}$. ∎
+
+## 10. A smaller depth without a citation
+
+The theorem of [1] is not in our Lean files. The following weaker form is.
+
+> **Theorem 6.** Every grammar of size $m$ for a nonempty word of length $n$ has an equivalent grammar of size at most $12m$ and depth at most $(2\lfloor\log_2m\rfloor+6)(2\lfloor\log_2(n+1)\rfloor+1)$.
+
+So the depth is $O(\log^2n)$ if $m\le n$. For $m>n$ take the grammar with a single rule. With Theorem 1 this gives a bound for every grammar of size $g$ for $w$.
+
+> **Corollary.** The output of Re-Pair on $w$ has size at most $13\cdot10^6\,g\,n^{1/3}L^{11/3}$.
+
+In the same way $h^k$ can be replaced by $L^{2k}$ in Theorems 2 to 5, with other constants and for any grammar. For lists of words, add a start rule that lists the variables of the words. The new grammar still has a variable for each of them. All these bounds are proved in Lean.
+
+**Proof of Theorem 6.** The proof begins with the paths used in [1]. Leave out variables that are not used and variables with the empty word. Let $N_v$ be the number of copies of $v$. No word is empty and no variable contains itself, so two copies of one variable begin at different places and $N_v\le n+1$. Along a reference from $v$ to $u$ the length does not grow and the number of copies does not fall. Call the reference *flat* if $\lfloor\log_2|u|\rfloor=\lfloor\log_2|v|\rfloor$ and $\lfloor\log_2N_u\rfloor=\lfloor\log_2N_v\rfloor$. No rule has two flat references, since their lengths would add up to more than $|v|$. No variable $u$ gets flat references from two variables, since their copies would add up to more than $N_u$. So the flat references form disjoint paths.
+
+Let $v_q\to\cdots\to v_1\to v_0$ be a maximal path. The rule of $v_i$ is $X_iv_{i-1}Y_i$. So $v_i$ produces $X_i\cdots X_1\,v_0\,Y_1\cdots Y_i$. Give each $X_i$ a variable. For $i=2^ab$ with $b$ odd, let $F_i$ stand for the block of the $2^a$ parts $X_i,X_{i-1},\dots$, and $P_i$ for $X_i\cdots X_1$. The empty $P_0$ is left out. The rules are
+
+$$F_i\to X_i\,F_{i-1}F_{i-2}F_{i-4}\cdots F_{i-2^{a-1}},\qquad P_i\to F_i\,P_{i-2^a}.$$
+
+The first rule lowers $a$. The second removes the last digit 1 of $i$ in binary. Do the same for the $Y_i$, with variables $Q_i$. The new rule of $v_i$ is $P_iv'_0Q_i$, where $v'_0$ has the old rule of $v_0$. All variables of a path fit into $2\lfloor\log_2m\rfloor+6$ ranks, because $q<m$. The references that are left are not flat. Each lowers $\lfloor\log_2|v|\rfloor-\lfloor\log_2N_v\rfloor$ by at least one. This number has at most $2\lfloor\log_2(n+1)\rfloor+1$ values. That gives the depth.
+
+The rule of $F_i$ has $a+1$ symbols. The sum of the exponents $a$ over $1\le i\le q$ is less than $q$. The other new rules have at most three symbols each, and the parts of the old rules are used once. So the size is at most $12m$. ∎
+
+## 11. What is checked and what is open
+
+The Lean files prove Theorems 1 and 2 for the definitions in Section 1, the first bound of Theorem 3 for the count in Section 7, the bounds of Theorem 4, Theorems 5 and 6 and Section 10, with the axioms propext, Classical.choice and Quot.sound. They do not contain the theorem of [1], so the corollary in Section 1 (also for the rule of Section 8) and the ratio in Theorem 3 rest on that citation. Sections 2 to 6 were written after the Lean proof and follow it. Section 7 was written first and proved in Lean afterwards, with $2f_j$ in place of $q_j$ and other constants inside. Two programs, written by two sessions of the same AI model, tested Lemma 5 on 20,664 and 14,707 random words without a failure. The remark on finished rules in Section 8 is proved in [2] only. Sections 9 and 10 were written after their Lean proofs.
 
 The bounds of Theorem 2 give nothing better than $n^{1/3}$ for $g$ between $n^{1/6}$ and $n^{1/3}$. The lower bound in this study is $2^{\Omega(\sqrt{\log n})}$, which is smaller than every power of $n$. Whether Re-Pair can lose a power of $n$ is open.
 
