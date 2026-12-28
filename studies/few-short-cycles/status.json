@@ -29,8 +29,8 @@
     "ko": "보조 시험만 했습니다. 원고를 보고 만든 프로그램에서 매개변수를 억지로 작게 잡고, 무작위 그래프 10만 개 이상에서 거리를 데이크스트라 알고리즘과 견주거나 부록 B가 제한하는 사건의 수를 셌습니다. 마지막 판에서 상한을 넘은 수는 없었습니다. 부록 C의 큐는 따로 만든 프로그램으로 1,084번 돌렸습니다. 실제 매개변수로는 돌려 볼 수 없고, 이 시험으로 실행 시간을 알 수는 없습니다."
   },
   "second_ai_review": {
-    "en": "Yes. Two separate sessions of Claude Opus 5.6 read the whole proof, one of them trying to break the time bound. Neither found a wrong step. The second one also checked the corollary. Its requests were met: letters with two meanings were renamed and the size at which the method starts is stated. Both sessions are the same model, so a common oversight is possible. The cited theorem on top trees was not proved again. Nobody has reviewed the Korean text.",
-    "ko": "있음. 따로 연 Claude Opus 5.6 세션 두 개가 증명 전체를 읽었고, 그중 하나는 시간 상한을 깨 보려고 했습니다. 둘 다 틀린 단계를 찾지 못했습니다. 두 번째 세션은 따름정리도 확인했습니다. 두 가지 뜻으로 쓰던 글자를 바꾸고 새 방법이 시작되는 크기를 숫자로 적으라는 지적을 반영했습니다. 두 세션은 같은 모델이라 같은 실수를 함께 놓쳤을 수 있습니다. 인용한 톱 트리 정리는 다시 증명하지 않았습니다. 한국어 원고는 아직 아무도 검토하지 않았습니다."
+    "en": "Yes. Two separate sessions of Claude Opus 5.6 read the whole proof, one of them trying to break the time bound. Neither found a wrong step. The second one also checked the corollary. Its requests were met: letters with two meanings were renamed and the size at which the method starts is stated. Both sessions are the same model, so a common oversight is possible. The cited theorem on top trees was not proved again. The second session also compared the Korean text with the English one. It found no wrong condition, and its wording points were met.",
+    "ko": "있음. 따로 연 Claude Opus 5.6 세션 두 개가 증명 전체를 읽었고, 그중 하나는 시간 상한을 깨 보려고 했습니다. 둘 다 틀린 단계를 찾지 못했습니다. 두 번째 세션은 따름정리도 확인했습니다. 두 가지 뜻으로 쓰던 글자를 바꾸고 새 방법이 시작되는 크기를 숫자로 적으라는 지적을 반영했습니다. 두 세션은 같은 모델이라 같은 실수를 함께 놓쳤을 수 있습니다. 인용한 탑 트리 정리는 다시 증명하지 않았습니다. 두 번째 세션은 한국어 원고도 영문과 견주었습니다. 틀린 조건은 찾지 못했고, 헷갈리는 표현을 고치라는 지적을 반영했습니다."
   },
   "lean": {
     "en": "None.",
