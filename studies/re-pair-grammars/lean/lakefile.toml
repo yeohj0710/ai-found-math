@@ -1,5 +1,7 @@
 name = "re-pair-bound"
 version = "0.1.0"
+# Lake 4.37.1 repeats the log of every import, which grows too fast here
+allowNonModules = true
 defaultTargets = ["RePairBound"]
 
 [[require]]

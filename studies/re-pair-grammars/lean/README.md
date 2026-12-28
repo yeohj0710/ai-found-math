@@ -75,6 +75,6 @@ Not covered: the balancing theorem with depth O(log n) named above, the bound fo
 
 The proof of `re_pair_ratio` follows paper 1. The differences are small. Only one word of weight one is treated, so the phases with very low scores are not needed. A step may be special without ending a phase. The word is a function on positions, and a state of the algorithm is the set of cuts between tokens that survive.
 
-The modules were first compiled one by one against an existing Mathlib build of the same version. Later `lake build` was run to the end on a copy of the files outside the folders Overlap, Lists, Depth and Small and without Substring.lean, with the Mathlib packages already on the machine. A fresh download of Mathlib was not tested. The modules in the folder Overlap repeat some proofs of the other modules for the new kind of run.
+The modules were first compiled one by one against an existing Mathlib build of the same version. Later `lake build` and `Check.lean` were run to the end on a copy of all these files, with the Mathlib packages already on the machine. A fresh download of Mathlib was not tested. The line `allowNonModules = true` in lakefile.toml is needed: without it Lake 4.37.1 repeats one harmless warning along the import chain, the log grows to several gigabytes and the build ends with a stack overflow. The modules in the folder Overlap repeat some proofs of the other modules for the new kind of run.
 
 The Lean proof was written by Claude Opus 5.6. No human expert has reviewed it. The files are free to use with attribution (MIT license).
