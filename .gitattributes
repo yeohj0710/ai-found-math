@@ -38,3 +38,5 @@ studies/directed-network-decomposition/** whitespace=-blank-at-eol,-blank-at-eof
 studies/directed-network-decomposition/paper/**/*.pdf binary
 studies/few-short-cycles/** whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab,cr-at-eol
 studies/few-short-cycles/paper/**/*.pdf binary
+studies/set-vc-pert-vc/** whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab,cr-at-eol
+studies/set-vc-pert-vc/paper/**/*.pdf binary

@@ -2,7 +2,7 @@
 
 [English](README.md) | [웹사이트](https://hyeongjunyeo.vercel.app/math) | [기계가 읽는 목록](studies.json)
 
-이 저장소에는 AI(대부분 OpenAI의 GPT-6.3 Astra, 한 건은 Anthropic의 Claude Opus 5.6)가 증명이나 배치를 찾은 연구 51건이 있습니다. 여형준은 목표를 정하고 AI를 돌린 뒤, 연구자가 확인하고 쓸 수 있도록 결과를 공개합니다. 이 분야의 전문가가 아닌 약학대학 학생이며, 증명 자체의 공로는 주장하지 않습니다.
+이 저장소에는 AI(대부분 OpenAI의 GPT-6.3 Astra, 한 건은 Anthropic의 Claude Opus 5.6)가 증명이나 배치를 찾은 연구 52건이 있습니다. 여형준은 목표를 정하고 AI를 돌린 뒤, 연구자가 확인하고 쓸 수 있도록 결과를 공개합니다. 이 분야의 전문가가 아닌 약학대학 학생이며, 증명 자체의 공로는 주장하지 않습니다.
 
 **아직 어떤 결과도 사람 전문가가 검토하지 않았습니다.** 확인이 필요한 심사 전 원고로 읽어 주세요. 무엇을 무엇으로 확인했고 무엇을 확인하지 않았는지 연구마다 적었습니다.
 
@@ -44,7 +44,7 @@
 - 다른 AI의 검토: 일부. Claude Opus 5.5가 발췌본에서 보조정리 4와 10에 관한 두 질문을 검토했고 반례를 찾지 못했습니다. 논문 전체 검토는 끝내지 못했습니다. 증명을 찾은 AI가 하한을 더 짧게 다시 유도하기도 했습니다.
 - 논문: [한국어](studies/binary-merge/paper/Binary-Merge-Approximation-KO-HJ-Yeo.pdf), [영어](studies/binary-merge/paper/Binary-Merge-Approximation-EN-HJ-Yeo.pdf). [해설](https://hyeongjunyeo.vercel.app/math/binary-merge). 영상: [한국어](https://www.youtube.com/watch?v=R8mNjZTycdo), [영어](https://www.youtube.com/watch?v=d3f_KjsehdM)
 
-## 나머지 연구 47건
+## 나머지 연구 48건
 
 | 연구 | 결과의 종류 | 컴퓨터 검산 | 다른 AI의 검토 | Lean | 사람 전문가 | 본문 |
 |---|---|---|---|---|---|---|
@@ -67,6 +67,7 @@
 | [검정 수에 따른 가우스 BH 절차의 최대 거짓발견률](studies/gaussian-bh-finite-families/README.md) | 최댓값의 점근식과 차수가 같은 상한, 하한 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/gaussian-bh-finite-families/paper/Gaussian-BH-for-Finite-Families-KO-HJ-Yeo.pdf) |
 | [거리순으로 나누는 최단 경로 재귀의 시간 하한](studies/ordered-shortest-paths/README.md) | 특정 알고리즘 범위의 하한과 같은 차수의 재귀 구조 구성법 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/ordered-shortest-paths/paper/Ordered-Shortest-Paths-KO-HJ-Yeo.pdf) |
 | [짧은 순환이 드문 방향 그래프의 최단 경로](studies/few-short-cycles/README.md) | 조건이 있는 그래프의 계산 시간 상한 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/few-short-cycles/paper/Shortest-Paths-Few-Short-Cycles-KO-HJ-Yeo.pdf) |
+| [SET-VC와 PERT-VC 사이의 무한히 커지는 격차](studies/set-vc-pert-vc/README.md) | 학습이론에서 두 차원이 다름을 증명 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/set-vc-pert-vc/paper/Unbounded-Gap-Between-SET-VC-and-PERT-VC-KO-HJ-Yeo.pdf) |
 | [방향 그래프의 저지름 분해 문제를 두 해밀턴 순환으로 환원하는 방법](studies/directed-cycle-decompositions/README.md) | 두 문제의 동치 증명과 순환 곱의 로그 손실 상한 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/directed-cycle-decompositions/paper/Directed-Cycle-Decompositions-KO-HJ-Yeo.pdf) |
 | [정사각형 10개와 11개의 최적 배치 수](studies/plus/README.md) | 최댓값 증명 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/plus/paper/packing-ko.pdf) |
 | [그래프의 독립집합 개수에 나타나는 극댓값](studies/peaks/README.md) | 상한과 하한 | 보조 시험 | 일부 | 없음 | 없음 | [PDF](studies/peaks/paper/Peaks-KO-HJ-Yeo.pdf) |
@@ -103,7 +104,7 @@
 - **Lean.** 증명 보조기 Lean으로 형식 증명을 했는지 적었습니다.
 - **사람 전문가.** 그 분야 연구자가 확인했는지 적었습니다.
 
-나머지 47건은 선취권을 주장하지 않습니다. 공개된 표의 값을 높인 연구에는 어느 표를 언제 보고 비교했는지 적어 두었습니다.
+나머지 48건은 선취권을 주장하지 않습니다. 공개된 표의 값을 높인 연구에는 어느 표를 언제 보고 비교했는지 적어 두었습니다.
 
 ## 직접 검산하기
 
