@@ -1,0 +1,12 @@
+exhaustive [('class_checks', 196096), ('discarded', 8192), ('kept', 516096), ('proper_subset_stronger', 45149), ('relations', 65536)]
+larger [('class_checks', 2663), ('discarded', 2450), ('kept', 106804), ('relations', 140)]
+controls verified: overwrite loses origin, missing prefix allows collision
+d,B,seed 1 2 21009 nodes 4124 routes 4 unchanged 2
+d,B,seed 2 2 72 nodes 99318 routes 16 unchanged 0
+d,B,seed 2 2 362 nodes 99316 routes 16 unchanged 1
+d,B,seed 1 4 121 nodes 243614 routes 16 unchanged 2
+d,B,seed 2 2 8881 nodes 99335 routes 16 unchanged 1
+all [('nominal_tight', 51), ('rectangles', 909), ('routes', 68), ('threshold_equalities', 1605), ('unchanged', 6)]
+folded [('empty', 444), ('instances', 884306), ('saturating', 211490)]
+unfolded witness d,r,start,end,mask,steps,runs (2, 2, 0, 4, 0, 4, 4)
+sixteenths [('lost_pairs', 1146), ('negative_left', 98415), ('negative_right', 9839), ('networks', 288), ('quarter_ties', 84346), ('rectangular_inputs', 147591), ('tables', 729)]

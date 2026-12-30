@@ -1,0 +1,10 @@
+0 {'graphs': 3, 'states': 12, 'ordinary': 3, 'backward': 6, 'hide': 3, 'local': 3, 'hidden': 3, 'partial': 3, 'restore': 3, 'full': 3, 'close': 3}
+1 {'graphs': 21, 'states': 152, 'ordinary': 33, 'backward': 70, 'hide': 49, 'local': 49, 'hidden': 69, 'partial': 77, 'restore': 61, 'full': 49, 'close': 65}
+2 {'graphs': 111, 'states': 1780, 'ordinary': 383, 'backward': 730, 'hide': 643, 'local': 643, 'hidden': 1071, 'partial': 1683, 'restore': 1183, 'full': 691, 'close': 975}
+3 {'graphs': 471, 'states': 17330, 'ordinary': 3455, 'backward': 6212, 'hide': 6495, 'local': 6495, 'hidden': 12805, 'partial': 27521, 'restore': 16991, 'full': 8095, 'close': 11585, 'hidden-ordinary': 110, 'large': 16}
+4 {'graphs': 1551, 'states': 118908, 'ordinary': 20935, 'backward': 36874, 'hide': 44635, 'local': 44635, 'hidden': 105763, 'partial': 279131, 'restore': 150599, 'full': 64507, 'close': 95687, 'hidden-ordinary': 1868, 'large': 184}
+5 {'graphs': 3711, 'states': 513444, 'ordinary': 79259, 'backward': 136250, 'hide': 190927, 'local': 190927, 'hidden': 533335, 'partial': 1621247, 'restore': 762603, 'full': 311951, 'close': 479843, 'hidden-ordinary': 12900, 'large': 808}
+6 {'graphs': 5871, 'states': 1203384, 'ordinary': 167007, 'backward': 274338, 'hide': 444331, 'local': 444331, 'hidden': 1388903, 'partial': 4686935, 'restore': 1931427, 'full': 791031, 'close': 1233939, 'hidden-ordinary': 39364, 'large': 1432}
+{'graphs': 3200, 'local': 10, 'states': 53525, 'hide': 23066, 'hidden': 144270, 'partial': 21367, 'close': 5821, 'backward': 3200, 'full': 1699, 'restore': 16472, 'ordinary': 4193, 'large': 321, 'hidden-ordinary': 124}
+{'batches': 17943, 'instances': 4500, 'large SCC': 3562, 'largest': 29, 'multi hidden': 1813, 'overlap ancestor': 427, 'overshoot': 29, 'partial': 26939, 'restored': 354, 'strict gain inside weak': 611}
+{'rebinds': 6622, 'groups': 78403, 'with-opposites': 38800, 'old-pairs': 122024, 'pending': 19197, 'graphs': 3000}

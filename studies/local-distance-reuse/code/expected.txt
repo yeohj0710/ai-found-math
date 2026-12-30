@@ -1,0 +1,9 @@
+graphs 88 unique direct geodesics checked 61646
+cut, radius, anchor checks 286570 downstream endpoints 1531118
+port counts and active indices [(1, 1), (2, 2), (3, 2), (3, 3), (4, 3), (4, 4), (7, 7), (8, 7), (8, 8)]
+packings 820 witnesses {'ignored': 697, 'split-wide': 261026, 'narrow': 9128, 'early': 2173}
+port/bin tests 924
+hierarchies 84 ordinary main nodes 1768 active heads 4809 path region heads 1301
+DP shortest paths 1918 tag pairs 289905
+counterexample without multiples [(0, 0, 0), (0, 0, 1)]
+layered examples 20 vertices 73930 arcs 193890 priced paths 4368

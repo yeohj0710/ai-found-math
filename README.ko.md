@@ -2,7 +2,7 @@
 
 [English](README.md) | [웹사이트](https://hyeongjunyeo.vercel.app/math) | [기계가 읽는 목록](studies.json)
 
-이 저장소에는 AI(대부분 OpenAI의 GPT-6.3 Astra, 한 건은 Anthropic의 Claude Opus 5.6)가 증명이나 배치를 찾은 연구 52건이 있습니다. 여형준은 목표를 정하고 AI를 돌린 뒤, 연구자가 확인하고 쓸 수 있도록 결과를 공개합니다. 이 분야의 전문가가 아닌 약학대학 학생이며, 증명 자체의 공로는 주장하지 않습니다.
+이 저장소에는 AI(대부분 OpenAI의 GPT-6.3 Astra, 한 건은 Anthropic의 Claude Opus 5.6)가 증명이나 배치를 찾은 연구 67건이 있습니다. 여형준은 목표를 정하고 AI를 돌린 뒤, 연구자가 확인하고 쓸 수 있도록 결과를 공개합니다. 이 분야의 전문가가 아닌 약학대학 학생이며, 증명 자체의 공로는 주장하지 않습니다.
 
 **아직 어떤 결과도 사람 전문가가 검토하지 않았습니다.** 확인이 필요한 심사 전 원고로 읽어 주세요. 무엇을 무엇으로 확인했고 무엇을 확인하지 않았는지 연구마다 적었습니다.
 
@@ -44,7 +44,7 @@
 - 다른 AI의 검토: 일부. Claude Opus 5.5가 발췌본에서 보조정리 4와 10에 관한 두 질문을 검토했고 반례를 찾지 못했습니다. 논문 전체 검토는 끝내지 못했습니다. 증명을 찾은 AI가 하한을 더 짧게 다시 유도하기도 했습니다.
 - 논문: [한국어](studies/binary-merge/paper/Binary-Merge-Approximation-KO-HJ-Yeo.pdf), [영어](studies/binary-merge/paper/Binary-Merge-Approximation-EN-HJ-Yeo.pdf). [해설](https://hyeongjunyeo.vercel.app/math/binary-merge). 영상: [한국어](https://www.youtube.com/watch?v=R8mNjZTycdo), [영어](https://www.youtube.com/watch?v=d3f_KjsehdM)
 
-## 나머지 연구 48건
+## 나머지 연구 63건
 
 | 연구 | 결과의 종류 | 컴퓨터 검산 | 다른 AI의 검토 | Lean | 사람 전문가 | 본문 |
 |---|---|---|---|---|---|---|
@@ -57,15 +57,30 @@
 | [작은 물건 단계에서 분기하는 온라인 빈 패킹 하한](studies/online-bin-packing-lower-bound/README.md) | 모든 결정론적 온라인 빈 패킹 알고리즘의 점근 하한 | 보조 시험 | 있음 | 일부 | 없음 | [PDF](studies/online-bin-packing-lower-bound/paper/Online-Bin-Packing-Lower-Bound-KO-HJ-Yeo.pdf) |
 | [외로운 달리기 선수 추측의 속도 상한](studies/lonely-runner-height/README.md) | 정수 속도의 범위에 관한 컴퓨터 보조 증명 | 증명의 일부 | 일부 | 없음 | 없음 | [PDF](studies/lonely-runner-height/paper/Lonely-Runner-Height-KO-HJ-Yeo.pdf) |
 | [일방통행 그래프의 k색 분해와 가장 짧은 순환](studies/directed-network-decomposition/README.md) | 상수배까지 정확한 그래프 정리와 전체 Lean 증명 | 보조 시험 | 있음(같은 모델) | 전체 | 없음 | [PDF](studies/directed-network-decomposition/paper/Directed-Network-Decomposition-KO-HJ-Yeo.pdf) |
+| [Re-Pair의 근사비와 긴 부분 문자열의 개수](studies/repair-subpolynomial/README.md) | 최빈 쌍 치환으로 만드는 문법의 크기 상한 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/repair-subpolynomial/paper/Re-Pair-Subpolynomial-KO-HJ-Yeo.pdf) |
 | [Re-Pair 문법과 최소 문법의 크기 차이](studies/re-pair-grammars/README.md) | Re-Pair 근사비의 상한 개선과 더 큰 하한 | 보조 시험 | 있음 | 일부 | 없음 | [주논문](studies/re-pair-grammars/paper/common-cuts/Re-Pair-Common-Cuts-KO-HJ-Yeo.pdf), [보조 1](studies/re-pair-grammars/paper/lower/Superlogarithmic-Loss-for-Re-Pair-KO-HJ-Yeo.pdf), [보조 2](studies/re-pair-grammars/paper/perfect/Perfect-Subtrees-in-Re-Pair-KO-HJ-Yeo.pdf), [보조 3](studies/re-pair-grammars/paper/cube-root/Re-Pair-Cube-Root-KO-HJ-Yeo.pdf) |
+| [이진 문자열에서 Greedy 문법 압축의 다항식 근사비 하한](studies/greedy-polynomial/README.md) | 전역 Greedy의 다항식 근사비 하한과 이진 문자열을 이용한 모사 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/greedy-polynomial/paper/Greedy-Polynomial-KO-HJ-Yeo.pdf) |
 | [단말 순서로 정한 분리 문제에서 최대 흐름과 최소 절단의 격차](studies/ordered-cuts/README.md) | 거리 선형계획 격차의 최적 상한과 하한, 결정론적 반올림과 응용 | 보조 시험 | 있음 | 일부 | 없음 | [PDF](studies/ordered-cuts/paper/Ordered-Cuts-KO-HJ-Yeo.pdf) |
 | [고정 마이너를 제외한 방향 그래프의 저지름 분해와 로그 손실 상한](studies/directed-ldd-minor-free/README.md) | 특정 그래프 부류의 상한 개선과 무작위 알고리즘 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/directed-ldd-minor-free/paper/Directed-LDD-Minor-Free-KO-HJ-Yeo.pdf) |
+| [방향 그래프의 단일 출발점 병목 경로를 구하는 결정적 알고리즘](studies/directed-bottleneck-paths/README.md) | 단일 출발점 병목 경로의 정확한 결정적 시간 상한 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/directed-bottleneck-paths/paper/Directed-Bottleneck-Paths-KO-HJ-Yeo.pdf) |
+| [유향 그래프의 저지름 분해를 위한 결정론적 준선형 시간 알고리즘](studies/deterministic-directed-ldd/README.md) | 결정론적 그래프 알고리즘과 실행 시간 상한 증명 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/deterministic-directed-ldd/paper/Deterministic-Directed-LDD-KO-HJ-Yeo.pdf) |
+| [유향 그래프의 강한 저지름 분해를 위한 준선형 기대 시간 알고리즘](studies/strong-directed-ldd/README.md) | 강한 지름과 한 정점에 닿은 여러 간선의 삭제 확률을 함께 보장하는 무작위 그래프 알고리즘 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/strong-directed-ldd/paper/Strong-Directed-LDD-KO-HJ-Yeo.pdf) |
+| [유향 그래프의 유도 경로 덮개와 정점 복사 수의 다항로그 상한](studies/induced-directed-path-covers/README.md) | 결정론적 그래프 구성과 필요한 복사 수의 하한 증명 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/induced-directed-path-covers/paper/Induced-Directed-Path-Covers-KO-HJ-Yeo.pdf) |
 | [탐욕적 바이트 쌍 인코딩이 남기는 토큰 수](studies/greedy-bpe/README.md) | 최악의 비율을 정하는 상한과 하한, 이진 문자열 구성 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/greedy-bpe/paper/Greedy-BPE-Residual-Length-KO-HJ-Yeo.pdf) |
+| [치환 위치에 따른 LongestMatch의 근사비](studies/longest-match/README.md) | 일반 상한, 최악 근사비의 로그에 대한 상하한 일치, 세 구간에서의 정확한 증가율 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/longest-match/paper/LongestMatch-KO-HJ-Yeo.pdf) |
 | [상관행렬의 최소 고윳값과 가우시안 BH 검정의 최대 거짓 발견률](studies/gaussian-bh-eigenvalue/README.md) | 최대 거짓 발견률의 점근식 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/gaussian-bh-eigenvalue/paper/Gaussian-BH-Eigenvalue-KO-HJ-Yeo.pdf) |
 | [최소 피드백 정점 집합 안에 순환이 있을 때 최단 유향 순환의 길이](studies/cyclic-feedback/README.md) | 최단 순환 길이의 극값 정리, 부분집합별 절단 하한과 정점 교환 비용 | 보조 시험 | 있음 | 일부 | 없음 | [PDF](studies/cyclic-feedback/paper/Cyclic-Feedback-KO-HJ-Yeo.pdf) |
 | [유향 그래프에서 희소 절단을 반복하는 방법의 한계](studies/directed-cut-limits/README.md) | 반복 절단 규칙의 최악 손실에 대한 상한과 하한, 그래프 구성 | 보조 시험 | 있음 | 없음 | 없음 | [주논문](studies/directed-cut-limits/paper/recursive-cuts/Recursive-Cuts-KO-HJ-Yeo.pdf), [보조 1](studies/directed-cut-limits/paper/directed-girth/Directed-Girth-KO-HJ-Yeo.pdf), [보조 2](studies/directed-cut-limits/paper/lopsided-expansion/Lopsided-Expansion-KO-HJ-Yeo.pdf) |
+| [두 저장값으로 복원하는 희소 그래프의 정확한 거리](studies/two-cell-distances/README.md) | 정확한 거리의 저장 공간 하한과 순서를 지키는 탐색의 시간 하한 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/two-cell-distances/paper/Two-Cell-Distances-KO-HJ-Yeo.pdf) |
+| [이동 횟수에 따른 무가중 그래프의 지름길 수](studies/folded-hopsets/README.md) | 이동 횟수를 제한한 무가중 그래프족에서 지수가 일치하는 간선 수 상한과 하한 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/folded-hopsets/paper/Folded-Hopsets-KO-HJ-Yeo.pdf) |
 | [검정 수에 따른 가우스 BH 절차의 최대 거짓발견률](studies/gaussian-bh-finite-families/README.md) | 최댓값의 점근식과 차수가 같은 상한, 하한 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/gaussian-bh-finite-families/paper/Gaussian-BH-for-Finite-Families-KO-HJ-Yeo.pdf) |
+| [기각 기준에 상한을 둔 가우스 Storey 검정의 거짓발견률 초과분](studies/gaussian-storey-excess/README.md) | 고정된 극한값을 넘는 폭에 대한 같은 차수의 상한과 하한 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/gaussian-storey-excess/paper/Gaussian-Storey-Excess-KO-HJ-Yeo.pdf) |
+| [모든 귀무가설이 참인 가우스 검정에서 기각 기준에 상한을 둔 Storey 방식의 거짓발견률 점근식](studies/gaussian-storey-global/README.md) | 정확한 2차 계수, 그 값에 이르는 예와 추가 관측값을 제한한 가우스 Simes 부등식 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/gaussian-storey-global/paper/Gaussian-Storey-Global-KO-HJ-Yeo.pdf) |
+| [가우스 BH 검정 거짓발견률의 로그 3분의 2승 상한](studies/gaussian-bh-power/README.md) | 검정 수가 다항식 범위에서 증가할 때의 균일한 점근 상한 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/gaussian-bh-power/paper/Gaussian-BH-Power-KO-HJ-Yeo.pdf) |
+| [가우스 BH 절차의 거짓발견률 범위](studies/gaussian-bh-nominal-levels/README.md) | 정수 계산으로 검증한 유한 표본의 상한과 하한 | 증명의 일부 | 있음 | 없음 | 없음 | [PDF](studies/gaussian-bh-nominal-levels/paper/Gaussian-BH-Nominal-Levels-KO-HJ-Yeo.pdf) |
 | [거리순으로 나누는 최단 경로 재귀의 시간 하한](studies/ordered-shortest-paths/README.md) | 특정 알고리즘 범위의 하한과 같은 차수의 재귀 구조 구성법 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/ordered-shortest-paths/paper/Ordered-Shortest-Paths-KO-HJ-Yeo.pdf) |
+| [정점마다 마지막 호출만 기록하는 거리순 재귀의 정확한 비용](studies/implicit-distance-order/README.md) | 거리순 호출 구조를 만드는 비용의 일치하는 상한과 하한 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/implicit-distance-order/paper/Implicit-Distance-Order-KO-HJ-Yeo.pdf) |
+| [거리순 최단 경로 재귀에서 임시 거리값을 재사용하는 비용](studies/local-distance-reuse/README.md) | 특정 재귀 방식의 시간 하한과 한 칸 규칙에서 같은 차수의 구성법 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/local-distance-reuse/paper/Local-Distance-Reuse-KO-HJ-Yeo.pdf) |
 | [짧은 순환이 드문 방향 그래프의 최단 경로](studies/few-short-cycles/README.md) | 조건이 있는 그래프의 계산 시간 상한 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/few-short-cycles/paper/Shortest-Paths-Few-Short-Cycles-KO-HJ-Yeo.pdf) |
 | [SET-VC와 PERT-VC 사이의 무한히 커지는 격차](studies/set-vc-pert-vc/README.md) | 학습이론에서 두 차원이 다름을 증명 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/set-vc-pert-vc/paper/Unbounded-Gap-Between-SET-VC-and-PERT-VC-KO-HJ-Yeo.pdf) |
 | [방향 그래프의 저지름 분해 문제를 두 해밀턴 순환으로 환원하는 방법](studies/directed-cycle-decompositions/README.md) | 두 문제의 동치 증명과 순환 곱의 로그 손실 상한 | 보조 시험 | 있음 | 없음 | 없음 | [PDF](studies/directed-cycle-decompositions/paper/Directed-Cycle-Decompositions-KO-HJ-Yeo.pdf) |
@@ -104,7 +119,7 @@
 - **Lean.** 증명 보조기 Lean으로 형식 증명을 했는지 적었습니다.
 - **사람 전문가.** 그 분야 연구자가 확인했는지 적었습니다.
 
-나머지 48건은 선취권을 주장하지 않습니다. 공개된 표의 값을 높인 연구에는 어느 표를 언제 보고 비교했는지 적어 두었습니다.
+나머지 63건은 선취권을 주장하지 않습니다. 공개된 표의 값을 높인 연구에는 어느 표를 언제 보고 비교했는지 적어 두었습니다.
 
 ## 직접 검산하기
 

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" role="img" aria-labelledby="title desc">
+<title id="title">Where LongestMatch places a repeat</title>
+<desc id="desc">Take eight a's from runs of length thirteen and eight. Starting at the left leaves five consecutive letters in the longer run. Starting two letters later leaves a run of two and a run of three.</desc>
+<rect width="1200" height="680" fill="#fcfdfb"/>
+<g font-family="Arial, sans-serif" fill="#192f3d">
+<text x="66" y="61" font-size="22" font-weight="700" fill="#006954" letter-spacing="2">LONGESTMATCH</text>
+<text x="64" y="126" font-size="48" font-weight="700">One repeat, two ways to place it</text>
+<text x="66" y="175" font-size="25" fill="#415d6c">Replace eight a’s in each of two runs of lengths 13 and 8. The longer run is shown.</text>
+<path d="M66 209H1134 M66 366H1134 M66 524H1134" fill="none" stroke="#c5d6d6" stroke-width="2"/>
+<g font-size="25" font-weight="700">
+<text x="66" y="278">Left scan</text>
+<text x="66" y="435">Interior start</text>
+</g>
+<rect x="280" y="245" width="41" height="48" rx="5" fill="#00725d"/><text x="300" y="278" text-anchor="middle" font-size="28" font-weight="600" fill="#ffffff">a</text>
+<rect x="324" y="245" width="41" height="48" rx="5" fill="#00725d"/><text x="344" y="278" text-anchor="middle" font-size="28" font-weight="600" fill="#ffffff">a</text>
+<rect x="368" y="245" width="41" height="48" rx="5" fill="#00725d"/><text x="388" y="278" text-anchor="middle" font-size="28" font-weight="600" fill="#ffffff">a</text>
+<rect x="412" y="245" width="41" height="48" rx="5" fill="#00725d"/><text x="432" y="278" text-anchor="middle" font-size="28" font-weight="600" fill="#ffffff">a</text>
+<rect x="456" y="245" width="41" height="48" rx="5" fill="#00725d"/><text x="476" y="278" text-anchor="middle" font-size="28" font-weight="600" fill="#ffffff">a</text>
+<rect x="500" y="245" width="41" height="48" rx="5" fill="#00725d"/><text x="520" y="278" text-anchor="middle" font-size="28" font-weight="600" fill="#ffffff">a</text>
+<rect x="544" y="245" width="41" height="48" rx="5" fill="#00725d"/><text x="564" y="278" text-anchor="middle" font-size="28" font-weight="600" fill="#ffffff">a</text>
+<rect x="588" y="245" width="41" height="48" rx="5" fill="#00725d"/><text x="608" y="278" text-anchor="middle" font-size="28" font-weight="600" fill="#ffffff">a</text>
+<rect x="632" y="245" width="41" height="48" rx="5" fill="#e1ecec"/><text x="652" y="278" text-anchor="middle" font-size="28" font-weight="600" fill="#192f3d">a</text>
+<rect x="676" y="245" width="41" height="48" rx="5" fill="#e1ecec"/><text x="696" y="278" text-anchor="middle" font-size="28" font-weight="600" fill="#192f3d">a</text>
+<rect x="720" y="245" width="41" height="48" rx="5" fill="#e1ecec"/><text x="740" y="278" text-anchor="middle" font-size="28" font-weight="600" fill="#192f3d">a</text>
+<rect x="764" y="245" width="41" height="48" rx="5" fill="#e1ecec"/><text x="784" y="278" text-anchor="middle" font-size="28" font-weight="600" fill="#192f3d">a</text>
+<rect x="808" y="245" width="41" height="48" rx="5" fill="#e1ecec"/><text x="828" y="278" text-anchor="middle" font-size="28" font-weight="600" fill="#192f3d">a</text>
+<rect x="280" y="402" width="41" height="48" rx="5" fill="#e1ecec"/><text x="300" y="435" text-anchor="middle" font-size="28" font-weight="600" fill="#192f3d">a</text>
+<rect x="324" y="402" width="41" height="48" rx="5" fill="#e1ecec"/><text x="344" y="435" text-anchor="middle" font-size="28" font-weight="600" fill="#192f3d">a</text>
+<rect x="368" y="402" width="41" height="48" rx="5" fill="#00725d"/><text x="388" y="435" text-anchor="middle" font-size="28" font-weight="600" fill="#ffffff">a</text>
+<rect x="412" y="402" width="41" height="48" rx="5" fill="#00725d"/><text x="432" y="435" text-anchor="middle" font-size="28" font-weight="600" fill="#ffffff">a</text>
+<rect x="456" y="402" width="41" height="48" rx="5" fill="#00725d"/><text x="476" y="435" text-anchor="middle" font-size="28" font-weight="600" fill="#ffffff">a</text>
+<rect x="500" y="402" width="41" height="48" rx="5" fill="#00725d"/><text x="520" y="435" text-anchor="middle" font-size="28" font-weight="600" fill="#ffffff">a</text>
+<rect x="544" y="402" width="41" height="48" rx="5" fill="#00725d"/><text x="564" y="435" text-anchor="middle" font-size="28" font-weight="600" fill="#ffffff">a</text>
+<rect x="588" y="402" width="41" height="48" rx="5" fill="#00725d"/><text x="608" y="435" text-anchor="middle" font-size="28" font-weight="600" fill="#ffffff">a</text>
+<rect x="632" y="402" width="41" height="48" rx="5" fill="#00725d"/><text x="652" y="435" text-anchor="middle" font-size="28" font-weight="600" fill="#ffffff">a</text>
+<rect x="676" y="402" width="41" height="48" rx="5" fill="#00725d"/><text x="696" y="435" text-anchor="middle" font-size="28" font-weight="600" fill="#ffffff">a</text>
+<rect x="720" y="402" width="41" height="48" rx="5" fill="#e1ecec"/><text x="740" y="435" text-anchor="middle" font-size="28" font-weight="600" fill="#192f3d">a</text>
+<rect x="764" y="402" width="41" height="48" rx="5" fill="#e1ecec"/><text x="784" y="435" text-anchor="middle" font-size="28" font-weight="600" fill="#192f3d">a</text>
+<rect x="808" y="402" width="41" height="48" rx="5" fill="#e1ecec"/><text x="828" y="435" text-anchor="middle" font-size="28" font-weight="600" fill="#192f3d">a</text>
+<path d="M874 269H930 L920 259 M930 269L920 279 M874 426H930 L920 416 M930 426L920 436" stroke="#516978" stroke-width="3" fill="none"/>
+<g font-size="31" font-weight="600" text-anchor="middle">
+<text x="1035" y="279"><tspan fill="#00725d">X</tspan>aaaaa</text>
+<text x="1035" y="436">aa<tspan fill="#00725d">X</tspan>aaa</text>
+</g>
+<g font-size="23" fill="#415d6c">
+<text x="280" y="334">One run remains, with five letters.</text>
+<text x="280" y="492">Two runs remain, with two and three letters.</text>
+</g>
+<text x="66" y="585" font-size="28" font-weight="700">Both choices replace the maximum number of copies.</text>
+<text x="66" y="630" font-size="24" fill="#415d6c">Only the interior start leaves an extra run. Repeating this effect can be costly.</text>
+</g></svg>

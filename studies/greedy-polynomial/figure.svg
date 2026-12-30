@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+  <title id="title">Two ways to group the same gap in global Greedy</title>
+  <desc id="desc">The left and right markers take one and five eighths, or five and one eighths. The two remaining quarters do not overlap. Repeating this choice d times distinguishes two to the power d versions of the same marker.</desc>
+  <g font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="1200" height="680" fill="#fff" rx="0"/>
+  <text x="62" y="66" font-size="20" font-weight="bold" text-anchor="start" fill="#006954">GLOBAL GREEDY</text>
+  <text x="62" y="126" font-size="46" font-weight="bold" text-anchor="start" fill="#192f3d">Two ways to group the same gap</text>
+  <text x="62" y="170" font-size="26" font-weight="normal" text-anchor="start" fill="#4b6470">The margin sets a bit that passes from one marker to the next.</text>
+  <text x="192" y="228" font-size="20" font-weight="normal" text-anchor="middle" fill="#4b6470">0</text>
+  <path d="M192 238 L192 250" stroke="#97abb4" stroke-width="1.5" fill="none"/>
+  <text x="308" y="228" font-size="20" font-weight="normal" text-anchor="middle" fill="#4b6470">1</text>
+  <path d="M308 238 L308 250" stroke="#97abb4" stroke-width="1.5" fill="none"/>
+  <text x="424" y="228" font-size="20" font-weight="normal" text-anchor="middle" fill="#4b6470">2</text>
+  <path d="M424 238 L424 250" stroke="#97abb4" stroke-width="1.5" fill="none"/>
+  <text x="540" y="228" font-size="20" font-weight="normal" text-anchor="middle" fill="#4b6470">3</text>
+  <path d="M540 238 L540 250" stroke="#97abb4" stroke-width="1.5" fill="none"/>
+  <text x="656" y="228" font-size="20" font-weight="normal" text-anchor="middle" fill="#4b6470">4</text>
+  <path d="M656 238 L656 250" stroke="#97abb4" stroke-width="1.5" fill="none"/>
+  <text x="772" y="228" font-size="20" font-weight="normal" text-anchor="middle" fill="#4b6470">5</text>
+  <path d="M772 238 L772 250" stroke="#97abb4" stroke-width="1.5" fill="none"/>
+  <text x="888" y="228" font-size="20" font-weight="normal" text-anchor="middle" fill="#4b6470">6</text>
+  <path d="M888 238 L888 250" stroke="#97abb4" stroke-width="1.5" fill="none"/>
+  <text x="1004" y="228" font-size="20" font-weight="normal" text-anchor="middle" fill="#4b6470">7</text>
+  <path d="M1004 238 L1004 250" stroke="#97abb4" stroke-width="1.5" fill="none"/>
+  <text x="1120" y="228" font-size="20" font-weight="normal" text-anchor="middle" fill="#4b6470">8</text>
+  <path d="M1120 238 L1120 250" stroke="#97abb4" stroke-width="1.5" fill="none"/>
+  <path d="M192 245 L1120 245" stroke="#97abb4" stroke-width="1.5" fill="none"/>
+  <text x="62" y="315" font-size="30" font-weight="bold" text-anchor="start" fill="#192f3d">Bit 0</text>
+  <rect x="193.5" y="268" width="113" height="74" fill="#006954" rx="5"/>
+  <text x="250" y="315" font-size="30" font-weight="bold" text-anchor="middle" fill="#ffffff">1</text>
+  <rect x="309.5" y="268" width="229" height="74" fill="#e2ebed" rx="5"/>
+  <text x="424" y="315" font-size="30" font-weight="bold" text-anchor="middle" fill="#192f3d">2</text>
+  <rect x="541.5" y="268" width="577" height="74" fill="#b25c28" rx="5"/>
+  <text x="830" y="315" font-size="30" font-weight="bold" text-anchor="middle" fill="#ffffff">5</text>
+  <text x="62" y="420" font-size="30" font-weight="bold" text-anchor="start" fill="#192f3d">Bit 1</text>
+  <rect x="193.5" y="373" width="577" height="74" fill="#006954" rx="5"/>
+  <text x="482" y="420" font-size="30" font-weight="bold" text-anchor="middle" fill="#ffffff">5</text>
+  <rect x="773.5" y="373" width="229" height="74" fill="#e2ebed" rx="5"/>
+  <text x="888" y="420" font-size="30" font-weight="bold" text-anchor="middle" fill="#192f3d">2</text>
+  <rect x="1005.5" y="373" width="113" height="74" fill="#b25c28" rx="5"/>
+  <text x="1062" y="420" font-size="30" font-weight="bold" text-anchor="middle" fill="#ffffff">1</text>
+  <rect x="192" y="488" width="23" height="23" fill="#006954" rx="4"/>
+  <text x="227" y="508" font-size="23" font-weight="normal" text-anchor="start" fill="#4b6470">Left marker</text>
+  <rect x="479" y="488" width="23" height="23" fill="#e2ebed" rx="4"/>
+  <text x="514" y="508" font-size="23" font-weight="normal" text-anchor="start" fill="#4b6470">Remainder</text>
+  <rect x="777" y="488" width="23" height="23" fill="#b25c28" rx="4"/>
+  <text x="812" y="508" font-size="23" font-weight="normal" text-anchor="start" fill="#4b6470">Right marker</text>
+  <rect x="62" y="550" width="1076" height="94" fill="#edf6f2" rx="8"/>
+  <text x="86" y="590" font-size="26" font-weight="bold" text-anchor="start" fill="#192f3d">Each choice leaves a quarter. The two quarters are disjoint.</text>
+  <text x="86" y="623" font-size="24" font-weight="normal" text-anchor="start" fill="#4b6470">After d choices, each marker has 2<tspan dy="-9" font-size="15">d</tspan><tspan dy="9"> possible labels.</tspan></text>
+  </g>
+</svg>

@@ -1,0 +1,22 @@
+d 1 seed 8721 base vertices, final vertices, edges, paths, tag pairs 120 260 420 4 12
+d 1 seed 58013 base vertices, final vertices, edges, paths, tag pairs 120 297 494 4 12
+d 1 seed 917 base vertices, final vertices, edges, paths, tag pairs 120 264 428 4 12
+d 2 seed 8721 base vertices, final vertices, edges, paths, tag pairs 7808 17344 28608 256 768
+d 2 seed 58013 base vertices, final vertices, edges, paths, tag pairs 7808 17381 28682 256 768
+d 2 seed 917 base vertices, final vertices, edges, paths, tag pairs 7808 17348 28616 256 768
+verified 780 terminal paths and 2340 identifying pairs
+binary dictionaries 39711 supporting all four queries 12
+verified [('cancel', 23056), ('components', 19125), ('contractions', 80327), ('edges', 50059), ('instances', 41243), ('loops', 2836), ('nonloop_solve', 252), ('solve', 3088)]
+two-mark control, cells and answers [(16, 64), (64, 1024), (256, 16384)]
+alphabet, copies, bulk width, seed 2 1 1024 3207 region 4165 outdegree 5 [('optimal_bulk', 8188), ('strictly_worse_prefix_only', 6141), ('terminal_optima', 4)]
+alphabet, copies, bulk width, seed 2 2 1024 778 region 8331 outdegree 5 [('optimal_bulk', 16376), ('strictly_worse_prefix_only', 12282), ('terminal_optima', 8)]
+alphabet, copies, bulk width, seed 4 1 2048 1553 region 16683 outdegree 5 [('optimal_bulk', 65520), ('strictly_worse_prefix_only', 61425), ('terminal_optima', 16)]
+alphabet, copies, bulk width, seed 4 2 2048 8312 region 33367 outdegree 5 [('optimal_bulk', 131040), ('strictly_worse_prefix_only', 122850), ('terminal_optima', 32)]
+alphabet, copies, bulk width, seed 8 1 4096 800 region 66775 outdegree 5 [('optimal_bulk', 524224), ('strictly_worse_prefix_only', 516033), ('terminal_optima', 64)]
+totals [('optimal_bulk', 745348), ('strictly_worse_prefix_only', 718731), ('terminal_optima', 124)]
+sum patterns, cells, rank failures without tags, with tags 81 2 6 0
+sum patterns, cells, rank failures without tags, with tags 1296 3 306 0
+sum patterns, cells, rank failures without tags, with tags 10000 4 1794 0
+totals [('sum patterns', 11377)]
+critical-parameter grid 15625 exceptional triples 97 tested singular realizations 81
+signed patterns 1200 inconsistent vector systems 872 false numerical fits 0

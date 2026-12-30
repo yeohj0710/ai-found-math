@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+<title id="title">One triple, two ways to pair its letters</title>
+<desc id="desc">Three occurrences in the same word after ten disjoint-maximum scans. Row P is a single token. Row B uses the last two sixes because the first is already part of 123456. Row A uses the first two sixes. Both B and A retain the cut before 7. The input and scan order are given in Section 8 of the paper.</desc>
+<rect width="1200" height="680" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="66" y="58" font-size="18" font-weight="700" fill="#006c58" text-anchor="start">RE-PAIR     /     GREEDY PAIR SUBSTITUTION</text>
+<text x="64" y="119" font-size="46" font-weight="700" fill="#193545" text-anchor="start">One triple, two ways to pair its letters</text>
+<text x="66" y="162" font-size="25" font-weight="400" fill="#485f6c" text-anchor="start">Three occurrences in the same string, after the same ten left-to-right scans.</text>
+<rect x="696" y="183" width="243" height="322" rx="10" fill="#e3f5ec"/>
+<text x="66" y="214" font-size="20" font-weight="600" fill="#506774" text-anchor="start">Letters</text>
+<text x="250.5" y="214" font-size="25" font-weight="700" fill="#506774" text-anchor="middle">0</text>
+<text x="331.5" y="214" font-size="25" font-weight="700" fill="#506774" text-anchor="middle">1</text>
+<text x="412.5" y="214" font-size="25" font-weight="700" fill="#506774" text-anchor="middle">2</text>
+<text x="493.5" y="214" font-size="25" font-weight="700" fill="#506774" text-anchor="middle">3</text>
+<text x="574.5" y="214" font-size="25" font-weight="700" fill="#506774" text-anchor="middle">4</text>
+<text x="655.5" y="214" font-size="25" font-weight="700" fill="#506774" text-anchor="middle">5</text>
+<text x="736.5" y="214" font-size="25" font-weight="700" fill="#006c58" text-anchor="middle">6</text>
+<text x="817.5" y="214" font-size="25" font-weight="700" fill="#006c58" text-anchor="middle">6</text>
+<text x="898.5" y="214" font-size="25" font-weight="700" fill="#006c58" text-anchor="middle">6</text>
+<text x="979.5" y="214" font-size="25" font-weight="700" fill="#506774" text-anchor="middle">7</text>
+<text x="1060.5" y="214" font-size="25" font-weight="700" fill="#506774" text-anchor="middle">8</text>
+<text x="82" y="275" font-size="30" font-weight="700" fill="#193545" text-anchor="start">P</text>
+<text x="82" y="370" font-size="30" font-weight="700" fill="#193545" text-anchor="start">B</text>
+<text x="82" y="465" font-size="30" font-weight="700" fill="#193545" text-anchor="start">A</text>
+<rect x="213" y="231" width="885" height="68" rx="7" fill="#193545"/>
+<text x="655.5" y="275" font-size="30" font-weight="600" fill="#ffffff" text-anchor="middle">01234566678</text>
+<rect x="294" y="326" width="480" height="68" rx="7" fill="#eaf0f2"/>
+<text x="534" y="370" font-size="30" font-weight="600" fill="#1c3442" text-anchor="middle">123456</text>
+<rect x="780" y="326" width="156" height="68" rx="7" fill="#006c58"/>
+<text x="858" y="370" font-size="30" font-weight="600" fill="#ffffff" text-anchor="middle">66</text>
+<rect x="942" y="326" width="75" height="68" rx="7" fill="#eaf0f2"/>
+<text x="979.5" y="370" font-size="30" font-weight="600" fill="#1c3442" text-anchor="middle">7</text>
+<rect x="1023" y="326" width="75" height="68" rx="7" fill="#eaf0f2"/>
+<text x="1060.5" y="370" font-size="30" font-weight="600" fill="#1c3442" text-anchor="middle">8</text>
+<rect x="375" y="421" width="75" height="68" rx="7" fill="#eaf0f2"/>
+<text x="412.5" y="465" font-size="30" font-weight="600" fill="#1c3442" text-anchor="middle">2</text>
+<rect x="456" y="421" width="75" height="68" rx="7" fill="#eaf0f2"/>
+<text x="493.5" y="465" font-size="30" font-weight="600" fill="#1c3442" text-anchor="middle">3</text>
+<rect x="537" y="421" width="75" height="68" rx="7" fill="#eaf0f2"/>
+<text x="574.5" y="465" font-size="30" font-weight="600" fill="#1c3442" text-anchor="middle">4</text>
+<rect x="618" y="421" width="75" height="68" rx="7" fill="#eaf0f2"/>
+<text x="655.5" y="465" font-size="30" font-weight="600" fill="#1c3442" text-anchor="middle">5</text>
+<rect x="699" y="421" width="156" height="68" rx="7" fill="#006c58"/>
+<text x="777" y="465" font-size="30" font-weight="600" fill="#ffffff" text-anchor="middle">66</text>
+<rect x="861" y="421" width="75" height="68" rx="7" fill="#eaf0f2"/>
+<text x="898.5" y="465" font-size="30" font-weight="600" fill="#1c3442" text-anchor="middle">6</text>
+<rect x="942" y="421" width="75" height="68" rx="7" fill="#eaf0f2"/>
+<text x="979.5" y="465" font-size="30" font-weight="600" fill="#1c3442" text-anchor="middle">7</text>
+<rect x="1023" y="421" width="75" height="68" rx="7" fill="#eaf0f2"/>
+<text x="1060.5" y="465" font-size="30" font-weight="600" fill="#1c3442" text-anchor="middle">8</text>
+<path d="M 939 312 V 518" stroke="#b94c20" stroke-width="2.4" stroke-dasharray="6 5"/>
+<circle cx="939" cy="518" r="4.5" fill="#b94c20"/>
+<path d="M 66 551 H 1134" stroke="#c7d6d8" stroke-width="1.8"/>
+<text x="66" y="598" font-size="25" font-weight="400" fill="#193545" text-anchor="start">In B the first 6 has already merged into 123456. In A all three sixes are free.</text>
+<text x="66" y="637" font-size="25" font-weight="600" fill="#193545" text-anchor="start">The green tokens shift by one letter. Both rows still have a cut before 7.</text>
+</g>
+</svg>

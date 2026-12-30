@@ -1,0 +1,14 @@
+increasing trees 873
+constructions 20156
+nonempty nodes 155287
+vertex occurrences 785459
+larger constructions 800
+pairs 144
+states 2550
+passed subsets 504
+absent 36
+absent/avoid 0
+guard 0
+unguarded 36
+tilings 66136 bracketed tiles 179591 positions 1346064
+geometric sums 11957

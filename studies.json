@@ -919,6 +919,57 @@
   }
  },
  {
+  "id": "repair-subpolynomial",
+  "title": "Long factors and the approximation ratio of Re-Pair",
+  "title_ko": "Re-Pair의 근사비와 긴 부분 문자열의 개수",
+  "date": "2026-12-29",
+  "kind": "Upper bound for grammar compression by greedy pair substitution",
+  "summary": "Re-Pair repeatedly gives a fresh name to a frequent pair of adjacent symbols. On one string of length n, the resulting grammar is at most 2^O(√(log n log log n)) times as large as a smallest grammar. For every fixed c > 0, the ratio is therefore below n^c on all sufficiently long strings. The earlier binary lower bound is 2^Ω(√(log n)).",
+  "summary_ko": "Re-Pair는 자주 나오는 이웃 기호 둘을 하나로 묶는 일을 반복합니다. 길이가 n인 문자열 하나에서 이 방법으로 얻은 문법의 크기는 최소 문법의 2^O(√(log n log log n))배 이내입니다. 아무리 작은 양의 상수 c를 골라도 충분히 긴 모든 문자열에서 이 비율은 n^c보다 작습니다. 기존 이진 문자열 예의 하한은 2^Ω(√(log n))입니다.",
+  "scope": "Use fresh symbols and scan from the same direction throughout. Ties are arbitrary. The chosen pair need only have raw frequency at least the current maximum disjoint frequency. This covers switching between the two usual counting conventions and any stopping point from the first disjoint maximum of at most one through a single token. For full greedy BPE on one word it bounds (2u+1)/g, where u counts all passes that introduce a rule and g is the minimum grammar size. It also bounds the size for the maximum-disjoint-frequency substring rule. The proof does not analyze savings for a fixed merge budget, arbitrary matchings or training on separate weighted words. On the logarithm of the worst ratio a factor of order √(log log n) remains between the upper and lower estimates.",
+  "scope_ko": "매번 같은 방향으로 전체를 훑고 새 기호를 씁니다. 겹친 자리까지 센 빈도가 현재 최대 비중첩 빈도 이상인 쌍을 고르면 됩니다. 동점은 자유롭게 처리하고 두 가지 집계 방식을 바꿔 가며 써도 됩니다. 겹치지 않게 두 번 이상 나오는 쌍이 없어진 때부터 한 기호가 남을 때까지 어느 때나 멈출 수 있습니다. 한 문자열을 끝까지 처리하는 BPE에서는 규칙을 만드는 훑기 횟수를 u, 최소 문법 크기를 g라 할 때 (2u+1)/g가 같은 상한을 따릅니다. 비중첩 빈도가 가장 높은 부분 문자열을 치환하는 방식의 문법 크기도 같은 상한을 따릅니다. 병합 횟수가 정해진 경우의 절감량, 임의의 짝짓기, 가중치가 붙은 여러 단어의 학습은 다루지 않습니다. 최악의 비율에 로그를 취한 값의 상한과 하한 사이에 √(log log n) 인자가 남습니다.",
+  "status": {
+   "found_by": "OpenAI GPT-6.3 Astra, run in Codex.",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the research goal and ran the AI. The AI developed the argument and wrote the proof. Yeo does not claim credit for the mathematical argument.",
+   "computer_checks": "The proof is independent of computation. A standard-library Python program checked selected local claims on all binary inputs through length 10 up to complement with all eligible choices until the disjoint maximum drops below two, 500 additional seeded inputs and constructed examples. It checked 43,581 intermediate lists and 24 path comparisons in the two explicit long-token examples, including 12 shifts for the left comparison. Further tests covered 48 rare cuts in two chains, 4,232 first-occurrence tests with 5,384 distinct extensions counted across tests, 216 synthetic placements with 5,656 centers, and 2,016 substring choices. These tests do not certify the asymptotic inequality.",
+   "second_ai_review": "Two independent OpenAI GPT-6.3 Astra readers in Codex received only the theorem and its English proof. Both checked replay, deferred doublings, the two directions of the path comparison, protection and its density, rank retention and amplification, long-factor transfer, the initial grammar estimate, cost conversion and substring simulation. Neither reported a mathematical gap or a required correction. They did not check the Korean translation, computer program, bibliography, priority or earlier lower bound. A further Codex reader (GPT-6.3 Astra) then audited both language editions and the cited sources. It found the main results sound and asked for corrections. Claude made them on 30 December 2026. They concern the statement on BPE, which bounds a normalized count of passes, the longest-tie condition in the comparison with [2], and bibliographic details. The corrected text has not had another independent review.",
+   "lean": "No Lean verification of this bound. The earlier study has partial formal verification for its own results.",
+   "human_expert_review": "None yet.",
+   "novelty": "The preceding public study Re-Pair and the cube root of the length gave O(n^(1/3)(1+log n)^3) for disjoint counting and a fourth logarithmic power with overlaps. The present exponent on n tends to zero. Searches included arXiv and indexed Hexagon, Zenodo, GitHub and Lean material, with extra attention to the preceding six weeks. No other general subpolynomial bound or polynomial lower example was located. Search coverage was incomplete and establishes no priority."
+  },
+  "status_ko": {
+   "found_by": "OpenAI GPT-6.3 Astra(Codex에서 실행)",
+   "human_role": "여형준(연세대학교 약학대학)은 연구 목표를 정하고 AI를 실행했습니다. AI가 논증을 개발하고 증명을 썼습니다. 여형준은 증명 자체의 공로를 주장하지 않습니다.",
+   "computer_checks": "증명은 계산에 의존하지 않습니다. 파이썬으로 길이 10 이하의 모든 이진 문자열에서 0과 1을 뒤바꾼 중복을 빼고 최대 비중첩 빈도가 2 미만으로 내려갈 때까지 허용되는 선택을 모두 확인했습니다. 난수로 만든 입력 500개와 별도로 구성한 예도 썼습니다. 중간열 43,581개를 확인했고 긴 토큰을 넣은 예 두 개에서 경로를 24번 비교했습니다. 이 중 12번은 왼쪽에서 짝짓기가 어긋나는 경우였습니다. 두 치환 예에서 드문 경계 48개, 최초 출현을 이용한 검사 4,232건에서 서로 다른 확장 구간 합계 5,384개, 가상 배치 216개에서 기준점 5,656개와 최빈 부분 문자열 선택 2,016건도 확인했습니다. 실험은 증명의 일부 성질만 확인합니다.",
+   "second_ai_review": "Codex에서 새로 시작한 OpenAI GPT-6.3 Astra 검토자 두 명이 정리와 영문 증명만 읽었습니다. 두 검토자가 재현 성질, 같은 기호 둘을 묶는 시점을 미루는 논증, 양방향 경로 비교, 보호 경계의 밀도, 순위 보존 비율을 높이는 논증, 긴 부분 문자열의 개수 추정, 문법 크기 환산과 부분 문자열 치환 모사를 각각 확인했습니다. 수학적 공백이나 꼭 고칠 오류를 찾지 못했습니다. 국문 번역, 계산 프로그램, 참고문헌, 우선권, 기존 하한은 검토 대상에 포함하지 않았습니다. 이후 다른 Codex 검토자(GPT-6.3 Astra)가 한국어판과 영문판, 인용 문헌을 함께 검토했습니다. 주된 결과는 맞다고 보았고 고칠 곳을 지적했습니다. 2026년 12월 30일에 Claude가 고쳤습니다. 고친 내용은 훑기 횟수를 최소 문법 크기로 나눈 값에 관한 것임을 밝힌 BPE 문장, 문헌 [2]의 가장 긴 문자열 조건, 서지 정보입니다. 고친 원고를 다시 독립적으로 검토하지는 않았습니다.",
+   "lean": "새 상한의 Lean 검증은 없습니다. 기존 연구에서 그 연구의 일부 결과를 형식 검증했습니다.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "앞서 공개한 연구는 비중첩 빈도에서 O(n^(1/3)(1+log n)^3), 겹친 자리도 셀 때는 로그의 네제곱을 곱한 상한을 얻었습니다. 새 상한에서 n에 붙는 지수는 0으로 수렴합니다. 최근 6주에 중점을 두고 arXiv와 검색에 잡힌 Hexagon, Zenodo, GitHub 및 Lean 자료를 조사했습니다. 같은 일반 상한이나 고정된 양의 거듭제곱만큼 손해가 커지는 예를 다른 자료에서 찾지 못했습니다. 검색 범위에 한계가 있어 우선권을 판단할 수 없습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/repair-subpolynomial",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/repair-subpolynomial",
+  "videos": {},
+  "checks": [
+   [
+    "code",
+    "python",
+    "check.py"
+   ],
+   [
+    "code",
+    "python",
+    "check_positions.py"
+   ]
+  ],
+  "slow_checks": [],
+  "papers": {
+   "main": {
+    "ko": "Re-Pair-Subpolynomial-KO-HJ-Yeo.pdf",
+    "en": "Re-Pair-Subpolynomial-EN-HJ-Yeo.pdf"
+   }
+  }
+ },
+ {
   "id": "re-pair-grammars",
   "title": "How far Re-Pair can be from the smallest grammar",
   "title_ko": "Re-Pair 문법과 최소 문법의 크기 차이",
@@ -926,8 +977,8 @@
   "kind": "Improved upper bound and larger lower bound for the approximation ratio of Re-Pair",
   "summary": "Re-Pair compresses a string by repeatedly replacing a most frequent pair of neighboring symbols. For strings of length n its grammar is at most O(n^(1/3) (1 + log n)^3) times the smallest grammar. For every sufficiently large N some binary string of length N makes it larger than the smallest grammar by a factor 2^Ω(√(log N)). A third paper bounds the part of the output built from perfect binary trees by 2^O(√(log N)) times the smallest grammar.",
   "summary_ko": "Re-Pair는 가장 자주 나오는 이웃한 두 기호를 새 기호 하나로 바꾸는 일을 되풀이해 문자열을 압축합니다. 길이가 n이면 결과 문법은 최소 문법의 O(n^(1/3) (1 + log n)^3)배 이내입니다. 충분히 큰 모든 N에 대해 결과가 최소 문법의 2^Ω(√(log N))배로 커지는 이진 문자열도 있습니다. 세 번째 논문은 결과 가운데 포화 이진 트리로 이루어진 부분이 최소 문법의 2^O(√(log N))배 이내임을 보입니다.",
-  "scope": "Ties are arbitrary and replacement scans from left to right. The exponent 1/3 holds for both usual counts of a pair, by disjoint occurrences and with overlaps. With overlaps the logarithm has the power four. The exponent 1/3 also holds for the rule that replaces a most frequent substring. For byte-pair encoding on a list of words with counts, let E_j be the number of tokens beyond one per word after j merges, for disjoint counting. For every fixed k the same method bounds E_j/E_0 by 1/j^k times powers of g and of a logarithm. One counting rule must be kept throughout. The lower bound also allows switching between the usual counts. A large gap remains between the two bounds, and a polynomial loss is neither shown nor excluded. The lower bound is asymptotic only. Its explicit form exceeds one from log₂ N = 5,473,632,256 on, so it says nothing about real files. The third paper bounds one part of the output and does not improve the general ratio.",
-  "scope_ko": "동률이면 어떤 쌍을 골라도 되고 치환은 왼쪽부터 합니다. 지수 1/3은 쌍을 겹치지 않게 세든 겹친 것까지 세든 성립합니다. 겹쳐 세면 로그가 네제곱입니다. 가장 자주 나오는 부분 문자열을 바꾸는 규칙에서도 지수는 1/3입니다. 횟수가 붙은 단어 목록에 쓰는 바이트 쌍 인코딩에서는 단어마다 하나씩 꼭 남는 토큰을 빼고 셉니다. 고정한 k마다, j번 합친 뒤의 이 수는 처음 수에 1/j^k과 g, 로그의 거듭제곱을 곱한 값을 넘지 않습니다. 겹치지 않게 세는 경우입니다. 상한에서는 빈도를 세는 방식 하나를 끝까지 유지해야 합니다. 하한은 흔히 쓰는 두 방식을 바꿔 가며 써도 성립합니다. 상한과 하한의 차이는 아직 크고, 길이의 거듭제곱만큼 손해를 보는 문자열이 있는지는 모릅니다. 하한은 길이가 아주 클 때만 의미가 있습니다. 구체적인 식은 log₂ N이 5,473,632,256 이상일 때부터 1을 넘으므로 실제 파일에 관해서는 말해 주지 않습니다. 세 번째 논문은 결과의 한 부분만 제한하며 전체 근사비를 낮추지 않습니다.",
+  "scope": "Ties are arbitrary and replacement scans from left to right. The exponent 1/3 holds for both usual counts of a pair, by disjoint occurrences and with overlaps. With overlaps the logarithm has the power four. The exponent 1/3 also holds for the rule that replaces a most frequent substring. For byte-pair encoding on a list of words with counts, let E_j be the number of tokens beyond one per word after j merges, for disjoint counting. For every fixed k the same method bounds E_j/E_0 by 1/j^k times powers of g and of a logarithm. One counting rule must be kept throughout. The lower bound also allows switching between the usual counts. A large gap remains between these two bounds. A later study in this repository, repair-subpolynomial, rules out a loss by a fixed power of the length. The lower bound is asymptotic only. Its explicit form exceeds one from log₂ N = 5,473,632,256 on, so it says nothing about real files. The third paper bounds one part of the output and does not improve the general ratio.",
+  "scope_ko": "동률이면 어떤 쌍을 골라도 되고 치환은 왼쪽부터 합니다. 지수 1/3은 쌍을 겹치지 않게 세든 겹친 것까지 세든 성립합니다. 겹쳐 세면 로그가 네제곱입니다. 가장 자주 나오는 부분 문자열을 바꾸는 규칙에서도 지수는 1/3입니다. 횟수가 붙은 단어 목록에 쓰는 바이트 쌍 인코딩에서는 단어마다 하나씩 꼭 남는 토큰을 빼고 셉니다. 고정한 k마다, j번 합친 뒤의 이 수는 처음 수에 1/j^k과 g, 로그의 거듭제곱을 곱한 값을 넘지 않습니다. 겹치지 않게 세는 경우입니다. 상한에서는 빈도를 세는 방식 하나를 끝까지 유지해야 합니다. 하한은 흔히 쓰는 두 방식을 바꿔 가며 써도 성립합니다. 이 연구의 상한과 하한은 차이가 큽니다. 이 저장소의 뒤이은 연구 repair-subpolynomial이 길이의 거듭제곱만큼 손해를 보는 문자열은 없음을 증명했습니다. 하한은 길이가 아주 클 때만 의미가 있습니다. 구체적인 식은 log₂ N이 5,473,632,256 이상일 때부터 1을 넘으므로 실제 파일에 관해서는 말해 주지 않습니다. 세 번째 논문은 결과의 한 부분만 제한하며 전체 근사비를 낮추지 않습니다.",
   "status": {
    "found_by": "OpenAI GPT-6 and GPT-6.3 Astra, run in Codex, for papers 1 to 3. Claude Opus 5.6 (Anthropic), run in Claude Code, for paper 4 with the exponent 1/3.",
    "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the research goal and ran the AI. The AI chose the question, developed the arguments and wrote the proofs. Yeo does not claim credit for them.",
@@ -988,6 +1039,69 @@
    "companion3": {
     "ko": "Re-Pair-Cube-Root-KO-HJ-Yeo.pdf",
     "en": "Re-Pair-Cube-Root-EN-HJ-Yeo.pdf"
+   }
+  }
+ },
+ {
+  "id": "greedy-polynomial",
+  "title": "A polynomial lower bound for global Greedy on binary strings",
+  "title_ko": "이진 문자열에서 Greedy 문법 압축의 다항식 근사비 하한",
+  "date": "2026-12-30",
+  "kind": "Polynomial lower bounds and an alphabet reduction for global Greedy",
+  "summary": "For every fixed ε > 0 and all sufficiently large n, some binary word of length n forces every execution of global Greedy to have approximation ratio Ω_ε(n^(1/24−ε)). With growing alphabets we obtain Ω(n^(1/21)/log n). A margin controls repeated choices along a row, and a binary prefix makes the algorithm build the letters needed to simulate these choices.",
+  "summary_ko": "임의의 양수 ε을 고정하면 충분히 큰 모든 n에 대해 어떤 길이 n의 이진 문자열에서 Greedy의 근사비가 늘 Ω_ε(n^(1/24−ε)) 이상입니다. 문자 종류를 늘리면 Ω(n^(1/21)/log n)의 하한을 얻습니다. 한쪽 여백이 줄 전체에서 반복되는 선택을 바꾸고, 이진 문자열의 앞부분은 그 선택에 필요한 기호를 Greedy가 직접 만들게 합니다.",
+  "scope": "A single string, including a binary string. Greedy maximizes immediate saving across all current right-hand sides. Ties and maximum disjoint families are arbitrary. It may stop when no positive saving remains or when no eligible factor remains. The binary reduction works for any input word. The threshold lengths can be very large and the sharp order remains open.",
+  "scope_ko": "0과 1만 쓰는 경우를 포함해 문자열 하나를 다룹니다. Greedy는 모든 규칙의 오른쪽을 살펴 매번 문법 크기를 가장 많이 줄이는 구절을 고릅니다. 동점 처리와 겹치지 않는 최대 개수의 자리 선택은 자유롭습니다. 더 줄일 수 없을 때나 후보가 없을 때 멈춰도 됩니다. 이진 문자열로 모사하는 방법은 임의의 입력에 적용됩니다. 필요한 길이는 매우 클 수 있으며 정확한 증가율은 아직 모릅니다.",
+  "status": {
+   "found_by": "OpenAI GPT-6.3 Astra, run in Codex.",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the research goal and ran the AI. The AI developed the argument and wrote the proof. Yeo does not claim credit for the mathematical argument.",
+   "computer_checks": "Neither proof depends on computation. Weighted checks of the growing-alphabet construction found 280 unique scheduled maxima on four reduced examples, compared prefix search with direct enumeration on 1,800 random lists, and checked margins and projected counts at depths 5 and 6. Further checks cover the coordinate counts, spacings, 15 partially contracted or initial lists and five literal binary examples with 20 scheduled and 12 intervening steps. A sixth example records a failure when using much smaller populations than required. No full expanded input of the asymptotic family was run to termination.",
+   "second_ai_review": "Two fresh OpenAI GPT-6.3 Astra readers in Codex reviewed the growing-alphabet proof independently. Two further readers of the same model independently examined both parts for the binary theorem. They saw only statements and English proofs. The checks covered score competition, isolation, projected counts, input and grammar sizes, both coordinate calculations, spacing, partial substitutions, intervening choices, cuts and exact lengths. No material error was reported. The readers did not check code, translation, typography, literature or priority.",
+   "lean": "No Lean verification.",
+   "human_expert_review": "None yet.",
+   "novelty": "Charikar et al. (2005) gave the global upper bound O((n/log n)^(2/3)). Hucke (arXiv:2609.12106v1) proved a lower bound of Ω(log n/log log n) for Greedy on an infinite family over growing alphabets. This work uses auxiliary forcing and factor counting inspired by Hucke, with alternating gap lengths and a sequence of shared binary choices. A second construction preserves a complete execution through a sequence of alphabets down to two letters. Searches of arXiv and indexed Hexagon, Zenodo, GitHub and Lean material, including recent-date queries, did not locate a polynomial lower bound for this problem. The search cannot establish priority."
+  },
+  "status_ko": {
+   "found_by": "OpenAI GPT-6.3 Astra(Codex에서 실행)",
+   "human_role": "여형준(연세대학교 약학대학)은 연구 목표를 정하고 AI를 실행했습니다. AI가 논증을 개발하고 증명을 썼습니다. 여형준은 증명 자체의 공로를 주장하지 않습니다.",
+   "computer_checks": "두 증명 모두 계산에 의존하지 않습니다. 문자 종류를 늘린 구성에서는 작은 예 네 개를 사본 수로 묶어 계산했고 280단계에서 예정한 구절만 최고점을 받았습니다. 무작위 목록 1,800개에서 접두사 검색과 직접 열거를 대조하고 깊이 5와 6에서 여백과 부분 문자열 수를 확인했습니다. 이진 구성에서는 좌표 계산, 반복 간격, 치환 전후의 목록 15개를 검사했습니다. 작은 이진 입력 다섯 개에서 예정한 치환 20회와 중간 치환 12회를 확인했습니다. 사본 수를 크게 줄여 실패한 예도 남겼습니다. 정리에 쓰인 큰 입력을 전부 펼쳐 종료까지 실행하지는 않았습니다.",
+   "second_ai_review": "Codex에서 OpenAI GPT-6.3 Astra 검토자 두 명이 문자 종류를 늘린 증명을 따로 검토했습니다. 같은 모델의 새 검토자 두 명이 이진 문자열 정리를 확인하기 위해 두 증명을 각각 검토했습니다. 모두 정리와 영문 증명만 받았습니다. 경쟁 점수, 구간 분리, 기호를 지운 뒤의 부분 문자열 수, 입력 길이와 문법 크기, 두 좌표 계산, 반복 간격, 일부 치환과 중간 선택, 절단선과 길이 보정을 확인했습니다. 결론을 바꾸는 오류를 보고하지 않았습니다. 코드, 번역, 조판, 문헌과 우선권은 검토하지 않았습니다.",
+   "lean": "Lean 검증은 없습니다.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "Charikar 등은 2005년에 전역 알고리즘의 상한 O((n/log n)^(2/3))을 보였습니다. Hucke는 2026년 공개 논문에서 문자 종류가 늘어나는 무한한 입력열에 대해 Greedy의 하한 Ω(log n/log log n)을 보였습니다. 여기서는 Hucke의 보조 문자열과 부분 문자열 수 계산에서 착안해 서로 다른 길이의 틈을 교대로 놓고 여러 행에서 같은 선택을 반복시킵니다. 이어서 문자 종류를 단계별로 줄여 0과 1만으로 원래 실행 전체를 보존합니다. arXiv와 검색에 잡히는 Hexagon, Zenodo, GitHub, Lean 자료를 최근 날짜 조건과 함께 검색했으나 이 문제의 다항식 하한을 찾지 못했습니다. 이 검색이 우선권을 보장하지는 않습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/greedy-polynomial",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/greedy-polynomial",
+  "videos": {},
+  "checks": [
+   [
+    "code",
+    "python",
+    "check.py"
+   ],
+   [
+    "code",
+    "python",
+    "check.py",
+    "--extended"
+   ],
+   [
+    "code",
+    "python",
+    "binary.py"
+   ],
+   [
+    "code",
+    "python",
+    "binary.py",
+    "--extended"
+   ]
+  ],
+  "slow_checks": [],
+  "papers": {
+   "main": {
+    "ko": "Greedy-Polynomial-KO-HJ-Yeo.pdf",
+    "en": "Greedy-Polynomial-EN-HJ-Yeo.pdf"
    }
   }
  },
@@ -1084,6 +1198,245 @@
   }
  },
  {
+  "id": "directed-bottleneck-paths",
+  "title": "Deterministic Single-Source Bottleneck Paths in Directed Graphs",
+  "title_ko": "방향 그래프의 단일 출발점 병목 경로를 구하는 결정적 알고리즘",
+  "date": "2026-12-30",
+  "kind": "Deterministic upper bound for exact single-source bottleneck paths",
+  "summary": "For each destination, minimize the heaviest arc along a directed path from the source. The algorithm computes all optimal values and a tree realizing them in O(M log^(2/5) M (1+log log M)^2) deterministic time for M = n + m + 2. It works with arbitrary real weights and compares them without inspecting their representation. It processes whole sets under common upper bounds and recovers the values in reverse order.",
+  "summary_ko": "한 출발점에서 각 도착점까지 가는 경로 중 가장 무거운 간선의 무게를 최소화합니다. 정점 수 n과 간선 수 m에 대해 M = n + m + 2로 두면 모든 최적값과 이를 달성하는 트리를 O(M log^(2/5) M (1+log log M)^2) 시간에 구합니다. 임의의 실수 가중치를 비교만 하는 결정적 알고리즘입니다. 여러 정점에 공통 상한을 적용해 먼저 처리하고, 역순으로 돌아오며 정확한 값을 복원합니다.",
+  "scope": "All directed multigraphs, with no restriction on short cycles. Reversing comparisons gives widest paths. The model permits ordinary operations on logarithmic-size integer words and opaque real registers. The cost includes construction of the integer lookup tables. The bound is asymptotic and does not carry over to sums of edge lengths.",
+  "scope_ko": "짧은 순환이 얼마나 많든 모든 방향 다중 그래프에 적용됩니다. 비교 순서를 뒤집으면 경로의 최소 용량을 최대화할 수도 있습니다. 정수에는 입력 크기의 로그에 비례하는 비트 수의 워드를 쓰고 실수의 내부 표현은 읽지 않습니다. 정수 자료표 제작까지 계산한 점근적 상한입니다. 간선 길이를 더하는 최단 거리 문제에는 이 결론이 바로 적용되지 않습니다.",
+  "status": {
+   "found_by": "OpenAI GPT-6.3 Astra, run in Codex",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the research goal and ran the AI. The AI developed the algorithm and proof. Yeo does not claim credit for the proof.",
+   "computer_checks": "Three Python programs passed four runs in a separate copy. The bounded exhaustive run visited 1,203,384 states and recovered 274,338 histories on ranked three-vertex graphs. New seeds covered 3,200 additional histories, 4,500 stack simulations and 78,403 local group checks on 3,000 graphs. These checks cover separate invariants. They do not benchmark the full algorithm and the proof does not depend on them.",
+   "second_ai_review": "Two independent GPT-6.3 Astra readers in Codex saw only the English statement and proof. They checked the hidden offers, reverse recovery, boundary charging, splitting and membership counts, local incidence representation and delayed queues. One found a false reading of a claim about old blocks. The proof uses only a block present immediately before removal, and the text now says so. We also clarified admissions at creation and the reduction for loops and parallel arcs. The readers did not verify implementation, translation or priority.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "Searches through December 30, 2026 Korean time covered arXiv, Hexagon, Zenodo, GitHub and Lean repositories. The four-author 2018 version of Duan et al. and a December 2026 preprint by Zwick give logarithmic exponent 1/2 for all destinations, randomized and deterministic respectively. We did not locate an all-destination bound with a smaller exponent in this model among the sources checked. The search does not establish priority."
+  },
+  "status_ko": {
+   "found_by": "OpenAI GPT-6.3 Astra, Codex에서 실행",
+   "human_role": "여형준(연세대학교 약학대학)은 연구 목표를 정하고 AI를 실행했습니다. AI가 알고리즘과 증명을 찾았습니다. 여형준은 증명 자체의 공로를 주장하지 않습니다.",
+   "computer_checks": "별도 사본에서 파이썬 프로그램 세 개로 네 가지 검사를 통과했습니다. 정점이 세 개인 그래프에 간선 순위를 주고 정해진 범위에서 상태 1,203,384개와 복원 기록 274,338개를 확인했습니다. 새 난수로 실행 기록 3,200건과 중첩 호출 4,500건, 그래프 3,000개의 부분 집합 구성 78,403건을 더 검사했습니다. 각 규칙을 따로 확인한 실험이며 전체 알고리즘의 속도는 측정하지 않았습니다. 증명은 실험에 의존하지 않습니다.",
+   "second_ai_review": "Codex에서 GPT-6.3 Astra 검토자 두 명이 영문 명제와 증명만 각각 읽었습니다. 후보값 보류, 역순 복원, 경계 간선별 비용, 분할과 편입 횟수, 국소 간선 정보와 대기열의 삽입 시점을 검산했습니다. 한 검토자가 과거의 모든 블록으로 읽으면 거짓이 되는 문장을 지적했습니다. 증명에 쓰는 범위인 정점 제거 직전의 블록으로 한정했습니다. 객체 생성 때의 편입과 자기 고리 및 평행 간선 처리도 명시했습니다. 검토자들은 구현, 번역과 선행 여부를 확인하지 않았습니다.",
+   "lean": "없습니다.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "한국 시각 2026년 12월 30일까지 arXiv, Hexagon, Zenodo, GitHub와 Lean 저장소를 조사했습니다. 모든 도착점을 다룬 Duan 등 네 명의 2018년 판은 무작위 알고리즘으로, Zwick의 2026년 12월 심사 전 논문은 결정적 알고리즘으로 로그 지수 1/2을 제시했습니다. 확인한 문헌에서는 같은 계산 모형에서 이보다 작은 지수로 모든 도착점을 처리한 결과를 찾지 못했습니다. 이 조사만으로 우선권을 판단할 수 없습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/directed-bottleneck-paths",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/directed-bottleneck-paths",
+  "videos": {},
+  "checks": [
+   [
+    "code",
+    "python",
+    "deferred-test.py",
+    "all",
+    "3"
+   ],
+   [
+    "code",
+    "python",
+    "deferred-test.py",
+    "sample",
+    "640173",
+    "3200"
+   ],
+   [
+    "code",
+    "python",
+    "batch-sim.py",
+    "781041",
+    "4500"
+   ],
+   [
+    "code",
+    "python",
+    "group-test.py",
+    "531883",
+    "3000"
+   ]
+  ],
+  "slow_checks": [],
+  "papers": {
+   "main": {
+    "ko": "Directed-Bottleneck-Paths-KO-HJ-Yeo.pdf",
+    "en": "Directed-Bottleneck-Paths-EN-HJ-Yeo.pdf"
+   }
+  }
+ },
+ {
+  "id": "deterministic-directed-ldd",
+  "title": "Deterministic near-linear construction of directed low-diameter decompositions",
+  "title_ko": "유향 그래프의 저지름 분해를 위한 결정론적 준선형 시간 알고리즘",
+  "date": "2026-12-29",
+  "kind": "Graph algorithm with a deterministic construction and a proof of the time bound",
+  "summary": "For n vertices and m arcs, a deterministic algorithm constructs a distribution of deletion sets in O((m+n) log³(2n)) operations. Every remaining strong component has weak diameter at most D. Each arc is deleted with probability at most its length divided by D times O(log n log log n). The construction removes the polynomial dependence on D in the earlier deterministic time bound.",
+  "summary_ko": "점 n개와 화살표 m개가 있는 그래프에서 어떤 화살표를 지울지 여러 가지 안을 만듭니다. 어느 안을 골라도 서로 오갈 수 있는 두 점은 원래 그래프에서 양쪽 거리가 모두 D 이하입니다. 같은 안이 여러 번 나올 수 있는 목록에서 번호를 같은 확률로 뽑으면 각 화살표를 지울 확률은 길이를 D로 나눈 값에 O(log n log log n)을 곱한 값 이하입니다. 모든 안을 준비하는 데 O((m+n) log³(2n))번의 연산이 들고, 이전 결정론적 시간 상한에 곱해지던 D²이 사라집니다.",
+  "scope": "Distances are measured in the input graph. The extra log log n in the loss remains open. For arbitrary nonnegative lengths the lists share data, with time proportional to one plus the requested output size. With unit lengths one can write all lists separately in near-linear time. The constants are large and no practical speedup has been measured.",
+  "scope_ko": "거리 기준은 화살표를 지우기 전 그래프입니다. 삭제 확률에서 log log n까지 없앨 수 있는지는 모릅니다. 길이가 제각각이면 여러 삭제 목록이 자료를 공유합니다. 원하는 목록 하나는 그 길이에 상수 시간을 더한 만큼이면 읽을 수 있습니다. 길이가 모두 1이면 목록을 전부 따로 써도 준선형 시간 안에 끝납니다. 상수가 크고 실제 속도는 측정하지 않았습니다.",
+  "status": {
+   "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the research goal and ran the AI. The AI found the proof. Yeo does not claim credit for it.",
+   "computer_checks": "The proof is independent of code. A Python checker tested 1,073 inputs including 729 exhaustive three-class cases. It compared all 226,790 indexed outcomes with direct routing and checked strong components, probabilities and shifted-time inequalities. It does not measure the time bound.",
+   "second_ai_review": "Two fresh Codex readers, GPT-6.2 Sol and GPT-6.2 Astra, independently saw only the English statement and proof. Both rederived the price recurrence, distance and probability bounds, and running time. They suggested clarifying retained intervals and the scope of the neighborhood bound. Neither found a mathematical defect. They did not check the code, Korean translation or priority. A further Codex reader (GPT-6.3 Astra) then audited both language editions and the cited sources. It found the main results sound and asked for corrections. Claude made them on 30 December 2026. They concern the statement that indices, not distinct sets, are uniform, the comparison with earlier work at unit lengths, and three implementation details. The corrected text has not had another independent review.",
+   "lean": "No Lean proof.",
+   "human_expert_review": "None yet.",
+   "novelty": "Bringmann, Fischer, Haeupler and Latypov (ICALP 2025, Theorems 8 and 9) gave deterministic time Õ(mD²) and a sampler with near-linear expected time, for simple directed graphs with unit lengths and integer D ≥ 1. Work on padded decompositions and path covers gave deterministic shortest-path algorithms. Searches of arXiv, Hexagon, Zenodo, GitHub and Lean-related results found no equivalent near-linear deterministic LDD construction. Priority is unconfirmed."
+  },
+  "status_ko": {
+   "found_by": "GPT-6.3 Astra(OpenAI), Codex에서 실행",
+   "human_role": "여형준(연세대학교 약학대학)은 연구 목표를 정하고 AI를 실행했습니다. 증명은 AI가 찾았습니다. 여형준은 증명을 자기 공로로 내세우지 않습니다.",
+   "computer_checks": "증명은 코드에 의존하지 않습니다. Python으로 그래프 1,073개를 검사했습니다. 그중 729개는 세 묶음 사이에 정한 세 가지 간선 상태를 모두 조합한 예입니다. 번호를 붙인 결과 226,790개를 직접 계산한 값과 비교하고 강연결 성분, 삭제 확률, 시각을 옮긴 부등식을 확인했습니다. 실행 시간은 검증 코드로 측정하지 않았습니다.",
+   "second_ai_review": "독립된 Codex 검토자 GPT-6.2 Sol과 GPT-6.2 Astra가 각각 영어 정리와 증명만 읽었습니다. 가중치 계산, 거리와 확률 상한, 실행 시간을 다시 따졌습니다. 구간을 저장하는 시점과 이웃에 대한 보장이 적용되는 범위를 더 명확히 쓰라고 제안했습니다. 두 검토자 모두 수학적 오류를 찾지 못했습니다. 코드, 한국어 번역, 선행 연구 여부는 검토하지 않았습니다. 이후 다른 Codex 검토자(GPT-6.3 Astra)가 한국어판과 영문판, 인용 문헌을 함께 검토했습니다. 주된 결과는 맞다고 보았고 고칠 곳을 지적했습니다. 2026년 12월 30일에 Claude가 고쳤습니다. 고친 내용은 서로 다른 집합이 아니라 번호를 균등하게 뽑는다는 점, 길이 1인 경우로 한정한 기존 결과와의 비교, 구현에 관한 세 가지 설명입니다. 고친 원고를 다시 독립적으로 검토하지는 않았습니다.",
+   "lean": "Lean으로 확인하지 않았습니다.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "Bringmann, Fischer, Haeupler, Latypov의 ICALP 2025 논문 정리 8과 9는 결정론적 시간 상한 Õ(mD²)과 난수를 써서 한 번 뽑는 준선형 시간 알고리즘을 제시했습니다. 이후 구역을 겹치거나 경로를 덮는 방법으로 결정론적 최단 경로 알고리즘도 나왔습니다. arXiv, Hexagon, Zenodo, GitHub와 Lean 관련 자료를 검색했지만 같은 분해 결과는 찾지 못했습니다. 빠진 문헌이 있을 수 있습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/deterministic-directed-ldd",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/deterministic-directed-ldd",
+  "videos": {},
+  "checks": [
+   [
+    "code",
+    "python",
+    "check.py",
+    "--suite",
+    "all"
+   ],
+   [
+    "code",
+    "python",
+    "check.py",
+    "--suite",
+    "sampled",
+    "--seed",
+    "761009",
+    "--cases",
+    "257"
+   ]
+  ],
+  "slow_checks": [],
+  "papers": {
+   "main": {
+    "ko": "Deterministic-Directed-LDD-KO-HJ-Yeo.pdf",
+    "en": "Deterministic-Directed-LDD-EN-HJ-Yeo.pdf"
+   }
+  }
+ },
+ {
+  "id": "strong-directed-ldd",
+  "title": "Strong directed low-diameter decompositions in expected near-linear time",
+  "title_ko": "유향 그래프의 강한 저지름 분해를 위한 준선형 기대 시간 알고리즘",
+  "date": "2026-12-30",
+  "kind": "Randomized graph algorithm with strong diameter and a simultaneous incident-arc probability bound",
+  "summary": "A randomized algorithm samples an arc deletion set in expected near-linear time. Within every surviving strong component, all directed distances using the remaining arcs are at most D. At any vertex the probability of losing even one incident arc of length at most u is bounded by O(log n log log n) times u/D. The construction grows a central set while keeping the paths that certify its diameter.",
+  "summary_ko": "일방통행 길을 일부 막은 뒤에도 서로 오갈 수 있는 두 지점은 남은 길만으로 어느 쪽이든 거리 D 안에 닿도록 합니다. 한 지점에 닿은 길이 u 이하의 도로 중 하나라도 막힐 확률은 u/D에 O(log n log log n)을 곱한 값 이하입니다. 짧은 왕복 경로를 남기면서 중심 구역을 넓혀 갑니다. 무작위로 차단안 하나를 뽑는 데 평균적으로 준선형 시간이 걸립니다.",
+  "scope": "Nonnegative finite lengths, directed multigraphs, positive D and exact comparisons. Expected time is O((m+n) log³(2n) (log(2+log(2n)))²). The constants are large. No practical speedup was measured. Removing the log log n in the loss remains open here.",
+  "scope_ko": "길이가 0 이상인 유향 다중 그래프와 양수 D를 다룹니다. 길이를 정확히 비교할 수 있다고 가정합니다. 정점 n개와 간선 m개에서 기대 연산 수는 O((m+n) log³(2n) (log(2+log(2n)))²)입니다. 상수가 크고 실제 속도는 측정하지 않았습니다. 삭제 확률의 상한에서 log log n을 없애는 문제는 남아 있습니다.",
+  "status": {
+   "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the research goal and ran the AI. The AI found the proof. Yeo does not claim credit for it.",
+   "computer_checks": "The proof does not depend on code. A Python checker compared distance calculations and verified the geometry and cuts in 1,087 traces with exact eligibility flags, including 729 exhaustive three-class cases and 96 additional boundary cases. It also checked 105,492 radius intervals and 768 diameter budgets. The traces neither estimate the sampling probabilities nor measure asymptotic time.",
+   "second_ai_review": "Two independent Codex readers, GPT-6.2 Sol and GPT-6.2 Astra, saw only the English statement and proof. They checked intrinsic paths, restart probability, incident-arc estimates and work bounds. One reader refuted a sentence counting all completed nonsingleton calls as splits. The corrected tree counts a call that terminates on its entire input as a leaf. Neither reader found a counterexample to the theorem. They did not review the code, translation or priority. A further Codex reader (GPT-6.3 Astra) then audited both language editions and the cited sources. It found the main results sound and asked for corrections. Claude made them on 30 December 2026. They concern the scope of the abstract, the additive term in the earlier guarantee of [2], the conditioning in Section 8, and two implementation details. The corrected text has not had another independent review.",
+   "lean": "No Lean proof.",
+   "human_expert_review": "None yet.",
+   "novelty": "Bringmann, Cassis and Fischer (FOCS 2023, full version Theorem 5) gave efficient strong sampling with O(log³ n) loss. Bringmann, Fischer, Haeupler and Latypov (ICALP 2025) noted strong existence at the smaller loss. Their efficient sampler uses weak diameter. Searches of arXiv, Hexagon, Zenodo, GitHub and Lean-related results found no equivalent near-linear strong sampler with this loss. Priority is unconfirmed."
+  },
+  "status_ko": {
+   "found_by": "GPT-6.3 Astra(OpenAI), Codex에서 실행",
+   "human_role": "여형준(연세대학교 약학대학)은 연구 목표를 정하고 AI를 실행했습니다. 증명은 AI가 찾았습니다. 여형준은 증명을 자기 공로로 내세우지 않습니다.",
+   "computer_checks": "증명은 코드에 의존하지 않습니다. Python으로 후보를 정확히 판정한 분할 과정 1,087개에서 거리 계산을 대조하고 구역과 삭제 조건을 확인했습니다. 세 묶음 사이의 간선 상태를 모두 조합한 729개와 별도로 만든 경계 사례 96개가 포함됩니다. 반지름 구간 105,492개와 지름 상한 768개도 검사했습니다. 이 검산으로 추출 확률이나 실행 시간의 증가율을 측정하지 않았습니다.",
+   "second_ai_review": "독립된 Codex 검토자 GPT-6.2 Sol과 GPT-6.2 Astra가 영어 정리와 증명만 읽고 내부 경로, 재시작 확률, 간선 삭제 확률과 연산 수를 확인했습니다. 한 검토자가 정점이 여럿인 호출은 끝날 때 항상 분할을 만든다는 문장의 반례를 찾았습니다. 입력 전체를 그대로 확정하는 호출을 잎으로 세도록 고쳤습니다. 두 검토자 모두 정리의 반례를 찾지 못했습니다. 코드, 번역, 선행 연구 여부는 검토하지 않았습니다. 이후 다른 Codex 검토자(GPT-6.3 Astra)가 한국어판과 영문판, 인용 문헌을 함께 검토했습니다. 주된 결과는 맞다고 보았고 고칠 곳을 지적했습니다. 2026년 12월 30일에 Claude가 고쳤습니다. 고친 내용은 요약의 적용 범위, 문헌 [2]의 보장에 들어 있는 덧셈 오차, 8절의 조건부 확률, 구현에 관한 두 가지 설명입니다. 고친 원고를 다시 독립적으로 검토하지는 않았습니다.",
+   "lean": "Lean으로 확인하지 않았습니다.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "Bringmann, Cassis, Fischer의 FOCS 2023 논문 전체판 정리 5는 강한 지름을 보장하는 빠른 알고리즘에서 O(log³ n)의 손실을 얻었습니다. Bringmann, Fischer, Haeupler, Latypov의 ICALP 2025 논문은 작은 손실로도 강한 지름 분해가 존재한다고 밝혔습니다. 그 논문의 빠른 알고리즘은 약한 지름을 씁니다. arXiv, Hexagon, Zenodo, GitHub와 Lean 관련 자료를 검색했지만 이 손실과 강한 지름을 함께 보장하는 같은 준선형 시간 결과는 찾지 못했습니다. 빠진 문헌이 있을 수 있습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/strong-directed-ldd",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/strong-directed-ldd",
+  "videos": {},
+  "checks": [
+   [
+    "code",
+    "python",
+    "check.py"
+   ]
+  ],
+  "slow_checks": [],
+  "papers": {
+   "main": {
+    "ko": "Strong-Directed-LDD-KO-HJ-Yeo.pdf",
+    "en": "Strong-Directed-LDD-EN-HJ-Yeo.pdf"
+   }
+  }
+ },
+ {
+  "id": "induced-directed-path-covers",
+  "title": "Induced directed path covers of polylogarithmic width",
+  "title_ko": "유향 그래프의 유도 경로 덮개와 정점 복사 수의 다항로그 상한",
+  "date": "2026-12-30",
+  "kind": "Deterministic graph construction and a lower bound on the necessary number of copies",
+  "summary": "Copy the vertices of a directed graph so that every walk of length at most qD lifts, while each strong component is an induced copy of diameter at most D. A deterministic near-linear construction for fixed q uses O(q log n log log n) copies per vertex and per arc. On a family of graphs even lifting only simple paths with weak diameter requires Ω(q log n) copies for some vertex.",
+  "summary_ko": "유향 그래프의 정점을 복사해 길이가 qD 이하인 보행을 모두 보존하면서 강연결 성분 안의 지름을 D 이하로 제한했습니다. 원래 정점과 간선 하나마다 O(q log n log log n)개씩만 복사하며, q가 고정되어 있으면 난수 없이 준선형 시간에 만들 수 있습니다. 단순 경로만 보존하고 원래 그래프에서 거리를 재도 어떤 그래프에서는 적어도 한 정점에 Ω(q log n)개의 복사본이 필요합니다.",
+  "scope": "Finite nonnegative arc lengths, D positive, q a positive integer. Each strong component projects isomorphically onto the induced graph on its image. The logarithmic lower bound uses n=2k(qD+1), D=floor((log base 16 of k)/2) and 1≤q≤k, for arbitrarily large multiples k of eight. A log log n gap remains. Copied vertices allow different routes to use different occurrences. The result does not remove the extra factor for ordinary arc deletions.",
+  "scope_ko": "간선 길이는 유한한 0 이상의 수이고 D는 양수, q는 양의 정수입니다. 각 강연결 성분에는 대응하는 원래 정점들 사이의 간선이 모두 들어갑니다. 로그 하한은 임의로 큰 8의 배수 k에 대해 D를 밑이 16인 k의 로그의 절반을 내림한 값으로 두고, n=2k(qD+1), 1≤q≤k로 정한 예에서 성립합니다. 상한과 하한에 log log n 차이가 남습니다. 경로마다 같은 정점의 다른 복사본을 쓸 수 있어서 원래 그래프의 삭제 확률 문제는 아직 풀리지 않았습니다.",
+  "status": {
+   "found_by": "GPT-6.3 Astra (OpenAI), run in Codex",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the research goal and ran the AI. The AI found the proof. Yeo does not claim credit for it.",
+   "computer_checks": "The proof is independent of code. A Python checker tested 1,211 inputs, including seven conditional examples and 263 additional random inputs. It inspected 220,825 transitions in shortest-failing-walk tests using three groups, 1,296 local coefficient cases and 32,896 step budgets. It does not instantiate the full number of groups or verify the permutation argument or the time bound.",
+   "second_ai_review": "Two independent Codex readers, GPT-6.2 Sol and GPT-6.2 Astra, read only the English statement and proof. Both rederived lifting, the price induction with overlapping central steps, diameter, running time and the lower bound for simple paths. They recommended stating explicitly that the cover allows loops and parallel arcs and that weak diameter is directed. Neither found a counterexample. Code, translations and priority were outside their review. A further Codex reader (GPT-6.3 Astra) then audited both language editions and the cited sources and judged the results correct. It suggested changes of wording. Claude made the main ones on 30 December 2026. They concern the range of q in the abstract and two sentences on the construction. The corrected text has not had another independent review.",
+   "lean": "No Lean proof.",
+   "human_expert_review": "None yet.",
+   "novelty": "Haeupler, Jiang and Saranurak, arXiv:2610.32556, Primitive 2 and Lemma 3.4, ask for polylogarithmic width after giving a parameterized subpolynomial construction. For fixed q this construction supplies polylogarithmic width with no diameter inflation. Searches of arXiv, Hexagon, Zenodo, GitHub and Lean-related results found no equivalent bound. Priority is unconfirmed."
+  },
+  "status_ko": {
+   "found_by": "GPT-6.3 Astra(OpenAI), Codex에서 실행",
+   "human_role": "여형준(연세대학교 약학대학)은 연구 목표를 정하고 AI를 실행했습니다. 증명은 AI가 찾았습니다. 여형준은 증명을 자기 공로로 내세우지 않습니다.",
+   "computer_checks": "증명은 코드에 의존하지 않습니다. 조건을 직접 설정한 예 7개와 추가 무작위 입력 263개 등 입력 1,211개를 검사했습니다. 세 묶음을 이어 끊기는 보행이 있는지 살피면서 이동 220,825건을 확인했고, 국소 계수 1,296건과 단계별 상한 32,896건도 검산했습니다. 전체 반복 횟수, 순열을 쓰는 존재 증명과 실행 시간은 코드로 검증하지 않았습니다.",
+   "second_ai_review": "독립된 Codex 검토자 GPT-6.2 Sol과 GPT-6.2 Astra가 영어 정리와 증명만 읽고 보행의 보존, 중심 집합이 겹칠 때의 가격 계산, 지름, 실행 시간과 단순 경로 하한을 다시 따졌습니다. 고리와 평행 간선을 허용하고 약한 지름도 방향을 따라 잰다는 점을 명시하라고 제안했습니다. 두 검토자 모두 반례를 찾지 못했습니다. 코드, 번역, 선행 연구 여부는 검토 범위에 없었습니다. 이후 다른 Codex 검토자(GPT-6.3 Astra)가 한국어판과 영문판, 인용 문헌을 함께 검토하고 결과가 맞다고 판단했습니다. 문구를 다듬으라는 의견도 냈습니다. 2026년 12월 30일에 Claude가 주요 의견을 반영했습니다. 고친 내용은 요약에 적은 q의 범위와 구성을 설명하는 문장 두 개입니다. 고친 원고를 다시 독립적으로 검토하지는 않았습니다.",
+   "lean": "Lean으로 확인하지 않았습니다.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "Haeupler, Jiang, Saranurak은 arXiv:2610.32556의 두 번째 도구 설명과 보조정리 3.4에서 기존 상한을 제시하고 복사 수를 로그의 고정된 거듭제곱 이내로 제한할 수 있는지 물었습니다. q가 고정된 경우 목표 지름을 늘리지 않고 이 상한을 얻었습니다. arXiv, Hexagon, Zenodo, GitHub와 Lean 관련 자료를 검색했지만 같은 결과는 찾지 못했습니다. 빠진 문헌이 있을 수 있습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/induced-directed-path-covers",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/induced-directed-path-covers",
+  "videos": {},
+  "checks": [
+   [
+    "code",
+    "python",
+    "check.py"
+   ],
+   [
+    "code",
+    "python",
+    "check.py",
+    "--seed",
+    "905731",
+    "--number",
+    "211"
+   ],
+   [
+    "code",
+    "python",
+    "check.py",
+    "--seed",
+    "841927",
+    "--number",
+    "263"
+   ]
+  ],
+  "slow_checks": [],
+  "papers": {
+   "main": {
+    "ko": "Induced-Directed-Path-Covers-KO-HJ-Yeo.pdf",
+    "en": "Induced-Directed-Path-Covers-EN-HJ-Yeo.pdf"
+   }
+  }
+ },
+ {
   "id": "greedy-bpe",
   "title": "Tokens left by greedy byte-pair encoding",
   "title_ko": "탐욕적 바이트 쌍 인코딩이 남기는 토큰 수",
@@ -1126,6 +1479,69 @@
    "main": {
     "ko": "Greedy-BPE-Residual-Length-KO-HJ-Yeo.pdf",
     "en": "Greedy-BPE-Residual-Length-EN-HJ-Yeo.pdf"
+   }
+  }
+ },
+ {
+  "id": "longest-match",
+  "title": "The approximation ratio of LongestMatch under different occurrence choices",
+  "title_ko": "치환 위치에 따른 LongestMatch의 근사비",
+  "date": "2026-12-30",
+  "kind": "Upper bound, matching logarithmic orders and an exact order on three runs",
+  "summary": "For every input of length n, LongestMatch has approximation ratio at most 2^O(√(log n)) for all choices of disjoint occurrences. The logarithm of the worst ratio has order √(log n) when a maximum disjoint family can be chosen adversarially. The same order holds for the logarithm of the largest expected ratio under uniform maximum placement. Both lower bounds already hold for binary inputs with just three runs, where a complete scan from the left gives constant ratio.",
+  "summary_ko": "입력 길이가 n일 때 LongestMatch는 치환 위치를 어떻게 골라도 크기가 최소 문법의 2^O(√(log n))배 이하인 문법을 만듭니다. 서로 겹치지 않는 구간을 가장 많이 고르는 방법 중 가장 불리한 방법을 쓰면 최악의 근사비에 로그를 취한 값이 √(log n)에 비례합니다. 각 방법을 같은 확률로 뽑아도 최대 기대 근사비의 로그는 같은 크기입니다. 두 하한은 같은 글자가 이어지는 구간이 세 개인 이진 문자열만으로 얻습니다.",
+  "scope": "One finite word, any finite alphabet. A longest repeat is measured in current symbols across all right sides. The upper bound permits arbitrary ties and any disjoint subfamily of at least two occurrences, including the classical left scan. The lower bounds use worst or conditionally uniform choices among maximum families. They do not give a matching lower bound for a fixed left scan. On three runs, with W = √(2 log₂ n), the worst maximum placement gives ratio Θ(2^W/W) and a full scan from either end gives O(1).",
+  "scope_ko": "유한한 알파벳으로 쓴 문자열 하나를 다룹니다. 모든 규칙의 오른쪽에서 현재 기호 수로 반복 문자열의 길이를 잽니다. 일반 상한은 길이가 같은 후보 중 무엇을 골라도, 겹치지 않는 자리를 둘 이상 어떻게 골라도 성립합니다. 하한은 가장 많이 치환하는 방법 중 가장 불리한 방법을 쓰거나 매번 같은 확률로 고르는 경우에 해당합니다. 세 구간에서는 W = √(2 log₂ n)일 때 가장 불리한 방법의 최악 근사비가 Θ(2^W/W)입니다. 한쪽 끝에서부터 훑으면 O(1)입니다. 왼쪽부터 훑는 고전적 방법에 대해서는 일반 입력에서 상한과 맞는 하한을 얻지 못했습니다.",
+  "status": {
+   "found_by": "OpenAI GPT-6.3 Astra, run in Codex.",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the research goal and ran the AI. The AI developed the argument and wrote the proof. Yeo does not claim credit for the mathematical argument.",
+   "computer_checks": "The proof is independent of computation. Python checks visited 33,622 grammar states on binary inputs through length 12 up to complementation. A separate maximum-family test on all 455 three-run inputs through length 15 compared 1,984 distributions with literal occurrence choices. Integer queues tested up to 61,651 prescribed splits. One small random trial violated the sufficient spacing condition and was retained.",
+   "second_ai_review": "Four fresh OpenAI GPT-6.3 Astra readers in Codex received only English statements and proofs. Two checked the rollback, packing, active pieces and recurrence. The proof specifies expansion at every copy in the rollback. Two more checked the combined argument, including the run counts, index inequalities, simplex volume, rounding, conditional probability and threshold crossings. They did not check code, typesetting, translation, bibliography or novelty. A further Codex reader (GPT-6.3 Astra) then audited both language editions and the cited sources and judged the results correct. It suggested changes of wording. Claude made the main ones on 30 December 2026. They concern the abstract, the meaning of uniform choice, and the convention for counting variables. The corrected text has not had another independent review.",
+   "lean": "No Lean verification.",
+   "human_expert_review": "None yet.",
+   "novelty": "Charikar et al. (2005) gave the general upper bound O((n/log n)^(2/3)) and a lower bound Ω(log log n) for LongestMatch with a left scan. We use their terminal-piece observation. The new upper bound controls replacements leaving long remainders. The lower bounds quantify the effect of interior placements. Searches including arXiv and indexed Hexagon, Zenodo, GitHub and Lean material located no matching estimates in the results examined. Priority is unverified."
+  },
+  "status_ko": {
+   "found_by": "OpenAI GPT-6.3 Astra(Codex에서 실행)",
+   "human_role": "여형준(연세대학교 약학대학)은 연구 목표를 정하고 AI를 실행했습니다. AI가 논증을 개발하고 증명을 썼습니다. 여형준은 증명 자체의 공로를 주장하지 않습니다.",
+   "computer_checks": "증명은 계산에 의존하지 않습니다. 길이 12까지의 이진 입력에서 글자 이름을 서로 바꾼 중복을 제외하고 문법 상태 33,622개를 확인했습니다. 길이 15까지의 세 구간 입력 455개에서는 가장 많이 치환하는 방법들을 직접 열거해 결과 분포 1,984건을 계산식과 대조했습니다. 정수로 길이를 추적해 계획한 분할을 최대 61,651번 확인했습니다. 작은 매개변수에서 간격에 관한 충분조건이 깨진 무작위 표본 한 건도 기록했습니다.",
+   "second_ai_review": "Codex에서 새로 시작한 OpenAI GPT-6.3 Astra 검토자 네 명이 영문 정리와 증명만 받아 독립적으로 검토했습니다. 두 명은 치환을 되돌리는 과정, 구간 배치, 활성 조각 수와 점화식을 확인했습니다. 되돌릴 때 모든 사본을 펼친다고 명시했습니다. 다른 두 명은 전체 논증과 함께 연속 구간 수, 첨자 부등식, 단체의 부피, 내림 오차, 조건부 확률과 문턱을 지나는 시점을 확인했습니다. 코드, 조판, 번역, 문헌과 신규성은 검토하지 않았습니다. 이후 다른 Codex 검토자(GPT-6.3 Astra)가 한국어판과 영문판, 인용 문헌을 함께 검토하고 결과가 맞다고 판단했습니다. 문구를 다듬으라는 의견도 냈습니다. 2026년 12월 30일에 Claude가 주요 의견을 반영했습니다. 고친 내용은 요약, 균등 선택의 뜻, 변수의 횟수를 세는 방식입니다. 고친 원고를 다시 독립적으로 검토하지는 않았습니다.",
+   "lean": "Lean 검증은 없습니다.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "Charikar 등은 2005년에 전역 알고리즘의 상한 O((n/log n)^(2/3))과 왼쪽부터 훑는 LongestMatch의 하한 Ω(log log n)을 보였습니다. 이번 상한은 그 논문의 단말 기호 조각에 관한 관찰을 이용해 치환하고도 긴 부분이 남는 자리의 수를 제한합니다. 이번 하한은 중간에서 치환하는 선택의 효과를 보여 줍니다. arXiv와 검색에 잡히는 Hexagon, Zenodo, GitHub, Lean 자료에서 같은 결과를 찾지 못했습니다. 이 검색이 우선권을 보장하지는 않습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/longest-match",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/longest-match",
+  "videos": {},
+  "checks": [
+   [
+    "code",
+    "python",
+    "check.py"
+   ],
+   [
+    "code",
+    "python",
+    "check.py",
+    "--extended"
+   ],
+   [
+    "code",
+    "python",
+    "placements.py"
+   ],
+   [
+    "code",
+    "python",
+    "placements.py",
+    "--extended"
+   ]
+  ],
+  "slow_checks": [],
+  "papers": {
+   "main": {
+    "ko": "LongestMatch-KO-HJ-Yeo.pdf",
+    "en": "LongestMatch-EN-HJ-Yeo.pdf"
    }
   }
  },
@@ -1286,6 +1702,128 @@
   }
  },
  {
+  "id": "two-cell-distances",
+  "title": "Two-Cell Decoding of Exact Distances in Sparse Graphs",
+  "title_ko": "두 저장값으로 복원하는 희소 그래프의 정확한 거리",
+  "date": "2026-12-30",
+  "kind": "Space lower bounds for exact distances and a time lower bound for a class of ordered searches",
+  "summary": "There are connected graphs of maximum degree eight on which exact recovery from any two stored real values requires n² / 2^O(√log n) cells. Storage is unrestricted and the decoder may select any smooth function from a fixed countable family. For every fixed 0 < τ < 1, polynomially bounded integer lengths still force n^(2−τ) cells under polynomially many bounded-degree algebraic tests per request. A related directed construction rules out any fixed saving in the exponent 1/2 for the ordered searches in Section 5.",
+  "summary_ko": "한 정점에 붙은 간선이 8개 이하인 연결 그래프에서도 두 값을 골라 거리를 정확히 복원하려면 실수 칸이 n² / 2^O(√log n)개 필요할 수 있습니다. 값을 저장하는 방법은 자유롭고, 복원할 때는 미리 정한 가산 개의 매끄러운 함수 중 하나를 고릅니다. 길이를 다항식 크기 이내의 정수로 제한해도 질의마다 개수가 다항식 이하이고 차수가 유계인 대수 조건을 쓰면 임의로 고정한 0 < τ < 1에 대해 n^(2−τ)칸이 필요합니다. 방향 그래프에서는 5절의 탐색 조건을 지키면 로그의 지수 1/2을 일정한 폭만큼 낮출 수 없습니다.",
+  "scope": "Each graph and the unmarked lengths may be known when the decoders are fixed, before the marked lengths are chosen. Arbitrary choices of addresses and branches are free. This counts real entries, including entries in exact two-hop labeling with arbitrary Steiner hubs. It gives no bit bound for unrestricted decoding. The search lower bound requires passage along long tree paths, ordered disjoint children and either locally competitive prices or specified payments. It leaves unrestricted single-source shortest paths open.",
+  "scope_ko": "그래프 구조와 표시하지 않은 길이를 알고 복원 함수를 정해도 됩니다. 표시한 길이를 고르기 전에는 복원 함수족을 확정해야 합니다. 칸이나 분기를 선택하는 비용은 세지 않습니다. 그래프 밖의 경유지를 허용하는 정확한 2홉 거리 라벨링에도 적용되는 실수 항목 수의 하한입니다. 임의의 복원 방식에 필요한 비트 수는 다루지 않습니다. 탐색 시간 하한에는 긴 트리 경로의 정점을 거리순으로 분리된 자식 호출에 넘기고 임시 거리 조건을 만족하거나 정해진 비용을 내야 한다는 가정이 있습니다. 일반적인 단일 출발점 최단 거리 문제는 열려 있습니다.",
+  "status": {
+   "found_by": "OpenAI GPT-6.3 Astra, run in Codex",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the research goal and ran the AI. The AI developed the constructions and proofs. Yeo does not claim credit for the proofs.",
+   "computer_checks": "All four Python scripts passed from a separate copy. Checks include 780 terminal routes, 41,243 multigraph instances, 745,348 arrivals in five directed regions, 11,377 sum patterns, 1,200 signed patterns and a grid of 15,625 parameter triples. The proofs are independent of these tests.",
+   "second_ai_review": "Two fresh Codex readers using GPT-6.3 Astra independently checked the original English statements and proofs of Theorems 1 and 2. Both required explicit scope and a justification that replacing a prefix preserves the arc limit. Strict gaps force the same port and only forward steps, so the hop count is unchanged. Two further fresh readers using the same model checked Theorem 3, the uniform polynomial argument and the corrected prefix step. They required explicit quantifiers for the menu and exactly three nonzero coordinates. Their view omitted part of the previous directed proof. No check of translation, implementation or priority by these readers. A further Codex reader (GPT-6.3 Astra) then audited both language editions and the cited sources. It found the main results sound and asked for corrections. Claude made them on 30 December 2026. They concern the limits on the menu in the abstract, the full-row condition for several equations, the use of actual distances at a cut, and misplaced subscripts. The corrected text has not had another independent review.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "The search through December 30, 2026 Korean time included arXiv, Hexagon, Zenodo, GitHub and Lean repositories. It located work on vertex hubs in sparse graphs, Steiner hubs for product metrics and bounds on pivot distance oracles. It did not locate this two-cell bound with arbitrary storage on bounded-degree graphs. Search results are incomplete and do not establish priority."
+  },
+  "status_ko": {
+   "found_by": "OpenAI GPT-6.3 Astra, Codex에서 실행",
+   "human_role": "여형준(연세대학교 약학대학)은 연구 목표를 정하고 AI를 실행했습니다. 그래프를 구성하고 정리를 증명한 것은 AI입니다. 여형준은 증명 자체의 공로를 주장하지 않습니다.",
+   "computer_checks": "별도 사본에서 파이썬 검사 네 개가 통과했습니다. 경로 780개, 다중 그래프 사례 41,243개, 방향 그래프의 다섯 구역에서 도착값 745,348개, 덧셈 조합 11,377개, 부호를 바꾼 조합 1,200개와 매개변수 세 개의 조합 15,625개를 확인했습니다. 증명은 이 검사에 의존하지 않습니다.",
+   "second_ai_review": "GPT-6.3 Astra를 쓴 새 Codex 검토자 두 명이 정리 1과 2의 영문 명제와 증명만 각각 읽고 검토했습니다. 두 명 모두 적용 조건과 경로 앞부분을 바꾸어도 간선 수 한도가 유지되는 이유를 명시하도록 지적했습니다. 비용 차이 때문에 같은 입구에서 순방향으로만 가야 하므로 간선 수가 같습니다. 같은 모델의 다른 두 검토자가 정리 3, 다항식 차수 상한 및 고친 경로 논증을 확인했습니다. 이들은 함수 목록의 선택 시점과 0이 아닌 좌표가 정확히 세 개라는 조건을 분명히 하도록 지적했습니다. 뒤의 두 검토자에게는 앞선 방향 그래프 증명의 중간 일부가 보이지 않았습니다. 검토자들은 번역과 구현, 선행 여부를 확인하지 않았습니다. 이후 다른 Codex 검토자(GPT-6.3 Astra)가 한국어판과 영문판, 인용 문헌을 함께 검토했습니다. 주된 결과는 맞다고 보았고 고칠 곳을 지적했습니다. 2026년 12월 30일에 Claude가 고쳤습니다. 고친 내용은 요약에 빠진 다항식 목록의 제한, 여러 방정식을 풀 때의 조건, 경계에서 실제 거리를 쓴다는 점, 잘못 조판한 첨자입니다. 고친 원고를 다시 독립적으로 검토하지는 않았습니다.",
+   "lean": "없습니다.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "한국 시각 2026년 12월 30일까지 arXiv, Hexagon, Zenodo, GitHub와 Lean 저장소를 조사했습니다. 희소 그래프의 정점 경유지, 곱 거리 공간의 외부 경유지, 기준점을 쓰는 거리 자료구조에 관한 연구를 확인했습니다. 차수가 유계인 그래프에서 저장 방법을 제한하지 않고 두 칸을 쓰는 이번 하한과 같은 결과는 조사한 범위에서 찾지 못했습니다. 이 조사만으로 우선권을 판단할 수 없습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/two-cell-distances",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/two-cell-distances",
+  "videos": {},
+  "checks": [
+   [
+    "code",
+    "python",
+    "entry_grid_check.py"
+   ],
+   [
+    "code",
+    "python",
+    "finite_pattern_check.py"
+   ],
+   [
+    "code",
+    "python",
+    "grid_pair_check.py"
+   ],
+   [
+    "code",
+    "python",
+    "pair_graph_check.py"
+   ]
+  ],
+  "slow_checks": [],
+  "papers": {
+   "main": {
+    "ko": "Two-Cell-Distances-KO-HJ-Yeo.pdf",
+    "en": "Two-Cell-Distances-EN-HJ-Yeo.pdf"
+   }
+  }
+ },
+ {
+  "id": "folded-hopsets",
+  "title": "Steiner Hopsets on Unweighted Graphs with a Prescribed Number of Hops",
+  "title_ko": "이동 횟수에 따른 무가중 그래프의 지름길 수",
+  "date": "2026-12-30",
+  "kind": "Matching edge exponents for bounded-hop distance networks on a family of unweighted graphs",
+  "summary": "There are connected unweighted graphs of maximum degree three where even arbitrary auxiliary hubs and real prices require n^(2−o(1)) entries for exact two-hop distances. On the same family the optimal edge count for any fixed hop limit k ≥ 2 is n^(1+1/ceil(k/2)+o(1)). The upper bound uses only original vertices and is exact for all pairs. The lower bound permits additive error up to 1/4 for half the designated pairs, with no underestimation on any designated pair.",
+  "summary_ko": "한 정점에 간선이 세 개 이하로 붙고 모든 간선의 길이가 1인 연결 그래프에서도 가상의 경유지와 임의의 실수 비용으로 두 번 안에 정확한 거리를 재현하려면 n^(2−o(1))개 항목이 필요할 수 있습니다. 같은 그래프족에서 허용 횟수 k ≥ 2를 고정하면 필요한 간선 수는 n^(1+1/ceil(k/2)+o(1))입니다. 원래 정점만으로 모든 쌍의 정확한 거리를 보존해 상한을 달성합니다. 하한은 지정한 모든 쌍의 거리를 줄이지 않고 그중 절반 이상에 대해서만 오차를 1/4 이하로 제한해도 성립합니다.",
+  "scope": "The same graph at each sufficiently large n works for every integer k ≥ 2. The uniform loss in both directions is at most a factor 2^O(√(log n log log n)). The lower bound counts all network edges, including original ones if present. At fixed k, the exponent also holds for added edges in exact Steiner hopsets. The upper bound is for these graphs. The theorem gives no running-time lower bound for general single-source shortest paths.",
+  "scope_ko": "충분히 큰 각 n에서 같은 그래프가 모든 정수 k ≥ 2에 쓰입니다. 두 방향의 오차는 최대 2^O(√(log n log log n))배입니다. 하한은 원래 간선이 있으면 이를 포함한 전체 간선 수를 셉니다. k를 고정하면 정확한 슈타이너 지름길 집합에서 추가 간선만 세어도 지수가 같습니다. 상한은 여기서 만든 그래프에 적용됩니다. 일반 단일 출발점 최단 거리 알고리즘에 대한 시간 하한은 얻지 않습니다.",
+  "status": {
+   "found_by": "OpenAI GPT-6.3 Astra, run in Codex",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the research goal and ran the AI. The AI developed the construction and proof. Yeo does not claim credit for the proof.",
+   "computer_checks": "The four Python checks passed in a separate copy. They covered all 65,536 relations of a four-by-four instance, five unit-length graphs, 884,306 folded trace cases, 729 integer tables with signed price choices and 288 signed networks. In a negative control, repeating the ordering instead of reversing it can require an additional run. The proof is independent of the tests.",
+   "second_ai_review": "Two new Codex readers using GPT-6.3 Astra independently attacked the complete English statement and proof. They checked all prefix thresholds, conditional independence, the forced maximum in each class, signed bounded-hop prices, degree deletion, folded traversals, partial matching paths and exact size. Their comments led to explicit quantification over all coordinates and the constant cost of travel inside the state clusters. They did not check translation, implementation or priority. A further Codex reader (GPT-6.3 Astra) then audited both language editions and the cited sources. It found the main results sound and asked for corrections. Claude made them on 30 December 2026. They concern a missing condition in the cover summary, two bounds stated as equalities in Korean, and the credit for the reverse sweep. The corrected text has not had another independent review.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "Searches through December 30, 2026 Korean time included arXiv, Hexagon, Zenodo, GitHub and Lean repositories. They located lower bounds for vertex labels on sparse graphs, arbitrary hubs on product metrics, ordinary exact hopsets and Steiner hopsets with small edge budgets. They did not locate the same simultaneous tradeoff with matching exponents on an unweighted graph family. This search does not establish priority."
+  },
+  "status_ko": {
+   "found_by": "OpenAI GPT-6.3 Astra, Codex에서 실행",
+   "human_role": "여형준(연세대학교 약학대학)은 연구 목표를 정하고 AI를 실행했습니다. AI가 그래프를 구성하고 정리를 증명했습니다. 여형준은 증명 자체의 공로를 주장하지 않습니다.",
+   "computer_checks": "별도 사본에서 파이썬 검사 네 개가 통과했습니다. 양쪽 원소가 네 개씩인 두 집합 사이의 관계 65,536개 전부와 단위 길이 그래프 다섯 개, 전이 사례 884,306개, 음수 비용을 포함한 정수 거리표 729개와 네트워크 288개를 검사했습니다. 좌표를 두 번 같은 순서로 갱신하면 구간이 하나 더 필요한 예도 확인했습니다. 증명은 실험에 의존하지 않습니다.",
+   "second_ai_review": "GPT-6.3 Astra를 쓴 새 Codex 검토자 두 명이 영문 명제와 증명만 따로 읽고 반례와 오류를 찾았습니다. 접두부별 기준, 조건부 독립성, 각 묶음의 최댓값으로 정해지는 증가량, 음수 비용과 이동 제한, 큰 차수 정점의 제거, 층을 접었을 때의 경로와 짝 경로 일부, 정점 수 조정을 각각 검산했습니다. 모든 좌표에 조건을 적용한다는 점과 상태 블록 안의 고정 비용을 명시했습니다. 두 검토자는 번역, 구현과 선행 여부를 확인하지 않았습니다. 이후 다른 Codex 검토자(GPT-6.3 Astra)가 한국어판과 영문판, 인용 문헌을 함께 검토했습니다. 주된 결과는 맞다고 보았고 고칠 곳을 지적했습니다. 2026년 12월 30일에 Claude가 고쳤습니다. 고친 내용은 표지 요약에 빠진 조건, 한국어판에서 등식으로 잘못 쓴 상한 두 개, 역순 훑기의 출처입니다. 고친 원고를 다시 독립적으로 검토하지는 않았습니다.",
+   "lean": "없습니다.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "한국 시각 2026년 12월 30일까지 arXiv, Hexagon, Zenodo, GitHub와 Lean 저장소를 조사했습니다. 희소 그래프의 정점 라벨, 곱 거리 공간의 임의 경유지, 정확한 지름길 집합과 간선 수를 작게 제한한 슈타이너 지름길 집합에 대한 하한을 확인했습니다. 한 무가중 그래프족에서 모든 이동 횟수에 대해 이번과 같은 지수의 상한과 하한을 함께 주는 결과는 조사한 범위에서 찾지 못했습니다. 이 조사만으로 우선권을 판단할 수 없습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/folded-hopsets",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/folded-hopsets",
+  "videos": {},
+  "checks": [
+   [
+    "code",
+    "python",
+    "prefix_class_check.py"
+   ],
+   [
+    "code",
+    "python",
+    "prefix_graph_check.py"
+   ],
+   [
+    "code",
+    "python",
+    "fold_trace_check.py"
+   ],
+   [
+    "code",
+    "python",
+    "fold_price_check.py"
+   ]
+  ],
+  "slow_checks": [],
+  "papers": {
+   "main": {
+    "ko": "Folded-Hopsets-KO-HJ-Yeo.pdf",
+    "en": "Folded-Hopsets-EN-HJ-Yeo.pdf"
+   }
+  }
+ },
+ {
   "id": "gaussian-bh-finite-families",
   "title": "The worst Gaussian BH false discovery rate for a growing number of tests",
   "title_ko": "검정 수에 따른 가우스 BH 절차의 최대 거짓발견률",
@@ -1332,6 +1870,197 @@
   }
  },
  {
+  "id": "gaussian-storey-excess",
+  "title": "Excess false discovery rates in Gaussian Storey testing",
+  "title_ko": "기각 기준에 상한을 둔 가우스 Storey 검정의 거짓발견률 초과분",
+  "date": "2026-12-29",
+  "kind": "Matching upper and lower orders for the excess above a fixed limit",
+  "summary": "For a fixed threshold λ, the worst Gaussian false discovery rate of the capped plus-one Storey rule is λ + Θ(q² log(1/q)) as the nominal level q goes to zero. When every null is true it is λ + Θ(q²). The proof covers right-sided and two-sided tests and gives an ordinary BH example that keeps its order across a range of levels.",
+  "summary_ko": "Storey 방식에서 p값을 세는 기준 λ를 고정하고 목표치 q를 0에 가깝게 낮춰도 최악의 거짓발견률은 λ에 가까워집니다. λ를 넘는 폭은 모든 귀무가설이 참이면 q², 거짓 귀무가설도 허용하면 q² log(1/q)에 비례합니다. 단측과 양측 검정에서 모두 성립합니다. 일반 BH에서는 같은 표본에서 목표치를 조금 바꿔도 하한을 유지하는 예를 구성했습니다.",
+  "scope": "The estimator adds one to the count above λ and caps the critical values at λ. The statistics are jointly Gaussian with unit variances and arbitrary correlations. Family size may grow without restriction as q decreases. The orders do not specify the sharp coefficients or the worst case for a prescribed number of tests.",
+  "scope_ko": "λ보다 큰 p값의 수에 1을 더해 추정하고 기각 기준을 λ 이하로 제한합니다. 검정통계량은 분산이 1인 결합정규분포를 따릅니다. 상관관계에는 제약을 두지 않습니다. q가 작아질수록 검정 수를 제한 없이 늘릴 수 있습니다. 정확한 계수와 검정 수를 고정했을 때의 상한값은 구하지 않았습니다.",
+  "status": {
+   "found_by": "OpenAI GPT-6, run in Codex",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the research goal and ran the AI. The AI developed the proof. Yeo does not claim credit for it.",
+   "computer_checks": "Python with exact rational arithmetic integrates eight two-group examples, checks 90 level comparisons and enumerates 12 pairs of first and second cycle moments. No proof depends on these calculations.",
+   "second_ai_review": "Two separate OpenAI GPT-6 readers in Codex examined the English statements and proof only. Both identified the same closed-set approximation error. Section 2 uses their correction. They checked the maximal estimate, localization and median estimates, the Gaussian examples and the random level comparison. They did not establish priority, review the translation or audit the later numerical illustration. A further Codex reader (GPT-6.3 Astra) then audited both language editions and the cited sources. It found the main results sound and asked for corrections. Claude made them on 30 December 2026. They concern the range of scores in the argument after (21), whose literal reading was false, the domains of (4) and (8), and the credit to earlier work. The corrected text has not had another independent review.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "Blanchard and Roquain gave the identical-p-value example reaching λ. Wei and Hoxha reported the ordinary Gaussian BH orders. The present contribution is the pair of matching orders for the excess in Storey testing, with a stable ordinary BH construction. The search found no earlier derivation of these excess orders. No priority claim is made."
+  },
+  "status_ko": {
+   "found_by": "OpenAI GPT-6, Codex에서 실행",
+   "human_role": "여형준(연세대학교 약학대학)은 연구 목표를 정하고 AI를 실행했습니다. 증명은 AI가 만들었고, 여형준은 증명 자체의 공로를 주장하지 않습니다.",
+   "computer_checks": "파이썬으로 두 집단 예시 8개의 확률과 명목수준에 관한 부등식 90개를 유리수로 계산했습니다. 순환 통계량의 1차, 2차 적률 12쌍도 열거해서 확인했습니다. 증명은 계산에 의존하지 않습니다.",
+   "second_ai_review": "Codex의 OpenAI GPT-6 검토자 두 명이 영문 명제와 증명만 따로 읽었습니다. 두 검토자가 함께 지적한 닫힌집합 근사 오류를 2절에서 고쳤습니다. 최댓값 부등식, 특정 영역과 중앙값을 이용한 상한, 가우스 예와 표본에 따라 달라지는 명목수준의 비교를 다시 확인했습니다. 선후 관계, 한국어 번역과 이후에 추가한 수치 예시는 검토하지 않았습니다. 이후 다른 Codex 검토자(GPT-6.3 Astra)가 한국어판과 영문판, 인용 문헌을 함께 검토했습니다. 주된 결과는 맞다고 보았고 고칠 곳을 지적했습니다. 2026년 12월 30일에 Claude가 고쳤습니다. 고친 내용은 (21) 뒤 논증에서 글자 그대로 읽으면 틀리던 점수 범위, (4)와 (8)의 적용 범위, 선행 연구에서 가져온 방법의 표시입니다. 고친 원고를 다시 독립적으로 검토하지는 않았습니다.",
+   "lean": "없습니다.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "같은 p값만으로 λ에 이르는 예는 Blanchard와 Roquain이 보였습니다. 일반 가우스 BH의 차수는 Wei와 Hoxha가 보고했습니다. 여기서는 일반 BH에서 목표치를 바꿔도 유지되는 하한을 구성하고 Storey 방식에서 λ를 넘어서는 폭을 두 경우로 나눠 상한과 하한의 차수를 맞췄습니다. 검색한 범위에서 이 두 차수를 구한 선행 연구는 찾지 못했습니다. 선후 관계를 단정하지 않습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/gaussian-storey-excess",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/gaussian-storey-excess",
+  "videos": {},
+  "checks": [
+   [
+    "code",
+    "python",
+    "check.py"
+   ]
+  ],
+  "slow_checks": [],
+  "papers": {
+   "main": {
+    "ko": "Gaussian-Storey-Excess-KO-HJ-Yeo.pdf",
+    "en": "Gaussian-Storey-Excess-EN-HJ-Yeo.pdf"
+   }
+  }
+ },
+ {
+  "id": "gaussian-storey-global",
+  "title": "Sharp global-null asymptotics for the capped Gaussian Storey procedure",
+  "title_ko": "모든 귀무가설이 참인 가우스 검정에서 기각 기준에 상한을 둔 Storey 방식의 거짓발견률 점근식",
+  "date": "2026-12-29",
+  "kind": "A sharp second-order coefficient, examples attaining it asymptotically and a localized Gaussian Simes inequality",
+  "summary": "For the capped plus-one rule the largest probability of a false rejection with all null hypotheses true is λ + Cλ q² + o(q²) at fixed λ. At λ = 1/2 the coefficients are 1 for right tails and 1/2 for two tails. A one-dimensional optimization gives the right-tail coefficient above 1/2. Its asymptotically optimal squared correlations have a uniform limiting distribution as λ approaches one.",
+  "summary_ko": "기준값 λ를 고정하고 모든 귀무가설이 참일 때 하나라도 잘못 기각할 최대 확률은 λ + Cλ q² + o(q²)입니다. λ가 1/2이면 계수는 오른쪽 단측에서 1, 양측에서 1/2입니다. λ가 1/2보다 큰 단측 검정의 계수는 한 변수에 대한 최적화 문제로 정했습니다. λ를 1에 가깝게 보내면 최적값에 다가가는 모형에서 이 문제의 상관계수 제곱은 균등분포로 수렴합니다.",
+  "scope": "All null hypotheses are true. Gaussian test statistics have unit variances, arbitrary correlations and arbitrary finite family size at each q. The estimator adds one to the count above λ and caps the critical values at λ. The cap tends to one only after taking the small-q limit. No finite-q remainder bound is asserted.",
+  "scope_ko": "모든 귀무가설이 참이고 가우스 검정통계량의 분산이 1인 경우입니다. 상관관계에 제한을 두지 않으며 검정 수는 q마다 다르게 정할 수 있습니다. λ보다 큰 p값의 수에 1을 더해 추정하고 기각 기준은 λ 이하로 제한합니다. q를 먼저 0으로 보낸 뒤 λ를 1로 보냅니다. 고정된 q에서 나머지항의 상한은 구하지 않았습니다.",
+  "status": {
+   "found_by": "OpenAI GPT-6, run in Codex",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the research goal and ran the AI. The AI developed the proof. Yeo does not claim credit for it.",
+   "computer_checks": "The Python program reproduces the four numerical brackets in Section 8 with integer arithmetic. No theorem depends on the calculation.",
+   "second_ai_review": "Two independent OpenAI GPT-6 readers in Codex received only the English statement and proof through Section 7. They checked the localized Simes estimate, the concentration and minority bounds, the matching examples and the successive limit. Clarifications address levels at least one, the domain in (17) and the two-variable supremum following (27). The readers did not check priority, typesetting, translation or the later illustration. A further Codex reader (GPT-6.3 Astra) then audited both language editions and the cited sources and judged the results correct. It suggested changes of wording. Claude made the main ones on 30 December 2026. They concern the Korean title, the meaning of the cap in the abstract, and the exact value for identical p-values. The corrected text has not had another independent review.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "Blanchard and Roquain gave the identical-uniform example reaching the baseline λ. The Simes argument builds on Wei and Meng. The present work determines the limiting coefficient for every fixed cap and proves a bound localized to a bounded extra Gaussian projection. The search found no matching coefficient result. It may miss unindexed work."
+  },
+  "status_ko": {
+   "found_by": "OpenAI GPT-6, Codex에서 실행",
+   "human_role": "여형준(연세대학교 약학대학)은 연구 목표를 정하고 AI를 실행했습니다. 증명은 AI가 만들었고 여형준은 증명 자체의 공로를 주장하지 않습니다.",
+   "computer_checks": "파이썬으로 8절의 네 수치 구간을 정수 연산으로 재현했습니다. 증명은 이 계산에 의존하지 않습니다.",
+   "second_ai_review": "Codex의 OpenAI GPT-6 검토자 두 명이 7절까지 영문 명제와 증명만 따로 읽었습니다. 추가 관측값을 제한한 Simes 부등식, 검정들의 집중과 소수 집단의 기여, 하한의 예와 순차 극한을 확인했습니다. 수준이 1 이상인 경우, (17)의 범위와 (27) 뒤의 두 변수에 대한 상한을 명확히 했습니다. 선후 관계, 조판, 번역과 추후 추가한 수치 예시는 검토하지 않았습니다. 이후 다른 Codex 검토자(GPT-6.3 Astra)가 한국어판과 영문판, 인용 문헌을 함께 검토하고 결과가 맞다고 판단했습니다. 문구를 다듬으라는 의견도 냈습니다. 2026년 12월 30일에 Claude가 주요 의견을 반영했습니다. 고친 내용은 한국어 제목, 요약에서 상한이 뜻하는 것, 모든 p값이 같을 때의 정확한 값입니다. 고친 원고를 다시 독립적으로 검토하지는 않았습니다.",
+   "lean": "없습니다.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "동일한 균등 p값을 써서 λ에 이르는 예는 Blanchard와 Roquain이 보였습니다. Simes 부등식의 증명은 Wei와 Meng의 방법을 발전시켰습니다. 여기서는 모든 고정된 기준값에서 극한계수를 구하고 가우스 관측값 하나를 유계 구간에 제한한 부등식을 증명했습니다. 검색한 범위에서는 같은 계수를 구한 선행 결과를 찾지 못했습니다. 검색에 잡히지 않은 연구가 있을 수 있습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/gaussian-storey-global",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/gaussian-storey-global",
+  "videos": {},
+  "checks": [
+   [
+    "code",
+    "python",
+    "check.py"
+   ]
+  ],
+  "slow_checks": [],
+  "papers": {
+   "main": {
+    "ko": "Gaussian-Storey-Global-KO-HJ-Yeo.pdf",
+    "en": "Gaussian-Storey-Global-EN-HJ-Yeo.pdf"
+   }
+  }
+ },
+ {
+  "id": "gaussian-bh-power",
+  "title": "A two-thirds logarithmic exponent for the false discovery rate of Gaussian Benjamini-Hochberg testing",
+  "title_ko": "가우스 BH 검정 거짓발견률의 로그 3분의 2승 상한",
+  "date": "2026-12-30",
+  "kind": "A uniform asymptotic upper bound for polynomially growing families",
+  "summary": "Write L = log(2m) for m tests. If L is at most a fixed multiple A of log(1/q), the worst false discovery rate of ordinary Gaussian BH is at most C_A q L^(2/3) (log L)^(4/3) for large L. The argument compares images of the same event at successive covariance cutoffs and treats strongly negative correlations separately.",
+  "summary_ko": "검정 수가 m개일 때 L = log(2m)으로 둡니다. L이 log(1/q)의 고정된 상수 A배 이하이고 충분히 크면 일반 가우스 BH 검정의 거짓발견률은 C_A q L^(2/3) (log L)^(4/3) 이하입니다. 공분산 기준값을 바꿔 가며 같은 사건을 옮긴 결과를 비교하고 음의 상관이 강한 행은 따로 다룹니다.",
+  "scope": "Right-tailed or two-tailed Gaussian tests with arbitrary means, unit variances and arbitrary correlations, possibly singular. The family size is restricted. The constant can depend on A. Neither a finite-level prescription, the optimal power nor an unrestricted leading coefficient is obtained.",
+  "scope_ko": "가우스 단측 검정과 양측 검정에서 분산은 1로 두고 평균과 상관관계에는 제한을 두지 않습니다. 공분산행렬이 특이해도 됩니다. 검정 수에 제한이 있고 상수는 A에 따라 달라질 수 있습니다. 특정 명목수준에서 쓸 보정값, 최적 지수, 검정 수에 제한이 없을 때의 정확한 선도계수는 구하지 않았습니다.",
+  "status": {
+   "found_by": "OpenAI GPT-6, run in Codex",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the research goal and ran the AI. The AI developed the proof. Yeo does not claim credit for it.",
+   "computer_checks": "A separate Python check reproduced ten exponent vectors using exact fractions, including the balance of the two main costs. It does not test the probability estimates. The proof is independent of computation.",
+   "second_ai_review": "Two independent GPT-6.2 Sol reviewers in Codex read only the English mathematical statement and proof. They rechecked the strip and displacement argument, the previous-cutoff comparison, both transports and the entropy proof of the covering lemma. They found no substantive gap. Full blocks with a possibly shorter last block and the empty-list case were clarified. They did not check priority, translation, code or typesetting. A further Codex reader (GPT-6.3 Astra) then audited both language editions and the cited sources. It found the main results sound and asked for corrections. Claude made them on 30 December 2026. They concern a missing second moment condition before (21), one ambiguous selection rule in Korean, and the title and abstract. The corrected text has not had another independent review.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "Wei and Hoxha give the unrestricted order. Hoxha also bounds the contribution at small score thresholds and develops the paired-slope covering method used here. This paper gives an explicit two-thirds power estimate in log family size for polynomial growth. The search found no matching power bound and may miss unindexed results."
+  },
+  "status_ko": {
+   "found_by": "OpenAI GPT-6, Codex에서 실행",
+   "human_role": "여형준(연세대학교 약학대학)은 연구 목표를 정하고 AI를 실행했습니다. 증명은 AI가 만들었고 여형준은 증명 자체의 공로를 주장하지 않습니다.",
+   "computer_checks": "별도 파이썬 코드로 두 주요 비용의 균형을 포함해 지수 조합 열 개를 분수 연산으로 검산했습니다. 이 계산은 확률 부등식을 검증하지 않습니다. 증명은 계산에 의존하지 않습니다.",
+   "second_ai_review": "Codex의 GPT-6.2 Sol 검토자 두 명이 각각 영문 명제와 증명만 읽었습니다. 좁은 구간의 확률과 이동, 직전 기준값과의 비교, 두 가지 집합 이동과 엔트로피를 이용한 덮개 증명을 다시 확인했습니다. 결론에 영향을 주는 오류를 찾지 못했습니다. 마지막 묶음만 짧게 둘 수 있다는 점과 목록이 빌 때의 처리를 명시했습니다. 선후 관계, 번역, 코드와 조판은 검토하지 않았습니다. 이후 다른 Codex 검토자(GPT-6.3 Astra)가 한국어판과 영문판, 인용 문헌을 함께 검토했습니다. 주된 결과는 맞다고 보았고 고칠 곳을 지적했습니다. 2026년 12월 30일에 Claude가 고쳤습니다. 고친 내용은 (21) 앞에 빠진 2차 적률 조건, 지수를 고르는 규칙의 모호한 한국어 문장, 제목과 요약입니다. 고친 원고를 다시 독립적으로 검토하지는 않았습니다.",
+   "lean": "없습니다.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "Wei와 Hoxha는 검정 수에 제한이 없는 경우의 차수를 구했습니다. Hoxha는 작은 점수 문턱값에서 나오는 기여를 제한하고 이 증명에서 쓴 두 기울기의 덮개 방법도 제시했습니다. 여기서는 다항식 범위에서 검정 수의 로그에 대해 3분의 2승 상한을 얻었습니다. 검색한 자료에서는 같은 지수의 상한을 찾지 못했습니다. 검색에 잡히지 않은 결과가 있을 수 있습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/gaussian-bh-power",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/gaussian-bh-power",
+  "videos": {},
+  "checks": [
+   [
+    "code",
+    "python",
+    "check.py"
+   ]
+  ],
+  "slow_checks": [],
+  "papers": {
+   "main": {
+    "ko": "Gaussian-BH-Power-KO-HJ-Yeo.pdf",
+    "en": "Gaussian-BH-Power-EN-HJ-Yeo.pdf"
+   }
+  }
+ },
+ {
+  "id": "gaussian-bh-nominal-levels",
+  "title": "Finite Gaussian BH bounds at nominal levels 0.05 and 0.10",
+  "title_ko": "가우스 BH 절차의 거짓발견률 범위",
+  "date": "2026-12-29",
+  "kind": "Finite-sample bounds with integer certificates",
+  "summary": "For one million tests at a nominal level of 0.05, the worst Gaussian FDR is between 0.05683028 and 0.351980 in one tail and between 0.05325832 and 0.322136 in two tails. We give lower and upper bounds at four family sizes and both nominal levels, 0.05 and 0.10. The upper bounds require joint Gaussianity only for the true nulls.",
+  "summary_ko": "검정 100만 개에 목표치 5%를 적용하면 최악의 거짓발견률은 단측에서 5.68% 이상 35.20% 이하, 양측에서 5.32% 이상 32.22% 이하입니다. 검정 수 네 가지와 목표치 5%, 10%를 조합해 범위를 구했습니다. 상한은 귀무가설이 참인 검정들만 결합정규분포를 따르면 성립합니다.",
+  "scope": "Right-sided or two-sided BH tests with Gaussian statistics of unit variance. Lower bounds use repeated opposite signals and a common Gaussian factor. Upper bounds also cover smaller families and arbitrary remaining p-values. The intervals are wide and concern suprema, not typical error rates.",
+  "scope_ko": "분산이 1인 가우스 검정통계량에 오른쪽 단측 검정이나 양측 검정을 적용합니다. 하한은 공통 요인에 서로 반대로 반응하는 두 집단에서 구했습니다. 상한은 검정 수가 더 적어도 성립하며 대립가설의 p값 분포에는 제약이 없습니다. 최악값을 둘러싼 범위가 넓어 일반적인 실험의 오류율을 추정하는 데 쓸 수 없습니다.",
+  "status": {
+   "found_by": "OpenAI GPT-6, run in Codex",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the research goal and ran the AI. The AI developed the proof. Yeo does not claim credit for it.",
+   "computer_checks": "The numerical bounds depend on the certificate. The verifier recomputes both sides of all 16 rows using integers, one-dimensional integration with rank probability bounds for the examples, and explicit upper sums for a Gaussian integral. A run from a copy passed. The analytic reductions require no computation.",
+   "second_ai_review": "Two fresh OpenAI GPT-6 readers in Codex each saw only the English statement and proof, including certificate source and table. They checked the Gaussian derivative identities, rank bounds, numerical comparisons, outward rounding and array sizes. They did not run the verifier or check the translation, typesetting or prior work. A further Codex reader (GPT-6.3 Astra) then audited both language editions and the cited sources and judged the results correct. It suggested changes of wording. Claude made the main ones on 30 December 2026. They concern the credit to earlier work for models with several identical signals, the test sizes named in the Korean subtitle, and two reference versions. The corrected text has not had another independent review.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "Dobriban and Meng established earlier finite failures with Gaussian dependence. This numerical supplement gives enclosures for the requested nominal levels and sizes. Its upper bound uses the gradient of a truncated running maximum. Its lower bound integrates conditional rank probabilities in a related common-factor model. We make no sharpness or priority claim."
+  },
+  "status_ko": {
+   "found_by": "OpenAI GPT-6, Codex에서 실행",
+   "human_role": "여형준(연세대학교 약학대학)은 연구 목표를 정하고 AI를 실행했습니다. 증명은 AI가 만들었고, 여형준은 증명 자체의 공로를 주장하지 않습니다.",
+   "computer_checks": "구체적인 수치에는 정수 계산이 필요합니다. 하한은 공통 요인의 구간별 기각 순위 확률로, 상한은 가우스 적분을 구간마다 위에서 제한해 계산했습니다. 복사본에서 16개 행의 양쪽 범위를 모두 다시 확인했습니다. 적분 부등식까지는 계산에 의존하지 않습니다.",
+   "second_ai_review": "Codex의 별도 OpenAI GPT-6 검토자 두 명이 검산 코드와 표를 포함한 영문 명제와 증명만 읽었습니다. 미분 공식, 순위 확률의 범위, 수치 비교, 반올림과 정수 범위를 확인했습니다. 검토자들은 코드를 실행하거나 번역, 조판, 선행 연구를 검토하지 않았습니다. 이후 다른 Codex 검토자(GPT-6.3 Astra)가 한국어판과 영문판, 인용 문헌을 함께 검토하고 결과가 맞다고 판단했습니다. 문구를 다듬으라는 의견도 냈습니다. 2026년 12월 30일에 Claude가 주요 의견을 반영했습니다. 고친 내용은 똑같은 신호가 여럿인 모형을 먼저 쓴 연구의 표시, 한국어 부제에 적은 검정 수, 참고문헌 두 개의 판입니다. 고친 원고를 다시 독립적으로 검토하지는 않았습니다.",
+   "lean": "없습니다.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "Dobriban과 Meng이 가우스 상관관계에서 거짓발견률이 목표치를 넘어서는 유한한 예를 제시했습니다. 이 보충 자료는 요청한 목표치와 검정 수에서 양쪽 범위를 계산합니다. 상한에는 구간별 최댓값의 기울기를, 하한에는 공통 요인을 고정했을 때의 순위 확률을 썼습니다. 최적성이나 선후 관계는 주장하지 않습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/gaussian-bh-nominal-levels",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/gaussian-bh-nominal-levels",
+  "videos": {},
+  "checks": [],
+  "slow_checks": [
+   [
+    "code",
+    "python",
+    "check.py",
+    "lower"
+   ],
+   [
+    "code",
+    "python",
+    "check.py",
+    "upper"
+   ]
+  ],
+  "papers": {
+   "main": {
+    "ko": "Gaussian-BH-Nominal-Levels-KO-HJ-Yeo.pdf",
+    "en": "Gaussian-BH-Nominal-Levels-EN-HJ-Yeo.pdf"
+   }
+  }
+ },
+ {
   "id": "ordered-shortest-paths",
   "title": "A Square-Root Log Barrier for Ordered Shortest-Path Recursion",
   "title_ko": "거리순으로 나누는 최단 경로 재귀의 시간 하한",
@@ -1374,6 +2103,128 @@
    "main": {
     "ko": "Ordered-Shortest-Paths-KO-HJ-Yeo.pdf",
     "en": "Ordered-Shortest-Paths-EN-HJ-Yeo.pdf"
+   }
+  }
+ },
+ {
+  "id": "implicit-distance-order",
+  "title": "The Exact Cost of Implicit Distance-Ordered Recursion",
+  "title_ko": "정점마다 마지막 호출만 기록하는 거리순 재귀의 정확한 비용",
+  "date": "2026-12-29",
+  "kind": "Matching upper and lower bounds for constructing an ordered hierarchy",
+  "summary": "Given a rooted tree with increasing real keys, write L = log₂ n and r = min(k,D), where k is the threshold in vertices and D the height limit. The optimal cost including the linear output is Θε(n(1 + L/r + log₂(1 + L/log₂(2r)))). The construction stores one terminal pointer per vertex. For k and D of order log n it costs Θ(n log log n), even though writing all the visits could cost more.",
+  "summary_ko": "실수값이 아래로 갈수록 커지는 트리가 있습니다. 실수값은 복사, 비교, 덧셈만 할 수 있습니다. 비용은 정점 수에 실수 비교 횟수를 더해 셉니다. 경로의 기준을 정점 k개, 높이 제한을 D라 하고 L = log₂ n, r = min(k,D)로 둡니다. 정점마다 마지막 호출의 위치 한 곳만 적으면 출력을 포함한 최적 비용은 Θε(n(1 + L/r + log₂(1 + L/log₂(2r))))입니다. k와 D가 log n 정도이면 분할 구조를 만드는 데 Θ(n log log n) 시간이 듭니다.",
+  "scope": "Fix 0 < ε < 1 and 2 ≤ k ≤ n^(1−ε). The lower bound assumes that every vertex on a directed path of k vertices passes to ordered children or a base reveals the order. It holds for always correct algorithms with at most D visits per vertex on average, or without a visit limit if r = k. The upper bound also passes all components of size at least k. Computing an unknown shortest-path tree or intermediate search labels is outside the construction.",
+  "scope_ko": "고정한 0 < ε < 1에 대해 2 ≤ k ≤ n^(1−ε)입니다. 기저 호출에서 순서를 밝히거나, 정점 k개짜리 방향 경로 위의 정점을 모두 순서가 있는 자식 호출에 넘겨야 합니다. 하한은 항상 정답을 내면서 정점당 평균 참여 횟수가 D 이하인 알고리즘에 적용하며, 참여 횟수에 제한이 없으면 r = k로 둡니다. 상한에서는 크기가 k 이상인 성분을 전부 넘깁니다. 미지의 최단 경로 트리나 탐색 중 임시 거리를 구하는 비용은 별개입니다.",
+  "status": {
+   "found_by": "OpenAI GPT-6.3 Astra, run in Codex",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the research goal and ran the AI. The AI developed the constructions and proofs. Yeo does not claim credit for the proofs.",
+   "computer_checks": "Three Python checks reran from a separate copy. They tested 20,956 hierarchy constructions, 144 pairs of inputs with subset dynamic programming, 66,136 tilings and 11,957 geometric sums. The proof does not depend on these tests.",
+   "second_ai_review": "Two fresh Codex reviewers inheriting the GPT-6.3 Astra session model separately saw only the English statement and proof. They found no flaw in Sections 1 to 6. One rejected the application with arbitrary increasing keys by a preorder example. Section 7 now requires actual distances first. Section 6 also distinguishes counting all marks from testing only interior cuts. They did not review the translations, implementation or priority. A further Codex reader (GPT-6.3 Astra) then audited both language editions and the cited sources. It found the main results sound and asked for corrections. Claude made them on 30 December 2026. They concern the cost convention in the abstract, one count stated as an equality in Korean, and three implementation details. The corrected text has not had another independent review.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "Searches through December 29, 2026 included arXiv, Hexagon, Zenodo, GitHub and Lean repositories. An earlier ordered-recursion study charges repeated visits. Here the hierarchy is given by terminal pointers. The search did not locate the same sharp rate for this formulation and does not establish priority."
+  },
+  "status_ko": {
+   "found_by": "OpenAI GPT-6.3 Astra, Codex에서 실행",
+   "human_role": "여형준(연세대학교 약학대학)은 연구 목표를 정하고 AI를 실행했습니다. 그래프를 구성하고 정리를 증명한 것은 AI입니다. 여형준은 증명 자체의 공로를 주장하지 않습니다.",
+   "computer_checks": "사본에서 파이썬 검사 3개를 다시 실행했습니다. 호출 구조 20,956개를 만들고, 입력 144쌍을 부분집합 동적 계획법으로 검사했습니다. 구간 분할 66,136건과 등비수열의 합 11,957건도 확인했습니다. 증명은 이 검사에 의존하지 않습니다.",
+   "second_ai_review": "GPT-6.3 Astra 세션과 같은 모델을 물려받은 별도의 Codex 검토자 둘이 영문 명제와 증명만 읽고 각각 검토했습니다. 1절부터 6절까지 오류를 찾지 못했습니다. 한 검토자는 단순히 증가하는 키만 요구하면 전위 순회 번호로 응용 결과가 깨진다는 반례를 냈습니다. 7절에서 실제 거리를 먼저 비교하도록 고쳤습니다. 6절에서는 전체 표식을 세는 과정과 내부 경계만 검사하는 과정을 구분했습니다. 번역과 구현, 선행 여부는 검토하지 않았습니다. 이후 다른 Codex 검토자(GPT-6.3 Astra)가 한국어판과 영문판, 인용 문헌을 함께 검토했습니다. 주된 결과는 맞다고 보았고 고칠 곳을 지적했습니다. 2026년 12월 30일에 Claude가 고쳤습니다. 고친 내용은 요약에서 비용을 세는 방법, 한국어판에서 등식으로 잘못 쓴 개수 하나, 구현에 관한 세 가지 설명입니다. 고친 원고를 다시 독립적으로 검토하지는 않았습니다.",
+   "lean": "없습니다.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "2026년 12월 29일까지 arXiv, Hexagon, Zenodo, GitHub와 Lean 저장소를 조사했습니다. 앞선 거리순 재귀 연구는 호출별로 반복한 방문을 셉니다. 이 연구에서는 마지막 호출의 위치만 기록합니다. 조사한 범위에서 이 조건의 같은 상한과 하한을 찾지 못했습니다. 이 조사만으로 우선권을 판단할 수 없습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/implicit-distance-order",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/implicit-distance-order",
+  "videos": {},
+  "checks": [
+   [
+    "code",
+    "python",
+    "cell_count_check.py"
+   ],
+   [
+    "code",
+    "python",
+    "hierarchy_free_check.py"
+   ],
+   [
+    "code",
+    "python",
+    "interval_pair_check.py"
+   ]
+  ],
+  "slow_checks": [],
+  "papers": {
+   "main": {
+    "ko": "Implicit-Distance-Order-KO-HJ-Yeo.pdf",
+    "en": "Implicit-Distance-Order-EN-HJ-Yeo.pdf"
+   }
+  }
+ },
+ {
+  "id": "local-distance-reuse",
+  "title": "The Cost of Reusing Local Distances in Ordered Shortest-Path Recursion",
+  "title_ko": "거리순 최단 경로 재귀에서 임시 거리값을 재사용하는 비용",
+  "date": "2026-12-29",
+  "kind": "Conditional lower bounds with a matching construction for the one-register rule",
+  "summary": "In an ordered shortest-path recursion, write C for real comparisons and A for additions. On sparse directed graphs, (C + n)(A + n) = Ω(n² log n) under the one-register search rule, even with unlimited reuse and the true tree and distances supplied. The product is tight on the constructed family. With prices represented by up to (log n)^{o(1)} earlier registers, a test against short competing walks still rules out any fixed reduction of the exponent 1/2.",
+  "summary_ko": "거리순으로 나누는 최단 경로 재귀에서 실수 비교 횟수를 C, 덧셈 횟수를 A라고 합시다. 한 칸 규칙을 쓰면 최단 경로 트리와 실제 거리를 미리 알려 주고 계산한 값을 몇 번이든 다시 써도 희소 방향 그래프에서 (C + n)(A + n) = Ω(n² log n)입니다. 구성한 입력족에서 이 하한과 같은 차수를 달성합니다. 임시 거리를 레지스터 (log n)^{o(1)}개 이하의 합으로 나타내는 경우에도 짧은 경로보다 비싼 후보를 걸러 내면 로그의 지수 1/2을 고정된 폭만큼 낮출 수 없습니다.",
+  "scope": "For fixed 0 < ε < 1 use 2 ≤ k ≤ R ≤ n^(1−ε). Ordered children must receive all vertices on directed k-vertex paths in the returned tree unless a base gives the distance order. Each ordinary call supplies prices for k vertices per reachable component with an active direct entry, or pays the separate cost in Section 1. The several-register rule tests full arrival prices even for relative representations. The bound does not cover all algorithms for the distance vector alone.",
+  "scope_ko": "고정한 0 < ε < 1에 대해 2 ≤ k ≤ R ≤ n^(1−ε)입니다. 기저 호출에서 순서를 밝히거나 반환한 트리의 정점 k개짜리 방향 경로 위에 있는 정점들을 거리순으로 자식에게 넘겨야 합니다. 일반 호출은 활성 입구가 있는 도달 그래프의 연결 성분마다 정점 k개의 값을 확보하거나 1절의 비용을 따로 냅니다. 여러 칸 규칙은 입구 뒤의 길이만 보관해도 입구까지 포함한 전체 도착값을 비교합니다. 최종 거리만 구하는 모든 알고리즘의 하한은 아닙니다.",
+  "status": {
+   "found_by": "OpenAI GPT-6.3 Astra, run in Codex",
+   "human_role": "HyeongJun Yeo, College of Pharmacy, Yonsei University, set the research goal and ran the AI. The AI developed the constructions and proofs. Yeo does not claim credit for the proofs.",
+   "computer_checks": "Five Python checks reran from a separate copy. They covered 88 path-region graphs with 286,570 boundary tests, 820 interval packings, 84 upper-bound hierarchies, 1,918 grid shortest paths by dynamic programming, and 4,368 priced paths in 20 explicit layered regions. They also exhibit a collision without the divisibility condition. Neither proof relies on these checks.",
+   "second_ai_review": "Two fresh Codex reviewers, inheriting the GPT-6.3 Astra session model, separately read only the English statements and proofs. They checked early stops, packing, isolation, the matching construction and the tag argument. Both identified the need to exclude sorted advice and to test full arrivals. These points are explicit in Section 1. They found no error under that reading. They did not review the Korean text, code, priority or correspondence with specific implementations. A further Codex reader (GPT-6.3 Astra) then audited both language editions and the cited sources. It found the main results sound and asked for corrections. Claude made them on 30 December 2026. They concern the parameter limits in the abstract, the difference between the prefix test and the endpoint test, and several smaller precisions. The corrected text has not had another independent review.",
+   "lean": "None.",
+   "human_expert_review": "None yet.",
+   "novelty": "Searches through December 29, 2026 included arXiv, Hexagon, Zenodo, GitHub and Lean repositories. The earlier ordered-recursion bound counts repeats by call. The present bounds use distinct numerical information and allow short branches to stop. The search located no equivalent bound under these rules and does not establish priority."
+  },
+  "status_ko": {
+   "found_by": "OpenAI GPT-6.3 Astra, Codex에서 실행",
+   "human_role": "여형준(연세대학교 약학대학)은 연구 목표를 정하고 AI를 실행했습니다. 그래프를 구성하고 정리를 증명한 것은 AI입니다. 여형준은 증명 자체의 공로를 주장하지 않습니다.",
+   "computer_checks": "사본에서 파이썬 검사 5개를 다시 실행했습니다. 경로 구역을 붙인 그래프 88개에서 경계 조건 286,570건을 확인했고, 구간 선택 820건과 상한을 달성하는 호출 구조 84개도 검사했습니다. 격자 최단 경로 1,918개를 동적 계획법으로 확인하고, 층별 구역을 직접 만든 예 20개에서 경로 4,368개의 비용을 검증했습니다. 배수 조건을 빼면 생기는 반례도 확인했습니다. 증명은 이 계산에 의존하지 않습니다.",
+   "second_ai_review": "GPT-6.3 Astra 세션과 같은 모델을 물려받은 별도의 Codex 검토자 둘이 영문 명제와 증명만 읽고 각각 검토했습니다. 잎이 먼저 멈추는 경우, 구간 선택, 구역 분리, 같은 차수의 구성법과 표시 간선 논증을 확인했습니다. 두 검토자 모두 정렬된 목록을 무료로 주지 않는다는 점과 전체 도착값을 검사한다는 점을 명시하도록 지적했습니다. 1절에 반영했고, 이 해석에서 증명 오류를 찾지 못했습니다. 국문판, 코드, 선행 여부와 특정 구현에 대한 적용은 검토하지 않았습니다. 이후 다른 Codex 검토자(GPT-6.3 Astra)가 한국어판과 영문판, 인용 문헌을 함께 검토했습니다. 주된 결과는 맞다고 보았고 고칠 곳을 지적했습니다. 2026년 12월 30일에 Claude가 고쳤습니다. 고친 내용은 요약에 빠진 매개변수 제한, 경로 중간 검사와 끝점 검사의 차이, 그 밖의 작은 표현입니다. 고친 원고를 다시 독립적으로 검토하지는 않았습니다.",
+   "lean": "없습니다.",
+   "human_expert_review": "아직 없습니다.",
+   "novelty": "2026년 12월 29일까지 arXiv, Hexagon, Zenodo, GitHub와 Lean 저장소를 확인했습니다. 앞선 거리순 재귀 하한은 호출별로 같은 방문을 다시 셉니다. 이번 하한은 서로 다른 계산값을 세며 짧은 곁가지도 먼저 빠질 수 있습니다. 조사한 범위에서 같은 조건의 하한을 찾지 못했습니다. 이 조사만으로 우선권을 판단할 수 없습니다."
+  },
+  "page": "https://hyeongjunyeo.vercel.app/en/math/local-distance-reuse",
+  "page_ko": "https://hyeongjunyeo.vercel.app/math/local-distance-reuse",
+  "videos": {},
+  "checks": [
+   [
+    "code",
+    "python",
+    "hierarchy_check.py"
+   ],
+   [
+    "code",
+    "python",
+    "packing_check.py"
+   ],
+   [
+    "code",
+    "python",
+    "probe_check.py"
+   ],
+   [
+    "code",
+    "python",
+    "region_check.py"
+   ],
+   [
+    "code",
+    "python",
+    "tag_check.py"
+   ]
+  ],
+  "slow_checks": [],
+  "papers": {
+   "main": {
+    "ko": "Local-Distance-Reuse-KO-HJ-Yeo.pdf",
+    "en": "Local-Distance-Reuse-EN-HJ-Yeo.pdf"
    }
   }
  },
