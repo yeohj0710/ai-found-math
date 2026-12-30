@@ -136,7 +136,8 @@ def large_schedule(m):
     # Direct queue simulation on exact integers, without expanding the input.
     h = schedule(m)
     n = h[1] + h[2] + 1
-    K = isqrt(2 * (n.bit_length() - 1)) + 1
+    K = isqrt((n * n).bit_length() - 1)  # K = ceil(sqrt(2 log2 n)), as in the paper
+    K += (1 << (K * K)) < n * n
     bucket = [1 << (1 + (K*(K+1) - i*(i+1))//2) for i in range(K + 1)]
     queue = deque(h[1:3])
     i = 1

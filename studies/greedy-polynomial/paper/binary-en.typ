@@ -12,7 +12,7 @@ there is a binary word $B$ of exact length $N$ with
 $ g(B)<= C_(r)(g(W)+s log_(2)(2n)+log_(2)(2N)). $
 In every execution of Greedy on $B$, the output size is at least the output size of some execution of Greedy on $W$. This holds for arbitrary ties and arbitrary maximum disjoint families.
 
-*Corollary.* For every $epsilon>0$ and every sufficiently large $N$ there is a binary word of length $N$ on which every execution has approximation ratio $Omega_(epsilon)(N^(1/24-epsilon))$. In particular a fixed positive power, such as $N^(1/25)$, is possible.
+*Corollary.* For every $epsilon>0$ and every sufficiently large $N$ there is a binary word of length $N$ on which every execution has approximation ratio $Omega_(epsilon)(N^(1/24-epsilon))$. In particular the lower bound $Omega(N^(1/25))$ holds.
 ]
 
 Here and below $r$ is the radix of a construction. For a current word of length $ell$ and maximum disjoint count $c$, use score $T=(ell-1)(c-1)$.
@@ -35,7 +35,7 @@ Call $b$ the type. Use disjoint alphabets at different heights. For a digit $d$,
 $ L(z)=(0,p,q+f_(b)(d),w), quad R(z)=(1,p+g_(b)(d),q,w). $
 The pair determines $z$. It identifies $p,q,w$, hence the increments and their difference $b$, then $d$. Multiplication by 2 modulo $2r$ is injective on the digit range. Each letter of $D_j$ occurs as a child of precisely $2r$ letters, from the choices of $b,d$ on the single possible side.
 
-Call a pair so obtained a prescribed pair at height $j$. In a full expansion at height $j$ from any higher level, types alternate 0 and 1, starting with 0. Every pair of type 01 is prescribed. In particular if a subword in the expansion is itself an aligned full expansion through $a$ levels of one letter, every other occurrence in the same expanded list is aligned to the same block size $2^a$ and decodes to that same letter. For $a=1$ use the types and injectivity. Compress these aligned pairs back to their parents and apply induction.
+Call a pair so obtained a prescribed pair at height $j$. In a full expansion at height $j$ from any higher level, types alternate 0 and 1, starting with 0. Every pair of type 01 is prescribed. In particular, expand from height at least $j+a$. If a subword in the expansion is itself an aligned full expansion through $a$ levels of one letter, every other occurrence in the same expanded list is aligned to the same block size $2^a$ and decodes to that same letter. For $a=1$ use the types and injectivity. Compress these aligned pairs back to their parents and apply induction.
 
 #step("10.1", [A count at the middle of a block])
 
@@ -75,7 +75,7 @@ Consider the state at the start of height $0<= j<t$, where the current start lis
 $ h=t+2-j>=3, quad H_i=(2r)^(t+2-i) F quad (j<= i<= t+2), quad H=H_(j+1). $
 In the training portion viewed at height $i$ each letter occurs $H_i$ times by the child count. Every prescribed pair at $j$ thus has disjoint count at least $H$, and score at least $H-1$. The suffix representing $G W$ has length $B_j=(n+1)2^(t-j)$ at this height, with $B_j<= H/1024$.
 
-We bound occurrences within training, even counting overlaps. First, every fixed pair of type 10 is either at the middle of a unique expansion through $a$ levels, $2<= a<= h$, or at a junction of successive top letters. For an internal boundary within one top letter, take the least binary expansion node containing both children at the boundary, meaning the two observed leaves. Its central pair is the given one. Within a top block the two successive letters meet the same-coordinate condition of Section 10. Between top blocks there are fewer than $P$ boundaries. Thus the count is at most
+We bound occurrences within training, even counting overlaps. First, each occurrence of a fixed pair of type 10 is either at the middle of a unique lowest expansion through $a$ levels, $2<= a<= h$, or at a junction of successive top letters. For an internal boundary within one top letter, take the least binary expansion node containing both children at the boundary, meaning the two observed leaves. Its central pair is the given one. Within a top block the two successive letters meet the same-coordinate condition of Section 10. Between top blocks there are fewer than $P$ boundaries. Thus the count is at most
 $ sum_(a=2)^h 2r^(a-2) H_(j+a)+6r^(h-2) F+P <= H (2/r + 6/(2^(h-1)r) + 1/1024) < H/32. $
 Every factor of length 2 through 6 occurring in training, other than a prescribed pair, contains such a junction. Its length times its count is less than $H/4$.
 
@@ -98,7 +98,7 @@ This proves completion at every height, with no early stop, in an arbitrary orde
 
 We need a fixed infinite sequence $sigma$ on three digits with the following properties.
 
-+ Any prefix of length $m$ has a grammar of size $O(1+log(m+1))$.
++ Any prefix of length $m>=1$ has a grammar of size $O(1+log(m+1))$.
 + For all sufficiently large $f$ and $1<= u<= f/1024$, each length-$u$ digit word occurs in the first $f-1$ positions at most
 $ (4f)/(5(u+1)) $
 times, even with overlaps. The single-digit proportions there tend to $1/3$ each.
@@ -207,7 +207,7 @@ For every $N$ above a suitable constant times $abs(A)+1$, fix the later blocks a
 
 Use a grammar for $A$ and substitute a fixed binary expansion variable for each $Y$. For a block of $f_i$ copies, keep one initial copy and apply to the first $f_i-1$ connector digits the map sending a digit to the binary spelling of its connector followed by one copy. Every image is nonempty and has length bounded in terms of $r$. This map is realized in the grammar from Section 13 simply by giving a definition to each digit image. Thus all blocks together use $O_(r)(1+log N)$ more symbols. The intervening ones and the final zeros have bounded cost. This gives the asserted grammar estimate, after increasing $C_r$ if necessary, and proves the simulation theorem.
 
-For the corollary, use the growing-alphabet words in Sections 2 to 8 without their optional padding. Their length is $O(V^(21))$, their grammar size is $O(V^3)$, and every execution gives output $Omega(V^4/d)$ for $V=2^d$. The number of used letters is at most the grammar size, as each must appear on some right-hand side. Hence simulation is available at all lengths $N>= K_r 2^((24+3log_r 2)d)$ for an absolute constant $K_r$ depending on $r$. For sufficiently large $N$, choose the greatest such $d>=5$. Then
+For the corollary, use the growing-alphabet words in Sections 2 to 8 without their optional padding. Their length is $O(V^(21))$, their grammar size is $O(V^3)$, and every execution gives output $Omega(V^4/d)$ for $V=2^d$. The number of used letters is at most the grammar size, as each must appear on some right-hand side. Hence simulation is available at all lengths $N>= K_r 2^((24+3log_r 2)d)$ for a constant $K_r$ depending only on $r$. For sufficiently large $N$, choose the greatest such $d>=5$. Then
 $ V=Theta_(r)(N^(1/(24+3log_r 2))), quad g(B)=O_(r)(V^3 d). $
 The ratio is therefore $Omega_(r)(N^(1/(24+3log_r 2))/((log_2 N)^2))$. Given $epsilon>0$, choose a fixed $r$ large enough that $1/(24+3log_r 2)>1/24-epsilon$. The strict difference absorbs the logarithmic factor. This proves the binary lower bound. $square.stroked$
 

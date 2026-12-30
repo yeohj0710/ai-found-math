@@ -6,7 +6,7 @@
 
 #opening([A polynomial lower bound for global\ Greedy on binary strings], [GRAMMAR COMPRESSION])
 
-A margin can control how Greedy groups symbols along a whole row. Repeating this effect gives a polynomial loss. We then make Greedy build the necessary alphabet from two letters.
+A margin can control how Greedy groups symbols along a whole row. On suitable inputs this effect, repeated, makes the final grammar larger than the smallest one by a fixed power of the input length. We then make Greedy build the necessary alphabet from two letters.
 
 = 1. Model and result
 
@@ -32,7 +32,7 @@ Each step preserves the word and acyclicity. A cycle using the new variable woul
 
 = 2. Rows and markers
 
-The global model is that of Charikar et al. \[1\], as specified for the left scan by Hucke \[2, §2\]. Hucke's construction motivates our use of auxiliary words to force choices and of factor counts after the choices. We alternate two gap lengths to keep shared gap factors below the prescribed score.
+We use the global score of Charikar et al. \[1, §§VI.D.1, VI.F\] and Hucke \[2, §2\]. Their left scan is one of our allowed placements. We also cover stopping when no positive saving remains. Hucke's construction motivates our use of auxiliary words to force choices and of factor counts after the choices. We alternate two gap lengths to keep shared gap factors below the prescribed score.
 
 Take an integer $d>=5$. Put
 $ V=2^d, quad k=V, quad e=2d, quad G=8V^2. $
@@ -79,9 +79,9 @@ In one auxiliary record put the following number of copies of $U(m,s b)$, taking
 $ f(m,s b)=F(m,s b)-F(m,s b 0)-F(m,s b 1). $
 It is positive. The two subtracted terms total at most $55Z_h/4096$ since their weights are 41 and 13.
 
-Between copies $j$ and $j+1$ in that record use a single separator letter determined by
+Between copies $j$ and $j+1$ in that record use a single separator letter. Its name consists of the record index $(m,s b)$ and the pair
 $ (nu_(2)(j), (j/2^(nu_(2)(j))) mod 256), quad 1<=j<f(m,s b), $
-where $nu_(2)(j)$ is the exponent of 2 dividing $j$. Equal pairs in that record give equal letters. Give each auxiliary record a separate alphabet for its separators, disjoint from every other letter.
+where $nu_(2)(j)$ is the exponent of 2 dividing $j$. Two separator letters are equal if and only if both the record index and the pair are equal. Use these letters nowhere else.
 
 Concatenate all records in any fixed order with a distinct new guard between neighbors. This is one input word. Each guard has one literal occurrence and so cannot participate in a substitution, by induction.
 

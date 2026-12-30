@@ -6,7 +6,7 @@ The running-time proof is self-contained. No outside theorem is needed as a blac
 
 - Ran Duan, Kaifeng Lyu and Yuanhang Xie, [Single-Source Bottleneck Path Algorithm Faster than Sorting for Sparse Graphs](https://doi.org/10.4230/LIPIcs.ICALP.2018.43), ICALP 2018, peer reviewed. The improved four-author version below is the comparison used here.
 - Ran Duan, Kaifeng Lyu, Hongxun Wu and Yuanhang Xie, [Single-Source Bottleneck Path Algorithm Faster than Sorting for Sparse Graphs](https://arxiv.org/abs/1808.10658v1), preprint, 2018. Theorem 10 and Remark 4.2 give the high-probability and expected bounds for their Las Vegas algorithm.
-- Uri Zwick, [Linear and almost linear deterministic and randomized algorithms for the directed bottleneck path problem and for deterministic graphical games](https://hexagonmath.org/2612.03391v1), Hexagon preprint 2612.03391v1, 17 December 2026. Page 2 states the deterministic square-root-logarithm bound for the single-source problem. The expected linear result concerns a single designated destination.
+- Uri Zwick, [Linear and almost linear deterministic and randomized algorithms for the directed bottleneck path problem and for deterministic graphical games](https://hexagonmath.org/2612.03391v1), Hexagon preprint 2612.03391v1, 17 December 2026. Page 2 announces, with proofs deferred, the deterministic square-root-logarithm bound for the single-source problem. The expected linear result concerns a single designated destination.
 
 ## Methods and attribution
 
@@ -20,4 +20,4 @@ The bilingual papers use Typst. Their bibliography is inside each main source. T
 
 ## 선행 연구
 
-한국 시각 2026년 12월 30일까지 arXiv, Hexagon, Zenodo, GitHub와 Lean 저장소를 조사했습니다. 모든 도착점을 다룬 Duan 등 네 명의 2018년 판은 무작위 알고리즘으로, Zwick의 2026년 12월 심사 전 논문은 결정적 알고리즘으로 로그 지수 1/2을 제시했습니다. 확인한 문헌에서는 같은 계산 모형에서 이보다 작은 지수로 모든 도착점을 처리한 결과를 찾지 못했습니다. 이 조사만으로 우선권을 판단할 수 없습니다.
+한국 시각 2026년 12월 30일까지 arXiv, Hexagon, Zenodo, GitHub와 Lean 저장소를 조사했습니다. 모든 도착점을 다룬 Duan 등 네 명의 2018년 판은 무작위 알고리즘으로, Zwick의 2026년 12월 심사 전 논문은 결정적 알고리즘으로 로그 지수 1/2을 제시했습니다. Zwick의 논문은 이 결과를 예고하고 증명은 뒤로 미뤘습니다. 확인한 문헌에서는 같은 계산 모형에서 이보다 작은 지수로 모든 도착점을 처리한 결과를 찾지 못했습니다. 이 조사만으로 우선권을 판단할 수 없습니다.
